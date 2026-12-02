@@ -1,5 +1,6 @@
 // CHE · piezas comunes de todas las páginas: barra, pie, aviso de provisional, idioma, carga de datos, procedencia,
 // tooltip y formato de cifras. Sin dependencias salvo d3 (global, por CDN).
+import { vigilarGraficas } from './descarga_imagen.js';   // botón «↓ Imagen» en cada gráfica (PNG con el logo)
 
 export const DATA = 'data/che/';
 const cache = new Map();
@@ -117,6 +118,7 @@ export const ESTILO = {           // cómo se dibuja cada estado
   obs_reesc: { dash: null, w: 2.4, clase: 'obs' },
   pub: { dash: null, w: 2.4, clase: 'obs' },
   der: { dash: null, w: 1.6, clase: 'der' },
+  cuota: { dash: '6 3.5', w: 2.2, clase: 'est' },   // repartida con una cuota: estimada (unidad de datos, 3-dic)   // parte de un territorio mayor (fuente del territorio × cuota de la base)
   pub_est: { dash: '1.5 3', w: 2.2, clase: 'pubest' },
   est: { dash: '6 3.5', w: 2.2, clase: 'est' },
   cero_pub: { dash: null, w: 1.2, clase: 'cero' },
@@ -126,7 +128,7 @@ export const ESTILO = {           // cómo se dibuja cada estado
 export const COLOR_ESTADO = {
   obs: '#15181e', obs_esp: '#15181e', obs_reesc: '#2d6ab0', pub: '#15181e', der: '#4b92dc',
   pub_est: '#8a8f98', est: '#ee5a24', cero_pub: '#c9c4b8', cero_regla: '#c9c4b8', sin: 'transparent',
-  tot_est: '#4b92dc', relleno: '#e3a92f', reparto: '#e3a92f',
+  tot_est: '#4b92dc', relleno: '#e3a92f', reparto: '#e3a92f', cuota: '#ee5a24',
 };
 
 export async function textoProcedencia(f, ficha) {
@@ -216,4 +218,5 @@ export async function geoMundo() {
 export function arrancar(pagina) {
   montarCabecera(pagina);
   montarPie();
+  if (pagina !== 'index.html') vigilarGraficas();
 }

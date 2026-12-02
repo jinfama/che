@@ -113,11 +113,15 @@ const SUMABLE = (id) => ['emi', 'ene'].includes(CAT.get(id).b) || id === 'pib_to
 // por habitante = cifra ÷ población; el PIB tiene su propia serie por habitante y el toque la elige (no se divide)
 const PC_OK = (id) => ['emi', 'ene'].includes(CAT.get(id)?.b);
 const esTotal = (id) => id.startsWith('ene_total_');
-const MARCA_TOT = { corta: t('total parcial', 'partial total'), larga: t('total parcial: falta algún combustible', 'partial total: some fuel missing') };
+// total fósil con algún combustible sin cifra todavía en la base (ni un cero): es una cota mínima, no una estimación, y se
+// marca siempre, con o sin «señalar lo estimado» (unidad de datos, 2-dic-2026, hasta el cero por regla de su v2.3)
+const MARCA_TOT = { corta: t('cota mínima', 'lower bound'), larga: t('cota mínima: algún combustible aún no tiene cifra en la base', 'lower bound: some fuel has no figure yet in the dataset') };
 const MARCA_EST = { corta: t('estimada', 'estimated'), larga: t('cifra estimada', 'estimated figure') };
 const marca = (id) => (esTotal(id) ? MARCA_TOT : MARCA_EST);   // qué significa la marca de la variable elegida
 const DASH_PARCIAL = '9 4';
 const marcaLey = () => (esTotal(E.v) ? MARCA_TOT.larga : t('estimada', 'estimated'));
+// con un total fósil la única marca es la de cota, que sale siempre; con lo demás, solo con «señalar lo estimado»
+const marcaV = () => E.marcar || esTotal(E.v);
 const colMarca = () => (esTotal(E.v) ? 'total_parcial' : 'estimado');
 // los paneles de CO2e por gas marcan si el total del país ese año lleva términos estimados
 const marcaGas = (e) => (e ? `<span class="t-est">${t('el total del país ese año lleva términos estimados', 'that year the country total carries estimated terms')}</span>` : `<span class="t-obs">${t('el total del país ese año no lleva términos estimados', 'that year the country total carries no estimated terms')}</span>`);
@@ -566,7 +570,8 @@ const esEst = (f) => f.e === 'est' || f.e === 'mezcla';
 // fósil parcial (que no es una estimación)
 const esMarca = (f) => f.e === 'est' || f.e === 'mezcla' || f.e === 'parcial';
 // solo se dibuja si el lector pide «señalar lo estimado»; si no, todas las cifras se ven igual
-const dibujaMarca = (f) => E.marcar && esMarca(f);
+const esCota = (f) => !!f.tot && f.e === 'parcial';
+const dibujaMarca = (f) => esCota(f) || (E.marcar && esMarca(f));
 // clase de la cifra en palabras (para el CSV)
 const claseTxt = (f) => (f.ficha && COD.estados[f.e] ? t(COD.estados[f.e].es, COD.estados[f.e].en) : null);
 
@@ -578,7 +583,7 @@ function fmtEje(v, pct) {
   if (a >= 1e6) return fmt(v / 1e6, 1) + ' M';
   return fmt(v);
 }
-const sq = (c, est) => `<i class="se-sq${est && E.marcar ? ' se-trama' : ''}" style="background-color:${c}"></i>`;
+const sq = (c, est) => `<i class="se-sq${est && marcaV() ? ' se-trama' : ''}" style="background-color:${c}"></i>`;
 let FS = { eje: 12, ley: 13 };          // letra de las gráficas en px (de --fs-eje y --fs-ley; se mide en cada dibujo)
 function recorta(txt, w, px, peso = 600) {
   if (anchoTexto(txt, px, 'txt', peso) <= w) return txt;
@@ -773,7 +778,7 @@ function htmlIndicadores() {
       <p class="se-sub-paso se-sub-det"><span>${t('combustibles', 'fuels')}</span><span class="se-acc"><button type="button" data-enetodo="1">${t('los tres', 'all three')}</button><button type="button" data-enetodo="0">${t('ninguno', 'none')}</button></span></p><div class="se-comps se-capas">${COMB.map(([k, es, en]) => casilla(k, 'ene', t(es, en), sel.includes(k), [COLOR[`ene_${k}`]])).join('')}</div>
       ${totalFormado() ? `<div class="se-tot"><p class="se-tot-txt">${t('Los tres forman el total fósil que publica la base.', 'All three make up the fossil total published by the dataset.')}</p>
         <div class="pastillas se-past" role="group"><button type="button" data-tot="0" aria-pressed="${!S.ene.tot}">${t('combustibles apilados', 'stacked fuels')}</button><button type="button" data-tot="1" aria-pressed="${S.ene.tot}">${t('solo el total', 'total only')}</button></div></div>` : ''}
-      <p class="nota se-nota-paso">${S.ene.tot && totalFormado() ? t('El total fósil lo publica la propia base; es parcial (y así se dice) los años en que falta algún combustible.', 'The fossil total is published by the dataset itself; it is partial (and flagged as such) in years with a missing fuel.')
+      <p class="nota se-nota-paso">${S.ene.tot && totalFormado() ? t('El total fósil lo publica la propia base. En los años en que algún combustible aún no tiene cifra en la base, es una cota mínima y así se marca: a trazos.', 'The fossil total is published by the dataset itself. In years when some fuel has no figure yet in the dataset it is a lower bound, and is flagged as such: dashed.')
         : t('En petajulios. Varios combustibles se apilan sin sumarlos en el visor; con los tres, la línea negra fina es el total fósil que publica la base.', 'In petajoules. Several fuels are stacked, never summed by the viewer; with all three, the thin black line is the fossil total published by the dataset.')}</p>`;
   }
   const tm = E.tema;
@@ -872,7 +877,7 @@ function pintarOpciones(focoBuscar) {
   else if (pcOn && esBal()) n3.push(t('Por habitante: cada flujo ÷ población del país el mismo año, en GJ por persona.', 'Per capita: each flow ÷ the country\'s population that year, in GJ per person.'));
   else if (pcOn) n3.push(t('Por habitante: cifra ÷ población sellada del proyecto, el mismo año.', 'Per capita: figure ÷ the project\'s sealed population, same year.') + (E.p.includes('MUNDO') && MUNDO[E.v] ? ' ' + t('El mundo no se dibuja por habitante.', 'World is not drawn per capita.') : ''));
   // si no se puede dividir, el porqué va en el título del toque: la nota se queda corta
-  n3.push(E.marcar ? (esTotal(E.v) ? t('Discontinuo o rayado: total parcial, falta algún combustible.', 'Dashed or hatched: partial total, some fuel missing.') : t('Discontinuo, rayado o hueco: cifra estimada.', 'Dashed, hatched or hollow: estimated figure.'))
+  n3.push(esTotal(E.v) ? t('A trazos o rayado: cota mínima, algún combustible aún no tiene cifra en la base (se marca siempre).', 'Dashed or hatched: lower bound, some fuel has no figure yet in the dataset (always flagged).') : E.marcar ? t('Discontinuo, rayado o hueco: cifra estimada.', 'Dashed, hatched or hollow: estimated figure.')
     : t('Todas las cifras se dibujan igual; la ficha emergente y el CSV dicen cuáles son estimadas.', 'Every figure is drawn the same; the tooltip and the CSV say which are estimated.'));
   p3 += `<p class="nota se-nota-paso se-nota-s">${n3.join(' ')}</p>`;
   const r3 = [tiempo ? `${NE[esc]}${esc === 'indice' ? ` ${E.base}` : ''}` : null, pcOn ? t('por hab.', 'per cap.') : null, E.marcar ? t('estimado señalado', 'estimates flagged') : null].filter(Boolean).join(' · ') || t('lineal', 'linear');
@@ -1170,7 +1175,7 @@ function tramos(filas, x0, xa, ok) {
   const out = []; let cur = null;
   filas.forEach((f) => {
     if (f.y < x0 || f.y > xa || f.v == null || !ok(f.v)) { cur = null; return; }
-    const d = !E.marcar ? 'obs' : f.e === 'est' ? 'est' : f.e === 'parcial' ? 'parcial' : 'obs';
+    const d = esCota(f) ? 'parcial' : !E.marcar ? 'obs' : f.e === 'est' ? 'est' : f.e === 'parcial' ? 'parcial' : 'obs';
     if (!cur || cur.d !== d) { const prev = cur && cur.pts[cur.pts.length - 1]; cur = { d, pts: prev ? [prev] : [] }; out.push(cur); }
     cur.pts.push([f.y, f.v, f]);
   });
@@ -1331,11 +1336,11 @@ function leyenda(items, extra = '') {
 }
 const lineaLey = (dash, w = 2.3, color = '#15181e') => `<svg class="se-ley-lin" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="4" x2="23" y2="4" stroke="${color}" stroke-width="${w}" stroke-dasharray="${dash || ''}"/></svg>`;
 // marcas de la leyenda: solo con «señalar lo estimado»; la línea del total publicado sale siempre que se dibuja
-const LEY_EST_LIN = () => (!E.marcar ? '' : esTotal(E.v)
+const LEY_EST_LIN = () => (!marcaV() ? '' : esTotal(E.v)
   ? `<span class="se-ley-est">${lineaLey()}${t('total completo', 'complete total')}</span><span class="se-ley-est">${lineaLey(DASH_PARCIAL)}${MARCA_TOT.larga}</span>`
   : `<span class="se-ley-est">${lineaLey()}${t('no estimada', 'not estimated')}</span><span class="se-ley-est">${lineaLey('6 3.5')}${t('estimada', 'estimated')}</span>`);
 // rayado: qué significa en esta pila (estimado, o total parcial si se apilan países del total fósil); línea: total publicado
-const LEY_EST_PILA = (total, rayado = listaActiva() === 'origen' ? t('rayado: reestimada por CHE', 'hatched: re-estimated by CHE') : t('rayado: estimada', 'hatched: estimated')) => `${E.marcar ? `<span class="se-ley-est">${sq('#575d68', true)}${rayado}</span>` : ''}${total ? `<span class="se-ley-est">${lineaLey(null, 1.4)}${total}</span>${E.marcar && componentesDe(E.v)?.clase === 'ene' ? `<span class="se-ley-est">${lineaLey(DASH_PARCIAL, 1.4)}${MARCA_TOT.larga}</span>` : ''}` : ''}`;
+const LEY_EST_PILA = (total, rayado = listaActiva() === 'origen' ? t('rayado: reestimada por CHE', 'hatched: re-estimated by CHE') : t('rayado: estimada', 'hatched: estimated')) => `${marcaV() ? `<span class="se-ley-est">${sq('#575d68', true)}${rayado}</span>` : ''}${total ? `<span class="se-ley-est">${lineaLey(null, 1.4)}${total}</span>${componentesDe(E.v)?.clase === 'ene' ? `<span class="se-ley-est">${lineaLey(DASH_PARCIAL, 1.4)}${MARCA_TOT.larga}</span>` : ''}` : ''}`;
 // capas de la leyenda en el orden de la pila; por origen, agrupadas por familia; en el detalle, por grupo
 function itemsLeyenda(orden) {
   const ln = listaActiva();
@@ -1546,7 +1551,7 @@ function vistaMapa(forma, alto) {
   const cs = Math.round(fl * 1.15), ch = Math.round(fl * 0.85), fila = Math.round(fl * 1.35);   // cuadro de la leyenda y alto de fila
   const rot = (g, x, y, txt) => g.append('text').attr('class', 'rotulo se-rot').attr('x', x).attr('y', y).attr('dy', '0.8em').text(txt);
   if (!bolas) {
-    if (E.marcar) svg.append('g').selectAll('path').data(fc.features.filter((f) => porI.get(f.iso3)?.e)).join('path').attr('d', path).attr('fill', `url(#${tr})`).attr('pointer-events', 'none');
+    if (marcaV()) svg.append('g').selectAll('path').data(fc.features.filter((f) => porI.get(f.iso3)?.e)).join('path').attr('d', path).attr('fill', `url(#${tr})`).attr('pointer-events', 'none');
     const gid = 'se-gr' + (++trama);
     const grad = svg.append('defs').append('linearGradient').attr('id', gid);
     d3.range(0, 1.01, 0.1).forEach((k) => grad.append('stop').attr('offset', k).attr('stop-color', interp(k)));
@@ -1560,7 +1565,7 @@ function vistaMapa(forma, alto) {
     const x2 = Math.max(wg, anchoTexto(txt1, fl, 'txt', 500)) + fl * 2;
     const g2 = lg.append('g').attr('transform', estrecho ? `translate(0,${ch + 3 + fila * (partir ? 2 : 1)})` : `translate(${Math.round(x2)},0)`);
     let x3 = 0;
-    if (E.marcar) {
+    if (marcaV()) {
       g2.append('rect').attr('width', cs).attr('height', ch).attr('fill', '#9e2f0e').attr('stroke', '#15181e');
       g2.append('rect').attr('width', cs).attr('height', ch).attr('fill', `url(#${tr})`);
       const t1 = `${t('rayado', 'hatched')}: ${marcaLey()}`;
@@ -1589,13 +1594,13 @@ function vistaMapa(forma, alto) {
     }
     svg.append('g').selectAll('circle').data(datos.filter((d) => cen.get(d.iso)).sort((a, b) => Math.abs(b.v) - Math.abs(a.v))).join('circle').attr('class', 'bola')
       .attr('cx', (d) => cen.get(d.iso)[0]).attr('cy', (d) => cen.get(d.iso)[1]).attr('r', (d) => r(Math.abs(d.v)))
-      .attr('fill', (d) => (d.e && E.marcar ? '#fff' : d.v < 0 ? '#4b92dc' : '#ee5a24')).attr('fill-opacity', (d) => (d.e && E.marcar ? 0.92 : 0.74))
+      .attr('fill', (d) => (d.e && marcaV() ? '#fff' : d.v < 0 ? '#4b92dc' : '#ee5a24')).attr('fill-opacity', (d) => (d.e && marcaV() ? 0.92 : 0.74))
       .attr('stroke', (d) => (d.v < 0 ? '#2d6ab0' : '#c4421a')).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : 1.2))
       .on('mousemove', (ev, d) => tip(textoTip(d), ev)).on('mouseleave', () => tip(null)).on('click', (ev, d) => anadir(d.iso));
     // en el cartograma, el código de los países grandes dentro de su círculo
     if (carto) svg.append('g').attr('pointer-events', 'none').selectAll('text').data(datos.filter((d) => cen.get(d.iso) && r(Math.abs(d.v)) > fl * 1.15)).join('text')
       .attr('class', 'rotulo se-rot').attr('x', (d) => cen.get(d.iso)[0]).attr('y', (d) => cen.get(d.iso)[1]).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', `${Math.round(fl * 0.8)}px`).text((d) => d.iso);
-    const l1 = carto ? t('Cartograma: área del círculo proporcional a la cifra; cada círculo se aparta de su sitio lo justo para no tapar a otros.', 'Cartogram: circle area proportional to the figure; each circle moves just enough not to cover others.') : E.marcar ? `${t('Área de la bola proporcional a la cifra. Bola blanca', 'Bubble area proportional to the figure. White')}: ${marcaLey()}.` : t('Área de la bola proporcional a la cifra.', 'Bubble area proportional to the figure.');
+    const l1 = carto ? t('Cartograma: área del círculo proporcional a la cifra; cada círculo se aparta de su sitio lo justo para no tapar a otros.', 'Cartogram: circle area proportional to the figure; each circle moves just enough not to cover others.') : marcaV() ? `${t('Área de la bola proporcional a la cifra. Bola blanca', 'Bubble area proportional to the figure. White')}: ${marcaLey()}.` : t('Área de la bola proporcional a la cifra.', 'Bubble area proportional to the figure.');
     const l2 = t('Azul: negativa (sumidero). Borde grueso: país elegido.', 'Blue: negative (sink). Thick border: selected country.');
     if (estrecho) { rot(lg, 0, 0, l1); rot(lg, 0, fila, l2); } else rot(lg, 0, 0, `${l1} ${l2}`);
   }
@@ -1628,14 +1633,14 @@ function vistaRanking(alto) {
     const yy = y(d.iso), h = y.bandwidth(), x0 = x(Math.min(0, d.v)), w = Math.abs(x(d.v) - x(0));
     const elegido = E.p.includes(d.iso);
     svg.append('rect').attr('x', x0).attr('y', yy).attr('width', w).attr('height', h).attr('fill', elegido ? '#15181e' : '#ee5a24');
-    if (d.e && E.marcar) svg.append('rect').attr('x', x0).attr('y', yy).attr('width', w).attr('height', h).attr('fill', `url(#${tr})`);
+    if (d.e && marcaV()) svg.append('rect').attr('x', x0).attr('y', yy).attr('width', w).attr('height', h).attr('fill', `url(#${tr})`);
     svg.append('text').attr('class', 'rk-nombre').attr('x', m.l - 8).attr('y', yy + h / 2).attr('dy', '0.35em').attr('text-anchor', 'end').style('font-weight', elegido ? 700 : 500).text(`${k + 1}. ${nombre(d.p)}`);
     svg.append('text').attr('class', 'rotulo se-rot').attr('x', x(Math.max(0, d.v)) + 5).attr('y', yy + h / 2).attr('dy', '0.35em').text(fmt(d.v));
     svg.append('rect').attr('x', 0).attr('y', yy).attr('width', W).attr('height', h).attr('fill', 'transparent').style('cursor', 'pointer')
       .on('mousemove', (ev) => tip(`<b>${nombre(d.p)}</b> · ${E.a}<br><b class="se-num">${fmt(d.v)}</b> ${u}<br>${tipEstado(d)}`, ev))
       .on('mouseleave', () => tip(null)).on('click', () => anadir(d.iso));
   });
-  svg.append('text').attr('class', 'rotulo se-rot').attr('x', W - 6).attr('y', H - m.b - 6).attr('text-anchor', 'end').text(`${u} · ${E.a} · ${t('negro: elegido', 'black: selected')}${E.marcar ? ` · ${t('rayado', 'hatched')}: ${marcaLey()}` : ''}`);
+  svg.append('text').attr('class', 'rotulo se-rot').attr('x', W - 6).attr('y', H - m.b - 6).attr('text-anchor', 'end').text(`${u} · ${E.a} · ${t('negro: elegido', 'black: selected')}${marcaV() ? ` · ${t('rayado', 'hatched')}: ${marcaLey()}` : ''}`);
 }
 function vistaTabla(alto) {
   const u = unidad(E.v);
@@ -1646,8 +1651,8 @@ function vistaTabla(alto) {
   CSV = filasT.flatMap((r) => años.map((y, k) => ({ pais: r.p.es, iso3: r.p.iso3, anio: y, valor: r.c[k][0], unidad: u, [colMarca()]: r.c[k][1] ? t('sí', 'yes') : 'no' })).filter((x) => x.valor != null));
   G.style.height = alto + 'px';
   G.innerHTML = `<div class="se-tabla-caja" style="height:${alto - 30}px"><table class="che se-tabla"><thead><tr><th>${t('País', 'Country')}</th>${años.map((y) => `<th class="n">${y}</th>`).join('')}</tr></thead><tbody>
-    ${filasT.map((r) => `<tr class="${r.sel ? 'sel' : ''}"><td>${nombre(r.p)}</td>${r.c.map(([v, e]) => `<td class="n ${e && E.marcar ? (esTotal(E.v) ? 'parcial' : 'est') : ''}">${v != null ? fmt(v) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="nota se-tabla-nota">${u}. ${t('Primero los países elegidos.', 'Selected countries first.')} ${!E.marcar ? '' : esTotal(E.v) ? t('En cursiva azul subrayada: total parcial, falta algún combustible (no se completa con ceros).', 'Italic blue underlined: partial total, some fuel missing (never completed with zeros).') : t('En cursiva y naranja: cifra estimada.', 'Italic orange: estimated figure.')} ${t('Raya: sin cifra (no es un cero).', 'Dash: no figure (not a zero).')}</p>`;
+    ${filasT.map((r) => `<tr class="${r.sel ? 'sel' : ''}"><td>${nombre(r.p)}</td>${r.c.map(([v, e]) => `<td class="n ${e && marcaV() ? (esTotal(E.v) ? 'parcial' : 'est') : ''}">${v != null ? fmt(v) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="nota se-tabla-nota">${u}. ${t('Primero los países elegidos.', 'Selected countries first.')} ${!marcaV() ? '' : esTotal(E.v) ? t('En cursiva azul subrayada: cota mínima, algún combustible aún no tiene cifra en la base (no se completa con ceros).', 'Italic blue underlined: lower bound, some fuel has no figure yet in the dataset (never completed with zeros).') : t('En cursiva y naranja: cifra estimada.', 'Italic orange: estimated figure.')} ${t('Raya: sin cifra (no es un cero).', 'Dash: no figure (not a zero).')}</p>`;
   const caja = G.querySelector('.se-tabla-caja'), nota = G.querySelector('.se-tabla-nota');
   caja.style.height = Math.max(200, alto - nota.offsetHeight - 8) + 'px';   // la nota cabe siempre dentro de la gráfica
 }
@@ -1697,7 +1702,7 @@ function operaciones() {
   const ops = [], m = modo(), esc = escala(), tiempo = E.vista === 'tiempo';
   if (pc()) ops.push(t('por habitante = cifra del país ÷ población de la base sellada del proyecto, el mismo año', 'per capita = country figure ÷ population from the project\'s sealed dataset, same year'));
   if (tiempo && esc === 'indice') ops.push(t(`índice = cifra ÷ cifra del propio país en ${E.base} × 100`, `index = figure ÷ the country's own ${E.base} figure × 100`));
-  if (tiempo && esc === 'cuota') ops.push(m === 'paises' ? t('cuota = cifra del país ÷ suma de las cifras positivas de los países elegidos con cifra ese año × 100; los países con cifra negativa quedan fuera', 'share = country figure ÷ sum of positive figures of the selected countries with a figure that year × 100; countries with a negative figure are left out') : componentesDe(E.v)?.clase === 'ene' ? t('cuota = combustible ÷ total fósil que publica la base ese año × 100 (en un total parcial, sobre los combustibles que tienen cifra)', 'share = fuel ÷ fossil total published by the dataset that year × 100 (for a partial total, over the fuels with a figure)') : t('cuota = cifra de la capa ÷ suma de las capas positivas del país con cifra ese año × 100; las capas negativas (sumideros de usos del suelo) quedan fuera', 'share = layer figure ÷ sum of the country\'s positive layers with a figure that year × 100; negative layers (land-use sinks) are left out'));
+  if (tiempo && esc === 'cuota') ops.push(m === 'paises' ? t('cuota = cifra del país ÷ suma de las cifras positivas de los países elegidos con cifra ese año × 100; los países con cifra negativa quedan fuera', 'share = country figure ÷ sum of positive figures of the selected countries with a figure that year × 100; countries with a negative figure are left out') : componentesDe(E.v)?.clase === 'ene' ? t('cuota = combustible ÷ total fósil que publica la base ese año × 100 (si el total es una cota mínima, sobre los combustibles que tienen cifra)', 'share = fuel ÷ fossil total published by the dataset that year × 100 (if the total is a lower bound, over the fuels with a figure)') : t('cuota = cifra de la capa ÷ suma de las capas positivas del país con cifra ese año × 100; las capas negativas (sumideros de usos del suelo) quedan fuera', 'share = layer figure ÷ sum of the country\'s positive layers with a figure that year × 100; negative layers (land-use sinks) are left out'));
   if (tiempo && esc === 'log') ops.push(t('escala logarítmica: ceros y negativos no se dibujan', 'log scale: zeros and negatives are not drawn'));
   if (tiempo && esPila(m) && esc !== 'cuota') {
     if (componentesDe(E.v)?.clase === 'ene' && m !== 'paises') ops.push(t('los combustibles se apilan; la línea negra fina es el total fósil que publica la base, no una suma del visor', 'fuels are stacked; the thin black line is the fossil total published by the dataset, not a sum made by the viewer'));
@@ -1857,7 +1862,7 @@ function descargarCSV() {
     `# ${t('Fuente', 'Source')}: ${fuenteDe(E.v)}.`,
     `# ${t('Cifras provisionales, sin sello: no publicar ni redistribuir.', 'Provisional, unsealed figures: do not publish or redistribute.')}`,
     `# ${t('estimado = sí: cifra estimada. Un año sin fila es un año sin cifra, no un cero: el visor no rellena ni estima.', 'estimated = yes: estimated figure. A missing year is a year without a figure, not a zero: the viewer neither fills nor estimates.')}`,
-    ...(cols.includes('total_parcial') ? [`# ${t('total_parcial = sí: falta algún combustible ese año; el total es el que publica la base y nunca se completa con ceros.', 'total_parcial = yes: some fuel missing that year; the total is the dataset\'s own and is never completed with zeros.')}`] : []),
+    ...(cols.includes('total_parcial') ? [`# ${t('total_parcial = sí: cota mínima, algún combustible aún no tiene cifra en la base ese año; el total es el que publica la base y nunca se completa con ceros.', 'total_parcial = yes: lower bound, some fuel has no figure yet in the dataset that year; the total is the dataset\'s own and is never completed with zeros.')}`] : []),
     ...(ops.length ? [`# ${t('Operaciones de presentación', 'Presentation operations')}: ${ops.join('; ')}.`] : []),
     ...(NOTAS.length ? [`# ${t('Notas', 'Notes')}: ${NOTAS.join(' ')}`] : []),
     `# ${location.href}`,

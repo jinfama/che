@@ -260,6 +260,22 @@ svg .g-unidad { font: 500 var(--fs-eje) var(--mono); }
 .leyenda i.cuad { width: 12px; height: 12px; border: 0; }
 .descarga { position: absolute; top: 10px; right: 10px; font: 600 11px/1 var(--mono); }
 .descarga button { border: 1px solid var(--tinta); background: #fff; padding: 4px 6px; cursor: pointer; }
+/* «↓ Imagen» (js/che/descarga_imagen.js): arriba a la derecha de cada gráfica, discreto hasta pasar por la gráfica.
+   Lo que empieza arriba de la caja deja sitio al botón para no quedar debajo. */
+.che-img {
+  position: absolute; top: 5px; right: 5px; z-index: 6; display: inline-flex; align-items: center;
+  font: 600 10.5px/1 var(--mono); letter-spacing: .03em; padding: 4px 6px; margin: 0;
+  border: 1px solid var(--tinta); background: rgba(255,255,255,.94); color: var(--tinta); cursor: pointer;
+  opacity: .5; transition: opacity .12s ease;
+}
+.che-img[hidden] { display: none !important; }
+.grafica:hover > .che-img, .che-img:focus-visible { opacity: 1; }
+.che-img:hover { background: var(--tinta); color: #fff; }
+.che-img:disabled { cursor: progress; opacity: 1; }
+@media (hover: none) { .che-img { opacity: .78; } }
+.grafica:has(> .che-img:not([hidden])) > :is(.g-titulo, .leyenda:first-child),
+.grafica:has(> .che-img:not([hidden])):not(:has(> .g-titulo)) > .lienzo > .leyenda:first-child,
+.grafica:has(> .che-img:not([hidden])) > #grafico > :is(.leyenda, .g-arriba):first-child { padding-right: 74px; }
 
 /* tira de procedencia por año (como LATAM y Andalucía) */
 .tira { display: flex; height: 16px; border: 1px solid var(--tinta); background: #fff; }
@@ -285,6 +301,8 @@ svg .g-unidad { font: 500 var(--fs-eje) var(--mono); }
 .che-tip .t-proc { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.25); }
 .che-tip .t-obs { color: #fff; }
 .che-tip .t-est { color: #ffb48f; }
+/* cota: un total de energía al que le falta algún combustible (o una cifra dividida por él), en todas las páginas */
+.che-tip .t-parcial { color: #a9d0f5; }
 /* fuente de la cifra en letra normal; clase y método, más pequeños (Juan, 2-dic-2026) */
 .che-tip .t-fu { font-weight: 500; }
 .che-tip .t-met { font-size: 11px; line-height: 1.35; opacity: .82; }

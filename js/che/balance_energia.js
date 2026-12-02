@@ -13,7 +13,9 @@
 // por habitante (÷ población de la base del mismo año), exportación − importación, extracción ÷ consumo aparente,
 // CO2 de lo extraído − CO2 quemado (siempre con la nota de los factores) y, en la lectura al pasar el ratón, lo que
 // entra y lo que sale de un mismo combustible. Nunca suma combustibles: el total fósil es el que publica la base; un
-// total parcial (ene_total_*, bandera 1: falta algún combustible) se marca con * o trazos, o queda fuera y se cuenta.
+// total parcial (ene_total_*, bandera 1: algún combustible aún no tiene cifra en la base, ni un cero) es una cota mínima:
+// se dibuja con * o a trazos (unidad de datos, 2-dic-2026). La resta de dos cotas (comercio neto) o su cociente
+// (autosuficiencia) no es una cifra ni una cota: esos años quedan fuera, se cuentan y se dice por qué.
 // Origen y destino no se fuerzan a cuadrar: no se dibuja ninguna partida para cuadrarlos. Nunca se interpola ni rellena.
 //
 // «cont»: un elemento con ancho y alto ya fijados (el módulo lo vacía y dibuja dentro). Si la leyenda o las notas de la
@@ -52,7 +54,7 @@ function anchoTxt(s, px, fam = 'mono', peso = 400) {
 }
 
 // ───────── datos ─────────
-// {v, e}: v = la cifra o null; e = EST (la base la marca estimada), PARC (total de energía parcial), MAL (consumo que
+// {v, e}: v = la cifra o null; e = EST (la base la marca estimada), PARC (total de energía que es una cota mínima), MAL (consumo que
 // no sirve de denominador)
 const EST = 1, PARC = 2, MAL = 4, NADA = { v: null, e: 0 };
 const P = {};
@@ -173,7 +175,8 @@ const INFO = {
     + `<li><b>${t('Importación y exportación', 'Imports and exports')}</b>: ${t('lo que entra y lo que sale por comercio exterior.', 'what comes in and goes out through foreign trade.')}</li>`
     + `<li><b>${t('Consumo aparente', 'Apparent consumption')}</b>: ${t('lo que queda para usar en el país. No se lee en ninguna fuente: la base lo calcula como extracción + importación − exportación − búnkeres (el combustible de barcos y aviones en ruta internacional) ± variación de existencias.', 'what is left for use in the country. No source prints it: the dataset computes it as extraction + imports − exports − bunkers (fuel for ships and aircraft on international routes) ± stock changes.')}</li></ul>`
     + `<p>${t('Todo en petajulios (PJ; un PJ son unas 34.000 toneladas equivalentes de carbón). Solo energía fósil: sin leña, hidráulica, nuclear ni renovables. <b>GJ por habitante</b>: la cifra ÷ la población de la base de ese año.', 'All in petajoules (PJ; one PJ is about 34,000 tonnes of coal equivalent). Fossil energy only: no fuelwood, hydro, nuclear or renewables. <b>GJ per person</b>: the figure ÷ the dataset population of that year.')}</p>`
-    + `<p>${t('<b>Total fósil</b>: el que publica la base; el visor nunca suma combustibles. Si falta la cifra de algún combustible, el total es <b>parcial</b>: se marca con * (o con trazos en el tiempo) y no entra en el comercio neto, la autosuficiencia ni el mapa, que cuentan cuántos países o años quedan fuera.', '<b>Fossil total</b>: the one published by the dataset; the viewer never adds fuels up. If a fuel has no figure, the total is <b>partial</b>: it is marked with * (or dashed over time) and kept out of net trade, self-sufficiency and the map, which count how many countries or years are left out.')}</p>`
+    + `<p>${t('<b>Total fósil</b>: el que publica la base; el visor nunca suma combustibles. Si algún combustible aún no tiene cifra en la base para ese año (ni un cero: el gas en España antes de 1913, el petróleo antes de 1879, el gas en India antes de 1957), el total es la suma de los que la tienen: una <b>cota mínima</b>, porque la energía de verdad es igual o mayor. Se dibuja y se marca con * (o a trazos en el tiempo). La base pondrá el cero por regla antes del año de introducción de cada combustible.', '<b>Fossil total</b>: the one published by the dataset; the viewer never adds fuels up. If some fuel has no figure yet in the dataset for that year (not even a zero: gas in Spain before 1913, oil before 1879, gas in India before 1957), the total is the sum of those that do: a <b>lower bound</b>, since true energy is equal or higher. It is drawn and marked with * (or dashed over time). The dataset will set a zero by rule before each fuel\'s year of introduction.')}</p>`
+    + `<p>${t('El comercio neto y la autosuficiencia restan o dividen dos totales: si uno es una cota, el resultado no es una cifra ni una cota. Esos años quedan fuera y se cuentan; por combustible se ve el de cada uno.', 'Net trade and self-sufficiency subtract or divide two totals: if one is a bound, the result is neither a figure nor a bound. Those years are left out and counted; each fuel shows its own.')}</p>`
     + `<p>${t('<b>Comercio neto</b> = exportación − importación (positivo: el país vende fuera más de lo que compra). <b>Autosuficiencia</b> = extracción ÷ consumo aparente.', '<b>Net trade</b> = exports − imports (positive: the country sells more abroad than it buys). <b>Self-sufficiency</b> = extraction ÷ apparent consumption.')}</p>`),
   cuadrar: () => ventana(t('Por qué el origen y el destino no cuadran', 'Why sources and uses do not match'), `<p>${t('A la izquierda, lo que la base da como extracción e importación; a la derecha, su consumo aparente y su exportación. No tienen por qué medir lo mismo:', 'On the left, what the dataset gives as extraction and imports; on the right, its apparent consumption and exports. They need not be equal:')}</p><ul>`
     + `<li>${t('el consumo aparente descuenta los <b>búnkeres</b>, el combustible que cargan barcos y aviones en ruta internacional (el carbón de los vapores fue enorme antes de 1914);', 'apparent consumption deducts <b>bunkers</b>, the fuel loaded by ships and aircraft on international routes (steamship coal was huge before 1914);')}</li>`
@@ -189,7 +192,7 @@ const INFO = {
     + `<p>${t('Lo extraído difiere de lo quemado por el comercio de combustibles; lo quemado difiere del consumo por el comercio de bienes. <b>CHE no tiene el CO2 de consumo.</b>', 'Extraction differs from territorial because of fuel trade; territorial differs from consumption because of trade in goods. <b>CHE does not have consumption-based CO2.</b>')}</p>`
     + `<p>${t('Lo quemado es el de la base de emisiones, por combustible: carbón, petróleo, gas y otros fósiles; las antorchas y el cemento van aparte porque no salen de la energía consumida. Lo extraído es la extracción de la base de energía por los factores de la base.', 'Burnt CO2 is from the emissions dataset, by fuel: coal, oil, gas and other fossil fuels; flaring and cement go apart because they do not come from energy consumed. Extracted CO2 is the energy dataset\'s extraction times the dataset\'s factors.')}</p>`
     + `<h3>${t('Límites del CO2 de lo extraído', 'Limits of extraction CO2')}</h3><p>${limTexto()}</p>`
-    + `<p class="be-nota">${t('El total de lo extraído solo existe donde la base tiene cifra de los tres combustibles: si falta uno, no hay total (la base no da por cero lo que no ha probado).', 'The extraction total only exists where the dataset has all three fuels: if one is missing, there is no total (the dataset does not assume an unproven zero).')}</p>`),
+    + `<p class="be-nota">${t('Donde algún combustible aún no tiene cifra en la base, el total de lo extraído es una cota mínima (la suma de los que la tienen; la base no da por cero lo que no ha probado) y se dibuja a trazos.', 'Where some fuel has no figure yet in the dataset, the extraction total is a lower bound (the sum of those that do; the dataset does not assume an unproven zero) and is drawn dashed.')}</p>`),
   lim: (o) => ventana(t('Límites del CO2 de lo extraído', 'Limits of extraction CO2'), `<p>${limTexto()}</p>`
     + `<p>${t('Por el límite (d), parte de la diferencia entre lo extraído y lo quemado viene de los factores de emisión y no del comercio: ver «¿Cuánto es de factores?».', 'Because of limit (d), part of the gap between extracted and burnt CO2 comes from emission factors, not trade: see «How much is factors?».')} ${btnTxt('desc', t('¿Cuánto es de factores?', 'How much is factors?'), o.iso)}</p>`),
   desc: (o) => ventana(t('Factores o comercio', 'Factors or trade'), `<p>${t('La diferencia entre el CO2 de lo extraído y el quemado en el país no es toda comercio de combustibles: parte viene de que desde 1950 el CO2 quemado es el del Global Carbon Project, con sus propios factores de emisión. La base la reparte, de 1950 a 2024, en lo que se debe al comercio y lo que se debe a los factores.', 'The gap between extraction CO2 and CO2 burnt in the country is not all fuel trade: part of it comes from burnt CO2 being, since 1950, the Global Carbon Project\'s, with its own emission factors. The dataset splits it, 1950 to 2024, into what is due to trade and what is due to factors.')}</p>`
@@ -199,7 +202,7 @@ const INFO = {
     + `<li><b>${t('Comercio neto', 'Net trade')}</b>: ${t('exportación − importación del combustible, en PJ o en GJ por habitante. Azul, exportador neto; naranja, importador neto.', 'exports − imports of the fuel, in PJ or GJ per person. Blue, net exporter; orange, net importer.')}</li>`
     + `<li><b>${t('Autosuficiencia', 'Self-sufficiency')}</b>: ${t('extracción ÷ consumo aparente, en %. Por debajo de 100, el país consume más de lo que extrae; por encima, extrae más. No se calcula si el consumo aparente es negativo o menor del 2 % de la extracción: entonces es la resta de dos cifras grandes y cualquier error pequeño lo cambia por completo.', 'extraction ÷ apparent consumption, in %. Below 100, the country consumes more than it extracts; above, it extracts more. Not computed if apparent consumption is negative or below 2 % of extraction: it is then the difference of two large figures and any small error changes it completely.')}</li>`
     + (CO2_EXTRACCION ? `<li><b>${t('CO2: extraído − quemado', 'CO2: extracted − burnt')}</b>: ${t('el CO2 de lo que el país extrae menos el que se quema dentro, por combustible. Azul, extrae más CO2 del que quema; naranja, quema más del que extrae. Parte de la diferencia viene de los factores de emisión, no del comercio.', 'the CO2 of what the country extracts minus what is burnt inside, by fuel. Blue, it extracts more CO2 than it burns; orange, it burns more than it extracts. Part of the gap comes from emission factors, not trade.')} ${btnTxt('desc', t('¿Cuánto?', 'How much?'), o.iso)}</li>` : '')
-    + `</ul><p>${t('Con el total fósil, un total parcial (falta algún combustible) deja al país sin color y se cuenta debajo. Gris, sin cifra. Pulsa un país para ver su balance.', 'With the fossil total, a partial total (a fuel missing) leaves the country uncoloured and is counted below. Grey, no figure. Click a country to see its balance.')}</p>`),
+    + `</ul><p>${t('Con el total fósil, si algún combustible aún no tiene cifra en la base, los totales de ese país son cotas mínimas y su resta o su cociente no valen: el país queda sin color (rayado) y se cuenta debajo. Gris, sin cifra. Pulsa un país para ver su balance.', 'With the fossil total, if some fuel has no figure yet in the dataset, that country\'s totals are lower bounds and their difference or ratio is meaningless: the country is left uncoloured (hatched) and counted below. Grey, no figure. Click a country to see its balance.')}</p>`),
 };
 // abre una ventana de definiciones: est, flujos, cuadrar, uni, co2, lim, desc, mapa. «iso»: el país cuya fila de
 // factores se destaca en la tabla de la descomposición (opcional)
@@ -311,7 +314,7 @@ export async function sankeyEnergia(cont, o) {
     if (el) prepararCont(el).innerHTML = vacioHtml(vacio.titulo, vacio.texto);
     return res;
   }
-  // lectura de una línea, con las cifras de la base (el total, el de la base, con * si es parcial)
+  // lectura de una línea, con las cifras de la base (el total, el de la base, con * si es una cota mínima)
   const parte = (f, es, en) => (T[f].v == null ? t(`sin cifra de ${nomF[f]}`, `no ${nomF[f]} figure`) : `${t(es, en)} ${fmt(T[f].v)}${T[f].e & PARC ? '*' : ''}`);
   const partes = [parte('prod', 'extrajo', 'extracted'), parte('imp', 'importó', 'imported'), parte('exp', 'exportó', 'exported'), parte('cons', 'consumió', 'consumed')];
   const netoOK = T.exp.v != null && T.imp.v != null && !((T.exp.e | T.imp.e) & PARC);
@@ -321,7 +324,7 @@ export async function sankeyEnergia(cont, o) {
     + (tot ? COMB.map(([, nom, col]) => `<span>${cuad(col)}${nom}</span>`).join('') : '')
     + (E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('cifra estimada', 'estimated figure')}</span>` : '')
     + `<span class="be-nota">${t('Origen y destino se dibujan tal cual, sin partidas para cuadrarlos.', 'Sources and uses are drawn as they are, with no item to make them match.')} ${btnTxt('cuadrar', t('¿Por qué no cuadran?', 'Why don\'t they match?'))}</span>`
-    + (parc ? nota1(t('* total parcial: falta la cifra de algún combustible.', '* partial total: a fuel has no figure.')) : '')
+    + (parc ? nota1(t(`* cota mínima: algún combustible aún no tiene cifra en la base${netoOK || !(T.exp.v != null && T.imp.v != null) ? '' : '; sin comercio neto, porque la resta de dos cotas no es una cifra'}.`, `* lower bound: some fuel has no figure yet in the dataset${netoOK || !(T.exp.v != null && T.imp.v != null) ? '' : '; no net trade, since the difference of two bounds is not a figure'}.`)) : '')
     + (neg.length ? nota1(t(`Cifra negativa en la base (${neg.map((d) => d.nom).join(', ')}): no se dibuja.`, `Negative figure in the dataset (${neg.map((d) => d.nom).join(', ')}): not drawn.`)) : '')
     + '</div>';
   const c2 = htmlCO2(E);
@@ -428,7 +431,7 @@ function dibujarSankey(cont, D, T, E) {
         const tx = svg.append('text').attr('class', `be-cab${T[it.f].v == null || T[it.f].e & PARC ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('text-anchor', anc);
         if (estrecho) { tx.append('tspan').attr('x', x).attr('dy', '-0.25em').text(NOMF_C[it.f]); tx.append('tspan').attr('x', x).attr('dy', '1.15em').text(cabVal(it.f)); }
         else tx.attr('dy', '0.35em').text(cabTxt(it.f));
-        if (T[it.f].e & PARC) hover(tx, `<b>${NOMF[it.f]}</b> · ${E.a}<br>${t('Total parcial: falta la cifra de', 'Partial total: no figure for')} ${D.filter((d) => d[it.f].v == null).map((d) => d.nom).join(', ') || t('algún combustible', 'some fuel')}.`);
+        if (T[it.f].e & PARC) hover(tx, `<b>${NOMF[it.f]}</b> · ${E.a}<br>${t('Cota mínima: la base aún no tiene cifra de', 'Lower bound: the dataset has no figure yet for')} ${D.filter((d) => d[it.f].v == null).map((d) => d.nom).join(', ') || t('algún combustible', 'some fuel')}.`);
         return;
       }
       svg.append('text').attr('class', `be-seg${it.gris ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('dy', '0.35em').attr('text-anchor', anc).text(it.txt);
@@ -527,16 +530,16 @@ export async function espejoEnergia(cont, o) {
   const leyenda = `<div class="be-ley">${(tot ? [...COMB, ...(co2 ? [OTROS] : [])] : lista).map(([, nom, col]) => `<span>${cuad(col)}${nom}</span>`).join('')}`
     + `<span>${cuad('#8a8f98')}${t('arriba', 'above')}: ${arribaTxt}</span><span>${cuad('#8a8f98', 0.45)}${t('abajo', 'below')}: ${abajoTxt}</span>`
     + (verNeto ? `<span>${muestra('#15181e', '', true)}${t('comercio neto = exportación − importación', 'net trade = exports − imports')}</span>` : '')
-    + (tot ? `<span>${muestra('#15181e', '1.5 2')}${co2 ? t('totales de la base', 'dataset totals') : t('total de la base; a trazos, parcial', 'dataset total; dashed, partial')}</span>` : '')
+    + (tot ? `<span>${muestra('#15181e', '1.5 2')}${co2 ? t('totales de la base; a trazos, cota mínima', 'dataset totals; dashed, lower bound') : t('total de la base; a trazos, cota mínima (algún combustible aún sin cifra)', 'dataset total; dashed, lower bound (some fuel without a figure yet)')}</span>` : '')
     + (E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('cifra estimada', 'estimated figure')}</span>` : '') + '</div>';
   const notas = [];
   Ds.forEach((d) => {
     const pre = multi ? `${nombre(d.p)}: ` : '';
-    if (d.nParc) notas.push(nota1(pre + t(`${d.nParc} años con la extracción o el consumo total parcial (falta algún combustible): contorno a trazos.`, `${d.nParc} years with partial extraction or consumption totals (a fuel missing): dashed outline.`)));
-    if (d.nNetoP) notas.push(nota1(pre + t(`${d.nNetoP} años sin comercio neto: la importación o la exportación total es parcial${tot ? '; por combustible se ve el de cada uno' : ''}.`, `${d.nNetoP} years without net trade: total imports or exports are partial${tot ? '; each fuel shows its own' : ''}.`)));
+    if (d.nParc) notas.push(nota1(pre + t(`Contorno a trazos, cota mínima (algún combustible aún no tiene cifra en la base): ${d.tramosParc}.`, `Dashed outline, lower bound (some fuel has no figure yet in the dataset): ${d.tramosParc}.`)));
+    if (d.nNetoP) notas.push(nota1(pre + t(`${d.nNetoP} años sin comercio neto: la importación o la exportación total es una cota mínima, y la resta de dos cotas no es una cifra${tot ? '; por combustible se ve el de cada uno' : ''}.`, `${d.nNetoP} years without net trade: total imports or exports are a lower bound, and the difference of two bounds is not a figure${tot ? '; each fuel shows its own' : ''}.`)));
   });
   if (co2) notas.push(`<span class="be-nota">${notaFactores(multi ? null : isos[0], lista.map(([c]) => c))}</span>`, `<span class="be-nota">${lineaLim(multi ? null : isos[0])}</span>`);
-  if (co2 && tot) notas.push(nota1(t('Abajo entran también los otros fósiles; el total de lo extraído solo sale donde la base tiene los tres combustibles.', 'Below also includes other fossil fuels; the extraction total only appears where the dataset has all three fuels.')));
+  if (co2 && tot) notas.push(nota1(t('Abajo entran también los otros fósiles.', 'Below also includes other fossil fuels.')));
   const nota = notas.length ? `<div class="be-ley be-notas">${notas.join('')}</div>` : '';
   const res = { titulo, filas, leyenda, nota, vacio: null };
   await fuentes();
@@ -608,10 +611,13 @@ function datosEspejo(E, iso, a0, a1, co2, lista, tot) {
     if (!co2) o.comercio_neto = r.neto.v;
     return o;
   });
-  const nParc = tot && !co2 ? filas.filter((r) => (r.ta.e | r.tb.e) & PARC).length : 0;
+  const esParc = (r) => !!((r.ta.e | r.tb.e) & PARC) && (r.ta.v != null || r.tb.v != null);
+  const nParc = tot ? filas.filter(esParc).length : 0;
+  // tramos de años con cota, en texto: «1830–1912»
+  const tramosParc = tot ? filas.filter(esParc).reduce((o, r) => { const u = o[o.length - 1]; if (u && u[1] === r.y - 1) u[1] = r.y; else o.push([r.y, r.y]); return o; }, []).map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ') : '';
   const nNetoP = filas.filter((r) => r.neto.e & PARC).length;
   const verNeto = !co2 && filas.some((r) => r.neto.v != null);
-  return { iso, p, filas, arriba, abajo, hay, csv, nParc, nNetoP, verNeto };
+  return { iso, p, filas, arriba, abajo, hay, csv, nParc, tramosParc, nNetoP, verNeto };
 }
 
 // una gráfica en espejo en «cont» (ya vacío), de un país
@@ -706,9 +712,9 @@ function dibujarEspejo(cont, d, G) {
       const yr = Math.max(a0, Math.min(a1, Math.round(x.invert(d3.pointer(ev)[0]))));
       const r = filas[yr - a0];
       regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
-      const totL = (q, txt) => `<div class="t-proc"><b>${txt}</b>${tot ? `: <span class="t-num">${q.v == null ? t('sin total', 'no total') : fmt(q.v)}</span>${q.e & PARC ? ` <span class="t-est">${t('parcial', 'partial')}</span>` : ''}` : ''}</div>`;
+      const totL = (q, txt) => `<div class="t-proc"><b>${txt}</b>${tot ? `: <span class="t-num">${q.v == null ? t('sin total', 'no total') : fmt(q.v)}</span>${q.e & PARC ? ` <span class="t-parcial">${t('cota mínima', 'lower bound')}</span>` : ''}` : ''}</div>`;
       tip(`<b>${nombre(p)} · ${yr}</b> <span class="t-gris">${U}</span>${totL(r.ta, arribaTxt)}${arriba.map((l, i) => linea(l, r.A[i])).join('')}${totL(r.tb, abajoTxt)}${abajo.map((l, i) => linea(l, r.B[i])).join('')}`
-        + (co2 ? '' : `<div class="t-proc">${t('comercio neto', 'net trade')}: <span class="t-num">${r.neto.v == null ? (r.neto.e & PARC ? t('no, total parcial', 'no, partial total') : t('sin cifra', 'no figure')) : signo(r.neto.v)}</span>${estTxt(r.neto.e)}</div>`), ev);
+        + (co2 ? '' : `<div class="t-proc">${t('comercio neto', 'net trade')}: <span class="t-num">${r.neto.v == null ? (r.neto.e & PARC ? t('no: resta de dos cotas', 'no: difference of two bounds') : t('sin cifra', 'no figure')) : signo(r.neto.v)}</span>${estTxt(r.neto.e)}</div>`), ev);
     })
     .on('mouseleave', () => { regla.style('display', 'none'); tip(null); });
 }
@@ -796,7 +802,7 @@ export async function mapaFlujos(cont, o) {
     + `<span>${cuad(SIN)}${t('sin cifra', 'no figure')}</span>${E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('alguna cifra estimada', 'an estimated figure')}</span>` : ''}</div>`;
   const notas = [];
   notas.push(`<span class="be-nota">${fmt(conM.length, 0)} ${t('países con cifra', 'countries with a figure')}</span>`);
-  if (nParc) notas.push(nota1(t(`${nParc} sin color por total parcial (falta algún combustible)`, `${nParc} uncoloured: partial total (a fuel missing)`)));
+  if (nParc) notas.push(nota1(t(`${nParc} sin color (rayado): algún combustible aún no tiene cifra en la base, los totales son cotas mínimas y su ${med === 'auto' ? 'cociente' : 'resta'} no vale`, `${nParc} uncoloured (hatched): some fuel has no figure yet in the dataset, totals are lower bounds and their ${med === 'auto' ? 'ratio' : 'difference'} is meaningless`)));
   if (nMal) notas.push(nota1(t(`${nMal} sin cociente: consumo aparente negativo o menor del 2 % de la extracción`, `${nMal} without ratio: apparent consumption negative or below 2 % of extraction`)));
   if (co2) notas.push(`<span class="be-nota">${notaFactores(null, [E.comb])}</span>`, `<span class="be-nota">${lineaLim()}</span>`);
   notas.push(`<span class="be-nota">${TACTIL.matches ? t('Toca un país para ver sus cifras; tócalo otra vez para ver su balance.', 'Tap a country to see its figures; tap it again to see its balance.') : t('Pulsa un país para ver su balance.', 'Click a country to see its balance.')}</span>`);
@@ -820,7 +826,7 @@ export async function mapaFlujos(cont, o) {
   const conIso = (f) => f.iso3 && porIso.has(f.iso3);
   const colorDe = (f) => { const r = porI.get(f.iso3); return r && r.m.v != null ? cl[r.k].col : SIN; };
   const fv = (c) => (c.v == null ? t('sin cifra', 'no figure') : fmt(c.v));
-  const tipP = (r) => `<b>${nombre(r.p)}</b> · ${y} · ${NOMC[E.comb]}<br>${FLUJOS.map((f) => `${nomF[f]}: <span class="t-num">${fv(r[f])}</span>${r[f].e & PARC ? ` <span class="t-est">${t('parcial', 'partial')}</span>` : ''}`).join('<br>')} <span class="t-gris">${UNI(E)}</span>`
+  const tipP = (r) => `<b>${nombre(r.p)}</b> · ${y} · ${NOMC[E.comb]}<br>${FLUJOS.map((f) => `${nomF[f]}: <span class="t-num">${fv(r[f])}</span>${r[f].e & PARC ? ` <span class="t-parcial">${t('cota mínima', 'lower bound')}</span>` : ''}`).join('<br>')} <span class="t-gris">${UNI(E)}</span>`
     + `<div class="t-proc">${t('comercio neto', 'net trade')}: <span class="t-num">${r.neto.v == null ? '—' : signo(r.neto.v)}</span><br>${t('autosuficiencia', 'self-sufficiency')}: <span class="t-num">${r.auto.v == null ? (r.auto.e & MAL ? t('no se calcula', 'not computed') : '—') : `${fmt(r.auto.v, 0)} %`}</span></div>`
     + (co2 ? `<div class="t-proc">${t('CO2 extraído', 'CO2 extracted')}: <span class="t-num">${fv(r.x)}</span><br>${t('CO2 quemado', 'CO2 burnt')}: <span class="t-num">${fv(r.q)}</span> <span class="t-gris">${U}</span>${(() => { const d = descPais(r.iso).find((q) => q.c === E.comb); return d ? `<br><span class="t-gris">${t('de la diferencia, por factores (1950–2024)', 'of the gap, due to factors (1950–2024)')}: ${fmt(d.parte_factores_pct, 1)} %</span>` : ''; })()}</div>` : '')
     + (FLUJOS.some((f) => r[f].e & EST) || (co2 && r.co2.e & EST) ? `<div class="t-proc"><span class="t-est">${t('con alguna cifra estimada', 'with an estimated figure')}</span></div>` : '');

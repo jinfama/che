@@ -67,6 +67,9 @@ table.fuentes td i.cuad, .leyenda i.cuad { display: inline-block; width: 12px; h
 .leyenda-fuentes button { border: 1px solid var(--linea); background: #fff; padding: 3px 7px; cursor: pointer; font-size: 12.5px; display: inline-flex; align-items: center; }
 .leyenda-fuentes button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
 .leyenda-fuentes button:hover { border-color: var(--tinta); }
+/* fuente del territorio mayor × cuota del país (India en la India británica): muestra, no botón */
+.leyenda-fuentes .ley-cuota { display: inline-flex; align-items: center; gap: 7px; padding: 3px 7px; font-size: 12.5px; border: 1px dashed var(--linea); background: #f4f8fd; max-width: 100%; }
+.leyenda-fuentes .ley-cuota svg { flex: none; width: 26px; height: 10px; }
 td.anios, span.anios { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
 td.anios small { display: block; color: var(--gris); font-size: 11px; }
 ul.fronteras { list-style: none; padding: 0; margin: 10px 0; border-top: 1px solid var(--linea); }

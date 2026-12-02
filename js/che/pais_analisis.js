@@ -18,8 +18,17 @@ const REDIBUJA = new Set();               // bloques dibujados: se redibujan al 
 const VENT = {};                          // ventanas flotantes de la sección, por clave (data-v)
 
 // ───────── paneles de la base (mismas reglas que js/che/analisis.js) ─────────
-const EST = 1, PARC = 2, MAL = 4, NUL = [null, 0], SINP = [null, PARC], SINM = [null, MAL];
+const EST = 1, PARC = 2, MAL = 4, COTA = 8, COTAX = 16, COT = COTA | COTAX, NUL = [null, 0], SINP = [null, PARC], SINM = [null, MAL];
 const nada = (e) => (e & PARC ? SINP : e & MAL ? SINM : NUL);
+// cota (como en análisis): un total de energía al que le falta algún combustible (la base aún no tiene su cifra, ni un
+// cero) es una cota mínima (COTA); dividir por él da una cota máxima (COTAX). En Kaya y Tapio una cota deformaría el
+// reparto: sinCota la quita (marca PARC) y el periodo pasa a tres factores, con el CO2 por unidad de PIB
+const inv = (e) => (e & ~COT) | (e & COTA ? COTAX : 0) | (e & COTAX ? COTA : 0);
+const sinCota = (r) => (r[0] != null && r[1] & COT ? SINP : r);
+const COTA_TXT = {
+  min: t('cota mínima: algún combustible aún no tiene cifra en la base', 'lower bound: some fuel has no figure yet in the dataset'),
+  max: t('cota máxima: dividido por una energía a la que le falta algún combustible', 'upper bound: divided by an energy total that lacks some fuel'),
+};
 const PP = {}, PPcarga = {};
 function panel(sid) {
   PPcarga[sid] ||= cargar(`panel/${sid}.json`).then((p) => {
@@ -28,14 +37,14 @@ function panel(sid) {
   return PPcarga[sid];
 }
 const paneles = (l) => Promise.all([...new Set(l)].map(panel));
-// [valor, banderas]: bandera 1 de la base = estimado; en los totales de energía, bandera 1 = total parcial, que no es una
-// cifra (sale [null, PARC]: no se dibuja ni entra en cuentas)
+// [valor, banderas]: bandera 1 de la base = estimado; en los totales de energía, bandera 1 = total parcial, que es una
+// cota mínima (sale [v, COTA]: se dibuja punteado y marcado)
 function val(sid, iso, y) {
   const q = PP[sid]; if (!q) return NUL;
   const k = q.idx.get(iso); if (k == null) return NUL;
   const j = y - q.p.y0; if (j < 0 || j >= q.p.v[k].length) return NUL;
   const v = q.p.v[k][j]; if (v == null) return NUL;
-  if (q.fl[k][j] === 1) return q.parcial ? SINP : [v, EST];
+  if (q.fl[k][j] === 1) return q.parcial ? [v, COTA] : [v, EST];
   return [v, 0];
 }
 function crudo(sid, iso, y) { const q = PP[sid], k = q?.idx.get(iso); if (k == null) return null; const j = y - q.p.y0; return j >= 0 && j < q.p.v[k].length ? q.p.v[k][j] : null; }
@@ -45,14 +54,21 @@ const serie = (sid) => (i, y) => val(sid, i, y);
 // por habitante (÷ población de la base del mismo año) y por unidad de PIB (por habitante ÷ PIB por habitante)
 const porHab = (sid) => (i, y) => { const [a, ea] = val(sid, i, y); if (a == null) return nada(ea); const [p, ep] = val('pob', i, y); return p > 0 ? [a * 1e6 / p, ea | ep] : nada(ep); };
 const porPib = (sid) => { const ph = porHab(sid); return (i, y) => { const [a, ea] = ph(i, y); if (a == null) return nada(ea); const [b, eb] = val('pib_pc', i, y); return b > 0 ? [a / b * 1e3, ea | eb] : nada(eb); }; };
-const porEnergia = (sid) => (i, y) => { const [a, ea] = val(sid, i, y); if (a == null) return nada(ea); const [b, eb] = val('ene_total_cons', i, y); if (b == null) return nada(eb); if (consFragil(i, y, b)) return SINM; return b > 0 ? [a / b * 1e3, ea | eb] : NUL; };
+const porEnergia = (sid) => (i, y) => { const [a, ea] = val(sid, i, y); if (a == null) return nada(ea); const [b, eb] = val('ene_total_cons', i, y); if (b == null) return nada(eb); if (consFragil(i, y, b)) return SINM; return b > 0 ? [a / b * 1e3, ea | inv(eb)] : NUL; };
 
 // ───────── utilidades de dibujo ─────────
 const MAS = '#a0572f', MENOS = '#2d6ab0';
 // cuotas: más decimales cuanto más pequeñas, para que una cuota mínima no salga «0 %»
 const pc = (v, d) => (v == null || !Number.isFinite(v) ? '—' : `${fmt(v, d ?? (Math.abs(v) >= 10 ? 1 : Math.abs(v) >= 0.1 ? 2 : Math.abs(v) >= 0.001 ? 3 : 4))} %`);
 const conSigno = (v, d) => (v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt(Math.abs(v), d)}`);
-const marcaTxt = (e) => (e & EST ? ` <span class="t-est">${t('con cifra estimada', 'with an estimated figure')}</span>` : '');
+const marcaTxt = (e) => (e & EST ? ` <span class="t-est">${t('con cifra estimada', 'with an estimated figure')}</span>` : '')
+  + (e & COTA ? ` <span class="t-parcial">${COTA_TXT.min}</span>` : '') + (e & COTAX ? ` <span class="t-parcial">${COTA_TXT.max}</span>` : '');
+// tramos de años con cota de una serie [{y, v, e}], en texto: «1850–1912, 2024»
+function tramosCota(f) {
+  const out = [];
+  f.forEach((d) => { if (d.v == null || !(d.e & COT)) return; const u = out[out.length - 1]; if (u && u[1] === d.y - 1) u[1] = d.y; else out.push([d.y, d.y]); });
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+}
 const lista = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${t('y', 'and')} ${xs.at(-1)}`);
 const mayus = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 const nTicks = (H, fs) => Math.max(2, Math.min(6, Math.floor((H - fs.eje * 3.2 - 18) / (fs.eje * 2.4))));
@@ -141,12 +157,14 @@ function lineaTiempo(cont, o) {
     svg.append('path').attr('d', banda(filas)).attr('fill', o.entre.menos).attr('opacity', 0.3).attr('clip-path', `url(#${tr.id}i)`);
   }
   if (y.domain()[0] < 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#15181e');
-  const linea = d3.line().defined(vis).x((d) => x(d.y)).y((d) => y(d.v));
+  // la línea firme solo donde la cifra no es una cota; los tramos que tocan una cota, punteados del mismo color
+  const linea = d3.line().defined((d) => vis(d) && !(d.e & COT)).x((d) => x(d.y)).y((d) => y(d.v));
   const tramo = d3.line().x((d) => x(d.y)).y((d) => y(d.v));
   o.series.forEach((s) => {
     const f = s.f.filter(dentro), w = s.ancho || 2.4;
     svg.append('path').datum(f).attr('d', linea).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', w).attr('stroke-dasharray', s.dash || null).attr('stroke-linejoin', 'round');
-    f.forEach((d, i) => { if (vis(d) && !vis(f[i - 1]) && !vis(f[i + 1])) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.v)).attr('r', w * 1.2).attr('fill', ESTADO.est && d.e & EST ? '#fff' : s.col).attr('stroke', s.col).attr('stroke-width', w * 0.7); });
+    tramosCon(f, vis, COT).forEach((q) => svg.append('path').attr('d', tramo(q)).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', w).attr('stroke-linecap', 'round').attr('stroke-dasharray', `${(w * 0.35).toFixed(1)} ${(w * 1.5).toFixed(1)}`));
+    f.forEach((d, i) => { if (vis(d) && !vis(f[i - 1]) && !vis(f[i + 1])) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.v)).attr('r', w * 1.2).attr('fill', (ESTADO.est && d.e & EST) || d.e & COT ? '#fff' : s.col).attr('stroke', s.col).attr('stroke-width', w * 0.7); });
     if (ESTADO.est && !s.dash) tramosCon(f, vis, EST).forEach((q) => svg.append('path').attr('d', tramo(q)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', w * 0.5).attr('stroke-dasharray', `${w * 1.7} ${w * 1.7}`));
   });
   const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#15181e').style('display', 'none');
@@ -472,17 +490,19 @@ async function bloqueInt(caja, ctx) {
   if (!conV.length) { caja.innerHTML = sinCifras(t(`Sin cifras de PIB y emisiones para ${N}.`, `No GDP and emission figures for ${N}.`)); return; }
   const a0 = d3.min(conV, (d) => d.y), a1 = d3.max(conV, (d) => d.y);
   // lectura de cada cociente: primera cifra, máximo y última
+  // la lectura usa solo las cifras que no son una cota (algún combustible aún sin cifra en la base)
   const frase = (s) => {
-    const c = s.f.filter((d) => d.v != null && d.y >= a0); if (c.length < 2) return '';
+    const c = s.f.filter((d) => d.v != null && !(d.e & COT) && d.y >= a0); if (c.length < 2) return '';
     const p = c[0], u = c.at(-1), mx = d3.greatest(c, (d) => d.v), cae = 100 * (u.v / mx.v - 1);
     const pico = mx.y === u.y ? t(`está en su máximo (${fmt(u.v)})`, `is at its peak (${fmt(u.v)})`)
       : mx.y === p.y ? t(`bajó desde su primera cifra, que es la más alta (${fmt(mx.v)} en ${mx.y}), a ${fmt(u.v)} en ${u.y} (${conSigno(cae, 0)} %)`, `fell from its first figure, the highest (${fmt(mx.v)} in ${mx.y}), to ${fmt(u.v)} in ${u.y} (${conSigno(cae, 0)} %)`)
         : t(`pasó de ${fmt(p.v)} en ${p.y} a un máximo de ${fmt(mx.v)} en ${mx.y}, y a ${fmt(u.v)} en ${u.y} (${conSigno(cae, 0)} % desde el máximo)`, `went from ${fmt(p.v)} in ${p.y} to a peak of ${fmt(mx.v)} in ${mx.y}, and to ${fmt(u.v)} in ${u.y} (${conSigno(cae, 0)} % from the peak)`);
     return `<b>${s.tit}</b> (${s.u}): ${pico}.`;
   };
-  const sinE = (s) => [s.f.filter((d) => d.v == null && d.e & PARC).length, s.f.filter((d) => d.v == null && !(d.e & PARC) && d.e & MAL).length];
-  const [nP] = sinE(S[1]), [nP2, nM2] = sinE(S[2]);
-  const sinTxt = nP || nP2 || nM2 ? t(`Años sin cociente por energía: ${Math.max(nP, nP2)} por un total de energía parcial (falta algún combustible)${nM2 ? ` y ${nM2} por un consumo aparente negativo o menor del 2 % de la producción` : ''}. `, `Years with no ratio to energy: ${Math.max(nP, nP2)} from a partial energy total (a fuel missing)${nM2 ? ` and ${nM2} from apparent consumption negative or below 2 % of production` : ''}. `) : '';
+  const nM2 = S[2].f.filter((d) => d.v == null && d.e & MAL).length;
+  const cotaT = tramosCota(S[1].f) || tramosCota(S[2].f);
+  const sinTxt = (cotaT ? t(`Punteado, ${cotaT}: algún combustible aún no tiene cifra en la base, así que la energía es solo una cota mínima (la energía por PIB, cota mínima; el CO2 por energía, cota máxima); la lectura de arriba no usa esos años. `, `Dotted, ${cotaT}: some fuel has no figure yet in the dataset, so energy is only a lower bound (energy per GDP, a lower bound; CO2 per energy, an upper bound); the reading above leaves those years out. `) : '')
+    + (nM2 ? t(`Años sin cociente por energía: ${nM2} por un consumo aparente negativo o menor del 2 % de la producción. `, `Years with no ratio to energy: ${nM2} from apparent consumption negative or below 2 % of production. `) : '');
   const href = `analisis.html?am=intensidades&num=co2_fosil&den=pib&lt=0&fac=0&med=0&a0=${Math.max(1750, Math.min(2019, a0))}&a1=${Math.min(2024, a1)}&p=${ctx.iso}${qEst()}`;
   caja.innerHTML = `<div class="tres">${S.map((s) => grafica(s.tit, `${s.sub} · ${s.u}`)).join('')}</div>`
     + `<div class="pa-leer"><p>${S.map(frase).filter(Boolean).join(' ')}</p></div>`
@@ -495,7 +515,8 @@ async function bloqueInt(caja, ctx) {
     + `<li><b>${INT[0].tit}</b>: ${t('el CO2 fósil por habitante ÷ el PIB por habitante (kg de CO2 por dólar internacional de 2011), la misma intensidad que usa la descomposición de Kaya.', 'fossil CO2 per person ÷ GDP per person (kg of CO2 per 2011 international dollar), the same intensity used by the Kaya decomposition.')}</li>`
     + `<li><b>${INT[1].tit}</b>: ${t('la energía fósil consumida por habitante ÷ el PIB por habitante (MJ por dólar).', 'fossil energy consumed per person ÷ GDP per person (MJ per dollar).')}</li>`
     + `<li><b>${INT[2].tit}</b>: ${t('el CO2 de los combustibles (sin antorchas ni cemento, que no están en la energía consumida) ÷ la energía fósil consumida (t de CO2 por TJ).', 'CO2 from fuels (without flaring or cement, which are not in energy consumed) ÷ fossil energy consumed (t of CO2 per TJ).')}</li></ul>`
-    + `<p>${t('Si falta una de las dos cifras, o el total de energía es parcial (falta algún combustible), ese año queda sin cociente: el visor no rellena ni interpola. La energía es solo la fósil (carbón, petróleo y gas, consumo aparente): no incluye leña, hidráulica, nuclear ni renovables, así que la energía por PIB baja también cuando entran esas fuentes.', 'If either figure is missing, or the energy total is partial (a fuel missing), that year has no ratio: the viewer never fills or interpolates. Energy is fossil only (coal, oil and gas, apparent consumption): no fuelwood, hydro, nuclear or renewables, so energy per GDP also falls when those sources come in.')}</p>`
+    + `<p>${t('Si falta una de las dos cifras, ese año queda sin cociente: el visor no rellena ni interpola. La energía es solo la fósil (carbón, petróleo y gas, consumo aparente): no incluye leña, hidráulica, nuclear ni renovables, así que la energía por PIB baja también cuando entran esas fuentes.', 'If either figure is missing, that year has no ratio: the viewer never fills or interpolates. Energy is fossil only (coal, oil and gas, apparent consumption): no fuelwood, hydro, nuclear or renewables, so energy per GDP also falls when those sources come in.')}</p>`
+    + `<p>${t('Si algún combustible aún no tiene cifra en la base para ese año (ni un cero: el gas en España antes de 1913, el gas en India antes de 1957), el total de energía es la suma de los que sí la tienen: una <b>cota mínima</b>. La energía por PIB es entonces una cota mínima y el CO2 por energía, una cota máxima: se dibujan punteados. La base pondrá el cero por regla antes del año de introducción de cada combustible.', 'If some fuel has no figure yet in the dataset for that year (not even a zero: gas in Spain before 1913, gas in India before 1957), the energy total is the sum of those that do: a <b>lower bound</b>. Energy per GDP is then a lower bound and CO2 per energy an upper bound: they are drawn dotted. The dataset will set a zero by rule before each fuel\'s year of introduction.')}</p>`
     + `<p>${t('El cociente por energía tampoco se calcula cuando el consumo aparente es negativo o menor del 2 % de la producción del país ese año: entonces el consumo es la resta de dos cifras grandes (producción menos exportación) y cualquier error pequeño en ellas lo cambia por completo.', 'The ratio to energy is not computed either when apparent consumption is negative or below 2 % of the country\'s production that year: consumption is then the difference of two large figures (production minus exports) and any small error in them changes it completely.')}</p>`);
   return dibujo;
 }
@@ -505,9 +526,11 @@ const q3 = (a, b, c) => (i, y) => { const [x, ex] = val(a, i, y), [p, ep] = val(
 const FAC = {
   pob: { es: t('población', 'population'), c: 'P', col: '#4b92dc', f: serie('pob') },
   renta: { es: t('PIB por habitante', 'GDP per person'), c: t('PIB/P', 'GDP/P'), col: '#ee5a24', f: serie('pib_pc') },
-  ei: { es: t('energía por unidad de PIB', 'energy per unit of GDP'), c: t('E/PIB', 'E/GDP'), col: '#6f8f3a', f: q3('ene_total_cons', 'pob', 'pib_pc') },
+  // E/PIB y CO2/E: sin factor si la energía es solo una cota (algún combustible aún sin cifra en la base): el periodo pasa a
+  // tres factores, con el CO2 por unidad de PIB
+  ei: { es: t('energía por unidad de PIB', 'energy per unit of GDP'), c: t('E/PIB', 'E/GDP'), col: '#6f8f3a', f: (i, y) => sinCota(q3('ene_total_cons', 'pob', 'pib_pc')(i, y)) },
   // CO2/E: sin factor si el consumo es frágil, como en análisis
-  ci: { es: t('CO2 por unidad de energía', 'CO2 per unit of energy'), c: 'CO2/E', col: '#e3a92f', f: (i, y) => { const [x, ex] = val('co2_fosil', i, y), [b, eb] = val('ene_total_cons', i, y); if (x == null || b == null) return nada(ex | eb); return consFragil(i, y, b) ? SINM : [x / b, ex | eb]; } },
+  ci: { es: t('CO2 por unidad de energía', 'CO2 per unit of energy'), c: 'CO2/E', col: '#e3a92f', f: (i, y) => { const [x, ex] = val('co2_fosil', i, y), [b, eb] = val('ene_total_cons', i, y); if (x == null || b == null) return nada(ex | eb); if (eb & COT) return SINP; return consFragil(i, y, b) ? SINM : [x / b, ex | eb]; } },
   cg: { es: t('CO2 por unidad de PIB', 'CO2 per unit of GDP'), c: t('CO2/PIB', 'CO2/GDP'), col: null, f: q3('co2_fosil', 'pob', 'pib_pc') },
 };
 const K4 = { fac: ['pob', 'renta', 'ei', 'ci'] }, K3 = { fac: ['pob', 'renta', 'cg'] };
@@ -659,7 +682,7 @@ async function bloqueKaya(caja, ctx) {
   const leyT = `<div class="leyenda pa-ley-tapio"><span class="pa-ley-t">${t('Debajo, Tapio', 'Below, Tapio')}:</span>${clases.map((k) => `<span><i class="cuad" style="background:${TAPIO[k].col}"></i>${TAPIO[k].es}</span>`).join('')}</div>`;
   const tabla = `<div class="pa-tabla-caja"><table class="che pa-t"><thead><tr><th>${t('Periodo', 'Period')}</th><th>${t('CO2 fósil, Mt', 'Fossil CO2, Mt')}</th><th>${t('Variación del CO2', 'Change in CO2')}</th><th>${t('Variación del PIB', 'Change in GDP')}</th><th>${t('Elasticidad', 'Elasticity')}</th><th>${t('Clase (Tapio)', 'Class (Tapio)')}</th></tr></thead><tbody>`
     + items.map((it) => `<tr${it.total ? ' class="pa-fila-total"' : ''}><td>${it.total ? `<b>${t('total', 'total')}</b> ` : ''}${pTxt(it)}${it.r.kind === 3 ? ' <small>*</small>' : ''}</td><td class="n">${fmt(it.r.c0)} → ${fmt(it.r.c1)}</td><td class="n">${conSigno(100 * it.dC, 0)} %</td><td class="n">${it.dG == null ? '—' : `${conSigno(100 * it.dG, 0)} %`}</td><td class="n">${it.tp ? fmt(it.tp.e, 2) : '—'}</td><td>${it.tp ? `<i class="cuad" style="background:${TAPIO[it.tp.k].col}"></i>${TAPIO[it.tp.k].es}` : '—'}</td></tr>`).join('')
-    + `</tbody></table></div>${hay3 ? `<p class="nota">* ${t(`Sin el total de energía completo en uno de los dos años${PK.energiaDesde ? ` (lo está desde ${PK.energiaDesde})` : ''}: el periodo se reparte en tres factores, con el CO2 por unidad de PIB.`, `Without a complete energy total in one of the two years${PK.energiaDesde ? ` (complete from ${PK.energiaDesde})` : ''}: the period is split into three factors, with CO2 per unit of GDP.`)}</p>` : ''}`;
+    + `</tbody></table></div>${hay3 ? `<p class="nota">* ${t(`En uno de los dos años algún combustible aún no tiene cifra en la base y la energía es solo una cota mínima${PK.energiaDesde ? ` (tiene los tres combustibles desde ${PK.energiaDesde})` : ''}: separar E/PIB y CO2/E saldría deformado, así que el periodo se reparte en tres factores, con el CO2 por unidad de PIB.`, `In one of the two years some fuel has no figure yet in the dataset and energy is only a lower bound${PK.energiaDesde ? ` (all three fuels from ${PK.energiaDesde})` : ''}: splitting E/GDP and CO2/E would be distorted, so the period is split into three factors, with CO2 per unit of GDP.`)}</p>` : ''}`;
   const qa = `a0=${Math.max(1750, Math.min(2019, PK.ini))}&a1=${Math.min(2024, PK.fin)}&p=${iso}${qEst()}`;
   caja.innerHTML = `<div class="controles"><span class="pa-ctl-t">${t('Barras en', 'Bars in')}</span>${pastillas('modo', [['pct', t('% al año', '% per year')], ['mt', 'Mt CO2']], modo)}</div>`
     + `<div class="grafica"><p class="g-titulo">${t('El cambio del CO2 fósil repartido en sus factores', 'The change in fossil CO2 split into its drivers')}</p><p class="g-sub">${t('CO2 = P × PIB/P × E/PIB × CO2/E · el total y los periodos clave; debajo de cada barra, la elasticidad de Tapio (variación % del CO2 ÷ variación % del PIB)', 'CO2 = P × GDP/P × E/GDP × CO2/E · the total and the key periods; below each bar, Tapio\'s elasticity (% change in CO2 ÷ % change in GDP)')}</p>${ley()}<div class="lienzo"></div>${leyT}</div>`
@@ -680,7 +703,7 @@ async function bloqueKaya(caja, ctx) {
   VENT['kaya:como'] = () => ventana(t('Kaya, eficiencia y Tapio', 'Kaya, efficiency and Tapio'), `<p>${t('<b>Kaya.</b> El CO2 fósil es el producto de cuatro factores: población (P), PIB por habitante (PIB/P), energía por unidad de PIB (E/PIB) y CO2 por unidad de energía (CO2/E); el producto es exactamente el CO2. La descomposición LMDI (media logarítmica de Ang) reparte el cambio del CO2 entre dos años en la parte de cada factor, y las partes suman exactamente el cambio.', '<b>Kaya.</b> Fossil CO2 is the product of four factors: population (P), GDP per person (GDP/P), energy per unit of GDP (E/GDP) and CO2 per unit of energy (CO2/E); the product is exactly CO2. The LMDI decomposition (Ang\'s logarithmic mean) splits the change in CO2 between two years into each factor\'s part, and the parts add up exactly to the change.')}</p>`
     + `<p>${t('En <b>% al año</b>, la parte de cada factor es el logaritmo del cociente entre sus dos años dividido por los años del periodo: las partes suman la tasa media anual (logarítmica) del CO2, y los periodos largos y cortos se comparan. En <b>Mt CO2</b> es la misma descomposición en toneladas.', 'In <b>% per year</b>, each factor\'s part is the log of its ratio between the two years divided by the years in the period: the parts add up to the average (log) annual rate of CO2, and long and short periods can be compared. In <b>Mt CO2</b> it is the same decomposition in tonnes.')}</p>`
     + `<p>${t('<b>Eficiencia y crecimiento.</b> Población y PIB por habitante son el crecimiento; energía por PIB y CO2 por energía, la eficiencia. La eficiencia compensa todo el crecimiento cuando sus partes, negativas, igualan o superan las del crecimiento: entonces el CO2 baja. La parte compensada es la suma de las partes de la eficiencia ÷ la suma de las del crecimiento.', '<b>Efficiency and growth.</b> Population and GDP per person are growth; energy per GDP and CO2 per energy, efficiency. Efficiency offsets all growth when its (negative) parts equal or exceed growth\'s: CO2 then falls. The offset share is the sum of efficiency\'s parts ÷ the sum of growth\'s.')}</p>`
-    + `<p>${t('<b>Sin total de energía completo.</b> Cuando falta algún combustible en el total de energía de uno de los dos años, no se pueden separar la energía por PIB y el carbono de la energía: el periodo se reparte en tres factores, con el CO2 por unidad de PIB (rayado verde y amarillo). La energía es solo la fósil, así que la energía por PIB baja también cuando entran leña, hidráulica, nuclear o renovables, y el CO2 por energía recoge sobre todo el paso del carbón al petróleo y al gas (el CO2 fósil incluye cemento y antorchas).', '<b>Without a complete energy total.</b> When a fuel is missing from the energy total in either year, energy per GDP and the carbon intensity of energy cannot be separated: the period is split into three factors, with CO2 per unit of GDP (green and yellow hatching). Energy is fossil only, so energy per GDP also falls when fuelwood, hydro, nuclear or renewables come in, and CO2 per energy mostly reflects the shift from coal to oil and gas (fossil CO2 includes cement and flaring).')}</p>`
+    + `<p>${t('<b>Energía que solo es una cota.</b> Cuando algún combustible aún no tiene cifra en la base en uno de los dos años (ni un cero), el total de energía es solo una cota mínima y separar la energía por PIB del carbono de la energía saldría deformado: el periodo se reparte en tres factores, con el CO2 por unidad de PIB (rayado verde y amarillo). La energía es solo la fósil, así que la energía por PIB baja también cuando entran leña, hidráulica, nuclear o renovables, y el CO2 por energía recoge sobre todo el paso del carbón al petróleo y al gas (el CO2 fósil incluye cemento y antorchas).', '<b>Energy that is only a bound.</b> When some fuel has no figure yet in the dataset in either year (not even a zero), the energy total is only a lower bound and separating energy per GDP from the carbon intensity of energy would be distorted: the period is split into three factors, with CO2 per unit of GDP (green and yellow hatching). Energy is fossil only, so energy per GDP also falls when fuelwood, hydro, nuclear or renewables come in, and CO2 per energy mostly reflects the shift from coal to oil and gas (fossil CO2 includes cement and flaring).')}</p>`
     + `<p>${t('<b>Periodos clave.</b> 1870–1913 (primera globalización), 1913–1950 (las dos guerras mundiales y la crisis de 1929), 1950–1973 (el crecimiento de la posguerra), 1973–2008 (de las crisis del petróleo a la gran recesión) y de 2008 al último año con todas las cifras. El primero empieza en el primer año del país con todas las cifras si es posterior a 1870; si un año de corte no tiene todas las cifras, se toma el más cercano (hasta tres años) que las tenga, y si no hay, el corte se quita.', '<b>Key periods.</b> 1870–1913 (first globalisation), 1913–1950 (the two world wars and the 1929 crisis), 1950–1973 (post-war growth), 1973–2008 (from the oil crises to the great recession) and from 2008 to the last year with every figure. The first starts in the country\'s first year with every figure if later than 1870; if a cut-off year lacks a figure, the nearest year (up to three) that has them is used, and if none, the cut is dropped.')}</p>`
     + `<p>${t('<b>Elasticidad de Tapio</b> (Tapio, 2005): la variación porcentual del CO2 ÷ la variación porcentual del PIB total entre los dos años de cada periodo. Ocho clases:', '<b>Tapio elasticity</b> (Tapio, 2005): the % change in CO2 ÷ the % change in total GDP between the two years of each period. Eight classes:')}</p>${listaTapio()}`
     + `<p class="nota">${t('El modo «desacoplamiento» de la página de análisis usa cinco clases con las tasas medias anuales; aquí se usan las ocho de Tapio, con la elasticidad del periodo.', 'The «decoupling» mode of the analysis page uses five classes with average annual rates; here Tapio\'s eight classes are used, with the elasticity of the period.')}</p>`);

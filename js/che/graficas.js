@@ -66,7 +66,7 @@ function margenes(ty, fmtY, fs, unidad) {
   };
 }
 
-const DIBUJO = (e) => (e === 'est' ? 'est' : ['pub_est', 'relleno', 'reparto'].includes(e) ? 'pubest' : ['der', 'tot_est'].includes(e) ? 'der' : e === 'sin' ? 'sin' : 'obs');
+const DIBUJO = (e) => (e === 'est' ? 'est' : ['pub_est', 'relleno', 'reparto'].includes(e) ? 'pubest' : ['der', 'tot_est', 'cuota'].includes(e) ? 'der' : e === 'sin' ? 'sin' : 'obs');
 const DASH = { obs: null, der: null, pubest: '1.5 3.2', est: '6 3.5' };
 const ANCHO = { obs: 2.4, der: 1.5, pubest: 2.3, est: 2.2 };
 
@@ -102,7 +102,7 @@ export function procedenciaHTML(f, ficha) {
   if (!C) return '';
   const est = C.estados[f.e] || { es: f.e };
   const fu = fuenteNombre(f);
-  const clase = `<span class="${f.e === 'est' ? 't-est' : 't-obs'}">${t(est.es, est.en)}</span>`;
+  const clase = `<span class="${f.e === 'est' || f.e === 'cuota' ? 't-est' : 't-obs'}">${t(est.es, est.en)}</span>`;
   let me = '';
   if (f.m) {
     if (f.m.startsWith('primap:')) {
@@ -363,7 +363,7 @@ export function tiras(cont, filasSeries, opts = {}) {
 export function leyendaProcedencia(estados = ['obs', 'der', 'pub_est', 'est']) {
   const txt = {
     obs: [t('Observado o tomado de fuente', 'Observed or taken from source'), ''],
-    der: [t('Derivado de cifras de fuente', 'Derived from source figures'), 'der'],
+    der: [t('Derivado de cifras de fuente o parte de un territorio mayor', 'Derived from source figures or share of a larger territory'), 'der'],
     pub_est: [t('Estimado por la base publicada', 'Estimated by the published dataset'), 'pubest'],
     est: [t('Estimado aquí (CHE)', 'Estimated here (CHE)'), 'est'],
   };

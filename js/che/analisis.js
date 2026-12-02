@@ -5,8 +5,11 @@
 // descomposición LMDI, medianas y coeficientes de correlación. Nunca se interpola, rellena, imputa ni extrapola: un año
 // sin cifra se queda sin cifra. Juan, 2-dic-2026: «mejor que salga siempre todo, y que haya opción de elegir señalar
 // estimado» → todo se dibuja igual; la casilla «señalar lo estimado» (apagada al abrir) devuelve el hueco, los trazos
-// blancos y el rayado. «Claramente hay un outlier aquí» → un total de energía parcial (ene_total_*, bandera 1: falta
-// algún combustible) no entra en ningún cociente, tasa, punto ni descomposición: ese año queda sin cifra y se cuenta.
+// blancos y el rayado. Un total de energía parcial (ene_total_*, bandera 1: algún combustible aún no tiene cifra en la
+// base, ni un cero) es una cota mínima: se dibuja punteado y marcado como cota en cocientes y puntos (dividir por él da
+// una cota máxima), y queda fuera de medianas, tasas y correlaciones. En las descomposiciones (Kaya, desacoplamiento)
+// una cota deformaría el reparto: esos años quedan fuera y el texto lo dice (unidad de datos, 2-dic-2026, hasta que la
+// base ponga el cero por regla antes del año de introducción, prevista para su v2.3).
 // Juan, 2-dic-2026: «la sección de extraer o quemar quítala»; los textos largos de la columna de opciones, a ventanas
 // flotantes («no metas este rollo aquí, mejor en ventana flotante»).
 // Juan, 2-dic-2026: «en el tiempo ya está en series» → intensidades; «comparar países … piensa mejor un nombre» →
@@ -51,10 +54,15 @@ function recorta(s, px, max, fam = 'txt', peso = 500) {
 }
 
 // ───────── datos ─────────
-const EST = 1, PARC = 2, MAL = 4, NUL = [null, 0], SINP = [null, PARC], SINM = [null, MAL];
-// sin cifra: con la marca PARC si falta por un total de energía parcial, MAL si el consumo no sirve de denominador
-// (para contarlo y decir por qué), sin marca si no hay cifra
+const EST = 1, PARC = 2, MAL = 4, COTA = 8, COTAX = 16, COT = COTA | COTAX, NUL = [null, 0], SINP = [null, PARC], SINM = [null, MAL];
+// sin cifra: con la marca PARC si falta porque el total de energía es una cota (solo en las descomposiciones), MAL si el
+// consumo no sirve de denominador (para contarlo y decir por qué), sin marca si no hay cifra
 const nada = (e) => (e & PARC ? SINP : e & MAL ? SINM : NUL);
+// cota: COTA = cota mínima (un total de energía al que le falta algún combustible); COTAX = cota máxima (una cifra
+// dividida por ese total). inv() cambia una por otra cuando la energía va en el denominador
+const inv = (e) => (e & ~COT) | (e & COTA ? COTAX : 0) | (e & COTAX ? COTA : 0);
+// en las descomposiciones una cota deformaría el resultado: ese año sale sin cifra, con la marca PARC para contarlo
+const sinCota = (r) => (r[0] != null && r[1] & COT ? SINP : r);
 const P = {};
 async function panel(sid) {
   if (!(sid in P)) {
@@ -64,15 +72,28 @@ async function panel(sid) {
   return P[sid];
 }
 const cargarPaneles = (sids) => Promise.all([...new Set(sids)].map(panel));
-// [valor, banderas]: bandera 1 de la base = estimado; en los totales de energía, bandera 1 = total parcial, que aquí
-// no es una cifra (sale [null, PARC]: no se dibuja ni entra en cuentas, solo se cuenta)
+// [valor, banderas]: bandera 1 de la base = estimado; en los totales de energía, bandera 1 = total parcial, que es una
+// cota mínima (sale [v, COTA]: se dibuja marcado; las descomposiciones lo quitan con sinCota)
 function val(sid, iso, y) {
   const q = P[sid]; if (!q) return NUL;
   const k = q.idx.get(iso); if (k == null) return NUL;
   const j = y - q.p.y0; if (j < 0 || j >= q.p.v[k].length) return NUL;
   const v = q.p.v[k][j]; if (v == null) return NUL;
-  if (q.fl[k][j] === 1) return q.parcial ? SINP : [v, EST];
+  if (q.fl[k][j] === 1) return q.parcial ? [v, COTA] : [v, EST];
   return [v, 0];
+}
+// primer año en que el total de energía de un país tiene cifra de los tres combustibles (antes, cota mínima)
+function primerCompleto(sid, iso) {
+  const q = P[sid], k = q?.idx.get(iso); if (k == null) return null;
+  const v = q.p.v[k], f = q.fl[k];
+  for (let j = 0; j < v.length; j++) if (v[j] != null && f[j] !== 1) return q.p.y0 + j;
+  return null;
+}
+// tramos de años con cota de una serie [{y, v, e}], en texto: «1850–1912, 2024»
+function tramosCota(f) {
+  const out = [];
+  f.forEach((d) => { if (d.v == null || !(d.e & COT)) return; const u = out[out.length - 1]; if (u && u[1] === d.y - 1) u[1] = d.y; else out.push([d.y, d.y]); });
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
 }
 // la cifra tal cual, sin mirar banderas (solo para la comprobación de abajo)
 function crudo(sid, iso, y) { const q = P[sid], k = q?.idx.get(iso); if (k == null) return null; const j = y - q.p.y0; return j >= 0 && j < q.p.v[k].length ? q.p.v[k][j] : null; }
@@ -121,7 +142,15 @@ const CO2_ENE = CO2_COMB || 'co2_fosil';
 const NOTA_ANTORCHA = t('El CO2 fósil incluye las antorchas y el cemento, que no están en la energía consumida: en los países con mucha antorcha (Brunéi, Emiratos, Nigeria, Congo, Gabón, Catar) el cociente sale muy alto.', 'Fossil CO2 includes flaring and cement, which are not in energy consumed: in countries with much flaring (Brunei, Emirates, Nigeria, Congo, Gabon, Qatar) the ratio is very high.');
 const NOTA_SGP = t('Singapur: su consumo de petróleo incluye la materia prima de la petroquímica (uso no energético), que no se quema; sus cocientes con la energía salen deformados.', 'Singapore: its oil consumption includes petrochemical feedstock (non-energy use), which is not burnt; its ratios to energy are distorted.');
 const NOTA_SUELO = t('GEI sin usos del suelo por defecto: el flujo neto del suelo oscila mucho de un año a otro (Níger 1980, Lituania 2000).', 'GHG without land use by default: the net land flux swings a lot from year to year (Niger 1980, Lithuania 2000).');
-const NOTA_2024 = t('2024 está incompleto en la base (faltan cifras de algunos combustibles): donde el total de energía queda parcial, ese año no se usa en ningún análisis. ', '2024 is incomplete in the dataset (some fuels lack figures): where the energy total is partial, that year is not used in any analysis. ');
+const NOTA_2024 = t('2024 está incompleto en la base (faltan cifras de algunos combustibles): donde falta alguno, la energía de ese año es una cota mínima. ', '2024 is incomplete in the dataset (some fuels lack figures): where one is missing, that year\'s energy is a lower bound. ');
+const NOTA_2024F = t('2024 está incompleto en la base (faltan cifras de algunos combustibles): donde falta alguno, la energía de ese año es solo una cota mínima y no se descompone. ', '2024 is incomplete in the dataset (some fuels lack figures): where one is missing, that year\'s energy is only a lower bound and is not decomposed. ');
+// cota: textos de una línea (leyenda, ficha emergente) y el de la ventana de cada análisis
+const COTA_TXT = {
+  min: t('cota mínima: algún combustible aún no tiene cifra en la base', 'lower bound: some fuel has no figure yet in the dataset'),
+  max: t('cota máxima: dividido por una energía a la que le falta algún combustible', 'upper bound: divided by an energy total that lacks some fuel'),
+};
+const COTA_LARGO = t('Si algún combustible aún no tiene cifra en la base para un país y año (ni siquiera un cero: el gas en España antes de 1913, el petróleo antes de 1879, el gas en India antes de 1957), el total de energía fósil es la suma de los que sí la tienen: una <b>cota mínima</b>, porque la energía de verdad es igual o mayor. Se dibuja punteada y se marca; dividida por ella, una cifra es una <b>cota máxima</b>. La base pondrá el cero por regla antes del año de introducción de cada combustible.',
+  'If some fuel has no figure yet in the dataset for a country and year (not even a zero: gas in Spain before 1913, oil before 1879, gas in India before 1957), the fossil energy total is the sum of those that do: a <b>lower bound</b>, since true energy is equal or higher. It is drawn dotted and flagged; a figure divided by it is an <b>upper bound</b>. The dataset will set a zero by rule before each fuel\'s year of introduction.');
 const esGEI = (sid) => sid === 'co2e_total' || sid === 'co2e_sin_suelo';
 const nota1 = (txt) => `<span class="nota aviso-parc">${txt}</span>`;
 const DEN = {
@@ -151,7 +180,7 @@ function cociente(n, d) {
   // energía en el denominador: Mt / PJ = 1000 t/TJ; con el consumo total, sin cociente si el consumo es frágil
   const fd = serie(d), mult = k === 'ene' ? 1 : 1e3, tot = d === 'ene_total_cons';
   return { ...r, es: k === 'ene' ? `${nes} ÷ ${DEN[d]}` : `${nes} ${t('por unidad de', 'per unit of')} ${DEN[d]}`, u: k === 'ene' ? t('cociente', 'ratio') : `t ${gas} ${t('por TJ', 'per TJ')}`, need: tot ? [n, d, 'ene_total_prod'] : [n, d],
-    f: (i, y) => { const [a, ea] = fn(i, y); if (a == null) return nada(ea); const [b, eb] = fd(i, y); if (b == null) return nada(eb); if (tot && consFragil(i, y, b)) return SINM; return b > 0 ? [a / b * mult, ea | eb] : NUL; }, op: `÷ ${DEN[d]} ${t('del mismo año', 'of the same year')}` };
+    f: (i, y) => { const [a, ea] = fn(i, y); if (a == null) return nada(ea); const [b, eb] = fd(i, y); if (b == null) return nada(eb); if (tot && consFragil(i, y, b)) return SINM; return b > 0 ? [a / b * mult, ea | inv(eb)] : NUL; }, op: `÷ ${DEN[d]} ${t('del mismo año', 'of the same year')}` };
 }
 // intensidades (Juan, 2-dic-2026: «mejor poner relaciones de emisiones, energía, y que se elija abajo lo predispuesto»):
 // paso 1, qué se relaciona; paso 2, por qué; debajo, los cocientes de siempre como atajos
@@ -228,10 +257,13 @@ const FAC = {
   idh: { es: t('IDH (CHE)', 'HDI (CHE)'), c: t('IDH', 'HDI'), col: '#8c7aa8', f: serie('idh') },
   ei: { es: t('energía por unidad de PIB', 'energy per unit of GDP'), c: 'E/PIB', col: '#6f8f3a', f: q3('ene_total_cons', 'pob', 'pib_pc') },
   // CO2/E: sin factor si el consumo es frágil (negativo o menor del 2 % de la producción), como en intensidades
-  ci: { es: t('CO2 por unidad de energía', 'CO2 per unit of energy'), c: 'CO2/E', col: '#e3a92f', f: (i, y) => { const [x, ex] = val('co2_fosil', i, y), [b, eb] = val('ene_total_cons', i, y); if (x == null || b == null) return nada(ex | eb); return consFragil(i, y, b) ? SINM : [x / b, ex | eb]; } },
+  ci: { es: t('CO2 por unidad de energía', 'CO2 per unit of energy'), c: 'CO2/E', col: '#e3a92f', f: (i, y) => { const [x, ex] = val('co2_fosil', i, y), [b, eb] = val('ene_total_cons', i, y); if (x == null || b == null) return nada(ex | eb); return consFragil(i, y, b) ? SINM : [x / b, ex | inv(eb)]; } },
   cg: { es: t('CO2 por unidad de PIB', 'CO2 per unit of GDP'), c: 'CO2/PIB', col: '#6f8f3a', f: q3('co2_fosil', 'pob', 'pib_pc') },
   cb: { es: t('CO2 por habitante y unidad de IDH', 'CO2 per person per unit of HDI'), c: t('CO2/(P·IDH)', 'CO2/(P·HDI)'), col: '#6f8f3a', f: q3('co2_fosil', 'pob', 'idh') },
 };
+// Kaya: un factor con la energía como cota (algún combustible aún sin cifra en la base) repartiría mal el cambio entre
+// factores; ese año queda fuera (marca PARC, que se cuenta y se dice)
+Object.values(FAC).forEach((F0) => { const f = F0.f; F0.f = (i, y) => sinCota(f(i, y)); });
 const IDENT = {
   kaya4: { tot: 'co2_fosil', u: 'Mt CO2', fac: ['pob', 'renta', 'ei', 'ci'], need: ['co2_fosil', 'ene_total_cons', 'ene_total_prod', 'pob', 'pib_pc'], formula: t('CO2 = P × PIB/P × E/PIB × CO2/E', 'CO2 = P × GDP/P × E/GDP × CO2/E'), nom: t('clásica de Kaya', 'classic Kaya'), art: t('el CO2 fósil', 'fossil CO2') },
   kaya3: { tot: 'co2_fosil', u: 'Mt CO2', fac: ['pob', 'renta', 'cg'], need: ['co2_fosil', 'pob', 'pib_pc'], formula: t('CO2 = P × PIB/P × CO2/PIB', 'CO2 = P × GDP/P × CO2/GDP'), nom: t('sin energía (más años y países)', 'without energy (more years and countries)'), art: t('el CO2 fósil', 'fossil CO2') },
@@ -283,9 +315,11 @@ const ES_EMI = {
   co2: { sid: 'blq_co2_total', corto: t('CO2 total (fósil, cemento y usos del suelo)', 'total CO2 (fossil, cement and land use)'), eje: t('CO2 total', 'Total CO2'), u: 't CO2', franja: false },
   fosil: { sid: 'co2_fosil', corto: t('CO2 fósil', 'fossil CO2'), eje: t('CO2 fósil', 'Fossil CO2'), u: 't CO2', franja: false },
 };
+const UMB_IDH = (await cargar('codigos.json').catch(() => ({}))).umbral_bienestar || null;
 const ES_BIEN = {
   idha_sr: { sid: 'idha_sr', corto: t('IDH aumentado sin renta (Prados), como el artículo', 'augmented HDI without income (Prados), as in the paper'), eje: t('IDH aumentado sin renta (Prados)', 'Augmented HDI without income (Prados)'), umbral: 0.69 },
-  idh: { sid: 'idh', corto: t('IDH (CHE)', 'HDI (CHE)'), eje: t('IDH (CHE)', 'HDI (CHE)'), umbral: null },
+  // umbral del IDH (CHE): el que da la base del IDH con la regla del artículo (codigos.json > umbral_bienestar)
+  idh: { sid: 'idh', corto: t('IDH (CHE)', 'HDI (CHE)'), eje: t('IDH (CHE)', 'HDI (CHE)'), umbral: UMB_IDH?.idh ?? null },
 };
 const ES_LIM = { hist: t('3,5 t: de 1850 a 2050', '3.5 t: 1850 to 2050'), hoy: t('0,4 t: de hoy a 2050', '0.4 t: today to 2050'), din: t('año a año (en preparación)', 'year by year (in preparation)') };
 const ZONAS = {
@@ -304,9 +338,9 @@ const zonasDe = (h, L) => (h != null && L != null ? ['dentro', 'seguro', 'justo'
 // cita del artículo de World Development, con el estilo de la de recesiones (Juan, 2-dic-2026, por el coordinador: citarlo
 // en intensidades, relaciones y espacio seguro y justo)
 const CITA_WD = `<b>Infante-Amate, Travieso ${t('y', 'and')} Aguilera (2024)</b>, ${t('«', '“')}Unsustainable prosperity? Decoupling wellbeing, economic growth, and greenhouse gas emissions over the past 150 years${t('»', '”')}, <i>World Development</i> 184, 106754 (<a href="https://doi.org/10.1016/j.worlddev.2024.106754" target="_blank" rel="noopener">doi:10.1016/j.worlddev.2024.106754</a>)`;
-// el artículo de la gran divergencia verde, aún sin publicar (Juan, 2-dic-2026: «desacoplamiento: citar el paper de Green divergence»);
-// título y autores, los de la portada del manuscrito
-const CITA_GD = `<b>Travieso ${t('e', 'and')} Infante-Amate</b>, ${t('«', '“')}Was the Great Divergence a Green Divergence? Growth, Carbon Intensity and the Climate Gap since 1750${t('»', '”')}, ${t('manuscrito en preparación', 'manuscript in preparation')}`;
+// desacoplamiento: el artículo publicado de crecimiento verde (Juan, 2-dic-2026: «en desacoplamiento no quiero la de Green
+// Divergence, me refería a la de Green Growth, el que ya he publicado»); referencia de la biblioteca (wrk_0d2d24b36e5efad3, Crossref)
+const CITA_GG = `<b>Infante-Amate, Travieso ${t('y', 'and')} Aguilera (2025)</b>, ${t('«', '“')}Green growth in the mirror of history${t('»', '”')}, <i>Nature Communications</i> (<a href="https://doi.org/10.1038/s41467-025-58777-4" target="_blank" rel="noopener">doi:10.1038/s41467-025-58777-4</a>)`;
 const citaWD = (antes, despues = '', mas = '') => `<p class="cita-fig">${antes} ${CITA_WD}${despues ? `, ${despues}` : ''}. ${mas}</p>`;
 
 // ───────── estado (URL) ─────────
@@ -619,12 +653,14 @@ const INFO = {
     + `<li><b>${t('Por unidad de PIB', 'Per unit of GDP')}</b>: ${t('la cifra por habitante ÷ el PIB por habitante, la misma intensidad que usa la descomposición de Kaya.', 'the per-person figure ÷ GDP per person, the same intensity used by the Kaya decomposition.')}</li>`
     + `<li><b>${t('Por unidad de energía', 'Per unit of energy')}</b>: ${t('las emisiones ÷ la energía fósil consumida (t por TJ). Solo para emisiones.', 'emissions ÷ fossil energy consumed (t per TJ). Emissions only.')}</li>`
     + `<li><b>${t('Por IDH', 'Per HDI')}</b>: ${t('la cifra por habitante ÷ el IDH (CHE).', 'the per-person figure ÷ the HDI (CHE).')}</li></ul>`
-    + `<p>${t('Si falta una de las dos cifras, o el total de energía es parcial (falta algún combustible), ese año queda sin cociente: el visor no rellena ni interpola. La energía es solo la fósil (carbón, petróleo y gas, consumo aparente o extracción): no incluye leña, hidráulica, nuclear ni renovables.', 'If either figure is missing, or the energy total is partial (a fuel is missing), that year has no ratio: the viewer never fills or interpolates. Energy is fossil only (coal, oil and gas, apparent consumption or extraction): no fuelwood, hydro, nuclear or renewables.')}</p>`
+    + `<p>${t('Si falta una de las dos cifras, ese año queda sin cociente: el visor no rellena ni interpola. La energía es solo la fósil (carbón, petróleo y gas, consumo aparente o extracción): no incluye leña, hidráulica, nuclear ni renovables.', 'If either figure is missing, that year has no ratio: the viewer never fills or interpolates. Energy is fossil only (coal, oil and gas, apparent consumption or extraction): no fuelwood, hydro, nuclear or renewables.')}</p>`
+    + `<p>${COTA_LARGO} ${t('Una cota no entra en la mediana ni en la tasa anual.', 'A bound does not enter the median or the annual rate.')}</p>`
     + `<p>${t('El cociente por energía tampoco se calcula cuando el consumo aparente es negativo o menor del 2 % de la producción del país ese año: entonces el consumo es la resta de dos cifras grandes (producción menos exportación) y cualquier error pequeño en ellas lo cambia por completo (Arabia Saudí 1952: 0,75 PJ de una producción de 1.705).', 'The ratio to energy is not computed either when apparent consumption is negative or below 2 % of the country\'s production that year: consumption is then the difference of two large figures (production minus exports) and any small error in them changes it completely (Saudi Arabia 1952: 0.75 PJ out of a production of 1,705).')} ${NOTA_2024}</p>`
     + `<p>${NOTA_SUELO} ${t('Con usos del suelo, a elegir.', 'With land use, on request.')}</p>`
     + `<p>${t('Los atajos de debajo son los cocientes de siempre: la intensidad de carbono de la economía es CO2 ÷ PIB; la intensidad energética, energía ÷ PIB; el carbono de la energía, CO2 ÷ energía; el carbono del bienestar, CO2 por habitante ÷ IDH.', 'The shortcuts below are the usual ratios: the carbon intensity of the economy is CO2 ÷ GDP; energy intensity, energy ÷ GDP; the carbon intensity of energy, CO2 ÷ energy; the carbon intensity of wellbeing, CO2 per person ÷ HDI.')}</p>`),
   'des:clases': () => ventana(t('Cómo se clasifica cada país', 'How each country is classified'), `<p>${t('Para cada país, la tasa media anual compuesta de la actividad y la de la presión entre los dos años que eliges debajo de la gráfica, solo con cifra (positiva) de las dos variables en los dos años; lo que pasa entre medias no cuenta. Cada país cae en una de cinco clases:', 'For each country, the compound average annual rate of activity and of pressure between the two years chosen below the chart, only with (positive) figures for both variables in both years; what happens in between is ignored. Each country falls in one of five classes:')}</p>${listaClases()}`
-    + `<p>${t('<b>Por habitante</b> divide la presión por la población de cada año: tiene sentido cuando la actividad también es por habitante (PIB por habitante o IDH). Un total de energía parcial (falta algún combustible) en uno de los dos años deja al país fuera.', '<b>Per person</b> divides pressure by each year\'s population: it makes sense when activity is per person too (GDP per person or HDI). A partial energy total (a fuel missing) in either year leaves the country out.')}</p>`),
+    + `<p>${t('<b>Por habitante</b> divide la presión por la población de cada año: tiene sentido cuando la actividad también es por habitante (PIB por habitante o IDH).','<b>Per person</b> divides pressure by each year\'s population: it makes sense when activity is per person too (GDP per person or HDI).')}</p>`
+    + `<p>${t('Con la energía de presión: si en uno de los dos años algún combustible aún no tiene cifra en la base, el total de energía es solo una cota mínima y su tasa de crecimiento no vale (saltaría cuando el combustible entra en la base). Ese país queda fuera y se dice debajo de la gráfica.', 'With energy as pressure: if in either year some fuel has no figure yet in the dataset, the energy total is only a lower bound and its growth rate is meaningless (it would jump when the fuel enters the dataset). That country is left out, and this is stated below the chart.')}</p>`),
   'rec:rec': () => ventana(t('Qué es un año de recesión', 'What a recession year is'), `<p>${t('Un año es de recesión en un país si su PIB es menor que el del año anterior. El artículo usa el PIB total.', 'A year is a recession year in a country if its GDP is below the previous year\'s. The paper uses total GDP.')}</p>`
     + `<p>${t('Con el PIB por habitante, también cuenta como recesión un año en que la población crece más deprisa que el PIB.', 'With GDP per person, a year in which population grows faster than GDP also counts as a recession.')}</p>`),
   'rec:fig': () => ventana(t('Cómo se hace la figura', 'How the figure is made'), `<p>${t('Como en la figura 4 del artículo: para cada país y año, el PIB y las emisiones se comparan con los del año anterior, solo si hay cifra en los dos años. Cada barra suma lo que bajaron las emisiones en los países ese año, separando los que estaban en recesión de los que crecían (desacoplamiento absoluto).', 'As in Fig. 4 of the paper: for each country and year, GDP and emissions are compared with the previous year\'s, only when both years have figures. Each bar adds up how much emissions fell in each country that year, separating countries in recession from growing ones (absolute decoupling).')}</p>`
@@ -633,7 +669,7 @@ const INFO = {
     + `<p>${t('<b>Todos los gases</b> incluye aquí el flujo neto de usos del suelo, como el artículo, aunque oscila mucho de un año a otro; en los demás análisis los GEI van sin él por defecto.', '<b>All gases</b> here includes the net land-use flux, as in the paper, although it swings a lot from year to year; in the other analyses GHG go without it by default.')}</p>`),
   'rec:nov': () => novedades(),
   'fac:ident': () => ventana(t('Las identidades', 'The identities'), `<p>${t('Cada identidad escribe el total como el producto de unos factores; el producto es exactamente el total.', 'Each identity writes the total as a product of factors; the product is exactly the total.')}</p><ul>${Object.values(IDENT).map((I) => `<li><b class="v-mono">${I.formula}</b>: ${I.nom}.</li>`).join('')}</ul>`
-    + `<p>${t('E es la energía fósil consumida (carbón, petróleo y gas, consumo aparente). Los periodos con un total de energía parcial (falta algún combustible) en uno de sus extremos no se descomponen. Con varios países, una faceta por país.', 'E is fossil energy consumed (coal, oil and gas, apparent consumption). Periods with a partial energy total (a fuel missing) at either end are not decomposed. Several countries: one facet each.')}</p>`),
+    + `<p>${t('E es la energía fósil consumida (carbón, petróleo y gas, consumo aparente). Si en un extremo del periodo algún combustible aún no tiene cifra en la base, la energía es solo una cota mínima y repartiría mal el cambio entre E/PIB y CO2/E: ese periodo no se descompone, y debajo de la gráfica se dice desde qué año tiene cada país los tres combustibles (España, 1913; India, 1957). Con varios países, una faceta por país.', 'E is fossil energy consumed (coal, oil and gas, apparent consumption). If at either end of the period some fuel has no figure yet in the dataset, energy is only a lower bound and would misallocate the change between E/GDP and CO2/E: that period is not decomposed, and the note below the chart says from which year each country has all three fuels (Spain, 1913; India, 1957). Several countries: one facet each.')}</p>`),
 };
 INFO['esp:franja'] = () => infoEspacio();
 // los «?» de responsabilidad abren la misma ventana, cada uno en su parte del texto
@@ -675,7 +711,8 @@ function montarOpciones() {
   if (E.am === 'espacio') {
     const B = ES_BIEN[E.ebi], M = ES_EMI[E.eem];
     h += paso(t('Bienestar', 'Wellbeing'), 'esp:franja') + grupo('ebi', Object.entries(ES_BIEN).map(([k, b]) => [k, b.corto]), E.ebi)
-      + (B.umbral == null ? `<p class="nota">${t('El artículo no da en el texto el umbral de bienestar de este índice: se ve el límite de emisiones; el umbral está pedido a la base del IDH.', 'The paper does not state the wellbeing threshold for this index: the emissions limit is shown; the threshold has been requested from the HDI dataset.')}</p>` : '');
+      + (B.umbral == null ? `<p class="nota">${t('El artículo no da en el texto el umbral de bienestar de este índice: se ve el límite de emisiones; el umbral está pedido a la base del IDH.', 'The paper does not state the wellbeing threshold for this index: the emissions limit is shown; the threshold has been requested from the HDI dataset.')}</p>`
+        : E.ebi === 'idh' && UMB_IDH ? `<p class="nota">${t(`Umbral del IDH (CHE): ${fmt(B.umbral, 3)}, con la regla del artículo: ${UMB_IDH.es}. Lo da la base del IDH; con la misma regla, el índice del artículo da ${fmt(UMB_IDH.control_idha_sr, 3)} (el artículo: 0,69).`, `HDI (CHE) threshold: ${fmt(B.umbral, 3)}, with the paper's rule: ${UMB_IDH.en}. Given by the HDI dataset; with the same rule, the paper's index gives ${fmt(UMB_IDH.control_idha_sr, 3)} (the paper: 0.69).`)}</p>` : '');
     h += paso(t('Emisiones por habitante', 'Emissions per person')) + grupo('eem', Object.entries(ES_EMI).map(([k, m]) => [k, m.corto]), E.eem)
       + (!M.franja ? `<p class="nota">${t('El límite del artículo es para todos los gases con usos del suelo: con el CO2 solo no vale, y se ve solo el umbral de bienestar.', 'The paper\'s limit is for all gases with land use: it does not apply to CO2 alone, so only the wellbeing threshold is shown.')}</p>` : '');
     h += paso(t('Límite de emisiones', 'Emissions limit'), 'esp:franja') + grupo('elim', Object.entries(ES_LIM).map(([k, l]) => [k, l, !M.franja || (k === 'din' && !BANDA_DIN)]), M.franja ? E.elim : '')
@@ -897,11 +934,16 @@ function leer(html, honradez) { document.getElementById('leer').innerHTML = html
 // lo estimado: al abrir se dibuja igual que lo demás; con «señalar lo estimado», hueco, trazos blancos o rayado
 const SIN_SENAL = t('Lo estimado se dibuja como lo demás; «señalar lo estimado» lo distingue y el CSV lo dice siempre. ', 'Estimated figures are drawn like the rest; «mark estimated figures» sets them apart and the CSV always flags them. ');
 const hueco = () => (E.est ? t('Punto hueco: al menos una de las cifras es estimada (por CHE o por la base de la que se toma). ', 'Hollow point: at least one figure is estimated (by CHE or by the source dataset). ') : SIN_SENAL);
-const marcaTxt = (e) => (e & EST ? ` <span class="t-est">${t('con cifra estimada', 'with an estimated figure')}</span>` : '');
-// una línea corta con lo que queda sin cifra y por qué: total de energía parcial, o consumo que no sirve de denominador
+const marcaTxt = (e) => (e & EST ? ` <span class="t-est">${t('con cifra estimada', 'with an estimated figure')}</span>` : '')
+  + (e & COTA ? ` <span class="t-parcial">${COTA_TXT.min}</span>` : '') + (e & COTAX ? ` <span class="t-parcial">${COTA_TXT.max}</span>` : '');
+// cifra con su signo de cota delante (≥ cota mínima, ≤ cota máxima), para tablas y lecturas
+const fmtCota = (v, e, d) => (v == null ? fmt(v) : `${e & COTA ? '≥ ' : e & COTAX ? '≤ ' : ''}${fmt(v, d)}`);
+const cotaCSV = (e) => (e & COTA ? t('mínima', 'lower') : e & COTAX ? t('máxima', 'upper') : '');
+// una línea corta con lo que queda sin cifra y por qué: energía que solo es una cota (en las descomposiciones), o consumo
+// que no sirve de denominador
 function lineaSin(nP, nM, que) {
   const n = nP + nM; if (!n) return '';
-  const rP = t('total de energía parcial (falta algún combustible)', 'partial energy total (a fuel is missing)');
+  const rP = t('la energía es solo una cota mínima (algún combustible aún no tiene cifra en la base)', 'energy is only a lower bound (some fuel has no figure yet in the dataset)');
   const rM = t('consumo aparente negativo o menor del 2 % de la producción', 'apparent consumption negative or below 2 % of production');
   return nota1(`${fmt(n)} ${que}: ${nP && nM ? `${fmt(nP)} ${t('por', 'from')} ${rP}; ${fmt(nM)} ${t('por', 'from')} ${rM}` : nP ? rP : rM}`);
 }
@@ -939,8 +981,16 @@ function facetas(plot, titulos, aspecto = 1.7) {
 }
 const muestra = (extra, col = '#15181e', dash = '') => `<svg class="mues" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="${col}" stroke-width="3" ${dash ? `stroke-dasharray="${dash}"` : ''}/>${extra}</svg>`;
 const M_EST = '<line x1="0" y1="5" x2="28" y2="5" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>';
-function leyendaLineas({ ref }) {
+// punteado de las cotas (algún combustible aún sin cifra en la base), en proporción al grosor de la línea
+const DASH_COTA = (w) => `${(w * 0.35).toFixed(1)} ${(w * 1.5).toFixed(1)}`;
+// punto con cota (relaciones): relleno claro y borde punteado
+const PUNTO_COTA = '<svg class="mues" viewBox="0 0 14 14" style="width:14px" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#8a8f98" fill-opacity=".3" stroke="#15181e" stroke-width="1.5" stroke-dasharray="2 1.6"/></svg>';
+// cota: bits de cota presentes en unas series [{f: [{v, e}]}]
+const cotasDe = (series) => series.reduce((s, q) => s | q.f.reduce((a, d) => a | (d.v != null ? d.e & COT : 0), 0), 0);
+function leyendaLineas({ ref, cota = 0 }) {
   const h = (E.est ? `<span>${muestra('')}${t('cifras de fuente', 'source figures')}</span><span>${muestra(M_EST)}${t('con alguna cifra estimada', 'with an estimated figure')}</span>` : '')
+    + (cota & COTA ? `<span>${muestra('', '#15181e', DASH_COTA(3))}${COTA_TXT.min}</span>` : '')
+    + (cota & COTAX ? `<span>${muestra('', '#15181e', DASH_COTA(3))}${COTA_TXT.max}</span>` : '')
     + (ref ? `<span>${muestra('', '#8a8f98', '6 4')}${t('mediana de los países con cifra', 'median of countries with a figure')}</span>` : '');
   return h ? `<div class="leyenda">${h}</div>` : '';
 }
@@ -958,11 +1008,11 @@ function graficoLineas(cont, o) {
   const m = { t: Math.round(F.fe * (o.unidad ? 2 : 0.9)), b: Math.round(F.fe * 2.3), r: Math.ceil(anchoTxt('0000', F.fe) / 2 + 6), l: 40 };
   const etq = [];
   if (o.finales) {
-    todas.forEach((s) => { const u = ult(s.f); if (u) etq.push({ s, u, txt: `${s.nom} ${fmt(u.v)}`, col: s.col || '#8a8f98' }); });
+    todas.forEach((s) => { const u = ult(s.f); if (u) etq.push({ s, u, txt: `${s.nom} ${fmtCota(u.v, u.e)}`, col: s.col || '#8a8f98' }); });
     if (etq.length) m.r = Math.min(Math.round(W * 0.34), Math.ceil(d3.max(etq, (e) => anchoTxt(e.txt, F.fl, 'slab', 700))) + Math.round(F.fe * 1.8));
     // pantalla estrecha: si un rótulo no cabe, se recorta el nombre y se conserva la cifra
     const cabe = m.r - Math.round(F.fe * 1.2);
-    etq.forEach((e) => { if (anchoTxt(e.txt, F.fl, 'slab', 700) > cabe) { const v = ` ${fmt(e.u.v)}`; e.txt = recorta(e.s.nom, F.fl, Math.max(24, cabe - anchoTxt(v, F.fl, 'slab', 700)), 'slab', 700) + v; } });
+    etq.forEach((e) => { if (anchoTxt(e.txt, F.fl, 'slab', 700) > cabe) { const v = ` ${fmtCota(e.u.v, e.u.e)}`; e.txt = recorta(e.s.nom, F.fl, Math.max(24, cabe - anchoTxt(v, F.fl, 'slab', 700)), 'slab', 700) + v; } });
   }
   const ext = o.dominio || d3.extent(todos, (d) => d.v);
   const y = o.log ? d3.scaleLog().domain([ext[0], ext[1] > ext[0] ? ext[1] : ext[0] * 10]) : d3.scaleLinear().domain([Math.min(0, ext[0]), ext[1] > 0 ? ext[1] * 1.04 : 1]);
@@ -973,12 +1023,15 @@ function graficoLineas(cont, o) {
   rejillaY(svg, y, my, m, W);
   ejeAnios(svg, x, H - m.b, o.a0, o.a1);
   if (o.unidad) svg.append('text').attr('class', 'rotulo').attr('x', m.l + 4).attr('y', m.t - Math.round(F.fe * 0.6)).text(o.unidad);
-  const linea = d3.line().defined(vis).x((d) => x(d.y)).y((d) => y(d.v));
+  // la línea firme solo donde la cifra no es una cota; los tramos que tocan una cota, punteados del mismo color
+  const firme = (d) => vis(d) && !(d.e & COT);
+  const linea = d3.line().defined(firme).x((d) => x(d.y)).y((d) => y(d.v));
   const tramo = d3.line().x((d) => x(d.y)).y((d) => y(d.v));
   const dibuja = (s, col, ancho, dash) => {
     const f = s.f.filter(dentro);
     svg.append('path').datum(f).attr('d', linea).attr('fill', 'none').attr('stroke', col).attr('stroke-width', ancho).attr('stroke-linejoin', 'round').attr('stroke-dasharray', dash || null);
-    f.forEach((d, i) => { if (vis(d) && !vis(f[i - 1]) && !vis(f[i + 1])) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.v)).attr('r', ancho * 1.3).attr('fill', d.e & EST && E.est ? '#fff' : col).attr('stroke', col).attr('stroke-width', ancho * 0.7); });
+    tramosCon(f, vis, COT).forEach((tr) => svg.append('path').attr('d', tramo(tr)).attr('fill', 'none').attr('stroke', col).attr('stroke-width', ancho).attr('stroke-linecap', 'round').attr('stroke-dasharray', DASH_COTA(ancho)));
+    f.forEach((d, i) => { if (vis(d) && !vis(f[i - 1]) && !vis(f[i + 1])) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.v)).attr('r', ancho * 1.3).attr('fill', (d.e & EST && E.est) || d.e & COT ? '#fff' : col).attr('stroke', col).attr('stroke-width', ancho * 0.7); });
     if (E.est) tramosCon(f, vis, EST).forEach((tr) => svg.append('path').attr('d', tramo(tr)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', ancho * 0.5).attr('stroke-dasharray', `${ancho * 1.7} ${ancho * 1.7}`));
   };
   if (o.ref) dibuja(o.ref, '#8a8f98', lw * 0.85, `${lw * 2.6} ${lw * 1.8}`);
@@ -1049,24 +1102,26 @@ async function relaciones() {
   const X = VARS[E.x], Y = VARS[E.y];
   const todos = indice.map((p) => { const [xv, ex] = X.f(p.iso3, E.a), [yv, ey] = Y.f(p.iso3, E.a), [pv] = val('pob', p.iso3, E.a); return { iso: p.iso3, p, x: xv, y: yv, e: ex | ey, pob: pv }; });
   const pts = todos.filter((d) => d.x != null && d.y != null && Number.isFinite(d.x) && Number.isFinite(d.y) && (!E.lx || d.x > 0) && (!E.ly || d.y > 0));
-  // países que se quedan sin punto porque una de sus cifras es un total de energía parcial o un consumo frágil
+  // países que se quedan sin punto porque su consumo no sirve de denominador; los que tienen una cota (algún combustible
+  // aún sin cifra en la base) se dibujan con borde punteado y no entran en la correlación
   const [nP, nM] = cuentaSin(todos.filter((d) => d.x == null || d.y == null).map((d) => d.e));
+  const ptsC = pts.filter((d) => !(d.e & COT)), nCota = pts.length - ptsC.length;
   // notas de una línea: Singapur (si está elegido o es el extremo de un eje con energía), antorchas, GEI sin suelo
   const conEne = (V) => V.need.includes('ene_total_cons');
   const extremo = (k) => pts.length && [d3.least(pts, (d) => d[k]), d3.greatest(pts, (d) => d[k])].some((d) => d.iso === 'SGP');
   const verSGP = (conEne(X) || conEne(Y)) && (E.p.includes('SGP') || (conEne(X) && extremo('x')) || (conEne(Y) && extremo('y')));
   const notas = (verSGP ? nota1(NOTA_SGP) : '') + (!CO2_COMB && (E.x === 'co2_ene' || E.y === 'co2_ene') ? nota1(NOTA_ANTORCHA) : '') + ([...X.need, ...Y.need].includes('co2e_sin_suelo') ? nota1(NOTA_SUELO) : '');
-  CSV = pts.map((d) => ({ pais: d.p.es, iso3: d.iso, anio: E.a, [E.x]: d.x, [E.y]: d.y, estimado: d.e & EST ? 'sí' : 'no' }));
+  CSV = pts.map((d) => ({ pais: d.p.es, iso3: d.iso, anio: E.a, [E.x]: d.x, [E.y]: d.y, estimado: d.e & EST ? 'sí' : 'no', cota: cotaCSV(d.e) }));
   let corr = '', rho = null, r = null;
-  if (pts.length >= 3) {
+  if (ptsC.length >= 3) {
     const tx = (v) => (E.lx ? Math.log10(v) : v), ty = (v) => (E.ly ? Math.log10(v) : v);
-    rho = spearman(pts.map((d) => d.x), pts.map((d) => d.y)); r = pearson(pts.map((d) => tx(d.x)), pts.map((d) => ty(d.y)));
+    rho = spearman(ptsC.map((d) => d.x), ptsC.map((d) => d.y)); r = pearson(ptsC.map((d) => tx(d.x)), ptsC.map((d) => ty(d.y)));
     const sobre = E.lx && E.ly ? t('sobre logaritmos', 'on logs') : E.lx || E.ly ? t('sobre lo dibujado: un eje en log', 'as drawn: one log axis') : t('sobre los valores', 'on the values');
-    corr = `<span class="corr">Spearman ρ <b>${fmt(rho, 2)}</b> · Pearson r <b>${fmt(r, 2)}</b> <small>(${sobre})</small> · ${pts.length} ${t('países', 'countries')}</span>`;
+    corr = `<span class="corr">Spearman ρ <b>${fmt(rho, 2)}</b> · Pearson r <b>${fmt(r, 2)}</b> <small>(${sobre})</small> · ${ptsC.length} ${t('países', 'countries')}${nCota ? ` <small>(${t(`sin ${nCota} con cota`, `without ${nCota} with a bound`)})</small>` : ''}</span>`;
   }
   const arriba = `<span class="nota">${t('eje vertical', 'vertical axis')}</span>${selVars('ey', E.y)}<label class="chk"><input type="checkbox" id="ly" ${E.ly ? 'checked' : ''}> log</label>${corr}`;
   const abajo = `<div class="eje-x-abajo"><span class="nota">${t('eje horizontal', 'horizontal axis')}</span>${selVars('ex', E.x)}<label class="chk"><input type="checkbox" id="lx" ${E.lx ? 'checked' : ''}> log</label></div>`
-    + `<div class="leyenda ley-centro">${REGS.map((rg) => `<span><i class="cuad" style="background:${colReg(rg)}"></i>${rg}</span>`).join('')}${E.est ? `<span><i class="cuad hueco"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>` : ''}${lineaSin(nP, nM, t(`países sin punto en ${E.a}`, `countries with no point in ${E.a}`))}${notas}</div>`
+    + `<div class="leyenda ley-centro">${REGS.map((rg) => `<span><i class="cuad" style="background:${colReg(rg)}"></i>${rg}</span>`).join('')}${E.est ? `<span><i class="cuad hueco"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>` : ''}${nCota ? `<span>${PUNTO_COTA}${t(`cota (${nCota}): algún combustible aún no tiene cifra en la base; fuera de la correlación`, `bound (${nCota}): some fuel has no figure yet in the dataset; left out of the correlation`)}</span>` : ''}${lineaSin(nP, nM, t(`países sin punto en ${E.a}`, `countries with no point in ${E.a}`))}${notas}</div>`
     + citaWD(t('Sobre la relación a largo plazo entre bienestar, crecimiento y emisiones:', 'On the long-run relationship between wellbeing, growth and emissions:'), t('figura 8 (IDH aumentado y emisiones por habitante)', 'Fig. 8 (augmented HDI and emissions per person)'));
   const plot = armar(arriba, abajo);
   G.querySelector('#ex').addEventListener('change', (e) => { E.x = e.target.value; dibujar(); });
@@ -1100,14 +1155,15 @@ async function relaciones() {
   });
   svg.append('g').selectAll('circle').data(pts.slice().sort((a, b) => (b.pob || 0) - (a.pob || 0))).join('circle')
     .attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y)).attr('r', (d) => rad(d.pob || 0)).style('cursor', 'pointer')
-    .attr('fill', (d) => (d.e & EST && E.est ? '#fff' : colReg(d.p.regm))).attr('fill-opacity', (d) => (d.e & EST && E.est ? 1 : 0.78))
-    .attr('stroke', (d) => (E.p.includes(d.iso) ? '#15181e' : colReg(d.p.regm))).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : 1.3))
+    .attr('fill', (d) => (d.e & EST && E.est ? '#fff' : colReg(d.p.regm))).attr('fill-opacity', (d) => (d.e & EST && E.est ? 1 : d.e & COT ? 0.3 : 0.78))
+    .attr('stroke', (d) => (E.p.includes(d.iso) || d.e & COT ? '#15181e' : colReg(d.p.regm))).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : d.e & COT ? 1.5 : 1.3))
+    .attr('stroke-dasharray', (d) => (d.e & COT ? '2 1.6' : null))
     .on('mousemove', (ev, d) => tip(`<b>${nombre(d.p)}</b> · ${E.a}<br>${vl(E.x)}: <span class="t-num">${fmt(d.x)}</span> ${X.u}<br>${vl(E.y)}: <span class="t-num">${fmt(d.y)}</span> ${Y.u}${marcaTxt(d.e)}`, ev))
     .on('mouseleave', () => tip(null)).on('click', (ev, d) => alternar(d.iso));
   etiquetar(svg, pts.filter((d) => E.p.includes(d.iso)).map((d) => ({ x: x(d.x), y: y(d.y), r: rad(d.pob || 0), txt: nombre(d.p) })), W, H);
-  leer(`<p>${t(`${pts.length} países con las dos cifras en ${E.a}. <b>ρ de Spearman = ${fmt(rho, 2)}</b>: compara el orden de los países en las dos variables (1, el mismo orden; 0, ninguna relación; −1, orden inverso) y no depende de la escala. <b>r de Pearson = ${fmt(r, 2)}</b>: mide cuánto se alinean los puntos en una recta tal como están dibujados (sobre logaritmos en los ejes logarítmicos). Tamaño: población; líneas: los últimos 60 años de los países elegidos.`,
-    `${pts.length} countries with both figures in ${E.a}. <b>Spearman ρ = ${fmt(rho, 2)}</b>: compares the order of countries on both variables (1 same order, 0 none, −1 reversed) and does not depend on the scale. <b>Pearson r = ${fmt(r, 2)}</b>: how closely points line up as drawn (on logs for log axes). Size: population; lines: last 60 years of the chosen countries.`)}</p>`,
-    hueco() + t('Por habitante: ÷ población de la base del mismo año; por unidad de PIB: cifra por habitante ÷ PIB por habitante. Un total de energía parcial (falta algún combustible) no es una cifra para comparar: ese país se queda sin punto ese año. Una correlación entre países no dice qué causa qué. Pulsa un punto para seguir a ese país.', 'Per person: ÷ population of the same year; per unit of GDP: per-person figure ÷ GDP per person. A partial energy total (a fuel missing) is not a figure to compare: that country has no point that year. Correlation across countries is not causation. Click a point to follow that country.'));
+  leer(`<p>${t(`${ptsC.length} países con las dos cifras en ${E.a}${nCota ? ` (y ${nCota} más con una cota, que no entran en la correlación)` : ''}. <b>ρ de Spearman = ${fmt(rho, 2)}</b>: compara el orden de los países en las dos variables (1, el mismo orden; 0, ninguna relación; −1, orden inverso) y no depende de la escala. <b>r de Pearson = ${fmt(r, 2)}</b>: mide cuánto se alinean los puntos en una recta tal como están dibujados (sobre logaritmos en los ejes logarítmicos). Tamaño: población; líneas: los últimos 60 años de los países elegidos.`,
+    `${ptsC.length} countries with both figures in ${E.a}${nCota ? ` (and ${nCota} more with a bound, left out of the correlation)` : ''}. <b>Spearman ρ = ${fmt(rho, 2)}</b>: compares the order of countries on both variables (1 same order, 0 none, −1 reversed) and does not depend on the scale. <b>Pearson r = ${fmt(r, 2)}</b>: how closely points line up as drawn (on logs for log axes). Size: population; lines: last 60 years of the chosen countries.`)}</p>`,
+    hueco() + t('Por habitante: ÷ población de la base del mismo año; por unidad de PIB: cifra por habitante ÷ PIB por habitante. Si algún combustible aún no tiene cifra en la base, el total de energía de ese país es solo una cota mínima (dividir por él da una cota máxima): su punto sale con borde punteado y no entra en la correlación. Una correlación entre países no dice qué causa qué. Pulsa un punto para seguir a ese país.', 'Per person: ÷ population of the same year; per unit of GDP: per-person figure ÷ GDP per person. If some fuel has no figure yet in the dataset, that country\'s energy total is only a lower bound (dividing by it gives an upper bound): its point has a dotted outline and is left out of the correlation. Correlation across countries is not causation. Click a point to follow that country.'));
 }
 
 // ───────── 2 intensidades: cocientes en el tiempo, varios países ─────────
@@ -1120,22 +1176,25 @@ async function intensidades() {
   const anios = d3.range(E.a0, E.a1 + 1);
   CSV = [];
   const series = E.p.map((iso) => ({ iso, nom: nombre(porIso.get(iso)), col: colorPais(iso),
-    f: anios.map((y) => { const [v, e] = C.f(iso, y); if (v != null) CSV.push({ pais: porIso.get(iso).es, iso3: iso, anio: y, valor: v, unidad: C.u, estimado: e & EST ? 'sí' : 'no' }); return { y, v, e }; }) }));
-  // años sin cociente por un total de energía parcial o un consumo frágil: no se dibujan, se cuentan
+    f: anios.map((y) => { const [v, e] = C.f(iso, y); if (v != null) CSV.push({ pais: porIso.get(iso).es, iso3: iso, anio: y, valor: v, unidad: C.u, estimado: e & EST ? 'sí' : 'no', cota: cotaCSV(e) }); return { y, v, e }; }) }));
+  // años sin cociente por un consumo frágil: no se dibujan, se cuentan. Años con cota (algún combustible aún sin cifra
+  // en la base): se dibujan punteados y se dicen por país y tramo
   const sinPais = series.map((s) => [s, s.f.filter((d) => d.v == null && d.e & (PARC | MAL)).length]).filter(([, k]) => k);
   const [nP, nM] = cuentaSin(series.flatMap((s) => s.f.filter((d) => d.v == null).map((d) => d.e)));
   const conEne = C.need.includes('ene_total_cons');
-  const p2024 = conEne && E.a1 >= 2024 && series.some((s) => { const d = s.f[s.f.length - 1]; return d.y === 2024 && d.v == null && d.e & PARC; });
+  const cotas = cotasDe(series), cotaPais = series.map((s) => [s, tramosCota(s.f)]).filter(([, tx]) => tx);
+  const p2024 = conEne && E.a1 >= 2024 && series.some((s) => { const d = s.f[s.f.length - 1]; return d.y === 2024 && d.v != null && d.e & COT; });
   let ref = null;
   if (E.med) {
     ref = { nom: t('mediana', 'median'), col: '#8a8f98', f: anios.map((y) => {
-      const vs = []; indice.forEach((p) => { const [v] = C.f(p.iso3, y); if (v != null && (!E.lt || v > 0)) vs.push(v); });
+      const vs = []; indice.forEach((p) => { const [v, e] = C.f(p.iso3, y); if (v != null && !(e & COT) && (!E.lt || v > 0)) vs.push(v); });
       return { y, v: vs.length >= 5 ? d3.median(vs) : null, e: 0, n: vs.length };
     }) };
   }
   // aviso, sin tocar nada, cuando una sola cifra extrema aplasta la escala lineal
   let aviso = lineaSin(nP, nM, nP + nM === 1 ? t('año sin cociente', 'year with no ratio') : t('años sin cociente', 'years with no ratio'))
-    + (p2024 ? nota1(t('2024 está incompleto en la base: con el total de energía parcial, sin cociente.', '2024 is incomplete in the dataset: with a partial energy total, no ratio.')) : '')
+    + (cotaPais.length ? nota1(`${t('Punteado', 'Dotted')}, ${cotas & COTAX ? COTA_TXT.max : COTA_TXT.min}: ${cotaPais.map(([s, tx]) => `${s.nom} ${tx}`).join('; ')}.`) : '')
+    + (p2024 ? nota1(t('2024 está incompleto en la base: donde falta algún combustible, la cifra de ese año es una cota.', '2024 is incomplete in the dataset: where some fuel is missing, that year\'s figure is a bound.')) : '')
     + (conEne && E.p.includes('SGP') ? nota1(NOTA_SGP) : '')
     + (!CO2_COMB && E.num === 'co2_fosil' && E.den === 'ene_total_cons' ? nota1(NOTA_ANTORCHA) : '');
   if (!E.lt) {
@@ -1146,23 +1205,23 @@ async function intensidades() {
       if (p95 > 0 && top.d.v > 8 * p95) aviso += `<span class="nota aviso-escala">${t(`La cifra más alta (${top.s.nom}, ${top.d.y}: ${fmt(top.d.v)}) aplasta la escala: prueba la escala logarítmica, una gráfica por país o quita ese país.`, `The highest figure (${top.s.nom}, ${top.d.y}: ${fmt(top.d.v)}) flattens the scale: try the log scale, one chart per country or remove that country.`)}</span>`;
     }
   }
-  const plot = armar(aviso, leyendaLineas({ ref: !!ref }) + citaWD(t('Intensidades de carbono del PIB y del bienestar a largo plazo, en', 'Long-run carbon intensities of GDP and of wellbeing, in'), t('figura 4', 'Fig. 4')));
+  const plot = armar(aviso, leyendaLineas({ ref: !!ref, cota: cotas }) + citaWD(t('Intensidades de carbono del PIB y del bienestar a largo plazo, en', 'Long-run carbon intensities of GDP and of wellbeing, in'), t('figura 4', 'Fig. 4')));
   const vis = (d) => d.v != null && (!E.lt || d.v > 0);
   if (E.fac && series.length > 1) {
     const todos = [...series.flatMap((s) => s.f), ...(ref ? ref.f : [])].filter(vis);
     if (!todos.length) return vacio(t('Sin cifras en ese tramo', 'No figures in that span'), t('Amplía los años o cambia el cociente.', 'Widen the years or change the ratio.'));
     const dom = d3.extent(todos, (d) => d.v);
     const ss = series.slice(0, 16);
-    const conts = facetas(plot, ss.map((s) => { const u = [...s.f].reverse().find(vis); return `<i class="cuad" style="background:${s.col}"></i>${s.nom}${u ? ` <span class="fac-v">${fmt(u.v)} (${u.y})</span>` : ''}`; }));
+    const conts = facetas(plot, ss.map((s) => { const u = [...s.f].reverse().find(vis); return `<i class="cuad" style="background:${s.col}"></i>${s.nom}${u ? ` <span class="fac-v">${fmtCota(u.v, u.e)} (${u.y})</span>` : ''}`; }));
     conts.forEach((c, k) => graficoLineas(c, { series: [ss[k]], ref, a0: E.a0, a1: E.a1, log: E.lt, unidad: C.u, finales: false, dominio: dom }));
   } else if (!graficoLineas(plot, { series, ref, a0: E.a0, a1: E.a1, log: E.lt, unidad: C.u, finales: true })) {
     return vacio(t('Sin cifras en ese tramo', 'No figures in that span'), t('Amplía los años o cambia el cociente.', 'Widen the years or change the ratio.'));
   }
-  // tasa media anual entre los dos años del tramo, solo si los dos tienen cifra
-  const filasT = series.map((s) => { const a = s.f[0], b = s.f[s.f.length - 1]; const g = a.v > 0 && b.v > 0 ? 100 * ((b.v / a.v) ** (1 / (E.a1 - E.a0)) - 1) : null; return `<tr><td><i class="cuad" style="background:${s.col}"></i>${s.nom}</td><td class="n">${fmt(a.v)}</td><td class="n">${fmt(b.v)}</td><td class="n">${g == null ? '—' : pct(g)}</td></tr>`; }).join('');
+  // tasa media anual entre los dos años del tramo, solo si los dos tienen cifra y ninguna es una cota
+  const filasT = series.map((s) => { const a = s.f[0], b = s.f[s.f.length - 1]; const g = a.v > 0 && b.v > 0 && !((a.e | b.e) & COT) ? 100 * ((b.v / a.v) ** (1 / (E.a1 - E.a0)) - 1) : null; return `<tr><td><i class="cuad" style="background:${s.col}"></i>${s.nom}</td><td class="n">${fmtCota(a.v, a.e)}</td><td class="n">${fmtCota(b.v, b.e)}</td><td class="n">${g == null ? '—' : pct(g)}</td></tr>`; }).join('');
   leer(`<p>${t('Cociente', 'Ratio')}: ${BASE[E.num][0]} ${C.op} (<b>${C.u}</b>).</p><table class="che tabla-an"><thead><tr><th>${t('País', 'Country')}</th><th>${E.a0}</th><th>${E.a1}</th><th>${t('% al año', '% per year')}</th></tr></thead><tbody>${filasT}</tbody></table>`,
     t('Cada cifra es el cociente de dos series de la base del mismo país y año; si falta una de las dos, ese año queda en blanco: el visor no rellena ni interpola. La tasa anual solo se da si hay cifra en los dos años del tramo. ', 'Each figure is the ratio of two dataset series for the same country and year; if one is missing, that year stays blank: the viewer never fills or interpolates. The annual rate is given only when both years of the span have figures. ')
-    + (C.need.some((s) => s.startsWith('ene_')) ? t('La energía es solo la fósil (carbón, petróleo y gas): no incluye leña, hidráulica, nuclear ni renovables. Un año con el total de energía parcial (falta algún combustible) se queda sin cociente: no se dibuja ni entra en la mediana ni en la tasa. ', 'Energy is fossil only (coal, oil and gas): no fuelwood, hydro, nuclear or renewables. A year with a partial energy total (a fuel missing) has no ratio: it is not drawn and does not enter the median or the rate. ')
+    + (C.need.some((s) => s.startsWith('ene_')) ? t('La energía es solo la fósil (carbón, petróleo y gas): no incluye leña, hidráulica, nuclear ni renovables. Si algún combustible aún no tiene cifra en la base (ni un cero), el total de energía de ese año es solo una cota mínima, y un cociente por él, una cota máxima: se dibuja punteado, la tabla lo marca con ≥ o ≤ y no entra en la mediana ni en la tasa. ', 'Energy is fossil only (coal, oil and gas): no fuelwood, hydro, nuclear or renewables. If some fuel has no figure yet in the dataset (not even a zero), that year\'s energy total is only a lower bound, and a ratio to it an upper bound: it is drawn dotted, the table marks it with ≥ or ≤ and it does not enter the median or the rate. ')
       + (E.den === 'ene_total_cons' ? t('Tampoco hay cociente por energía cuando el consumo aparente es negativo o menor del 2 % de la producción del país ese año (es la resta de dos cifras grandes). ', 'Nor is there a ratio to energy when apparent consumption is negative or below 2 % of the country\'s production that year (it is the difference of two large figures). ') : '')
       + (sinPais.length ? `${t('Años sin cociente', 'Years with no ratio')}: ${sinPais.map(([s, k]) => `${s.nom} ${k}`).join(', ')}. ` : '') + (E.a1 >= 2024 ? NOTA_2024 : '') : '')
     + (C.need.includes('co2_fosil') && E.den === 'ene_total_cons' ? NOTA_ANTORCHA + ' ' : '')
@@ -1175,13 +1234,15 @@ async function intensidades() {
 }
 
 // ───────── 3 desacoplamiento: actividad o bienestar frente a presión, cuadrantes y mapa ─────────
+// con la energía de presión, un año con cota (algún combustible aún sin cifra en la base) no da una tasa que valga: el
+// país queda fuera, se cuenta (nParc) y, si es de los elegidos, se dice desde qué año tiene los tres combustibles (fuera)
 function datosDesacople() {
-  const A = serie(E.act), Pz = E.dpc ? cociente(E.pre, 'pob').f : serie(E.pre);
+  const A = serie(E.act), Pz0 = E.dpc ? cociente(E.pre, 'pob').f : serie(E.pre), Pz = (i, y) => sinCota(Pz0(i, y));
   const n = E.a1 - E.a0, out = new Map();
-  out.nParc = 0;
+  out.nParc = 0; out.fuera = [];
   indice.forEach((p) => {
     const [a0, ea0] = A(p.iso3, E.a0), [a1, ea1] = A(p.iso3, E.a1), [p0, ep0] = Pz(p.iso3, E.a0), [p1, ep1] = Pz(p.iso3, E.a1);
-    if (!(a0 > 0 && a1 > 0 && p0 > 0 && p1 > 0)) { if ((ep0 | ep1) & PARC) out.nParc++; return; }
+    if (!(a0 > 0 && a1 > 0 && p0 > 0 && p1 > 0)) { if ((ep0 | ep1) & PARC) { out.nParc++; if (E.p.includes(p.iso3)) out.fuera.push([p, primerCompleto(E.pre, p.iso3)]); } return; }
     const ga = 100 * ((a1 / a0) ** (1 / n) - 1), gp = 100 * ((p1 / p0) ** (1 / n) - 1);
     out.set(p.iso3, { iso: p.iso3, p, a0, a1, p0, p1, ga, gp, e: ea0 | ea1 | ep0 | ep1, c: clase(ga, gp), pob: val('pob', p.iso3, E.a1)[0] });
   });
@@ -1194,7 +1255,9 @@ async function desacople() {
   const D = datosDesacople(), pts = [...D.values()];
   const tipD = (d) => `<b>${nombre(d.p)}</b> · ${E.a0}–${E.a1}<br><span style="color:${CLASES[d.c].col === '#7a2a10' ? '#e7a98d' : CLASES[d.c].col}">■</span> ${CLASES[d.c].es}<br>${nomA.es}: <span class="t-num">${pct(d.ga)}</span> ${t('al año', 'per year')} <span class="t-gris">(${fmtC(d.a0)} → ${fmtC(d.a1)})</span><br>${presEs}: <span class="t-num">${pct(d.gp)}</span> ${t('al año', 'per year')} <span class="t-gris">(${fmtC(d.p0)} → ${fmtC(d.p1)})</span>${marcaTxt(d.e)}`;
   CSV = pts.map((d) => ({ pais: d.p.es, iso3: d.iso, desde: E.a0, hasta: E.a1, actividad: E.act, actividad_inicio: d.a0, actividad_fin: d.a1, crec_actividad_pct_anual: d.ga, presion: E.pre + (E.dpc ? '_por_hab' : ''), presion_inicio: d.p0, presion_fin: d.p1, crec_presion_pct_anual: d.gp, clase: CLASES[d.c].es, estimado: d.e & EST ? 'sí' : 'no' }));
-  if (pts.length < 3) return vacio(t('Pocos países con las cuatro cifras', 'Too few countries with all four figures'), t('Prueba años más recientes u otras variables.', 'Try more recent years or other variables.') + (D.nParc ? ` ${fmt(D.nParc)} ${t('países quedan fuera por un total de energía parcial.', 'countries are left out by a partial energy total.')}` : ''));
+  // los elegidos que quedan fuera por una cota, con el primer año en que su energía tiene los tres combustibles
+  const fueraTxt = D.fuera.length ? `${D.fuera.map(([p, y]) => `${nombre(p)}${y ? ` (${t('completa desde', 'complete from')} ${y})` : ''}`).join(', ')}` : '';
+  if (pts.length < 3) return vacio(t('Pocos países con las cuatro cifras', 'Too few countries with all four figures'), t('Prueba años más recientes u otras variables.', 'Try more recent years or other variables.') + (D.nParc ? ` ${fmt(D.nParc)} ${t('países quedan fuera porque en uno de los dos años su energía es solo una cota mínima (algún combustible aún no tiene cifra en la base) y su tasa no valdría', 'countries are left out because in one of the two years their energy is only a lower bound (some fuel has no figure yet in the dataset) and its rate would be meaningless')}${fueraTxt ? `: ${fueraTxt}` : ''}.` : ''));
   const cuenta = d3.rollup(pts, (v) => v.length, (d) => d.c);
   const mapaV = E.dvis === 'mapa';
   // Singapur, con la energía de presión: si está elegido o tiene la tasa de presión más alta o más baja
@@ -1204,10 +1267,11 @@ async function desacople() {
     + (mapaV ? `<span><i class="cuad" style="background:${SIN}"></i>${t('sin cifra', 'no figure')} · <b>${indice.length - pts.length}</b></span>` : '')
     + (E.est ? `<span><i class="cuad ${mapaV ? 'rayado' : 'hueco'}"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>` : '')
     + lineaSin(D.nParc, 0, t('países fuera', 'countries left out'))
-    + (eneP && E.a1 >= 2024 ? nota1(t('2024 está incompleto en la base: con el total de energía parcial, el país queda fuera.', '2024 is incomplete in the dataset: with a partial energy total, the country is left out.')) : '')
+    + (fueraTxt ? nota1(`${t('Fuera de los elegidos', 'Left out among the chosen')}: ${fueraTxt}.`) : '')
+    + (eneP && E.a1 >= 2024 ? nota1(t('2024 está incompleto en la base: donde falta algún combustible, la energía es solo una cota y el país queda fuera.', '2024 is incomplete in the dataset: where some fuel is missing, energy is only a bound and the country is left out.')) : '')
     + (verSGP ? nota1(NOTA_SGP) : '')
     + '</div>'
-    + `<p class="cita-fig">${t('Sobre el desacople y la divergencia del carbono desde 1750:', 'On decoupling and the carbon divergence since 1750:')} ${CITA_GD}.</p>`;
+    + `<p class="cita-fig">${t('Sobre el desacople entre crecimiento y emisiones en la historia:', 'On decoupling growth from emissions in history:')} ${CITA_GG}.</p>`;
   const plot = armar('', ley);
   if (mapaV) {
     await mapa(plot, { color: (iso) => (D.has(iso) ? CLASES[D.get(iso).c].col : SIN), trama: (iso) => D.get(iso)?.e || 0,
@@ -1258,8 +1322,8 @@ async function desacople() {
     + listaClases(),
     (mapaV ? (E.est ? t('Rayado: alguna de las cuatro cifras es estimada. ', 'Hatched: an estimated figure among the four. ') : SIN_SENAL) + t('Gris: sin las cuatro cifras. Los países muy pequeños no tienen forma en este mapa: están en el CSV y en los cuadrantes. ', 'Grey: missing figures. Very small countries have no shape on this map: see the CSV and the quadrants. ') : hueco() + t('Lo que se sale de la escala se dibuja en el borde (el valor exacto, al pasar el ratón). ', 'Off-scale points sit on the edge (exact value on hover). '))
     + t('Tasas medias anuales compuestas entre los dos años, solo con cifra (positiva) de las dos variables en los dos años; lo que pasa entre medias no cuenta. Emisiones y energía territoriales; la energía es solo la fósil. ', 'Compound average annual rates between the two years, only with (positive) figures for both variables in both years; what happens in between is ignored. Territorial emissions and energy; energy is fossil only. ')
-    + (D.nParc ? t(`Un total de energía parcial (falta algún combustible) en uno de los dos años deja fuera al país: ${fmt(D.nParc)} países. `, `A partial energy total (a fuel missing) in either year leaves the country out: ${fmt(D.nParc)} countries. `) : '')
-    + (eneP && E.a1 >= 2024 ? NOTA_2024 : '') + (verSGP ? NOTA_SGP + ' ' : '') + (esGEI(E.pre) ? NOTA_SUELO + ' ' : '')
+    + (D.nParc ? t(`Si en uno de los dos años algún combustible aún no tiene cifra en la base, la energía es solo una cota mínima y su tasa no vale (saltaría cuando el combustible entra en la base): ${fmt(D.nParc)} países quedan fuera${fueraTxt ? `, entre ellos ${fueraTxt}` : ''}. `, `If in either year some fuel has no figure yet in the dataset, energy is only a lower bound and its rate is meaningless (it would jump when the fuel enters the dataset): ${fmt(D.nParc)} countries are left out${fueraTxt ? `, among them ${fueraTxt}` : ''}. `) : '')
+    + (eneP && E.a1 >= 2024 ? NOTA_2024F : '') + (verSGP ? NOTA_SGP + ' ' : '') + (esGEI(E.pre) ? NOTA_SUELO + ' ' : '')
     + (E.act === 'pib_total' && E.est ? t('El PIB total es el de la base, que lo marca entero como calculado con partes estimadas: con él, todo sale estimado; con PIB por habitante se ve qué cifras son de fuente. ', 'Total GDP is the dataset\'s, flagged throughout as computed with estimated parts: with it, everything shows as estimated; GDP per person shows which figures are sourced. ') : '')
     + (E.act === 'idh' ? t('El IDH (CHE) es todo él estimación de la base; el del PNUD, de fuente, empieza en 1990. ', 'The HDI (CHE) is entirely an estimate; the UNDP HDI, sourced, starts in 1990. ') : ''));
 }
@@ -1703,7 +1767,7 @@ function infoEspacio() {
     + sec(t('Lo seguro: el límite de emisiones', 'Safe: the emissions limit'), `<p>${t('A cada persona le toca la misma parte del presupuesto de carbono para no pasar de 1,5 °C con un 50 % de probabilidad: lo emitido desde 1850 más el presupuesto que queda según el Global Carbon Budget 2023, repartido entre toda la población de 1850 a 2050 (con las proyecciones de Naciones Unidas para los años que faltan). Salen unas <b>3,5 t CO2e por habitante y año</b>. Con el mismo cálculo, lo que queda de hoy a 2050 son <b>0,4 t</b>.', 'Each person gets “the per capita emissions that they would be entitled to between 1850 and 2050 to maintain global mean temperatures below 1.5 °C above pre-industrial levels”: emissions since 1850 plus the remaining budget in the Global Carbon Budget 2023 (50 % probability), divided among the whole population of 1850–2050 (UN projections for the years to come). The result is about <b>3.5 t CO2e per person per year</b>; with the same procedure, what remains from today to 2050 is <b>0.4 t</b>.')}</p>`
       + `<p>${t('El artículo cuenta todos los gases de efecto invernadero, también los de usos del suelo, y no encuentra ningún país ni región dentro en ningún momento (p. 11).', 'The paper counts all greenhouse gases, land use included, and finds no country or region inside at any time (p. 11).')}</p>`)
     + sec(t('Lo que hace este análisis', 'What this analysis does'), `<p>${t('Toma esos umbrales tal cual, sin recalcularlos, y los compara con las series de CHE: para cada país y año, el IDH y las emisiones de la base divididas por la población de ese año. Dentro de la franja quiere decir bienestar por encima del umbral y emisiones por habitante iguales o menores que el límite elegido, el mismo año. Las series de CHE no son las del artículo, así que el resultado puede no coincidir.', 'It takes those thresholds as they are, without recomputing them, and compares them with CHE series: for each country and year, the HDI and the dataset\'s emissions divided by that year\'s population. Inside the band means wellbeing above the threshold and per-person emissions equal to or below the chosen limit, in the same year. CHE series are not the paper\'s, so the result may differ.')}</p>`
-      + `<p>${t('El límite solo vale para todos los gases con usos del suelo, la medida del artículo: con el CO2 solo se ve el umbral de bienestar. Para el IDH (CHE), el artículo no da en el texto el umbral de bienestar: se ve el límite de emisiones, y el umbral está pedido a la base del IDH.', 'The limit only applies to all gases with land use, the paper\'s measure: with CO2 alone only the wellbeing threshold is shown. For the HDI (CHE), the paper does not state the wellbeing threshold: the emissions limit is shown, and the threshold has been requested from the HDI dataset.')}</p>`
+      + `<p>${t('El límite solo vale para todos los gases con usos del suelo, la medida del artículo: con el CO2 solo se ve el umbral de bienestar. Para el IDH (CHE), el artículo no da en el texto el umbral de bienestar; con su misma regla (la media de los países occidentales desde 2000), la base del IDH lo calcula para este índice.', 'The limit only applies to all gases with land use, the paper\'s measure: with CO2 alone only the wellbeing threshold is shown. For the HDI (CHE), the paper does not state the wellbeing threshold; with its same rule (the mean of Western countries since 2000), the HDI dataset computes it for this index.')}</p>`
       + `<p>${t('Prados de la Escosura publica su índice en años sueltos (1870, 1880… 2020); los años de entre medias son estimaciones de la base del IDH y salen señalados con «señalar lo estimado».', 'Prados de la Escosura publishes his index for benchmark years (1870, 1880… 2020); the years in between are estimates by the HDI dataset and are flagged with «mark estimated figures».')}</p>`)
     + sec(t('La franja año a año', 'The band year by year'), `<p>${t('Los dos límites del artículo son dos momentos del mismo cálculo: en 1850 tocaban 3,5 t a cada persona y año; hoy, después de lo emitido, quedan 0,4 t. Año a año, el límite sería lo que queda del presupuesto ese año repartido entre todos los que viven de ese año a 2050. Pide las emisiones mundiales de cada año, el presupuesto que queda y la población prevista hasta 2050: está en preparación en la base de emisiones. Cuando llegue, se podrá elegir en «Límite de emisiones».', 'The paper\'s two limits are two moments of the same calculation: in 1850 each person was entitled to 3.5 t a year; today, after what has been emitted, 0.4 t remain. Year by year, the limit would be what remains of the budget that year, shared among everyone living from that year to 2050. It needs world emissions for each year, the remaining budget and projected population to 2050: it is in preparation in the emissions dataset. When it arrives, it can be chosen under «Emissions limit».')}</p>`));
 }
@@ -1761,11 +1825,12 @@ async function espacio() {
 
 // ───────── 4 factores (Kaya, LMDI) con identidad a elegir ─────────
 const Lm = (a, b) => (a === b ? a : (a - b) / (Math.log(a) - Math.log(b)));
-// null si falta alguna cifra en los extremos; un número (PARC o MAL) si falta por un total de energía parcial o por un
-// consumo frágil, para contarlo
+// null si falta alguna cifra en los extremos; un número (PARC o MAL) si falta porque la energía es solo una cota mínima
+// (algún combustible aún sin cifra en la base: repartiría mal el cambio) o por un consumo frágil, para contarlo
 const bloqueo = (e) => (e & PARC ? PARC : e & MAL ? MAL : null);
+const valK = (sid, iso, y) => sinCota(val(sid, iso, y));
 function lmdi(iso, a, b, I) {
-  const [c0, e0] = val(I.tot, iso, a), [c1, e1] = val(I.tot, iso, b);
+  const [c0, e0] = valK(I.tot, iso, a), [c1, e1] = valK(I.tot, iso, b);
   if (!(c0 > 0 && c1 > 0)) return bloqueo(e0 | e1);
   const w = Lm(c1, c0), ef = {}; let e = e0 | e1;
   for (const k of I.fac) { const [f0, x0] = FAC[k].f(iso, a), [f1, x1] = FAC[k].f(iso, b); if (!(f0 > 0 && f1 > 0)) return bloqueo(x0 | x1); ef[k] = w * Math.log(f1 / f0); e |= x0 | x1; }
@@ -1773,7 +1838,7 @@ function lmdi(iso, a, b, I) {
 }
 // periodos (o años, en índices) que se quedan fuera, con su razón: [parciales, consumo frágil]
 function sinKaya(iso, I) {
-  if (E.vis === 'indices') return cuentaSin(d3.range(E.a0, E.a1 + 1).map((y) => [val(I.tot, iso, y), ...I.fac.map((k) => FAC[k].f(iso, y))].filter(([v]) => v == null).reduce((s, [, e]) => s | e, 0)).filter(Boolean));
+  if (E.vis === 'indices') return cuentaSin(d3.range(E.a0, E.a1 + 1).map((y) => [valK(I.tot, iso, y), ...I.fac.map((k) => FAC[k].f(iso, y))].filter(([v]) => v == null).reduce((s, [, e]) => s | e, 0)).filter(Boolean));
   return cuentaSin(periodos().map(([a, b]) => lmdi(iso, a, b, I)).filter((d) => typeof d === 'number'));
 }
 function periodos() {
@@ -1786,7 +1851,7 @@ function periodos() {
 function dibujaKaya(cont, iso, I, solo) {
   if (E.vis === 'indices') {
     const anios = d3.range(E.a0, E.a1 + 1);
-    const fns = [['tot', (y) => val(I.tot, iso, y), t('total', 'total'), '#15181e'], ...I.fac.map((k) => [k, (y) => FAC[k].f(iso, y), FAC[k].es, FAC[k].col])];
+    const fns = [['tot', (y) => valK(I.tot, iso, y), t('total', 'total'), '#15181e'], ...I.fac.map((k) => [k, (y) => FAC[k].f(iso, y), FAC[k].es, FAC[k].col])];
     const base = anios.find((y) => fns.every(([, fn]) => fn(y)[0] > 0));
     if (base == null) { cont.innerHTML = `<p class="nota">${t('Ningún año con todas las cifras en este tramo.', 'No year with every figure in this span.')}</p>`; return false; }
     const series = fns.map(([k, fn, nom, col]) => { const b = fn(base)[0]; return { nom: k === 'tot' ? (I.tot === 'co2_fosil' ? t('CO2 fósil', 'fossil CO2') : t('energía fósil', 'fossil energy')) : nom, col, f: anios.map((y) => { const [v, e] = fn(y); return { y, v: v > 0 ? 100 * v / b : null, e }; }) }; });
@@ -1857,10 +1922,14 @@ async function factores() {
   const ps = E.p.slice(0, 12);
   const sinK = conE ? ps.map((iso) => sinKaya(iso, I)) : [];
   const nP = d3.sum(sinK, (s) => s[0]), nM = d3.sum(sinK, (s) => s[1]);
+  // los países cuya energía aún es una cota mínima al principio del tramo: desde qué año tiene los tres combustibles
+  const desdeE = conE ? ps.map((iso) => [iso, primerCompleto('ene_total_cons', iso)]).filter(([, y]) => y != null && y > E.a0) : [];
+  const desdeTxt = desdeE.map(([iso, y]) => `${nombre(porIso.get(iso))} ${t('desde', 'from')} ${y}`).join(', ');
   const ley = E.vis === 'indices' ? leyendaLineas({}) + `<div class="leyenda">${[[t('total', 'total'), '#15181e'], ...I.fac.map((k) => [FAC[k].es, FAC[k].col])].map(([l, c]) => `<span><i class="cuad" style="background:${c}"></i>${l}</span>`).join('')}</div>`
     : `<div class="leyenda">${I.fac.map((k) => `<span><i class="cuad" style="background:${FAC[k].col}"></i>${FAC[k].c} · ${FAC[k].es}</span>`).join('')}${E.vis === 'barras' ? `<span><i style="border-top:3px solid #15181e"></i>${t('cambio total', 'total change')}</span>` : ''}${E.est ? `<span><i class="cuad rayado oscuro"></i>${t('con alguna cifra estimada', 'with an estimated figure')}</span>` : ''}</div>`;
   const plot = armar(lineaSin(nP, nM, E.vis === 'indices' ? t('años sin índice', 'years with no index') : t('periodos sin descomponer', 'periods not decomposed'))
-    + (conE && E.p.includes('SGP') ? nota1(NOTA_SGP) : '') + (conE && E.a1 >= 2024 ? nota1(t('2024 está incompleto en la base: con el total de energía parcial, sin descomponer.', '2024 is incomplete in the dataset: with a partial energy total, not decomposed.')) : ''), ley);
+    + (desdeTxt ? nota1(`${t('Energía con los tres combustibles', 'Energy with all three fuels')}: ${desdeTxt}. ${t('Antes es solo una cota mínima y no se descompone.', 'Before that it is only a lower bound and is not decomposed.')}`) : '')
+    + (conE && E.p.includes('SGP') ? nota1(NOTA_SGP) : '') + (conE && E.a1 >= 2024 ? nota1(t('2024 está incompleto en la base: donde falta algún combustible, la energía es solo una cota y no se descompone.', '2024 is incomplete in the dataset: where some fuel is missing, energy is only a bound and is not decomposed.')) : ''), ley);
   if (E.p.length === 1) dibujaKaya(plot, E.p[0], I, true);
   else {
     facetas(plot, ps.map((iso) => `<i class="cuad" style="background:${colorPais(iso)}"></i>${nombre(porIso.get(iso))}`), 1.5).forEach((c, k) => dibujaKaya(c, ps[k], I, false));
@@ -1868,8 +1937,9 @@ async function factores() {
   leer(`<p>${I.formula}: ${I.fac.map((k) => `<b>${FAC[k].c}</b> ${FAC[k].es}`).join(' · ')}. ${t('Cada barra reparte el cambio del periodo entre los factores; la raya negra es el cambio total.', 'Each bar splits the change in the period between the factors; the black tick is the total change.')}</p>`,
     t('Descomposición LMDI aditiva (media logarítmica de Ang): los efectos suman exactamente el cambio total. Solo entran los periodos con todas las cifras en sus dos extremos; los factores son cocientes de series de la base del mismo año (por habitante y por unidad de PIB con la población de la base). ', 'Additive LMDI decomposition (Ang\'s logarithmic mean): effects add up exactly to the total change. Only periods with every figure at both ends; factors are ratios of dataset series of the same year. ')
     + (E.est ? t('Rayado: alguna cifra estimada. ', 'Hatched: an estimated figure. ') : SIN_SENAL)
-    + (conE ? t('E es solo la energía fósil (consumo aparente): E/PIB baja también cuando entran leña, hidráulica, nuclear o renovables, y CO2/E recoge sobre todo el paso del carbón al petróleo y al gas (el CO2 fósil incluye cemento y antorcha). Un periodo con un total de energía parcial (falta algún combustible) en uno de sus extremos no se descompone: lo deformaría. ', 'E is fossil energy only (apparent consumption): E/GDP also falls when fuelwood, hydro, nuclear or renewables come in, and CO2/E mostly reflects the shift from coal to oil and gas (fossil CO2 includes cement and flaring). A period with a partial energy total (a fuel missing) at either end is not decomposed: it would distort it. ')
-      + (I.fac.includes('ci') ? t('Tampoco cuando el consumo aparente es negativo o menor del 2 % de la producción (CO2/E no sirve). ', 'Nor when apparent consumption is negative or below 2 % of production (CO2/E is meaningless). ') : '') + (E.a1 >= 2024 ? NOTA_2024 : '') + (E.p.includes('SGP') ? NOTA_SGP + ' ' : '') : '')
+    + (conE ? t('E es solo la energía fósil (consumo aparente): E/PIB baja también cuando entran leña, hidráulica, nuclear o renovables, y CO2/E recoge sobre todo el paso del carbón al petróleo y al gas (el CO2 fósil incluye cemento y antorcha). Si en un extremo del periodo algún combustible aún no tiene cifra en la base, la energía es solo una cota mínima y el reparto entre E/PIB y CO2/E saldría deformado: ese periodo no se descompone. ', 'E is fossil energy only (apparent consumption): E/GDP also falls when fuelwood, hydro, nuclear or renewables come in, and CO2/E mostly reflects the shift from coal to oil and gas (fossil CO2 includes cement and flaring). If at either end of the period some fuel has no figure yet in the dataset, energy is only a lower bound and the split between E/GDP and CO2/E would be distorted: that period is not decomposed. ')
+      + (desdeTxt ? `${t('Energía con los tres combustibles', 'Energy with all three fuels')}: ${desdeTxt}. ` : '')
+      + (I.fac.includes('ci') ? t('Tampoco cuando el consumo aparente es negativo o menor del 2 % de la producción (CO2/E no sirve). ', 'Nor when apparent consumption is negative or below 2 % of production (CO2/E is meaningless). ') : '') + (E.a1 >= 2024 ? NOTA_2024F : '') + (E.p.includes('SGP') ? NOTA_SGP + ' ' : '') : '')
     + (E.kid === 'bienestar' && E.est ? t('Con el IDH (CHE), que la base da entero como estimación, todos los periodos salen rayados. ', 'With the HDI (CHE), an estimate throughout, every period is hatched. ') : '')
     + t('Índices: cada factor y el total con base 100 en el primer año del tramo con todas las cifras.', 'Indices: each factor and the total with base 100 in the first year of the span with every figure.'));
 }

@@ -1027,6 +1027,17 @@ async function parteEnergia(cont) {
   const interno = !!cand._interno;
   const aniosRec = (cand._anios || {})[`${ce}|${fe}`] || {};
   const parcialY = (cand._parcial || {})[`${ce}|${fe}`] || [];
+  // años en que la serie final es la parte del país en un territorio histórico mayor (India en la India británica) y las
+  // fuentes de ese territorio se dibujan multiplicadas por la cuota que declara la base (unidad de datos y Juan, 2-dic-2026:
+  // «la energía de India solo desde 1950, ¿entonces cómo se estiman los fósiles?»): años, cuotas y territorios por tramo
+  const cuotaS = (cand._cuota || {})[`${ce}|${fe}`] || null;
+  const cuotaY = cuotaS?.anios || [];
+  const enTramo = (lista, y) => (lista || []).find(([a, z]) => y >= a && y <= z)?.[2] ?? null;
+  const cuotaO = cuotaY.length ? { anios: new Set(cuotaY), de: (y) => enTramo(cuotaS.cuota, y), terr: (y) => enTramo(cuotaS.territorio, y) } : null;
+  const terrs = cuotaS ? [...new Set(cuotaS.territorio.map((r) => r[2]))] : [];
+  const sinFechas = (n) => String(n).replace(/\s*\([^)]*\)\s*$/, '');
+  const terrCorto = terrs.length ? `${sinFechas(terrs[0])}${new Set(terrs.map(sinFechas)).size > 1 ? '…' : ''}` : '';
+  const LEY_CUOTA = cuotaO ? t(`a trazos, sobre azul: fuente de ${terrCorto} × cuota de ${nombrePais(iso)}`, `dashed, on blue: source for ${terrCorto} × share of ${nombrePais(iso)}`) : '';
   const avisoS = (cand._aviso || {})[`${ce}|${fe}`] || {};
   const conAviso = (id, y) => avisoS[id]?.anios.includes(y);
   const parcialTxt = parcialY.length ? ` ${t(`En ${spansTxt(tramosDe(parcialY), 6)} la serie final suma varios territorios del país de hoy; las fuentes se dibujan para el territorio principal (franja clara).`, `In ${spansTxt(tramosDe(parcialY), 6)} the final series adds up several territories of the present-day country; sources are drawn for the main territory (light band).`)}` : '';
@@ -1050,9 +1061,9 @@ async function parteEnergia(cont) {
   const recSin = recortadas.filter((id) => !(candS[id] || []).length);   // sin ninguna cifra que dibujar en la web
   const finalY = new Map(final.filter((f) => f.v != null && f.e !== 'sin').map((f) => [f.y, f.v]));
   const finalE = new Map(final.filter((f) => f.v != null && f.e !== 'sin').map((f) => [f.y, f.e]));
-  // años en que la serie final es una parte, repartida con una cuota, de un territorio mayor (India en la India británica):
-  // las fuentes dan el territorio entero y no entran en las series comparadas
-  const repY = [...new Set(front.filter((r) => /^reparto/.test(r.metodo_fronteras || '')).flatMap((r) => d3.range(r.desde, r.hasta + 1)))].filter((y) => finalY.has(y));
+  // años en que la serie final es una parte, repartida con una cuota, de un territorio mayor y no hay fuentes de ese
+  // territorio que dibujar × la cuota (o la cuota es nula): franja rayada
+  const repY = [...new Set(front.filter((r) => /^reparto/.test(r.metodo_fronteras || '')).flatMap((r) => d3.range(r.desde, r.hasta + 1)))].filter((y) => finalY.has(y) && !cuotaO?.anios.has(y));
   const igualF = (a, b) => b != null && a != null && (b === 0 ? a === 0 : Math.abs(a / b - 1) <= 0.005);
   // qué se ve (Juan, 2-dic-2026, sobre Venezuela: «sospechosamente todas las fuentes coinciden, ¿es así?»): se cuentan las
   // cifras dibujadas que son de la fuente elegida (iguales a la serie final por construcción, salvo reescalado), las de
@@ -1083,6 +1094,7 @@ async function parteEnergia(cont) {
     const lista = (ids) => esc(ids.map(etiquetaFuente).join('; '));
     const otroFactor = razObs.length >= 10 && distintas.length > razObs.length / 2;
     let s = `<b>${t('Qué se ve.', 'What you see.')}</b> ${t(`${fmt(nPts, 0)} cifras de ${idsC.length} fuentes, cada una tal como la publica su fuente, pasada a petajulios y sin reescalar.`, `${fmt(nPts, 0)} figures from ${idsC.length} sources, each as published by its source, converted to petajoules and not rescaled.`)}`;
+    if (cuotaO) s += ` ${t(`En los años sobre azul, la cifra es la del territorio mayor multiplicada por la cuota de ${nombrePais(iso)} que declara la base: es lo que entra en la serie final.`, `In the years on blue, the figure is the larger territory's, multiplied by the share of ${nombrePais(iso)} declared by the dataset: that is what enters the final series.`)}`;
     if (nEl && otroFactor) s += ` ${t(`En ${fmt(nEl, 0)} de ellas la fuente es la elegida (punto grande): es la cifra que entra en la serie final.`, `In ${fmt(nEl, 0)} of them the source is the chosen one (large dot): it is the figure that enters the final series.`)}`;
     else if (nEl) s += ` ${t(`En ${fmt(nEl, 0)} de ellas la fuente es la elegida (punto grande): esa cifra es la de la serie final, así que coincide con la línea negra por construcción${nReesc ? `, salvo en ${nReesc === 1 ? 'un año' : `${fmt(nReesc, 0)} años`} en que la serie final está reescalada para empalmar fuentes y se separa un poco` : ''}.`, `In ${fmt(nEl, 0)} of them the source is the chosen one (large dot): that figure is the final series' figure, so it matches the black line by construction${nReesc ? `, except in ${nReesc === 1 ? 'one year' : `${fmt(nReesc, 0)} years`} in which the final series is rescaled to splice sources and moves slightly apart` : ''}.`)}`;
     if (nNoIg) s += ` ${t(`Otras ${fmt(nNoIg, 0)} cifras de fuentes no elegidas coinciden con la serie final a menos del 0,5 %: hay fuentes que copian a otras o que salen de la misma estadística`, `Another ${fmt(nNoIg, 0)} figures from sources not chosen match the final series within 0.5 %: some sources copy others or come from the same statistics`)}${pares.length ? t(` (por ejemplo, ${esc(etiquetaFuente(pares[0].a))} y ${esc(etiquetaFuente(pares[0].z))} dan la misma cifra en ${pares[0].n} de ${pares[0].m} años comunes)`, ` (for example, ${esc(etiquetaFuente(pares[0].a))} and ${esc(etiquetaFuente(pares[0].z))} give the same figure in ${pares[0].n} of ${pares[0].m} common years)`) : ''}.`;
@@ -1119,7 +1131,12 @@ async function parteEnergia(cont) {
     const difTxt = pubRec(id) ? `<small class="nota">${t('sin comparar: aquí solo están los años en que es la serie final', 'not compared: only the years in which it is the final series are here')}</small>` : med == null ? '—' : `${med >= 0 ? '+' : '−'}${fmt(Math.abs(100 * med), 1)} %`;
     return `<tr><td><i class="cuad" style="background:${colorF(id)}"></i>${esc(lab)}${restr}${av}</td><td class="n">${a0 === a1 ? a0 : `${a0}-${a1}`} · ${ys.length}</td><td class="n">${nEl || '—'}</td><td class="n">${difTxt}</td><td>${porque}</td></tr>`;
   }).join('');
-  const repartoTxt = repY.length ? ` ${t(`En ${spansTxt(tramosDe(repY), 4)} la serie final es la parte de este país en un territorio histórico mayor, repartida con una cuota (sección «Fronteras»): las fuentes dan la cifra del territorio entero y aquí no se dibujan (franja rayada).`, `In ${spansTxt(tramosDe(repY), 4)} the final series is this country's share of a larger historical territory, split with a quota (see "Borders"): sources give the whole territory's figure and are not drawn here (hatched band).`)}` : '';
+  const repartoTxt = repY.length ? ` ${t(`En ${spansTxt(tramosDe(repY), 4)} la serie final es la parte de este país en un territorio histórico mayor, repartida con una cuota (sección «Fronteras»), y no hay cifras de fuente de ese territorio que dibujar con la cuota (franja rayada).`, `In ${spansTxt(tramosDe(repY), 4)} the final series is this country's share of a larger historical territory, split with a share (see "Borders"), and there are no source figures for that territory to draw with the share (hatched band).`)}` : '';
+  const cuotaTxt = cuotaO ? (() => {
+    const cs = cuotaS.cuota.map((r) => r[2]), lo = d3.min(cs), hi = d3.max(cs);
+    const rango = lo === hi ? `${numL(100 * lo, 1)} %` : `${numL(100 * lo, 1)}–${numL(100 * hi, 1)} %`;
+    return ` <b>${esc(LEY_CUOTA)}.</b> ${t(`En ${spansTxt(tramosDe(cuotaY), 4)} la serie final de ${nombrePais(iso)} es su parte de un territorio histórico mayor (${esc(terrs.join('; '))}): cada fuente de ese territorio se dibuja a trazos, multiplicada por la cuota de ${nombrePais(iso)} que declara la base para ese año (${rango}; sección «Fronteras»). Así se ve de dónde sale la cifra.`, `In ${spansTxt(tramosDe(cuotaY), 4)} the final series of ${nombrePais(iso)} is its share of a larger historical territory (${esc(terrs.join('; '))}): each source for that territory is drawn dashed, multiplied by the share of ${nombrePais(iso)} declared by the dataset for that year (${rango}; see "Borders"). This shows where the figure comes from.`)}`;
+  })() : '';
   cont.innerHTML =`${cabParte(t('energía fósil', 'fossil energy'), resumen ? esc(t(resumen.resumen_es, resumen.resumen_en)) : '', secs)}
     ${selectorHTML(c, fl, disponibles)}
     <div class="serie-cab"><h3>${nomSerie}</h3><span class="nota">${b.anio_desde}-${b.anio_hasta} · ${fmt(b.n_anios_serie, 0)} ${t('años', 'years')}</span></div>
@@ -1138,7 +1155,7 @@ async function parteEnergia(cont) {
         <p class="nota g-modo-nota" id="cand-modo-nota" hidden></p></div>
       ${(C.en_revision || []).filter((r) => r.iso === iso && (ST.serie.startsWith(`${r.comb}_`) || ST.serie.startsWith('total_'))).map((r) => `<p class="aviso-rev"><b>${t('En revisión', 'Under review')}</b> ${t(r.es, r.en).replace(/^(En revisión|Under review): /, '')}</p>`).join('')}
       <figure class="grafica"><div class="leyenda leyenda-fuentes" id="ley-cand"></div><div class="lienzo" id="g-cand"></div>
-      <figcaption class="g-pie">${t(`${idsC.length} fuentes con cifra en estas fronteras; ${idsC.filter((id) => elegidas.includes(id)).length} aportan cifras a la serie. En gris, las que nunca se eligen.`, `${idsC.length} sources with figures within these borders; ${idsC.filter((id) => elegidas.includes(id)).length} contribute figures to the series. In grey, those never chosen.`)}${sinCand.length ? ` ${t(`Aportan cifras pero no tienen aquí una serie propia que comparar: ${esc(sinCand.join('; '))}. Véase la sección «Fronteras».`, `They contribute figures but have no candidates drawn here: ${esc(sinCand.join('; '))}. See the "Borders" section.`)}` : ''}${parcialTxt}${repartoTxt}</figcaption>
+      <figcaption class="g-pie">${t(`${idsC.length} fuentes con cifra en estas fronteras; ${idsC.filter((id) => elegidas.includes(id)).length} aportan cifras a la serie. En gris, las que nunca se eligen.`, `${idsC.length} sources with figures within these borders; ${idsC.filter((id) => elegidas.includes(id)).length} contribute figures to the series. In grey, those never chosen.`)}${sinCand.length ? ` ${t(`Aportan cifras pero no tienen aquí una serie propia que comparar: ${esc(sinCand.join('; '))}. Véase la sección «Fronteras».`, `They contribute figures but have no candidates drawn here: ${esc(sinCand.join('; '))}. See the "Borders" section.`)}` : ''}${parcialTxt}${cuotaTxt}${repartoTxt}</figcaption>
       <p class="g-pie lectura">${lectura}</p></figure>
       <h5 class="sub">${t('Cada fuente frente a la serie final, y por qué se elige o no', 'Each source against the final series, and why it is chosen or not')}</h5>
       <div class="tabla-desliza"><table class="che frente"><thead><tr><th>${t('Fuente', 'Source')}</th><th>${t('Años con cifra', 'Years with a figure')}</th><th>${t('Años elegida', 'Years chosen')}</th><th>${t('Diferencia con la serie final', 'Difference from the final series')}</th><th>${t('Por qué', 'Why')}</th></tr></thead><tbody>${tablaFrente}</tbody></table></div>
@@ -1199,7 +1216,7 @@ async function parteEnergia(cont) {
   const pintaCand = () => {
     const capas = idsC.filter((id) => !ocultas.has(id));
     grafCand(document.getElementById('g-cand'), capas.map((id) => ({ id, label: etiquetaFuente(id), color: colorF(id), elegida: elegidas.includes(id), pts: candS[id], aviso: new Set(avisoS[id]?.anios || []) })), final,
-      { soloUsadas: ST.vs === 'usadas', parcial: parcialY, reparto: repY, verFinal: !ocultas.has('_final'), log: escalaLog, recorte: setRec });
+      { soloUsadas: ST.vs === 'usadas', parcial: parcialY, reparto: repY, cuota: cuotaO, pais: nombrePais(iso), verFinal: !ocultas.has('_final'), log: escalaLog, recorte: setRec });
     actualizaModo();
   };
   ctlModo?.addEventListener('click', (e) => {
@@ -1217,7 +1234,7 @@ async function parteEnergia(cont) {
   const ley = document.getElementById('ley-cand');
   if (ley) {
     const marcaRec = (id) => (setRec.has(id) ? `<small class="ley-rec">${interno ? t('en la web, solo los años que usa CHE', 'on the website, only the years CHE uses') : t('solo los años que usa CHE', 'only the years CHE uses')}</small>` : '');
-    ley.innerHTML = `<button type="button" class="ley-final" data-id="_final" aria-pressed="true"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="${COL.tinta}" stroke-width="2"/></svg><span class="ley-txt">${t('Serie final de CHE', 'Final CHE series')}</span></button>${idsC.map((id) => `<button type="button" data-id="${id}" aria-pressed="true"><i class="cuad" style="background:${colorF(id)}"></i><span class="ley-txt">${esc(etiquetaFuente(id))}${marcaRec(id)}</span></button>`).join('')}`;
+    ley.innerHTML = `<button type="button" class="ley-final" data-id="_final" aria-pressed="true"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="${COL.tinta}" stroke-width="2"/></svg><span class="ley-txt">${t('Serie final de CHE', 'Final CHE series')}</span></button>${idsC.map((id) => `<button type="button" data-id="${id}" aria-pressed="true"><i class="cuad" style="background:${colorF(id)}"></i><span class="ley-txt">${esc(etiquetaFuente(id))}${marcaRec(id)}</span></button>`).join('')}${cuotaO ? `<span class="ley-cuota"><svg width="26" height="10" aria-hidden="true"><rect x="0" y="0" width="26" height="10" fill="#dbe8f6"/><line x1="0" y1="5" x2="26" y2="5" stroke="${COL.tinta}" stroke-width="1.8" stroke-dasharray="4 2.5"/></svg><span class="ley-txt">${esc(LEY_CUOTA)}</span></span>` : ''}`;
     ley.addEventListener('click', (e) => {
       const bt = e.target.closest('button[data-id]');
       if (!bt) return;
@@ -1262,7 +1279,8 @@ const selectorHTML = (c, fl, disponibles) => `<div class="series-sel">
   <div class="pastillas" data-grupo="flujo">${FLUJO.map(([k, , l]) => `<button type="button" data-v="${k}" aria-pressed="${k === fl}" ${disponibles.some(([d]) => d === `${c}_${k}`) ? '' : 'disabled'}>${l}</button>`).join('')}</div>
 </div>`;
 const PARTE_COMB = { coal: [t('carbón', 'coal'), '#2a2a2a'], oil: [t('petróleo', 'oil'), COL.naranja], gas: [t('gas natural', 'natural gas'), COL.azul] };
-// total fósil: producto de la base (carbón + petróleo + gas); si falta un combustible, total parcial, nunca completado con ceros
+// total fósil: producto de la base (carbón + petróleo + gas); si un combustible aún no tiene cifra en la base, el total es una
+// cota mínima (unidad de datos, 2-dic-2026), nunca completado con ceros
 function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
   const tf = wp.total_fosil;
   const fe = FLUJO.find((x) => x[0] === fl)[1];
@@ -1293,16 +1311,16 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
     ${selectorHTML('total', fl, disponibles)}
     <div class="serie-cab"><h3>${t('total fósil', 'fossil total')} · ${flTxt}</h3><span class="nota">${conDato.length ? `${conDato[0].y}-${conDato[conDato.length - 1].y} · ` : ''}${fmt(conDato.length, 0)} ${t('años', 'years')}</span></div>
     <p>${esc(t(tf.nota_es, tf.nota_en))}</p>
-    <div class="caja-aviso azul"><b>${t('Un total parcial nunca se completa con ceros.', 'A partial total is never completed with zeros.')}</b> ${t(`En esta serie, ${fmt(nParc, 0)} de ${fmt(conDato.length, 0)} años son totales parciales: falta algún combustible y el año se marca aparte, en gris.`, `In this series, ${fmt(nParc, 0)} of ${fmt(conDato.length, 0)} years are partial totals: some fuel is missing and the year is marked apart, in grey.`)}</div>
+    <div class="caja-aviso azul"><b>${t('Cota mínima: algún combustible aún no tiene cifra en la base.', 'Lower bound: some fuel has no figure yet in the dataset.')}</b> ${t(`En esta serie, ${fmt(nParc, 0)} de ${fmt(conDato.length, 0)} años son una cota mínima: la base no tiene cifra (ni un cero) de algún combustible, el total es la suma de los que sí la tienen y la energía de verdad es igual o mayor. Se dibujan en gris punteado y nunca se completan con ceros; la base pondrá el cero por regla antes del año de introducción de cada combustible.`, `In this series, ${fmt(nParc, 0)} of ${fmt(conDato.length, 0)} years are a lower bound: the dataset has no figure (not even a zero) for some fuel, the total is the sum of those that do and true energy is equal or higher. They are drawn dotted grey and never completed with zeros; the dataset will set a zero by rule before each fuel's year of introduction.`)}</div>
     ${barra100(segs, t('Años del total según la clase de cifra', 'Years of the total by kind of figure'))}
-    ${figura({ id: 'g-total', titulo: t('El total y sus partes', 'The total and its parts'), sub: t('Petajulios. Áreas: carbón, petróleo y gas; línea: el total, continua si está completo y punteada gris si es parcial. La franja rayada bajo el eje marca los años con total parcial.', 'Petajoules. Areas: coal, oil and gas; line: the total, solid when complete and dotted grey when partial. The hatched band under the axis marks years with a partial total.') })}
-    ${tramosP.length ? `<h5 class="sub">${t('Años con total parcial', 'Years with a partial total')}</h5><div class="tabla-desliza"><table class="che"><thead><tr><th>${t('Años', 'Years')}</th><th>${t('Qué falta', 'What is missing')}</th></tr></thead><tbody>
-      ${tramosP.map((r) => { const em = empieza(r.faltan, r.b); return `<tr><td class="anios">${span([r.a, r.b])}</td><td>${esc(plantilla.replace('{falta}', falta(r.faltan)))}${em ? `<br><small class="nota">${esc(mayus(em))}.</small>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="nota">${t('Ningún año de esta serie es un total parcial.', 'No year of this series is a partial total.')}</p>`}`;
+    ${figura({ id: 'g-total', titulo: t('El total y sus partes', 'The total and its parts'), sub: t('Petajulios. Áreas: carbón, petróleo y gas; línea: el total, continua si está completo y punteada gris si es una cota mínima. La franja rayada bajo el eje marca los años con cota mínima.', 'Petajoules. Areas: coal, oil and gas; line: the total, solid when complete and dotted grey when a lower bound. The hatched band under the axis marks lower-bound years.') })}
+    ${tramosP.length ? `<h5 class="sub">${t('Años con cota mínima', 'Lower-bound years')}</h5><div class="tabla-desliza"><table class="che"><thead><tr><th>${t('Años', 'Years')}</th><th>${t('Qué falta', 'What is missing')}</th></tr></thead><tbody>
+      ${tramosP.map((r) => { const em = empieza(r.faltan, r.b); return `<tr><td class="anios">${span([r.a, r.b])}</td><td>${esc(plantilla.replace('{falta}', falta(r.faltan)))}${em ? `<br><small class="nota">${esc(mayus(em))}.</small>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="nota">${t('Ningún año de esta serie es una cota mínima: todos tienen cifra de los tres combustibles.', 'No year of this series is a lower bound: all have figures for the three fuels.')}</p>`}`;
   enlazaSelector(cont, 'total', fl, disponibles);
   rev?.pinta(cont);
   const el = document.getElementById('g-total');
   if (!conDato.length) { el.innerHTML = `<p class="nota">${t('Sin cifras.', 'No figures.')}</p>`; return; }
-  el.insertAdjacentHTML('beforebegin', `${leyendaCuad(comb.map((k) => ({ label: PARTE_COMB[k][0], color: PARTE_COMB[k][1] })))}${leyendaLinea([{ label: t('total completo', 'complete total'), color: COL.tinta, ancho: 2.2 }, { label: t('total parcial', 'partial total'), color: COL.gris, ancho: 2, dash: '2 3' }])}`);
+  el.insertAdjacentHTML('beforebegin', `${leyendaCuad(comb.map((k) => ({ label: PARTE_COMB[k][0], color: PARTE_COMB[k][1] })))}${leyendaLinea([{ label: t('total completo', 'complete total'), color: COL.tinta, ancho: 2.2 }, { label: t('cota mínima: algún combustible aún no tiene cifra en la base', 'lower bound: some fuel has no figure yet in the dataset'), color: COL.gris, ancho: 2, dash: '2 3' }])}`);
   vivo(el, () => {
     el.innerHTML = '';
     const W = Math.max(300, el.clientWidth), H = 300, m = { t: 26, r: 14, b: 44, l: 60 };
@@ -1318,7 +1336,7 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
       svg.append('path').datum(capa).attr('fill', PARTE_COMB[comb[i]][1]).attr('opacity', 0.75).attr('stroke', '#fff').attr('stroke-width', 0.6)
         .attr('d', d3.area().x((d) => x(d.data.y)).y0((d) => y(d[0])).y1((d) => y(d[1])));
     });
-    // el total: continuo donde está completo, punteado gris donde es parcial
+    // el total: continuo donde está completo, punteado gris donde es una cota mínima
     const tramos = [];
     conDato.forEach((f) => {
       const u = tramos[tramos.length - 1];
@@ -1335,7 +1353,7 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
     svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, Math.round(W / 85))).tickFormat(d3.format('d')).tickSizeOuter(0));
     svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => fmt(v)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
     svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', 12).text('PJ');
-    svg.append('text').attr('class', 'rotulo').attr('x', m.l - 6).attr('y', H - m.b + 30).attr('text-anchor', 'end').text(t('parcial', 'partial'));
+    svg.append('text').attr('class', 'rotulo').attr('x', m.l - 6).attr('y', H - m.b + 30).attr('text-anchor', 'end').text(t('cota', 'bound'));
     const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', COL.tinta).style('display', 'none');
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
@@ -1344,7 +1362,7 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
         if (!f) return;
         regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
         let h = `<b>${yr}</b> · ${t('total', 'total')} <b class="t-num">${fmt(f.v)}</b> PJ<br><span class="t-det">${esc(etiquetaEstadoEne(f.e))}</span>`;
-        if (f.parcial) h += `<br><span class="t-est">${esc(plantilla.replace('{falta}', falta(f.faltan)))}</span>`;
+        if (f.parcial) h += `<br><span class="t-parcial">${t('Cota mínima', 'Lower bound')}: ${esc(plantilla.replace('{falta}', falta(f.faltan)))}</span>`;
         comb.forEach((k) => { if (f.partes[k] != null) h += `<div class="t-proc"><span class="t-cuad" style="background:${PARTE_COMB[k][1]}"></span>${PARTE_COMB[k][0]}: <b class="t-num">${fmt(f.partes[k])}</b></div>`; });
         tip(h, ev);
       })
@@ -1368,7 +1386,8 @@ function ticksLog(y) {
   for (let e = Math.floor(Math.log10(a)); e <= Math.ceil(Math.log10(b)); e++) [1, 2, 5].forEach((k) => { const v = k * 10 ** e; if (v >= a && v <= b) out.push(v); });
   return out.length > 7 ? out.filter((v) => Math.abs(Math.log10(v) % 1) < 1e-9) : out;
 }
-// o: { soloUsadas, parcial (años), reparto (años), verFinal, log, recorte (Set de fuentes que en la web solo traen los años usados) }
+// o: { soloUsadas, parcial (años), reparto (años), cuota ({anios: Set, de(y), terr(y)}: años con las fuentes del territorio
+// mayor × la cuota de la base), pais, verFinal, log, recorte (Set de fuentes que en la web solo traen los años usados) }
 function grafCand(cont, fuentes, final, o = {}) {
   vivo(cont, () => {
     cont.innerHTML = '';
@@ -1401,18 +1420,28 @@ function grafCand(cont, fuentes, final, o = {}) {
     // años en que la serie final es una parte, repartida con una cuota, de un territorio mayor: franja rayada (las fuentes
     // dan el territorio entero y no se dibujan aquí; Juan, 2-dic-2026: «los datos de energía en India solo desde 1950»)
     franja(o.reparto, `url(#${id})`, 0.55);
+    // años con las fuentes del territorio mayor multiplicadas por la cuota del país: franja azul y trazos
+    if (o.cuota) franja([...o.cuota.anios], '#dbe8f6', 0.8);
     // las fuentes en líneas de color (o solo sus años elegidos); encima, la serie final en negro, fina para que se vean las
     // fuentes de debajo, y los puntos elegidos (Juan, 2-dic-2026: «que los puntos sean más grandes, nuestra serie línea negra»;
     // y sobre España: «lo de Etemad y Luciani no se ve casi; poder quitar lo de final CHE series»)
     const linea = d3.line().x((d) => x(d[0])).y((d) => y(d[1]));
     if (!o.soloUsadas) {
       fuentes.slice().sort((a, z) => a.elegida - z.elegida).forEach((s) => {
+        // tramos seguidos; los años con cuota (y la unión con los de al lado) van a trazos
         const segs = [];
         const ok = s.pts.filter((p) => !s.aviso?.has(p[0]) && vale(p[1]));
-        ok.forEach((p, i) => { if (i && p[0] === ok[i - 1][0] + 1) segs[segs.length - 1].push(p); else segs.push([p]); });
-        segs.forEach((sg) => {
-          if (sg.length > 1) svg.append('path').attr('d', linea(sg.map((p) => [p[0], p[1]]))).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.elegida ? 1.8 : 1.3).attr('stroke-opacity', s.elegida ? 0.95 : 0.85);
-          else svg.append('circle').attr('cx', x(sg[0][0])).attr('cy', y(sg[0][1])).attr('r', 2.2).attr('fill', 'none').attr('stroke', s.color);
+        ok.forEach((p, i) => {
+          const c = !!o.cuota?.anios.has(p[0]), q = ok[i - 1], sg = segs[segs.length - 1];
+          if (i && p[0] === q[0] + 1 && sg.c === c) sg.pts.push(p);
+          else {
+            if (i && p[0] === q[0] + 1) segs.push({ c: true, pts: [q, p], union: true });
+            segs.push({ c, pts: [p] });
+          }
+        });
+        segs.forEach((sg, k) => {
+          if (sg.pts.length > 1) svg.append('path').attr('d', linea(sg.pts.map((p) => [p[0], p[1]]))).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.elegida ? 1.8 : 1.3).attr('stroke-opacity', s.elegida ? 0.95 : 0.85).attr('stroke-dasharray', sg.c ? '4 2.5' : null);
+          else if (!segs[k - 1]?.union) svg.append('circle').attr('cx', x(sg.pts[0][0])).attr('cy', y(sg.pts[0][1])).attr('r', 2.2).attr('fill', 'none').attr('stroke', s.color);
         });
         // cifras con aviso de la base (escala o alcance por confirmar): círculos huecos, sin unir
         s.pts.filter((p) => s.aviso?.has(p[0]) && vale(p[1])).forEach((p) => svg.append('circle').attr('cx', x(p[0])).attr('cy', y(p[1])).attr('r', 2).attr('fill', '#fff').attr('stroke', s.color).attr('stroke-dasharray', '1.5 1.2'));
@@ -1438,7 +1467,8 @@ function grafCand(cont, fuentes, final, o = {}) {
         const f = final.find((q) => q.y === yr);
         let h = `<b>${yr}</b>`;
         if (verF && f && f.v != null && f.e !== 'sin') h += `<div class="t-proc"><span class="t-cuad" style="background:${COL.tinta}"></span>${t('Serie final', 'Final series')}: <b class="t-num">${fmt(f.v)}</b> PJ<br><span class="t-det">${esc(etiquetaEstado(f.e))}</span></div>`;
-        if (o.reparto?.includes(yr)) h += `<div class="t-det">${t('Serie final repartida desde un territorio mayor: sus fuentes no se dibujan aquí', 'Final series split from a larger territory: its sources are not drawn here')}</div>`;
+        if (o.reparto?.includes(yr)) h += `<div class="t-det">${t('Serie final repartida desde un territorio mayor, sin cifras de fuente de ese territorio que dibujar con la cuota', 'Final series split from a larger territory, with no source figures for that territory to draw with the share')}</div>`;
+        if (o.cuota?.anios.has(yr)) h += `<div class="t-det">${t(`Fuentes de ${esc(o.cuota.terr(yr) || 'el territorio mayor')} × ${numL(100 * o.cuota.de(yr), 1)} % (cuota de ${o.pais} que declara la base)`, `Sources for ${esc(o.cuota.terr(yr) || 'the larger territory')} × ${numL(100 * o.cuota.de(yr), 1)} % (share of ${o.pais} declared by the dataset)`)}</div>`;
         fuentes.map((s) => [s, s.pts.find((p) => p[0] === yr)]).filter(([, p]) => p).sort((a, z) => z[1][2] - a[1][2])
           .forEach(([s, p]) => { h += `<div class="t-proc"><span class="t-cuad" style="background:${s.color}"></span>${esc(s.label)}: <b class="t-num">${fmt(p[1])}</b> PJ${p[2] ? ` · <b>${t('elegida', 'chosen')}</b>` : ''}${o.recorte?.has(s.id) ? `<br><span class="t-det">${t('en la web, solo los años que usa CHE', 'on the website, only the years CHE uses')}</span>` : ''}</div>`; });
         tip(h, ev);
@@ -1651,7 +1681,7 @@ async function parteIdh(cont) {
 // GENERAL (lo que vale para todos los países, en corto)
 // ════════════════════════════════════════════════════════════════════════════════════════════
 async function parteGeneral(cont) {
-  const ORDEN0 = ['obs', 'obs_esp', 'obs_reesc', 'pub', 'der', 'tot_est', 'pub_est', 'relleno', 'reparto', 'est', 'cero_pub', 'cero_regla', 'sin'];
+  const ORDEN0 = ['obs', 'obs_esp', 'obs_reesc', 'pub', 'der', 'cuota', 'tot_est', 'pub_est', 'relleno', 'reparto', 'est', 'cero_pub', 'cero_regla', 'sin'];
   const ORDEN = [...ORDEN0.filter((k) => C.estados[k]), ...Object.keys(C.estados).filter((k) => !ORDEN0.includes(k))];
   const CLASE_TRAZO = { obs: [2.6, ''], der: [1.5, ''], pubest: [2.3, '1.5 3.2'], est: [2.2, '6 3.5'], cero: [1.2, ''] };
   const trazo = (e) => (e === 'cero_regla' ? [1.2, '2 2'] : CLASE_TRAZO[C.estados[e]?.clase] || CLASE_TRAZO.obs);
