@@ -1,0 +1,142 @@
+/* CHE · ficha de país, sección «análisis» (js/che/pais_analisis.js). Mismo aspecto que la ficha y que la página de
+   análisis: cajas de borde cuadrado, títulos con remate, letra de las gráficas con --fs-eje y --fs-ley (css/che.css). */
+
+/* mandos de la sección e índice de los cinco bloques */
+.pa-est { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; font-size: 14.5px; }
+.pa-est label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.pa-est input { width: 18px; height: 18px; accent-color: var(--tinta); }
+.pa-info { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 2px solid var(--tinta); border-radius: 50%; background: #fff; color: var(--tinta); font: 700 13px/1 var(--txt); cursor: pointer; }
+.pa-info:hover, .pa-info:focus-visible { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+.pa-indice { display: flex; flex-wrap: wrap; border: 2px solid var(--tinta); background: var(--blanco); margin: 8px 0 6px; }
+.pa-indice a { padding: 9px 13px; text-decoration: none; font: 500 15.5px/1.1 var(--slab); border-right: 1px solid var(--linea); }
+.pa-indice a:hover { background: var(--azul-claro); }
+.pa-indice a .num { color: var(--naranja); font-weight: 800; margin-right: 6px; }
+
+/* cada bloque */
+.pa-bloque { margin-top: 38px; padding-top: 20px; border-top: 2px solid var(--tinta); scroll-margin-top: calc(var(--nav) + 50px); }
+.pa-cab { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+.pa-n { font: 800 clamp(32px, 3.4vw, 46px)/.9 var(--slab); color: var(--naranja); flex: none; }
+.pa-kick { margin: 0; font: 600 11.5px/1.25 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+.pa-cab h3 { margin: 4px 0 0; font: 700 clamp(22px, 2.3vw, 30px)/1.1 var(--slab); }
+.pa-cuerpo { min-height: 120px; }
+.pa-ctl-t { font: 600 11px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gris); }
+.pa-vacio { padding: 18px; border: 2px dashed var(--gris); color: var(--gris); }
+
+/* veredicto de la responsabilidad: ¿más o menos de lo que le tocaría? */
+.pa-ver { border: 2px solid var(--tinta); border-left: 12px solid var(--gris-claro); background: var(--blanco); padding: 12px 16px 13px; margin: 2px 0 16px; font-size: 16px; line-height: 1.5; max-width: 1040px; }
+.pa-ver.mas { border-left-color: #a0572f; }
+.pa-ver.menos { border-left-color: #2d6ab0; }
+.pa-ver-t { display: block; font: 800 clamp(20px, 2.1vw, 27px)/1.12 var(--slab); margin-bottom: 5px; }
+.pa-ver.mas .pa-ver-t { color: #7f4523; }
+.pa-ver.menos .pa-ver-t { color: #1f5390; }
+.pa-ver span.mas { color: #8a4a26; font-weight: 600; }
+.pa-ver span.menos { color: #2d6ab0; font-weight: 600; }
+
+/* rejilla de tres gráficas (intensidades) */
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1100px) { .tres { grid-template-columns: 1fr; } }
+
+/* lectura, nota y pie con la explicación y el enlace a análisis */
+.pa-leer { max-width: 84ch; font-size: 16px; margin: 14px 0 6px; }
+.pa-leer p { margin: 8px 0; }
+.pa-nota { max-width: 120ch; margin: 8px 0; line-height: 1.5; }
+.pa-pie { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0 0; }
+.pa-info-txt { border: 0; background: none; padding: 0; font: 600 14.5px/1.3 var(--txt); color: var(--azul-hondo); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.pa-info-txt:hover, .pa-info-txt:focus-visible { color: var(--naranja-hondo); }
+.pa-ir { font-size: 14px; }
+.pa-cita { margin: 8px 0 2px; font-size: 13px; line-height: 1.45; color: var(--gris); }
+.pa-cita b { color: var(--tinta); font-weight: 600; }
+.pa-cita a { color: inherit; }
+.pa-cita .pa-info-txt { font-size: 13px; color: var(--tinta); text-decoration-color: var(--naranja); text-decoration-thickness: 2px; }
+
+/* tablas pequeñas */
+.pa-tabla-caja { overflow-x: auto; margin: 10px 0 4px; }
+table.pa-t { width: auto; min-width: min(100%, 640px); font-size: 14px; }
+table.pa-t td small { color: var(--gris); }
+table.pa-t i.cuad { display: inline-block; width: .75em; height: .75em; margin-right: .45em; vertical-align: -.05em; }
+table.pa-t tr.pa-fila-total td { background: #f6f3ec; }
+
+/* leyendas propias */
+.leyenda i.cuad.pa-rayas { background: repeating-linear-gradient(45deg, #6f8f3a 0 4px, #e3a92f 4px 8px); }
+.leyenda i.cuad.rayado.oscuro { background: repeating-linear-gradient(45deg, #15181e 0 2.5px, #fff 2.5px 4px); }
+.leyenda i.cuad.hueco { background: #fff; border: 2px solid var(--tinta); }
+.pa-ley-tapio { margin-top: 2px; }
+.pa-ley-t { font-weight: 600; }
+.pa-clases { list-style: none; padding: 0; margin: .4em 0; line-height: 1.35; }
+.pa-clases li { display: grid; grid-template-columns: .9em 1fr; gap: .5em; margin: .3em 0; align-items: baseline; }
+.pa-clases li i { width: .9em; height: .9em; display: inline-block; }
+
+/* reparto de la caída (recesiones), barras al 100 % */
+.pa-reps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; margin-top: 10px; }
+@media (max-width: 900px) { .pa-reps { grid-template-columns: 1fr; } }
+.pa-rep-t { margin: 0 0 4px; font: 700 15px/1.2 var(--slab); }
+.pa-rep-barra { display: flex; height: 26px; border: 1px solid var(--tinta); background: #fff; }
+.pa-rep-barra i { display: flex; align-items: center; justify-content: center; min-width: 2px; overflow: hidden; border-right: 1px solid #fff; }
+.pa-rep-barra i:last-child { border-right: 0; }
+.pa-rep-barra span { font: 600 12px/1 var(--mono); color: #fff; white-space: nowrap; }
+.pa-rep-ley { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 5px 0 0; font-size: 12.5px; color: var(--gris); }
+.pa-rep-ley span { display: inline-flex; align-items: center; gap: 5px; }
+.pa-rep-ley i.cuad { width: 10px; height: 10px; display: inline-block; }
+
+/* letra de las gráficas */
+.pa .grafica svg .pa-rot { font: 500 var(--fs-eje) var(--txt); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.pa .grafica svg .pa-gris { fill: #5d626a; }
+.pa .grafica svg .pa-negrita { font-weight: 700; }
+.pa .grafica svg .pa-u { font: 500 var(--fs-eje) var(--mono); fill: var(--tinta); }
+.pa .grafica svg .pa-cifra { font: 500 var(--fs-eje) var(--mono); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.pa .grafica svg .pa-anio { font: 400 var(--fs-eje) var(--mono); fill: #4a4f57; }
+.pa .grafica svg .pa-chip { font: 600 calc(var(--fs-eje) * .9) var(--mono); }
+.pa .grafica svg .pa-banda { font: 700 var(--fs-eje) var(--txt); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.pa .grafica svg .pa-etq { font: 600 var(--fs-eje) var(--txt); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.pa .grafica .leyenda { font-size: var(--fs-ley); gap: .3em 1.1em; }
+.pa .grafica .leyenda i.cuad { width: .85em; height: .85em; }
+.pa .r-simb { display: inline-block; width: .95em; height: .95em; flex: none; vertical-align: -.12em; overflow: visible; }
+.che-tip .t-num { font: 600 13px var(--mono); }
+.che-tip .t-gris { opacity: .7; }
+.che-tip .t-cuad { display: inline-block; width: 10px; height: 10px; margin-right: 6px; }
+
+/* ventana flotante (la misma de análisis) */
+.pa-ventana { width: min(calc(100vw - 32px), calc(var(--fs-ley) * 46)); max-height: min(86vh, 980px); padding: 0; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); box-shadow: 8px 8px 0 var(--naranja); font-size: var(--fs-ley); }
+.pa-ventana[open] { display: flex; flex-direction: column; }
+.pa-ventana::backdrop { background: rgba(21, 24, 30, .42); }
+.pa-ventana-cab { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .65em .9em .65em 1.1em; border-bottom: 2px solid var(--tinta); background: var(--papel); flex: none; }
+.pa-ventana-cab h2 { margin: 0; font: 800 calc(var(--fs-ley) * 1.4)/1.1 var(--slab); }
+.pa-ventana-x { flex: none; width: 1.9em; height: 1.9em; padding: 0; border: 2px solid var(--tinta); background: #fff; font: 700 calc(var(--fs-ley) * 1.25)/1 var(--txt); cursor: pointer; }
+.pa-ventana-x:hover { background: var(--tinta); color: #fff; }
+.pa-ventana-cuerpo { padding: .8em 1.1em 1.2em; overflow-y: auto; line-height: 1.5; }
+.pa-ventana-cuerpo > p:first-child { margin-top: 0; }
+.pa-ventana-cuerpo h3 { font: 800 calc(var(--fs-ley) * 1.12)/1.15 var(--slab); margin: 1em 0 .35em; display: flex; align-items: center; gap: .4em; }
+.pa-ventana-cuerpo ul { padding-left: 1.2em; margin: .4em 0; }
+.pa-ventana-cuerpo li { margin: .25em 0; }
+.pa-ventana-cuerpo .nota { color: var(--gris); font-size: calc(var(--fs-ley) * .92); }
+.pa-ventana table.pa-t { font-size: calc(var(--fs-ley) * .95); min-width: 100%; }
+.pa-ventana .r-simb { display: inline-block; width: .95em; height: .95em; vertical-align: -.12em; overflow: visible; }
+:where(.pa-ventana, .pa) button:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
+
+/* móvil y pantallas táctiles */
+@media (pointer: coarse) {
+  .pa .pastillas button, .pa-indice a { min-height: 44px; }
+  .pa-info { width: 40px; height: 40px; font-size: 16px; }
+  .pa-info-txt { padding: .35em 0; }
+}
+@media (max-width: 600px) {
+  .pa-indice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pa-indice a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .pa-bloque { margin-top: 30px; padding-top: 16px; scroll-margin-top: calc(var(--nav) + 56px); }
+  .pa-cab { gap: 10px; }
+  .pa-cab h3 { font-size: 22px; }
+  .pa-ver { padding: 10px 12px; border-left-width: 8px; font-size: 15px; }
+  .pa .controles { gap: 6px 10px; }
+  .pa .pastillas button { min-height: 44px; padding: 0 12px; }
+  .pa-leer { font-size: 15.5px; }
+  .pa-pie { flex-direction: column; align-items: flex-start; }
+  .pa-ir { min-height: 46px; }
+  table.pa-t { font-size: 13px; }
+  table.pa-t th, table.pa-t td { padding: 7px 8px; }
+  /* las tablas de los bloques se deslizan de lado, sin partir las cifras */
+  .pa-cuerpo table.pa-t th, .pa-cuerpo table.pa-t td { white-space: nowrap; }
+  .pa-ventana { width: 100%; max-width: 100%; max-height: 88vh; max-height: 88dvh; margin: auto 0 0; border-width: 2px 0 0; box-shadow: 0 -6px 0 var(--naranja); }
+  .pa-ventana-cab { padding: .5em .6em .5em 1em; position: sticky; top: 0; }
+  .pa-ventana-x { width: 44px; height: 44px; }
+  .pa-ventana-cuerpo { padding: .8em 1em 1.6em; overscroll-behavior: contain; }
+}

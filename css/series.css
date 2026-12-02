@@ -375,3 +375,9 @@ table.se-tabla tr.sel td:first-child { font-weight: 700; box-shadow: inset 4px 0
   .se-be-lado { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); padding-top: 10px; overflow: visible; }
   .se-be-abajo { max-height: none; }
 }
+
+/* forma del mapa (colores, círculos, cartograma), en la fila de las vistas, a la izquierda */
+.se-submapa { display: inline-flex; margin-right: 10px; border: 1.5px solid var(--tinta); background: #fff; }
+.se-submapa button { border: 0; border-right: 1px solid var(--linea); background: none; padding: .35em .7em; cursor: pointer; font: 500 calc(var(--fs-ui-s) * .95)/1 var(--txt); }
+.se-submapa button:last-child { border-right: 0; }
+.se-submapa button[aria-pressed="true"] { background: var(--azul-hondo, #2d6ab0); color: #fff; }

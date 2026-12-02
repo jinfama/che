@@ -35,7 +35,7 @@ const may = (s) => s[0].toUpperCase() + s.slice(1);
 // el flujo «balance» se ven los cuatro flujos a la vez, en tres vistas propias: en el tiempo (extracción arriba, consumo
 // abajo, comercio neto), Sankey de un año y mapa. El dibujo es el de js/che/balance_energia.js.
 const BAL = 'balance_ene';
-const VISTAS_BAL = [['tiempo', 'en el tiempo', 'over time'], ['sankey', 'Sankey de un año', 'one-year Sankey'], ['mapa', 'mapa', 'map']];
+const VISTAS_BAL = [['tiempo', 'evolución', 'trend'], ['sankey', 'Sankey de un año', 'one-year Sankey'], ['mapa', 'mapa', 'map']];
 const COMB_BAL = [['total', 'energía fósil', 'fossil energy'], ['carbon', 'carbón', 'coal'], ['petroleo', 'petróleo', 'oil'], ['gas', 'gas', 'gas']];
 const MED_MAPA = [['neto', 'comercio neto', 'net trade'], ['auto', 'autosuficiencia', 'self-sufficiency'], ['co2', 'CO2 extraído − quemado', 'CO2 extracted − burnt']];
 const MED_TIEMPO = [['ene', 'energía', 'energy'], ['co2', 'CO2 extraído y quemado', 'CO2 extracted and burnt']];
@@ -86,7 +86,7 @@ const META = [
   ['pob', 'población', 'population', 'Población', 'Population', t('personas', 'people'), 'pob'],
   ['pib_total', 'total', 'total', 'PIB total', 'Total GDP', 'int$ 2011', 'pib'],
   ['pib_pc', 'por habitante', 'per capita', 'PIB por habitante', 'GDP per capita', 'int$ 2011', 'pib'],
-  ['idh', 'reestimado (CHE)', 're-estimated (CHE)', 'Índice de desarrollo humano reestimado', 'Re-estimated human development index', '0-1', 'idh'],
+  ['idh', 'IDH (CHE)', 'HDI (CHE)', 'Índice de desarrollo humano (CHE)', 'Human development index (CHE)', '0-1', 'idh'],
   ['idha', 'aumentado (Prados)', 'augmented (Prados)', 'IDH aumentado (Prados de la Escosura)', 'Augmented HDI (Prados de la Escosura)', '0-1', 'idh'],
   ['idh_pnud', 'PNUD', 'UNDP', 'IDH del PNUD', 'UNDP HDI', '0-1', 'idh'],
   ['vida', 'esperanza de vida', 'life expectancy', 'Esperanza de vida al nacer', 'Life expectancy at birth', t('años', 'years'), 'idh'],
@@ -94,6 +94,7 @@ const META = [
   // capas apiladas (el título y la unidad dependen de lo marcado)
   ['pila_emi', 'capas', 'layers', 'Emisiones', 'Emissions', 'Mt CO2e', 'emi'],
   ['pila_ene', 'combustibles', 'fuels', 'Energía fósil', 'Fossil energy', 'PJ', 'ene'],
+  ['multi_idh', 'índices', 'indices', 'Índices de desarrollo humano', 'Human development indices', '0-1', 'idh'],
   ['balance_ene', 'balance', 'balance', 'Balance de la energía fósil', 'Fossil energy balance', 'PJ', 'ene'],
 ];
 const CAT = new Map(META.map(([id, ce, cn, es, en, u, b]) => [id, { id, ce, cn, es, en, u, b }]));
@@ -104,6 +105,10 @@ const PANELES_CO2E = new Set(['co2e_total', 'co2e_sin_suelo', 'co2e_gas_co2', 'c
 const esFichaCo2e = (id) => id.startsWith('co2e_') && !PANELES_CO2E.has(id);
 const hayCapas = () => E.v.startsWith('pila_');
 const esBal = () => E.v === BAL;
+// varios índices de desarrollo humano a la vez: un panel por país con una línea por índice
+const IDX_IDH = ['idh', 'idha', 'idh_pnud'];
+const COL_IDH = { idh: '#ee5a24', idha: '#2d6ab0', idh_pnud: '#15181e' };
+const esMultiIdh = () => E.v === 'multi_idh';
 const SUMABLE = (id) => ['emi', 'ene'].includes(CAT.get(id).b) || id === 'pib_total' || id === 'pob';
 // por habitante = cifra ÷ población; el PIB tiene su propia serie por habitante y el toque la elige (no se divide)
 const PC_OK = (id) => ['emi', 'ene'].includes(CAT.get(id)?.b);
@@ -195,7 +200,9 @@ const LS = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento: no pasa nada */ } },
 };
-const VISTAS = [['tiempo', t('en el tiempo', 'over time')], ['mapa', t('mapa', 'map')], ['bolas', t('bolas', 'bubbles')], ['ranking', 'ranking'], ['tabla', t('tabla', 'table')]];
+const VISTAS = [['tiempo', t('evolución', 'trend')], ['mapa', t('mapa', 'map')], ['ranking', 'ranking'], ['tabla', t('tabla', 'table')]];
+// formas del mapa: coropletas (color), círculos sobre el mapa y cartograma (círculos que se apartan para no taparse)
+const MAPAS = [['coropletas', t('colores', 'colours')], ['circulos', t('círculos', 'circles')], ['cartograma', t('cartograma', 'cartogram')]];
 const ESCALAS = ['lineal', 'log', 'indice', 'cuota'];
 const Q = new URLSearchParams(location.search);
 let vistaQ = Q.get('vista') || 'tiempo', agrQ = Q.get('agrupar');
@@ -213,6 +220,7 @@ const S = {
   emi: { grp: 'detalle', sel: [...CO2_PARTES], tot: true },
   ene: { flujo: 'cons', sel: ['carbon', 'petroleo', 'gas'], tot: false, comb: 'total', med: 'neto', medT: 'ene' },
   pib: 'pib_total', idh: 'idh', pob: 'pob',
+  idhSel: ['idh'],          // índices marcados (casillas); los componentes van solos
 };
 const BQ_PARTES = { carbon: ['co2_carbon'], petroleo: ['co2_petroleo'], gas: ['co2_gas'], restofos: ['co2_cemento', 'co2_antorcha', 'co2_otros'], suelo: ['co2_suelo'], agricultura: ['co2e_agriculture_livestock', 'co2e_agriculture_other'], otrosgases: CH4N2O_FOSIL };
 const mismo = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
@@ -263,7 +271,8 @@ if (TEMAS.some(([k]) => k === temaQ)) {
     if (MED_MAPA.some(([k]) => k === Q.get('med'))) S.ene.med = Q.get('med');
     if (MED_TIEMPO.some(([k]) => k === Q.get('medt'))) S.ene.medT = Q.get('medt'); if (Q.has('sel')) S.ene.sel = sel.filter((k) => k === 'total' || COMB.some(([c]) => c === k)); S.ene.tot = Q.get('tot') === '1';
   }
-  else if (SOC[temaQ].includes(sel[0])) S[temaQ] = sel[0];
+  else if (temaQ === 'idh' && sel.length && sel.every((k) => IDX_IDH.includes(k))) { S.idhSel = sel; S.idh = sel[0]; }
+  else if (SOC[temaQ].includes(sel[0])) { S[temaQ] = sel[0]; if (temaQ === 'idh' && IDX_IDH.includes(sel[0])) S.idhSel = [sel[0]]; }
 } else temaQ = Q.get('v') ? desdeV(Q.get('v')) : 'emi';
 // enlaces con un total marcado como casilla (antes del 2-dic-2026): el total pasa a ser sus capas con «solo el total»
 {
@@ -277,7 +286,8 @@ if (TEMAS.some(([k]) => k === temaQ)) {
 const E = {
   tema: temaQ,
   v: 'co2_fosil',                          // serie que se ve (o pila_emi, pila_ene con varias capas): sale de lo marcado
-  vista: VISTAS.some(([k]) => k === vistaQ) || vistaQ === 'sankey' ? vistaQ : 'tiempo',
+  vista: vistaQ === 'bolas' ? 'mapa' : VISTAS.some(([k]) => k === vistaQ) || vistaQ === 'sankey' ? vistaQ : 'tiempo',
+  mapa: MAPAS.some(([k]) => k === Q.get('mapa')) ? Q.get('mapa') : vistaQ === 'bolas' ? 'circulos' : 'coropletas',
   p: (Q.get('p') ?? 'GBR,USA,DEU,CHN,IND').split(',').filter((i) => porIso.has(i) || i === 'MUNDO'),
   apilar: apQ === 'paises' ? 'paises' : 'no',
   facetas: facQ === '1',
@@ -320,7 +330,8 @@ function derivar() {
   } else if (E.tema === 'ene') {
     const f = S.ene.flujo, sel = S.ene.sel;
     E.v = f === 'bal' ? BAL : S.ene.tot && totalFormado() ? `ene_total_${f}` : sel.length === 1 ? `ene_${sel[0]}_${f}` : 'pila_ene';
-  } else E.v = S[E.tema];
+  } else if (E.tema === 'idh' && IDX_IDH.includes(S.idh) && S.idhSel.length > 1) E.v = 'multi_idh';
+  else E.v = S[E.tema];
 }
 // total de la base que forman las capas marcadas (o null): las tres de energía, o un conjunto «cubre» de la lista; en
 // CH4 y N2O en su unidad el total sigue siendo su casilla
@@ -350,7 +361,7 @@ function componentesDe(sid) {
 
 // modo efectivo de la gráfica en el tiempo
 function modo() {
-  if (esBal()) return 'lineas';
+  if (esBal() || esMultiIdh()) return 'lineas';
   if (hayCapas()) return E.facetas ? 'facetas_comp' : 'componentes';
   if (E.apilar === 'paises' && SUMABLE(E.v)) return 'paises';
   return E.facetas ? 'facetas_serie' : 'lineas';
@@ -359,6 +370,7 @@ const esPila = (m) => m === 'paises' || m === 'componentes' || m === 'facetas_co
 const esFaceta = (m) => m === 'facetas_serie' || m === 'facetas_comp';
 function escalasPosibles() {
   if (E.vista !== 'tiempo' || esBal()) return ['lineal'];
+  if (esMultiIdh()) return ['lineal', 'log'];
   if (esPila(modo())) return ['lineal', 'cuota'];
   return ['lineal', 'log', 'indice'];
 }
@@ -372,8 +384,9 @@ function guardar() {
   if (E.tema === 'emi') { q.grp = S.emi.grp; q.sel = S.emi.sel.join(','); if (S.emi.tot && totalFormado()) q.tot = 1; }
   else if (E.tema === 'ene' && esBal()) { q.flujo = 'bal'; q.comb = S.ene.comb; if (E.vista === 'mapa') q.med = S.ene.med; if (E.vista === 'tiempo') q.medt = S.ene.medT; }
   else if (E.tema === 'ene') { q.flujo = S.ene.flujo; q.sel = S.ene.sel.join(','); if (S.ene.tot && totalFormado()) q.tot = 1; }
-  else q.sel = S[E.tema];
+  else q.sel = esMultiIdh() ? S.idhSel.join(',') : S[E.tema];
   Object.assign(q, { vista: E.vista, p: E.p.join(','), escala: escala(), a: E.a });
+  if (E.vista === 'mapa' && !esBal() && E.mapa !== 'coropletas') q.mapa = E.mapa;
   if (modo() === 'paises') q.apilar = 'paises';
   if (E.facetas) { q.facetas = 1; q.ejes = E.ejes; }
   if (escala() === 'indice') q.base = E.base;
@@ -421,7 +434,7 @@ function unidad(sid) {
 }
 const rango = (sid) => { const q = P[sid]; return q && !(q instanceof Promise) ? [q.p.y0, Math.min(q.p.y1, 2024)] : [1750, 2024]; };
 // periodo de lo que se ve: el de una serie con panel (las capas apiladas toman el de su total más largo)
-const VR = () => (E.v === BAL ? 'ene_total_cons' : E.v === 'pila_ene' ? `ene_total_${S.ene.flujo}` : E.v === 'pila_emi' ? ({ ch4: 'ch4_total', n2o: 'n2o_total', extr: 'co2_extraccion_total' }[listaEmi()] || 'co2_fosil') : esFichaCo2e(E.v) ? 'co2e_total' : E.v);
+const VR = () => (E.v === 'multi_idh' ? 'idha' : E.v === BAL ? 'ene_total_cons' : E.v === 'pila_ene' ? `ene_total_${S.ene.flujo}` : E.v === 'pila_emi' ? ({ ch4: 'ch4_total', n2o: 'n2o_total', extr: 'co2_extraccion_total' }[listaEmi()] || 'co2_fosil') : esFichaCo2e(E.v) ? 'co2e_total' : E.v);
 const rangoV = () => rango(VR());
 function filasPanel(sid, iso, y0, y1) {
   if (iso === 'MUNDO') {
@@ -582,7 +595,7 @@ const nomP = (iso) => (iso === 'MUNDO' ? t('Mundo (total del proyecto)', 'World 
 const paisesSel = () => E.p.filter((i) => i !== 'MUNDO');
 const paisesVar = () => E.p.filter((i) => i !== 'MUNDO' || (MUNDO[E.v] && !pc()));
 // «10 mayores»: para los bloques, por el total de todos los gases de la base, en su último año con cifra
-const sidTop = () => (esBal() ? 'ene_total_cons' : hayCapas() || esFichaCo2e(E.v) ? (E.tema === 'ene' ? `ene_total_${S.ene.flujo}` : { ch4: 'ch4_total', n2o: 'n2o_total', extr: 'co2_extraccion_total' }[listaEmi()] || 'co2e_total') : E.v);
+const sidTop = () => (esMultiIdh() ? 'idh' : esBal() ? 'ene_total_cons' : hayCapas() || esFichaCo2e(E.v) ? (E.tema === 'ene' ? `ene_total_${S.ene.flujo}` : { ch4: 'ch4_total', n2o: 'n2o_total', extr: 'co2_extraccion_total' }[listaEmi()] || 'co2e_total') : E.v);
 const anioTop = () => Math.min(E.a, rango(sidTop())[1]);
 
 // ───────── temas (izquierda): cinco recuadros con su dibujo ─────────
@@ -612,6 +625,7 @@ function resumenTema(tm) {
     const nom = S.ene.tot && totalFormado() ? [t('total fósil', 'fossil total')] : sel.map((k) => t(...COMB.find(([c]) => c === k).slice(1)));
     return `${t(fl[1], fl[2])} · ${nom.join(', ') || t('nada marcado', 'nothing ticked')}`;
   }
+  if (tm === 'idh' && IDX_IDH.includes(S.idh) && S.idhSel.length > 1) return S.idhSel.map(corto).join(', ');
   return corto(S[tm]);
 }
 function pintarTemas() {
@@ -637,7 +651,7 @@ async function cambiarSel(fn) {
   derivar();
   if (hayCapas() && !eraPila && paisesSel().length > 1 && !E.facetas) { E.facetas = true; E.facAuto = true; }
   if (!hayCapas() && eraPila && E.facAuto) { E.facetas = false; E.facAuto = false; }
-  if (hayCapas() || esFichaCo2e(E.v)) E.vista = 'tiempo';
+  if (hayCapas() || esFichaCo2e(E.v) || esMultiIdh()) E.vista = 'tiempo';
   vistaValida();
   pintarTemas();
   abrirPaso('ind');
@@ -654,13 +668,18 @@ const vistas = document.getElementById('vistas');
 function pintarVistas() {
   // las capas apiladas (y los sectores de CH4 y N2O en CO2e, que solo están en la ficha de cada país) se ven en el
   // tiempo: el mapa, el ranking y la tabla necesitan una cifra por país de una serie con panel
-  const soloTiempo = hayCapas() || esFichaCo2e(E.v);
+  const soloTiempo = hayCapas() || esFichaCo2e(E.v) || esMultiIdh();
   const porque = hayCapas() ? t('Las capas apiladas se ven en el tiempo. Para el mapa, el ranking o la tabla, marca una sola capa o un total.', 'Stacked layers are shown over time. For map, ranking or table, tick a single layer or a total.')
     : t('Esta capa solo está, país a país, en el tiempo. Para el mapa, marca un total o una capa de CO2.', 'This layer is only available over time, country by country. For the map, tick a total or a CO2 layer.');
   if (esBal()) { vistas.innerHTML = VISTAS_BAL.map(([k, es, en]) => `<button type="button" data-k="${k}" aria-pressed="${k === E.vista}">${t(es, en)}</button>`).join(''); return; }
-  vistas.innerHTML = VISTAS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === E.vista}" ${soloTiempo && k !== 'tiempo' ? `disabled title="${porque}"` : ''}>${l}</button>`).join('');
+  const subMapa = E.vista === 'mapa' && !soloTiempo ? `<span class="se-submapa" role="group" aria-label="${t('forma del mapa', 'map form')}">${MAPAS.map(([k, l]) => `<button type="button" data-mapa="${k}" aria-pressed="${E.mapa === k}">${l}</button>`).join('')}</span>` : '';
+  vistas.innerHTML = subMapa + VISTAS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === E.vista}" ${soloTiempo && k !== 'tiempo' ? `disabled title="${porque}"` : ''}>${l}</button>`).join('');
 }
-vistas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; E.vista = b.dataset.k; pintarVistas(); todo(); });
+vistas.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.mapa) { E.mapa = b.dataset.mapa; pintarVistas(); todo(); return; }
+  E.vista = b.dataset.k; pintarVistas(); todo();
+});
 
 // ───────── opciones (derecha): indicadores, países y facetas, escala; pie fijo con CSV y metodología ─────────
 // Juan, 2-dic-2026: «cuando se pincha, a la derecha un bloque solo para indicadores, que permita seleccionar de uno en
@@ -760,11 +779,16 @@ function htmlIndicadores() {
   const tm = E.tema;
   const NOTA_SOC = {
     pib: t('Dos series que publica la base: el PIB por habitante no es una división del visor. El toque «por habitante» de la escala hace lo mismo.', 'Two series published by the dataset: GDP per capita is not a division by the viewer. The «per capita» toggle in Scale does the same.'),
-    idh: t('Una serie cada vez. La esperanza de vida y los años de escolarización son componentes del IDH aumentado de Prados de la Escosura.', 'One series at a time. Life expectancy and years of schooling are components of Prados de la Escosura\'s augmented HDI.'),
+    idh: t('Marca varios índices para compararlos: un panel por país, con una línea por índice. El IDH (CHE) es la fórmula del PNUD aplicada a los componentes de Prados de la Escosura. La esperanza de vida y los años de escolarización van de uno en uno.', 'Tick several indices to compare them: one panel per country, one line per index. The HDI (CHE) is the UNDP formula applied to Prados de la Escosura\'s components. Life expectancy and years of schooling go one at a time.'),
     pob: t('Población de la base sellada del proyecto; es también la que divide las cifras por habitante.', 'Population from the project\'s sealed dataset; also the one dividing per capita figures.'),
   };
   const grupos = tm === 'idh' ? [[t('índice', 'index'), ['idh', 'idha', 'idh_pnud']], [t('componentes', 'components'), ['vida', 'escuela']]] : [[null, SOC[tm]]];
-  return grupos.map(([g, ids]) => `${g ? `<p class="se-sub-paso se-sub-det">${g}</p>` : ''}<div class="se-comps se-capas se-radios">${ids.map((k) => casilla(k, tm, corto(k), S[tm] === k, [], 'radio')).join('')}</div>`).join('')
+  return grupos.map(([g, ids]) => {
+    const multi = tm === 'idh' && ids.includes('idh');
+    return `${g ? `<p class="se-sub-paso se-sub-det">${g}</p>` : ''}<div class="se-comps se-capas${multi ? '' : ' se-radios'}">${ids.map((k) => (multi
+      ? casilla(k, 'idhx', corto(k), IDX_IDH.includes(S.idh) && S.idhSel.includes(k), [COL_IDH[k]])
+      : casilla(k, tm, corto(k), S[tm] === k, [], 'radio'))).join('')}</div>`;
+  }).join('')
     + `<p class="nota se-nota-paso">${NOTA_SOC[tm]}</p>`;
 }
 function textoComp() {
@@ -797,8 +821,7 @@ function pintarOpciones(focoBuscar) {
       p1 += selB.length > 1 ? `<label class="an-campo">${t('país del Sankey', 'Sankey country')}<select id="o-cpais">${selB.map((i) => `<option value="${i}" ${i === E.cpais ? 'selected' : ''}>${nombre(porIso.get(i))}</option>`).join('')}</select></label>`
         : selB.length === 1 ? `<p class="nota se-nota-paso">${t('Sankey de', 'Sankey of')} <b>${nombre(porIso.get(selB[0]))}</b></p>` : '';
     }
-    if (tiempo && selB.length > 1) p1 += `<div class="an-campo se-ejes">${t('eje vertical de los paneles', 'panel vertical axis')}<div class="pastillas se-past"><button type="button" data-ejes="comun" aria-pressed="${E.ejes === 'comun'}">${t('común', 'shared')}</button><button type="button" data-ejes="propio" aria-pressed="${E.ejes === 'propio'}">${t('propio de cada país', 'own per country')}</button></div></div>`;
-  } else if (tiempo) {
+  } else if (tiempo && !esMultiIdh()) {
     if (!hayCapas()) {
       const ok = SUMABLE(E.v);
       p1 += `<div class="an-campo">${t('cómo se ven', 'how they are drawn')}<div class="pastillas se-past se-apilar"><button type="button" data-ap="no" aria-pressed="${m !== 'paises'}">${t('una línea por país', 'one line per country')}</button><button type="button" data-ap="paises" aria-pressed="${m === 'paises'}" ${ok ? '' : `disabled title="${t('Solo para cifras que se suman entre países (totales), no para medias, índices ni cifras por habitante.', 'Only for figures that add up across countries (totals), not averages, indices or per capita figures.')}"`}>${t('países apilados', 'countries stacked')}</button></div></div>`;
@@ -807,7 +830,6 @@ function pintarOpciones(focoBuscar) {
     const facOk = m !== 'paises';
     p1 += `<label class="an-fila se-fac${facOk ? '' : ' apagado'}"><input type="checkbox" id="o-fac" ${E.facetas && facOk ? 'checked' : ''} ${facOk ? '' : 'disabled'}><b>${t('facetas por país', 'facets by country')}</b></label>`;
     if (!facOk) p1 += `<p class="nota se-nota-paso se-nota-s">${t('No con países apilados: cada panel sería un solo país.', 'Not with stacked countries: each panel would hold a single country.')}</p>`;
-    if (facOk && E.facetas) p1 += `<div class="an-campo se-ejes">${t('eje vertical de los paneles', 'panel vertical axis')}<div class="pastillas se-past"><button type="button" data-ejes="comun" aria-pressed="${E.ejes === 'comun'}">${t('común', 'shared')}</button><button type="button" data-ejes="propio" aria-pressed="${E.ejes === 'propio'}">${t('propio de cada país', 'own per country')}</button></div></div>`;
     if (m === 'componentes') {
       p1 += sel.length > 1
         ? `<label class="an-campo">${t('país que se desglosa (o marca las facetas)', 'country broken down (or tick facets)')}<select id="o-cpais">${sel.map((i) => `<option value="${i}" ${i === E.cpais ? 'selected' : ''}>${nombre(porIso.get(i))}</option>`).join('')}</select></label>`
@@ -834,6 +856,9 @@ function pintarOpciones(focoBuscar) {
     const años = [...new Set([...d3.range(y0, y1 + 1).filter((y) => y % 5 === 0 || y === y0), E.base])].sort(d3.ascending);
     p3 += `<label class="an-campo se-base">${t('año base (= 100)', 'base year (= 100)')}<select id="o-base">${años.map((y) => `<option ${y === E.base ? 'selected' : ''}>${y}</option>`).join('')}</select></label>`;
   }
+  // escala de cada faceta: común a todos los paneles o libre (cada panel con la suya)
+  const conPaneles = tiempo && ((!esBal() && (esFaceta(m) || (esMultiIdh() && paisesSel().length > 1))) || (esBal() && paisesSel().filter((i) => i !== 'MUNDO').length > 1));
+  if (conPaneles) p3 += `<div class="an-campo se-ejes">${t('escala de cada panel', 'scale of each panel')}<div class="pastillas se-past"><button type="button" data-ejes="comun" aria-pressed="${E.ejes === 'comun'}">${t('común', 'shared')}</button><button type="button" data-ejes="propio" aria-pressed="${E.ejes === 'propio'}">${t('libre', 'free')}</button></div></div>`;
   const pcOn = esPib() ? E.v === 'pib_pc' : pc();
   const pcOk = esPib() || pcPosible();
   const porQuePC = esPib() ? '' : !PC_OK(E.v) ? t('Esta variable ya es una media, un índice o una población: no se divide.', 'This variable is already an average, an index or a population.')
@@ -934,6 +959,13 @@ opc.addEventListener('change', async (e) => {
     const k = el.dataset.k, l = el.dataset.l, on = el.checked;
     if (LISTAS[l]) await cambiarSel(() => marcarEmi(k, l, on));
     else if (l === 'ene') await cambiarSel(() => { S.ene.sel = on ? [...S.ene.sel.filter((x) => x !== 'total'), k] : S.ene.sel.filter((x) => x !== k); S.ene.tot = false; });
+    else if (l === 'idhx') await cambiarSel(() => {
+      const cur = IDX_IDH.includes(S.idh) ? S.idhSel : [];
+      const nuevo = on ? [...new Set([...cur, k])] : cur.filter((x) => x !== k);
+      S.idhSel = IDX_IDH.filter((x) => nuevo.includes(x));
+      if (!S.idhSel.length) S.idhSel = [k];           // siempre queda uno marcado
+      S.idh = S.idhSel[0];
+    });
     else if (SOC[l]) await cambiarSel(() => { S[l] = k; if (l === 'pib') E.pc = k === 'pib_pc'; });
     return;
   }
@@ -1349,6 +1381,29 @@ function vistaTiempo(alto) {
   G.style.height = alto + 'px';
   if (!E.p.length) return vacioPaises();
   const csvFilas = (pais, comp, filas, extra = {}) => filas.filter((f) => f.v != null && f.y >= x0 && f.y <= Math.min(xa, x1)).map((f) => ({ pais, ...(comp ? { componente: comp } : {}), anio: f.y, valor: f.v, unidad: esc === 'indice' ? t(`índice ${E.base} = 100`, `index ${E.base} = 100`) : u, ...(f.crudo != null ? { cifra: f.crudo, unidad_cifra: u } : {}), ...(f.tot ? { total_parcial: f.e === 'parcial' ? t('sí', 'yes') : 'no' } : { estimado: esEst(f) ? t('sí', 'yes') : 'no' }), ...(claseTxt(f) ? { procedencia: claseTxt(f) } : {}), ...(f.blq ? { clase_bloque: f.e, pct_estimado_che: f.pe ?? null } : {}), ...extra }));
+  if (esMultiIdh()) {
+    // un panel por país con una línea por índice (o una sola gráfica con un país)
+    const isos = paisesSel().filter((i) => i !== 'MUNDO');
+    if (!isos.length) return vacioPaises();
+    const log = esc === 'log';
+    const porPais = isos.map((iso) => ({ iso, series: S.idhSel.map((k) => ({ id: `${iso}_${k}`, iso, sid: k, label: corto(k), color: COL_IDH[k], filas: filasPanel(k, iso, vy0, vy1) })) }));
+    CSV = porPais.flatMap((pp) => pp.series.flatMap((sr) => csvFilas(nomP(pp.iso), etq(sr.sid), sr.filas)));
+    if (!CSV.length) return vacio(t('Sin cifras para estos países', 'No figures for these countries'), t('Prueba otros países u otro periodo.', 'Try other countries or another period.'));
+    const leyIdx = S.idhSel.map((k) => ({ tipo: 'cuad', color: COL_IDH[k], label: corto(k) }));
+    if (porPais.length === 1) {
+      const ley = leyenda(leyIdx, `<span class="se-ley-u">${nomP(isos[0])}</span>` + LEY_EST_LIN());
+      grafLineas(G, { W, H: alto - ley.offsetHeight - 6, series: porPais[0].series, x0, x1, xa, log, unidad: u, unidadCruda: u, fin: true });
+      return;
+    }
+    const ley = leyenda(leyIdx, `<span class="se-ley-u">${E.ejes === 'comun' ? t('misma escala en todos los paneles', 'same scale in every panel') : t('cada panel con su escala', 'each panel with its own scale')}</span>` + LEY_EST_LIN());
+    const dom = E.ejes === 'comun' ? dominioLineas(porPais.flatMap((pp) => pp.series), x0, x1, log) : null;
+    facetas(porPais.length, alto - ley.offsetHeight - 6, W, (k, cel, w, h) => {
+      const pp = porPais[k];
+      cel.querySelector('h4').innerHTML = `${sq(colP(pp.iso))}${nomP(pp.iso)}`;
+      grafLineas(cel.querySelector('.se-fac-g'), { W: w, H: h, series: pp.series, x0, x1, xa, log, unidad: u, unidadCruda: u, compacto: true, dom });
+    });
+    return;
+  }
   if (m === 'lineas' || m === 'facetas_serie') {
     const isos = paisesVar();
     if (E.p.includes('MUNDO') && MUNDO[E.v] && pc()) NOTAS.push(t('El mundo no se dibuja por habitante: el proyecto no publica una población mundial.', 'World is not drawn per capita: the project publishes no world population.'));
@@ -1366,7 +1421,7 @@ function vistaTiempo(alto) {
       return;
     }
     // facetas de la variable
-    const ley = leyenda([], `<span class="se-ley-u">${uEje}${E.ejes === 'comun' ? ' · ' + t('mismo eje en todos los paneles', 'same axis in every panel') : ' · ' + t('cada panel con su eje', 'each panel with its own axis')}</span>` + LEY_EST_LIN());
+    const ley = leyenda([], `<span class="se-ley-u">${uEje}${E.ejes === 'comun' ? ' · ' + t('misma escala en todos los paneles', 'same scale in every panel') : ' · ' + t('cada panel con su escala', 'each panel with its own scale')}</span>` + LEY_EST_LIN());
     const dom = E.ejes === 'comun' ? dominioLineas(series, x0, x1, log) : null;
     facetas(series.length, alto - ley.offsetHeight - 6, W, (k, cel, w, h) => {
       const s = series[k];
@@ -1456,7 +1511,8 @@ function valoresAnio(sid = E.v, y = E.a) {
   return indice.map((p) => { const [v, e] = valor(sid, p.iso3, y); return { p, iso: p.iso3, v, e }; }).filter((d) => d.v != null);
 }
 let GEO = null;
-function vistaMapa(bolas, alto) {
+function vistaMapa(forma, alto) {
+  const bolas = forma !== 'coropletas', carto = forma === 'cartograma';
   const { fc } = GEO;
   const datos = valoresAnio(), porI = new Map(datos.map((d) => [d.iso, d]));
   const u = unidad(E.v);
@@ -1521,13 +1577,25 @@ function vistaMapa(bolas, alto) {
     }
   } else {
     const cen = new Map(fc.features.filter((f) => f.iso3).map((f) => [f.iso3, proj(d3.geoCentroid(f))]));
-    const r = d3.scaleSqrt().domain([0, d3.max(datos, (d) => Math.abs(d.v)) || 1]).range([0, Math.min(W, Hm * 1.9) / 22]);
+    const r = d3.scaleSqrt().domain([0, d3.max(datos, (d) => Math.abs(d.v)) || 1]).range([0, Math.min(W, Hm * 1.9) / (carto ? 15 : 22)]);
+    // cartograma: cada círculo parte del centro de su país y se aparta lo justo para no tapar a los vecinos (Dorling)
+    if (carto) {
+      svg.selectAll('.mapa-pais').attr('opacity', 0.35);
+      const nodos = datos.filter((d) => cen.get(d.iso)).map((d) => ({ d, x: cen.get(d.iso)[0], y: cen.get(d.iso)[1], x0: cen.get(d.iso)[0], y0: cen.get(d.iso)[1], r: Math.max(1.2, r(Math.abs(d.v))) }));
+      const sim = d3.forceSimulation(nodos).force('x', d3.forceX((n) => n.x0).strength(0.12)).force('y', d3.forceY((n) => n.y0).strength(0.12))
+        .force('c', d3.forceCollide((n) => n.r + 0.8).iterations(3)).stop();
+      for (let k = 0; k < 160; k++) sim.tick();
+      nodos.forEach((n) => { n.x = Math.max(n.r, Math.min(W - n.r, n.x)); n.y = Math.max(n.r, Math.min(Hm - n.r, n.y)); cen.set(n.d.iso, [n.x, n.y]); });
+    }
     svg.append('g').selectAll('circle').data(datos.filter((d) => cen.get(d.iso)).sort((a, b) => Math.abs(b.v) - Math.abs(a.v))).join('circle').attr('class', 'bola')
       .attr('cx', (d) => cen.get(d.iso)[0]).attr('cy', (d) => cen.get(d.iso)[1]).attr('r', (d) => r(Math.abs(d.v)))
       .attr('fill', (d) => (d.e && E.marcar ? '#fff' : d.v < 0 ? '#4b92dc' : '#ee5a24')).attr('fill-opacity', (d) => (d.e && E.marcar ? 0.92 : 0.74))
       .attr('stroke', (d) => (d.v < 0 ? '#2d6ab0' : '#c4421a')).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : 1.2))
       .on('mousemove', (ev, d) => tip(textoTip(d), ev)).on('mouseleave', () => tip(null)).on('click', (ev, d) => anadir(d.iso));
-    const l1 = E.marcar ? `${t('Área de la bola proporcional a la cifra. Bola blanca', 'Bubble area proportional to the figure. White')}: ${marcaLey()}.` : t('Área de la bola proporcional a la cifra.', 'Bubble area proportional to the figure.');
+    // en el cartograma, el código de los países grandes dentro de su círculo
+    if (carto) svg.append('g').attr('pointer-events', 'none').selectAll('text').data(datos.filter((d) => cen.get(d.iso) && r(Math.abs(d.v)) > fl * 1.15)).join('text')
+      .attr('class', 'rotulo se-rot').attr('x', (d) => cen.get(d.iso)[0]).attr('y', (d) => cen.get(d.iso)[1]).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', `${Math.round(fl * 0.8)}px`).text((d) => d.iso);
+    const l1 = carto ? t('Cartograma: área del círculo proporcional a la cifra; cada círculo se aparta de su sitio lo justo para no tapar a otros.', 'Cartogram: circle area proportional to the figure; each circle moves just enough not to cover others.') : E.marcar ? `${t('Área de la bola proporcional a la cifra. Bola blanca', 'Bubble area proportional to the figure. White')}: ${marcaLey()}.` : t('Área de la bola proporcional a la cifra.', 'Bubble area proportional to the figure.');
     const l2 = t('Azul: negativa (sumidero). Borde grueso: país elegido.', 'Blue: negative (sink). Thick border: selected country.');
     if (estrecho) { rot(lg, 0, 0, l1); rot(lg, 0, fila, l2); } else rot(lg, 0, 0, `${l1} ${l2}`);
   }
@@ -1614,6 +1682,9 @@ function cabecera() {
     if (E.vista === 'sankey' && E.cpais) partes.push(nombre(porIso.get(E.cpais)));
     if (E.vista === 'mapa') partes.push(t(...MED_MAPA.find(([k]) => k === S.ene.med).slice(1)));
     partes.push(E.vista === 'tiempo' ? `${E.desde}–${E.hasta}` : String(E.a));
+  } else if (E.vista === 'tiempo' && esMultiIdh()) {
+    partes.push(paisesSel().filter((i) => i !== 'MUNDO').length > 1 ? t('un panel por país, una línea por índice', 'one panel per country, one line per index') : t('una línea por índice', 'one line per index'));
+    partes.push(`${E.desde}–${E.hasta}`);
   } else if (E.vista === 'tiempo') {
     partes.push(ETQ_MODO()[m]);
     if (m === 'componentes' && E.cpais) partes.push(nombre(porIso.get(E.cpais)));
@@ -1707,9 +1778,9 @@ async function vistaBalance(alto, turno) {
   }
   if (turno === TURNO) CSV = r?.filas || [];
 }
-const VISTA_FN = { tiempo: vistaTiempo, mapa: (a) => vistaMapa(false, a), bolas: (a) => vistaMapa(true, a), ranking: vistaRanking, tabla: vistaTabla };
+const VISTA_FN = { tiempo: vistaTiempo, mapa: (a) => vistaMapa(E.mapa, a), ranking: vistaRanking, tabla: vistaTabla };
 async function prepararDatos() {
-  const tareas = [panel(VR()), panel('pob'), panel(sidTop())];      // sidTop: «10 mayores»
+  const tareas = [panel(VR()), panel('pob'), panel(sidTop()), ...(esMultiIdh() ? S.idhSel.map(panel) : [])];      // sidTop: «10 mayores»
   const c = componentesDe(E.v), m = modo();
   if (E.vista === 'tiempo' && c && (m === 'componentes' || m === 'facetas_comp')) {
     const isos = (m === 'componentes' ? [E.cpais] : E.p).filter((i) => i && i !== 'MUNDO');
@@ -1730,7 +1801,7 @@ async function prepararDatos() {
   }
   // fichas de los países elegidos, para que la ficha emergente diga la fuente de cada cifra; no frenan el dibujo
   if (E.vista === 'tiempo') paisesSel().slice(0, 16).forEach((iso) => { if (!(iso in FICHA_P)) fichaPais(iso); });
-  if ((E.vista === 'mapa' || E.vista === 'bolas') && !GEO) tareas.push(geoMundo().then((g) => { GEO = g; }));
+  if (E.vista === 'mapa' && !GEO) tareas.push(geoMundo().then((g) => { GEO = g; }));
   await Promise.all(tareas);
 }
 let TURNO = 0;
@@ -1759,7 +1830,7 @@ function normalizar() {
 async function todo(foco) {
   parar(false);
   derivar();
-  if (hayCapas() || esFichaCo2e(E.v)) E.vista = 'tiempo';
+  if (hayCapas() || esFichaCo2e(E.v) || esMultiIdh()) E.vista = 'tiempo';
   vistaValida();
   pintarVistas();
   await prepararDatos();

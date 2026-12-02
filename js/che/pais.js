@@ -2,6 +2,7 @@
 import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, filas, tip } from './comun.js';
 import { globo } from './globo.js';
 import { lineas, apiladas, tiras, prepararCodigos, leyendaProcedencia } from './graficas.js';
+import { montarAnalisis } from './pais_analisis.js';
 
 arrancar('pais.html');
 const C = await prepararCodigos();
@@ -69,8 +70,8 @@ document.getElementById('orden').addEventListener('click', (ev) => {
 });
 pintarLista();
 
-async function elegir(iso, desplazar) {
-  history.replaceState(null, '', `?iso=${iso}`);
+async function elegir(iso, desplazar, hash = '') {
+  history.replaceState(null, '', `?iso=${iso}${hash}`);
   G.elegir(iso);
   lista.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.iso === iso));
   await pintarFicha(iso);
@@ -119,7 +120,7 @@ async function pintarFicha(iso) {
       <div class="kpi"><div class="k-t">${t('CO2 de usos del suelo', 'Land-use CO2')}</div><div class="k-n">${suelo.length ? fmt(suma(suelo) / 1000, 2) : '—'}</div><div class="k-u">Gt CO2 ${t('acumulado', 'cumulative')}</div></div>
       <div class="kpi"><div class="k-t">${t('Primera extracción observada', 'First observed extraction')}</div><div class="k-n">${primerObs ?? '—'}</div><div class="k-u">${t('carbón, petróleo o gas', 'coal, oil or gas')}</div></div>
       <div class="kpi"><div class="k-t">${t('PIB por habitante', 'GDP per capita')}</div><div class="k-n">${pib ? fmt(pib.v, 0) : '—'}</div><div class="k-u">int$ 2011${pib ? ' · ' + pib.y : ''}</div></div>
-      <div class="kpi"><div class="k-t">${t('IDH reestimado', 'Re-estimated HDI')}</div><div class="k-n">${idh ? fmt(idh.v, 3) : '—'}</div><div class="k-u">${idh ? idh.y : ''}</div></div>
+      <div class="kpi"><div class="k-t">${t('IDH (CHE)', 'HDI (CHE)')}</div><div class="k-n">${idh ? fmt(idh.v, 3) : '—'}</div><div class="k-u">${idh ? idh.y : ''}</div></div>
       <div class="kpi"><div class="k-t">${t('Población', 'Population')}</div><div class="k-n">${pob ? fmt(pob.v / 1e6, 1) : '—'}</div><div class="k-u">${t('millones', 'million')}${pob ? ' · ' + pob.y : ''}</div></div>
     </div>
   </div></section>
@@ -128,8 +129,9 @@ async function pintarFicha(iso) {
     <a href="#f-ene"><span class="num">02</span>${t('energía fósil', 'fossil energy')}</a>
     <a href="#f-pib"><span class="num">03</span>${t('PIB y población', 'GDP and population')}</a>
     <a href="#f-idh"><span class="num">04</span>${t('IDH', 'HDI')}</a>
-    <a href="#f-cal"><span class="num">05</span>${t('calidad del dato', 'data quality')}</a>
-    <a href="#f-fue"><span class="num">06</span>${t('fuentes', 'sources')}</a>
+    <a href="#f-ana"><span class="num">05</span>${t('análisis', 'analysis')}</a>
+    <a href="#f-cal"><span class="num">06</span>${t('calidad del dato', 'data quality')}</a>
+    <a href="#f-fue"><span class="num">07</span>${t('fuentes', 'sources')}</a>
     <a href="metodologia.html?pais=${core.iso3}#pais"><span class="num">→</span>${t('metodología del país', 'country methods')}</a>
   </div></nav>`;
   caja.append(...cab.children);
@@ -253,8 +255,8 @@ async function pintarFicha(iso) {
 
   // ── 04 IDH ──
   const s4 = sec('f-idh', '04', t('índice de desarrollo humano', 'human development index'),
-    t('IDH reestimado: fórmula del PNUD aplicada a los componentes históricos de Prados de la Escosura (renta, esperanza de vida, escolarización), con los huecos rellenados y marcados. Al lado, el IDH aumentado de Prados y, como referencia, el IDH del PNUD desde 1990.',
-      'Re-estimated HDI: UNDP formula applied to Prados de la Escosura\'s historical components, gaps filled and flagged. Alongside, Prados\' augmented HDI and, for reference, UNDP\'s HDI since 1990.'));
+    t('IDH (CHE): fórmula del PNUD aplicada a los componentes históricos de Prados de la Escosura (renta, esperanza de vida, escolarización), con los huecos rellenados y marcados. Al lado, el IDH aumentado de Prados y, como referencia, el IDH del PNUD desde 1990.',
+      'HDI (CHE): UNDP formula applied to Prados de la Escosura\'s historical components, gaps filled and flagged. Alongside, Prados\' augmented HDI and, for reference, UNDP\'s HDI since 1990.'));
   const par4 = document.createElement('div'); par4.className = 'par'; s4.append(par4);
   const sIdh = [['idh', '#ee5a24'], ['idha', '#2d6ab0'], ['idh_pnud', '#8a8f98']].filter(([k]) => S[k]).map(([k, c]) => ({ id: k, label: lab(k), color: c, filas: S[k] }));
   if (sIdh.length) lineas(graf(par4, t('IDH', 'HDI'), t('Índice 0-1', 'Index 0-1')), { series: sIdh, unidad: '', ficha: F, alto: 250 });
@@ -264,8 +266,15 @@ async function pintarFicha(iso) {
     sComp.forEach(([k, c]) => lineas(graf(g, lab(k), core.series[k].u), { series: [{ id: k, label: lab(k), color: c, filas: S[k] }], unidad: core.series[k].u, ficha: F, alto: 105 }));
   }
 
-  // ── 05 calidad ──
-  const s5 = sec('f-cal', '05', t('calidad del dato', 'data quality'),
+  // ── 05 análisis (js/che/pais_analisis.js): la sección y sus cinco bloques se montan ya; los datos se piden solo cuando
+  // la sección se acerca a la pantalla ──
+  const sA = sec('f-ana', '05', t('análisis', 'analysis'),
+    t(`Cinco análisis con las cifras de ${nombre(core)}: su responsabilidad histórica según cada medida, la intensidad de carbono de su economía, qué movió sus emisiones y cuándo compensó la eficiencia el crecimiento, qué pasó con ellas en las recesiones y cómo van con su desarrollo humano. Cada bloque abre el análisis completo con ${nombre(core)} ya elegido.`,
+      `Five analyses of ${nombre(core)}'s figures: its historical responsibility under each measure, the carbon intensity of its economy, what drove its emissions and when efficiency offset growth, what happened to them in recessions, and how they relate to human development. Each block opens the full analysis with ${nombre(core)} already selected.`));
+  montarAnalisis(sA, { iso, core, indice });
+
+  // ── 06 calidad ──
+  const s5 = sec('f-cal', '06', t('calidad del dato', 'data quality'),
     t('Una tira por serie y una marca por año: negro, observado o tomado de fuente; azul, empalmado o derivado; gris, estimado por la base publicada; naranja, estimado aquí; beige, cero publicado o con prueba; vacío, sin dato.',
       'One strip per series, one mark per year: black, observed or taken from source; blue, spliced or derived; grey, estimated by the published dataset; orange, estimated here; beige, published or evidenced zero; blank, no data.'));
   // en el teléfono, tiras() pone el rótulo de cada serie encima de su tira (js/che/graficas.js)
@@ -276,8 +285,8 @@ async function pintarFicha(iso) {
   ['pib_pc', 'pob', 'idh', 'idha'].forEach((k) => S[k] && filasT.push({ label: lab(k), filas: S[k] }));
   if (filasT.length) tiras(cajaT, filasT, { ficha: F });
 
-  // ── 06 fuentes ──
-  const s6 = sec('f-fue', '06', t('fuentes', 'sources'),
+  // ── 07 fuentes ──
+  const s6 = sec('f-fue', '07', t('fuentes', 'sources'),
     t('Todas las fuentes que dan alguna cifra de esta ficha, con los años en que la dan. La metodología del país explica el orden entre fuentes y cada relleno.',
       'Every source behind a figure in this sheet, with the years it covers. The country methods page explains the ranking between sources and every gap-filling step.'));
   const uso = new Map();
@@ -305,6 +314,11 @@ async function pintarFicha(iso) {
     <p style="margin-top:18px"><a class="boton naranja" href="metodologia.html?pais=${core.iso3}#pais">${t('Metodología de', 'Methods for')} ${nombre(core)} →</a></p>`);
 }
 
+// un enlace con ancla a una parte de la ficha (p. ej. pais.html?iso=ESP#f-ana) lleva a ella cuando la ficha está dibujada
 const inicial = new URLSearchParams(location.search).get('iso');
-if (inicial && porIso.has(inicial)) await elegir(inicial, false);
+const anclaInicial = /^#[a-z][a-z0-9-]*$/i.test(location.hash) ? location.hash : '';
+if (inicial && porIso.has(inicial)) {
+  await elegir(inicial, false, anclaInicial);
+  if (anclaInicial) document.getElementById(anclaInicial.slice(1))?.scrollIntoView();
+}
 window.__che = { listo: true };
