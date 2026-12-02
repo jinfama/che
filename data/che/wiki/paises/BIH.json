@@ -3,7 +3,7 @@
  "iso3": "BIH",
  "nombre_es": "Bosnia y Herzegovina",
  "nombre_en": "Bosnia and Herzegovina",
- "generado": "2026-12-02T16:01:37+01:00",
+ "generado": "2026-12-03T00:22:45+01:00",
  "entradas": {
   "fossil_fuels_v2_0_fronteras_actuales_long.parquet": "1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053",
   "fossil_fuels_v2_0_long.parquet": "c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780",
@@ -2757,10 +2757,10 @@
  },
  "total_fosil": {
   "unidad": "PJ",
-  "nota_es": "El total fósil suma carbón, petróleo y gas en PJ para cada país, flujo y año. Si falta un combustible el total se marca como parcial y no se rellena con cero: un total parcial no se compara con uno completo. El estado del total es el de sus partes: observado si todas lo son, derivado si todas lo son, parcialmente estimado en otro caso.",
-  "nota_en": "The fossil total adds coal, oil and gas in PJ for each country, flow and year. If a fuel is missing the total is marked as partial and is not filled with zero: a partial total is not comparable with a complete one. The state of the total is that of its parts: observed if all are, derived if all are, partly estimated otherwise.",
-  "texto_parcial_es": "Total parcial: falta {falta}; no se ha rellenado con cero.",
-  "texto_parcial_en": "Partial total: {falta} is missing; it has not been filled with zero.",
+  "nota_es": "El total fósil suma carbón, petróleo y gas en PJ para cada país, flujo y año. Si falta un combustible el total se marca como cota mínima (falta algún combustible sin cifra, así que el total real es igual o mayor) y no se rellena con cero: una cota mínima no se compara con un total completo. El estado del total es el de sus partes: observado si todas lo son, derivado si todas lo son, parcialmente estimado en otro caso.",
+  "nota_en": "The fossil total adds coal, oil and gas in PJ for each country, flow and year. If a fuel is missing the total is marked as a lower bound (a fuel without a figure is missing, so the real total is equal to or greater than this) and is not filled with zero: a lower bound is not comparable with a complete total. The state of the total is that of its parts: observed if all are, derived if all are, partly estimated otherwise.",
+  "texto_parcial_es": "Cota mínima: falta {falta}, así que el total real es igual o mayor; no se ha rellenado con cero.",
+  "texto_parcial_en": "Lower bound: {falta} is missing, so the real total is equal to or greater than this; it has not been filled with zero.",
   "flujos": [
    {
     "flujo": "apparent_consumption",

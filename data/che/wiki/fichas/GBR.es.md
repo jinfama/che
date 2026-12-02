@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T00:22:45+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Energía fósil en Reino Unido: cómo se reconstruye
 
 Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
@@ -78,6 +78,395 @@ Hay tramos en los que el territorio histórico no coincide con el país de hoy y
 
 - De 1879 a 1920, la producción de petróleo de Reino Unido es el 100,0 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 42 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
 - De 1921 a 2024, la producción de petróleo de Reino Unido es la cifra de United Kingdom, el territorio de ese tramo.
+
+## Fuentes históricas y series existentes
+
+Esta sección reúne lo que se sabe de las fuentes históricas del carbón del Reino Unido y de las series que existen, para situar la serie de la base (CHE, en las tablas) entre ellas. Se apoya en un estudio del estado de la cuestión sobre el carbón británico de 1700 a 1850 y en las propias fuentes de la base. Las cifras de la serie de CHE salen de la capa sellada y se calculan al generar la ficha; las cifras de las obras se copian de fichas con la cita literal comprobada por programa contra el texto, y cada afirmación sobre una obra lleva entre paréntesis su cita con la página del fichero que se leyó (que no siempre coincide con la paginación impresa).
+
+### Estado de esta sección
+
+**Es un borrador de agentes, sin revisar por la persona responsable de la base, y una revisión parcial, sin los libros centrales.** El estudio en que se apoya es la versión 0.1, redactada por agentes a partir de fichas verificadas y pendiente de revisión humana (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Pollard (1980), Flinn (1984), Church (1986 y 1989), Hatcher (1993), Nef (1932) y Mitchell (1988) no se han leído; todo lo que aquí se dice de ellos llega de segunda mano, a través de quienes los usan, y se cita siempre así (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). De las 52 obras que el estudio incluyó se leyeron 18 (estudio del estado de la cuestión sobre el carbón británico, versión 0.1), y el estudio no contesta qué reconstrucción recomienda la literatura (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Esta sección sirve para ver el panorama y preparar una decisión, no para tomarla.
+
+Lo que sí se ha hecho con rigor es la comprobación de cada cifra citada: el programa que genera esta sección falla si una cifra no aparece, tal como se imprime, en la cita de la ficha que se le asigna, y falla si una cita remite a una ficha que no esté verificada. Lo que no se ha podido comprobar se dice en su sitio.
+
+### Qué mide cada serie: producción, consumo, base y territorio
+
+Antes de comparar cifras hay que saber de qué hablan, porque las series que circulan miden cosas distintas.
+
+- **Producción y consumo.** Las estadísticas oficiales británicas anteriores a 1913 no medían el consumo: daban el carbón disponible para consumo interior, calculado como producción menos exportaciones y carbón de los vapores, sin la variación de existencias (Fouquet y Pearson 1998, p. 35). Malanima usa la misma idea de consumo aparente y advierte de que, salvo para el mundo entero, nunca debe tomarse la producción como sustituto del consumo (Malanima 2022, p. 21).
+- **Carbón extraído y carbón vendible.** Entre el carbón arrancado y el vendido había una merma grande y las fuentes no siempre dicen de cuál hablan: en el Nordeste de 1801-1816 se estimaba que el cribado separaba de una quinta a una cuarta parte de lo sacado (Galloway 1898, p. 481); Buddle declaró en 1829 un desperdicio de un cuarto a un tercio (Holland 1835, p. 454); y las primeras cifras oficiales no incluían el menudo quemado en las escombreras, que Jevons conjeturaba en al menos cinco millones de toneladas (Jevons 1865, p. 138).
+- **Toneladas.** Fouquet y Pearson usan toneladas largas en el texto y métricas en el apéndice, con equivalencias que no coinciden entre sí (Fouquet y Pearson 1998, pp. 14, 35); Schandl y Schulz dan toneladas métricas (Schandl y Schulz 2002, p. 13); y la tabla de producción de Wrigley habla de miles de toneladas sin decir de cuáles ni si son de carbón extraído o vendible (Wrigley 2010, p. 53). Antes de 1831 las cifras del comercio de Londres eran volúmenes (chaldrons) y no pesos, con dos chaldrons distintos, el de Newcastle y el de Londres (Galloway 1898, pp. 168, 170; Holland 1835, p. 404).
+- **Territorio.** Antes de 1922 las estadísticas del Reino Unido recogen toda Irlanda (Fouquet y Pearson 1998, p. 35); Schandl y Schulz aceptan las fronteras de cada momento (Schandl y Schulz 2002, p. 8); Malanima trabaja con las fronteras actuales y da Irlanda aparte (Malanima 2022, pp. 8, 25); y la serie de Warde es de Inglaterra y Gales (Warde 2007, p. 59). La serie de CHE está en las fronteras de hoy (véase «Fronteras», más arriba).
+- **Cuatro series que parecen la misma y no lo son.** La de Warde es consumo de Inglaterra y Gales, calculado después de 1775 a partir de la producción británica menos exportaciones y menos la parte consumida en Escocia (Warde 2007, p. 59); la tabla de Wrigley es producción de Inglaterra, Gales y Escocia en cinco fechas espaciadas (Wrigley 2010, pp. 52, 53); la de Fouquet y Pearson es consumo del Reino Unido por sectores en años de referencia, con las pérdidas fuera del total (Fouquet y Pearson 1998, p. 14); y la de CHE es producción y consumo aparente del Reino Unido de hoy, en petajulios.
+
+### Las reconstrucciones del carbón británico, obra por obra
+
+Para cada obra se da el método, las fuentes primarias, el territorio, la base y los años. Donde la obra no se ha leído, el método y las fuentes primarias dicen «no leído» y lo demás es lo que cuentan quienes la usan.
+
+**Nef (1932), The Rise of the British Coal Industry.**
+
+- Método y fuentes primarias: no leído. La tabla de Sieferle atribuida a Nef y a Pollard da 0,2 millones de toneladas anuales en 1551-60 y 2,9 en 1681-90 (Sieferle 2001, p. 99); Nef estimó, según Cavert, que solo un tercio del carbón británico se usaba en la producción industrial (Cavert 2016, p. 2).
+- Territorio: Gran Bretaña, en la tabla de Sieferle (Sieferle 2001, p. 99). Base: no consta. Años: décadas desde 1551-60, en esa tabla.
+- Su tesis de una crisis nacional de la madera sigue discutida: la cuestionaron Hammersley y Flinn, y Hatcher defendió una versión actualizada; la cronología que dio Nef de la adopción del carbón en Londres ha sido en gran parte confirmada por Hatcher (Fouquet y Pearson 1998, p. 12; Allen 2009, p. 99; Cavert 2016, p. 4).
+
+**Hatcher (1993), The History of the British Coal Industry, vol. 1: antes de 1700.**
+
+- Método: no leído. Según Warde, Hatcher dio evaluaciones minuciosas de la producción de las cuencas británicas en 1560 y en 1700, sin puntos intermedios, y advirtió de que cuantificar la producción temprana podía ser un intento vanidoso de conjurar números (Warde 2007, p. 60). Fuentes primarias: no consta en lo leído.
+- Territorio: las cuencas de Gran Bretaña. Su total de 1700 es de 2.640 miles de toneladas, con 2.200 para Inglaterra, 140 para Gales y 300 para Escocia en la tabla de Wrigley (Allen 2009, p. 96; Wrigley 2010, p. 53). Base: no consta. Años: 1560 y 1700, con 227 miles de toneladas en 1560 (Wrigley 2010, p. 53).
+- Un trabajo de Hatcher de 2003 es la fuente de la tabla de usos del carbón entre 1650 y 1830 que reproducen Kander, Malanima y Warde y también Malanima (Kander, Malanima y Warde 2013, p. 124; Malanima 2016, p. 11); y sus cifras de importaciones de Londres en el siglo XVII llegan por Wrigley y por Cavert (Wrigley 2010, p. 122; Cavert 2016, p. 4).
+
+**Pollard (1980, 1983).**
+
+- Método y fuentes primarias: no leído. El artículo de 1980 se titula «A New Estimate of British Coal Production, 1750-1850» (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Según Church, citado por Fouquet y Pearson, las estimaciones de Pollard para 1750-1850 eran subestimaciones por omitir ciertas regiones y minas (Fouquet y Pearson 1998, p. 35).
+- Territorio: Gran Bretaña. Base: no consta. Años: 1750-1850. Sieferle reproduce cifras que atribuye en bloque a Nef y Pollard (su tabla 8, con Pollard en la página 229) o a Buxton y Pollard (su tabla 13), sin decir de cuál sale cada celda (Sieferle 2001, pp. 99, 115).
+- Un trabajo posterior de Pollard, de 1983, aparece en Clark y Jacks para situar la cuota de Northumberland y Durham en un tercio de la industria inglesa al principio del periodo y un cuarto al final (Clark y Jacks 2007, p. 14).
+
+**Flinn (1984), The History of the British Coal Industry, vol. 2: 1700-1830.**
+
+- Método: no leído; las fichas dicen qué da y dónde, pero no cómo lo calcula. Según Fouquet y Pearson, Flinn presenta cifras para 1800, 1815 y 1830 usando las de Pollard junto con otras estimaciones (Fouquet y Pearson 1998, p. 35). Warde toma por autorizadas las estimaciones de producción y exportación de las historias del Consejo Nacional del Carbón, Flinn para 1700-1830 (Warde 2007, p. 58).
+- Fuentes primarias: no consta en lo leído. Territorio: Gran Bretaña, con reparto por cuencas para 1700 y 1800 en las páginas 26-27, según Allen (Allen 2009, p. 96); el consumo por sectores está en las páginas 252-253 (Allen 2009, p. 96).
+- Años y cifras: 2.985 miles de toneladas en 1700, 5.230 en 1750-9 y 15.045 en 1800, la última de un año concreto y la de 1750-9 de «un año o unos años» del decenio, según la nota de Wrigley, que cita la tabla 1.2 de la página 26 (Allen 2009, p. 96; Wrigley 2010, p. 53). Mitchell publica cuatro estimaciones de Flinn, convertidas a miles de toneladas métricas: 3.033 en 1700, 5.314 en 1750, 8.992 en 1775 y 15.286 en 1800 (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010).
+- Base: no se ha podido comprobar si son toneladas largas o métricas ni si es carbón extraído o vendible. Una pista, que es una inferencia y no una comprobación: las cifras de Allen y Wrigley multiplicadas por 1,016 dan 3.033, 5.314 y 15.286, es decir, las de Mitchell redondeadas, lo que sugiere que Flinn usa toneladas largas.
+- Allen elige a Flinn frente a Hatcher porque además estima el consumo por sectores (Allen 2009, p. 96); Wrigley toma de Flinn los totales de 1750-9 y 1800-9 (Wrigley 2010, p. 53).
+
+**Church (1986, 1989).**
+
+- Método: no leído. Según Fouquet y Pearson, Church presenta en 1989 cifras de producción desde 1830 y sostiene que las estimaciones oficiales anteriores a 1874 eran bajas por omitir regiones y minas (Fouquet y Pearson 1998, p. 35). Cómo hizo su revisión no está en nada de lo leído (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Fuentes primarias: no consta.
+- Territorio y años: la tabla 1.1 de la página 3 del volumen de 1986 es la fuente de la cifra británica de 1850-9, de 74.050 miles de toneladas como media del decenio, y de la de Inglaterra y Gales en 1850-4 (Wrigley 2010, pp. 53, 115). Warde usa sus datos quinquenales entre la década de 1830 y mediados de la de 1860 (Warde 2007, p. 59). Base: no consta.
+- Mitchell declara que sus cifras del Reino Unido de 1830 a 1872 son estimaciones de Church (1986) (Mitchell 2013, cuadro D2 de Europa, nota de fuentes).
+
+**Mitchell (1988, British Historical Statistics; 2013, International Historical Statistics).**
+
+- Método y fuentes primarias, según la nota de fuentes del cuadro D2 de la edición de 2013: el Reino Unido desde 1815 se basa en la estimación de Flinn (1984); de 1830 a 1872, en las estimaciones de Church (1986); de 1873 a 1937, en Mitchell (1988); y de 1938 en adelante, en las estadísticas del Ministerio de Combustible y Energía (Mitchell 2013, cuadro D2 de Europa, nota de fuentes). El libro de 1988 no se ha leído (estudio del estado de la cuestión sobre el carbón británico, versión 0.1).
+- Territorio: Reino Unido, según el rótulo de la tabla. Base: toneladas métricas, según el título del cuadro. Años: desde 1815 la producción, según la base, y desde 1816 las exportaciones, según el estudio (Fouquet y Pearson 1998, p. 37; Warde 2007, p. 58). Malanima toma de Mitchell la producción menos la exportación del Reino Unido de 1820 a 1991 (Malanima 2022, p. 25).
+- La unidad de energía ha señalado que las exportaciones de 1697 a 1808 están en Schumpeter (1960) y en Mitchell (1988), que aún no se han podido consultar (información de la unidad de energía, sin comprobar en el libro).
+
+**Clark y Jacks (2007).**
+
+- Método: no estiman la producción, la toman de otros; la nota de su figura 1 cita a Flinn (1984, p. 26) y a Church (1986, p. 3) (Clark y Jacks 2007, p. 34). Para el Nordeste, usan 1,8 millones de toneladas al año en la década de 1700 como valor de una simulación y un ritmo de extracción de 2 millones en 1755 (Clark y Jacks 2007, pp. 5, 11).
+- Territorio: Inglaterra y, sobre todo, el Nordeste. Estiman que entre el 20 % y el 33 % del carbón extraído en Inglaterra antes de 1870 llegaba al consumidor tras un viaje por mar (Clark y Jacks 2007, p. 23). Años: 1700-1869. Base: no aplica, porque reutilizan las de Flinn y Church.
+
+**Wrigley (2010).**
+
+- Método: reúne en su tabla 2.1 la producción de carbón de Inglaterra, Gales y Escocia en cinco fechas (década de 1560, 1700-9, 1750-9, 1800-9 y 1850-9), con totales tomados de Hatcher, de Flinn y de Church, y el consumo de Inglaterra y Gales tomado de Warde (Wrigley 2010, p. 53).
+- Fuentes primarias: las de esas tres obras. Territorio: Inglaterra, Gales y Escocia. Base: no precisa ni la tonelada ni si es carbón extraído o vendible (Wrigley 2010, p. 53). Años: cinco fechas, de un año o unos años de cada decenio salvo 1850-9, que es la media del decenio (Wrigley 2010, p. 53).
+
+**Warde (2007), Energy Consumption in England & Wales 1560-2000.**
+
+- Método: serie anual de consumo de energía de Inglaterra y Gales desde 1560, con el carbón como una de sus columnas (Warde 2007, p. 116). Toma de Hatcher, de Flinn y de Church la producción de Gran Bretaña y añade a Mitchell desde 1816 (Warde 2007, pp. 58, 59); desde 1775 calcula la producción británica, resta las exportaciones, incluidas las enviadas a Irlanda, y quita la parte consumida en Escocia, repartida por población y fijada en un 15 % antes de 1800 (Warde 2007, pp. 59, 60).
+- Para 1600-1700 construyó seis puntos propios, con un rango por cuenca y cifras cercanas al máximo (Warde 2007, p. 60). Declara que su estudio descansa en la literatura secundaria y en la interpolación entre puntos de referencia (Warde 2007, p. 17); Malanima añade que la serie es lisa porque sus datos son de años de referencia y que para 1560-1700 solo había dos estimaciones de carbón (Malanima 2016, pp. 4, 5).
+- Territorio: Inglaterra y Gales. Base: consumo calculado, en petajulios; las fichas no recogen el factor con que pasa de toneladas a energía (Warde 2007, p. 116). Años: de 1560 a 2000. Las cifras de esta serie no se repiten aquí: la licencia del proyecto que la recoge, el Energy History Project, es de citar sin redistribuir, y se enseñan solo en las dos líneas de la comparación con el proyecto, más abajo.
+
+**Fouquet y Pearson (1998).**
+
+- Método: su tabla 1 reparte el consumo de carbón del Reino Unido por sectores solo en años de referencia, con fuentes declaradas en Flinn (p. 252) y Church (p. 19) (Fouquet y Pearson 1998, p. 14). Su apéndice construye una serie de consumo aparente con la producción de Church, las exportaciones oficiales desde 1858 y las de Mitchell entre 1816 y 1857, más las estimaciones de Church sobre los carbones de los vapores (Fouquet y Pearson 1998, p. 35). Antes de 1830 dicen que no hay estimaciones anuales: usan las cifras de Flinn para 1800, 1815 y 1830 e interpolan en línea recta (Fouquet y Pearson 1998, p. 35).
+- Territorio: Reino Unido, con toda Irlanda antes de 1922 (Fouquet y Pearson 1998, p. 35). Base: toneladas largas en el cuerpo del texto y métricas de carbón equivalente en el apéndice; las pérdidas quedan fuera del total (Fouquet y Pearson 1998, pp. 14, 37). Años: 1700, 1750, 1800, 1816, 1830 y siguientes en la tabla 1; de 1800 a 1995 cada diez años en el apéndice (Fouquet y Pearson 1998, pp. 14, 37).
+
+**Allen (2009).**
+
+- Método: su tabla 4.1 da la producción británica por regiones en 1560, 1700 y 1800: 227, 2.985 y 15.045 miles de toneladas, de Hatcher (1993, p. 68) para 1560 y de Flinn (1984, pp. 26-27) para 1700 y 1800 (Allen 2009, p. 96). Compara a Hatcher con Flinn y elige a Flinn (Allen 2009, p. 96).
+- Territorio: Gran Bretaña, por regiones. Base: no consta. Años: 1560, 1700 y 1800.
+
+**Kander, Malanima y Warde (2013); Malanima (2016, 2022).**
+
+- Método: Kander, Malanima y Warde incluyen Inglaterra y Gales entre los ocho países de su agregado europeo y reutilizan la serie de Warde (Kander, Malanima y Warde 2013, pp. 123, 145); Malanima (2016) suma el carbón de Warde a sus fuentes sin reestimarlo (Malanima 2016, pp. 4, 6). Para el Reino Unido de 1820 a 1991, Malanima (2022) usa la producción menos la exportación según Mitchell, y para Irlanda la producción de Etemad y Luciani desde 1830 y las importaciones de los papeles parlamentarios solo en algunos años, interpolando el resto (Malanima 2022, p. 25).
+- Territorio: Inglaterra y Gales (Warde); fronteras actuales (Malanima 2022). Años: desde mediados del siglo XVI en las dos primeras (Kander, Malanima y Warde 2013, p. 123) y de 1820 a 2020 en la última. Hay un contraste externo: Malanima informa de una correlación de 0,990 entre su serie del Reino Unido y la de Warde, sin precisar el periodo (Malanima 2022, p. 25).
+
+**Sieferle (2001).**
+
+- Método: reproduce dos tablas de producción británica de carbón que atribuye a Nef, Pollard y Buxton (Sieferle 2001, pp. 99, 115). Advierte de que sus cifras solo indican órdenes de magnitud y de que son «extremadamente imprecisas» y «solo muestran una tendencia» (Sieferle 2001, p. 98).
+- Territorio: Gran Bretaña. Base: millones de toneladas, sin precisar la tonelada. Años: medias de decenio, de 1551-60 a 1841-50, y 1895-99 y 1913 (Sieferle 2001, pp. 99, 115).
+
+**Jevons (1865), The Coal Question.**
+
+- Método: da la primera serie oficial, la de Hunt, con 64.661.401 toneladas extraídas en 1854 y 86.292.215 en 1863, y calcula hacia atrás el consumo probable de cada diez años desde 1781 con una tasa del 3,5 %, sin interpolar entre observaciones (Jevons 1865, pp. 137, 139, 140). Propone seguir el consumo anterior con las cuentas del comercio de Newcastle y de Londres (Jevons 1865, p. 135).
+- Fuentes primarias: las cuentas de Hunt desde 1854, el comercio de Newcastle y Londres, y las estimaciones previas que juzga con dureza: según él, las de Poole, MacCulloch y R. C. Taylor son poco más de la mitad de la verdadera (Jevons 1865, pp. 137, 138).
+- Territorio: Reino Unido. Base: toneladas extraídas sin el menudo quemado en las escombreras (Jevons 1865, p. 138). Años: 1854-1863 (Hunt) y décadas desde 1781 (retropolación).
+
+**Galloway (1898) y Holland (1835).**
+
+- Son compilaciones del siglo XIX con estimaciones contemporáneas de terceros. Chapman estimó en 1815 un consumo de Gran Bretaña, sin el desperdicio, de 13.040.000 toneladas (Galloway 1898, p. 484); Buddle dio ante los Lores en 1829 para Inglaterra y Gales 15.300.000 toneladas (Galloway 1898, p. 502); Hugh Taylor llegó a 14.880.000 en Gran Bretaña y 15.580.000 en el Reino Unido (Galloway 1898, p. 502; Holland 1835, p. 451).
+- Según Galloway, el comité de los Lores parece haber considerado demasiado bajas esas estimaciones y haber pensado en un consumo total, sin el hierro, la cal ni el vidrio, que podría rondar los 30 millones de toneladas (Galloway 1898, p. 502). Holland recoge cifras de terceros sin documentos primarios propios (estudio del estado de la cuestión sobre el carbón británico, versión 0.1).
+- Territorio: varía por estimación. Base: consumo sin desperdicio en las de Chapman y Taylor. Años: 1815, 1829 y las cifras del comercio del Nordeste desde 1609 (Galloway 1898, p. 152).
+
+**Schandl y Schulz (2002); Zylberberg (2014); Solar y otros (2023); Cavert (2016).**
+
+- Schandl y Schulz dan unos 60 millones de toneladas métricas extraídas en 1854 y describen al Reino Unido como exportador neto de carbón entre 1852 y el comienzo de la Primera Guerra Mundial (Schandl y Schulz 2002, pp. 13, 16).
+- Zylberberg trata el West Riding de Yorkshire: transcribe de sus cuentas los tonelajes de la Aire and Calder Navigation en 1775-1830 (129.920 toneladas con derechos pagados en 1775 y 520.156 en 1830), que es una sola vía fluvial y no la producción de la cuenca (Zylberberg 2014, pp. 50, 275, 276).
+- Solar y otros extrajeron las llegadas barco a barco del comercio de carbón de Londres en siete años de paz entre 1701 y 1860 (Solar y otros 2023, p. 5); Cavert estudia el consumo industrial de Londres y propone restar en torno al 5 % que se reexpedía fuera de la ciudad (Cavert 2016, p. 4). Ninguna de estas series equivale a la producción nacional.
+
+**Irlanda: Kane (1844) y Hegarty (2020).**
+
+- Kane estima 120.000 toneladas anuales en el campo de Leinster, 50.000 en el de Tipperary y no más de 3.000 en el de Lough Allen, sin fecha ni fuente explícitas en las frases (Kane 1844, pp. 28, 37); Jevons da 125.000 toneladas en 1864 (Jevons 1865, p. 104). Hegarty recoge un testimonio de mineros de Arigna sobre su extracción diaria (Hegarty 2020, p. 10).
+- Irlanda producía poco y consumía carbón británico: 777.575 toneladas importadas en 1828 (Holland 1835, p. 410). Territorio: Irlanda. Base: no consta. Años: 1844 y 1864 en las cifras de producción.
+
+**Etemad y Luciani (1991), World Energy Production 1800-1985.**
+
+- Método y fuentes primarias: no leído en el estudio; las notas de la obra no están en lo leído (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio). Está en la base: sus cifras de producción del Reino Unido, impresas en miles de toneladas métricas, van de 1800 a 1985, y la serie de CHE las elige en 4 años.
+- Territorio: Reino Unido (en 1800, Gran Bretaña, según el territorio de la base). Base: toneladas métricas. Años: los de la base, desde 1800. El estudio previo de la unidad vio que sus cifras antes de 1830 quedan por debajo de las de Flinn y las agrupó en una familia baja (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio).
+
+**Mohr y colaboradores (2015), «Projection of world fossil fuels by country».**
+
+- Método y fuentes primarias: no leído; el editor pone un desafío antirrobots y hay que bajarlo desde el navegador (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). El estudio previo de la unidad vio que sus partes dan Gran Bretaña y no el Reino Unido, con ceros de Irlanda hasta 1877 que no son ceros reales, y que antes de 1854 son tramos rectos entre años acabados en 5, con un nivel de un 20 % a un 28 % por debajo de Flinn (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio).
+- En la base: la capa no tiene ninguna cifra de esta fuente para el carbón del Reino Unido ni de Gran Bretaña; solo tiene los ceros de Irlanda dentro del Reino Unido, de 1800 a 1920, de los que la serie usa 23.
+
+### Las series de la base, del siglo XIX al siglo XXI
+
+Para los siglos XIX y XX la base no parte de reconstrucciones sino de series oficiales y de compilaciones. La tabla de «Fuentes de la base y por qué se eligen o no» (más abajo) da, para cada flujo, los años con cifra de cada una, cuántas celdas tienen cifra y cuántas se eligen. En resumen, las fuentes que la base maneja para el carbón del Reino Unido son:
+
+- **Mitchell, International Historical Statistics**: la fuente que más años aporta a la producción antes de 1950, con dos lecturas de la misma fuente (la anterior se usa en los primeros decenios), y la de las exportaciones desde 1816. Su método es el descrito arriba (Mitchell 2013, cuadro D2 de Europa, nota de fuentes).
+- **Statistical Abstract y Annual Abstract del Reino Unido**: cifras oficiales de producción, de búnkeres y de consumo que la base tiene como candidatas; la tabla dice en qué años y cuáles se eligen.
+- **BGS, World Mineral Statistics**: se elige para la producción en los años en torno a la Primera Guerra Mundial y para el comercio en varios años del siglo XX (véanse los tramos).
+- **ONU, World Energy Supplies y Estadísticas de energía (desde 1950)**: la fuente de 1949 y de 1950 en adelante.
+- **Energy Institute, Statistical Review of World Energy**: el último año de la serie y otras cifras que quedan como contraste.
+
+### Por qué difieren las cifras
+
+- **Hatcher frente a Flinn en 1700.** Para Gran Bretaña, Hatcher da 2.640 miles de toneladas y Flinn 2.985: Flinn queda un 13,1 % por encima (Allen 2009, p. 96). Allen dice que la cifra del Nordeste de Hatcher es parecida a la de Flinn y que en otras cuencas hay discrepancias notables que se compensan; una se ve en Escocia, con 300 miles de toneladas en la columna de Hatcher que reproduce Wrigley y 450 en la de Flinn que reproduce Allen (Wrigley 2010, p. 53; Allen 2009, p. 96). Allen elige a Flinn por el reparto por sectores; Wrigley usa a Hatcher sin explicar por qué (Allen 2009, p. 96; Wrigley 2010, p. 53).
+- **Pollard frente a Flinn, 1750-1800.** Si las cifras de Sieferle reflejan a Pollard, la distancia es de un 21,6 % a mediados del siglo XVIII (4,3 millones de toneladas frente a 5,23) y de un 8,2 % a comienzos del XIX (13,9 frente a 15,045), con la salvedad de que unas son medias de decenio y otras de un año o unos años (Sieferle 2001, p. 115; Wrigley 2010, p. 53). No son estimaciones independientes: Flinn usa las de Pollard, junto con otras, para 1800, 1815 y 1830 (Fouquet y Pearson 1998, p. 35). El único argumento sobre el porqué que llega a las fichas es el de Church, de segunda mano: Pollard subestima por omitir regiones y minas (Fouquet y Pearson 1998, p. 35).
+- **La revisión de Church antes de 1874.** Las estadísticas oficiales empiezan en 1854 con el sistema de registros de minas de Hunt (Jevons 1865, p. 137; Warde 2007, p. 22). Se corrigieron pronto, porque los datos de South Staffordshire estaban subestimados por un malentendido sobre el tamaño de la tonelada local (Jevons 1865, p. 137), y no incluían el menudo quemado (Jevons 1865, p. 138). Church considera bajas las cifras oficiales anteriores a 1874 (Fouquet y Pearson 1998, p. 35), y la media británica de 1850-9 que Wrigley toma de él es de 74.050 miles de toneladas (Wrigley 2010, p. 53), frente a 64,661 millones de toneladas de Hunt en 1854 (Jevons 1865, p. 137). Las fichas no dicen cuánto corrige Church cada año ni cómo une 1830 con 1854 (estudio del estado de la cuestión sobre el carbón británico, versión 0.1).
+- **Extraído o vendible, y las pérdidas.** Si Flinn mide el carbón extraído con las pérdidas y Church o Hunt lo miden sin ellas, empalmar en 1830 puede introducir un escalón; hay que leer en Flinn y en Church qué incluye cada uno (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Fouquet y Pearson dejan las pérdidas fuera de su consumo, y Sieferle atribuye al impuesto londinense por volumen que, en las minas que abastecían Londres en la década de 1820, una tercera parte del carbón quedara sin vender en la escombrera (Fouquet y Pearson 1998, p. 14; Sieferle 2001, p. 198).
+- **Unidades.** Las toneladas largas pesan un 1,6 % más que las métricas, una diferencia pequeña frente a la dispersión entre autores (Fouquet y Pearson 1998, p. 35). Mayor es la del chaldron: en 1830 un testigo ponía la relación entre el chaldron de Newcastle y el de Londres en ocho a diecisiete, y la aduana en once a veintiuno (Galloway 1898, pp. 500, 501); y una cuota de los comerciantes de Newcastle de 1602 se convirtió en unas 190.600 toneladas suponiendo 21 toneladas por unidad, mientras otra compilación la transcribió como 9.080 toneladas (Galloway 1898, pp. 123, 124; Holland 1835, p. 383).
+- **Territorio y concepto.** Varias cifras iguales esconden conceptos distintos: los 4,3 millones de toneladas de mediados del siglo XVIII son producción británica en Sieferle y consumo del Reino Unido sin pérdidas en Fouquet y Pearson; y los 10 millones son la producción del Reino Unido de 1800 que Galloway toma de Smyth, el consumo que conjeturaba Hull y la media de 1791-1800 de Sieferle. Puede ser casualidad o una fuente común: las fichas no lo permiten saber (Sieferle 2001, p. 115; Fouquet y Pearson 1998, p. 14; Galloway 1898, p. 398; Jevons 1865, p. 140).
+- **Las obras no son independientes.** Wrigley, Allen, Warde y Fouquet y Pearson reutilizan cifras de Hatcher, Flinn o Church, y Malanima incorpora el carbón de Warde; por eso su coincidencia no puede contarse como una validación independiente de los niveles compartidos (Wrigley 2010, p. 53; Allen 2009, p. 96; Warde 2007, p. 58; Fouquet y Pearson 1998, p. 35; Malanima 2016, p. 6). Tampoco puede decirse que la familia baja del estudio previo (Etemad y Mohr) subestime por la crítica de Church, que se refiere a Pollard y a las cifras oficiales anteriores a 1874 (Fouquet y Pearson 1998, p. 35).
+- **Forma anual.** Antes de 1830, dicen Fouquet y Pearson, no se han producido estimaciones de producción anuales (Fouquet y Pearson 1998, p. 35). Las series que parecen anuales son interpolaciones entre años de referencia o retropolaciones con una tasa constante (Warde 2007, p. 17; Malanima 2016, p. 4; Jevons 1865, p. 140).
+- **Qué dice la literatura de la incertidumbre.** Wrigley afirma que los márgenes de error son mucho mayores en el siglo XVI que en el XIX (Wrigley 2010, p. 109); Warde considera sus estimaciones un intento preliminar y admite que gran parte de la parte temprana es conjetural (Warde 2007, pp. 68, 98); y Holland ya juzgaba en 1835 que sería un intento sin esperanza averiguar la cantidad exacta consumida (Holland 1835, p. 436).
+
+### Niveles por año de referencia, frente a la serie de CHE
+
+La tabla pone, para cada año de referencia, la serie de CHE (producción y consumo aparente del Reino Unido de hoy), las cifras de las fuentes de la base que tienen cifra ese mismo año y las cifras publicadas por las reconstrucciones. La columna «CHE frente a la cifra» es la diferencia en porcentaje entre la serie de CHE y la cifra publicada, en las mismas unidades: miles de toneladas métricas, con el factor de la base de 25,016 PJ por millón de toneladas métricas. Las toneladas largas se pasan a métricas con 1,016; las demás cifras se toman tal como se publican, con la tonelada sin precisar. Cuando la cifra publicada es una media de decenio, se compara con la media de CHE de esos mismos años si los tiene todos. El consumo de CHE empieza en 1816, y antes de 1800 no hay producción.
+
+| Año de referencia | Serie o reconstrucción | Año de la cifra | Qué mide y territorio | Cifra publicada | Miles de t métricas | CHE, miles de t métricas | CHE frente a la cifra, % | Cita |
+|---|---|---|---|---|---|---|---|---|
+| 1700 | Serie de CHE: producción | 1700 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Serie de CHE: consumo aparente | 1700 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Hatcher 1993, según Allen y Wrigley | 1700 (columna 1700-9 en Wrigley) | Producción. Gran Bretaña | 2.640 miles de t (tonelada sin precisar) | 2.640 | sin dato | sin dato | (Allen 2009, p. 96; Wrigley 2010, p. 53) |
+|  | Flinn 1984, según Allen | 1700 | Producción. Gran Bretaña | 2.985 miles de t (tonelada sin precisar) | 2.985 | sin dato | sin dato | (Allen 2009, p. 96) |
+|  | Flinn 1984, según Mitchell | 1700 | Producción. «Reino Unido» en Mitchell Mitchell las da convertidas a toneladas métricas. | 3.033 miles de t métricas | 3.033 | sin dato | sin dato | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
+|  | Fouquet y Pearson 1998, tabla 1 | 1700 | Consumo. Reino Unido El total deja fuera las pérdidas de la mina. | 2,6 millones de t largas | 2.642 | sin dato | sin dato | (Fouquet y Pearson 1998, pp. 13, 14) |
+| 1750 | Serie de CHE: producción | 1750 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Serie de CHE: consumo aparente | 1750 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Flinn 1984, tabla 1.2, según Wrigley | 1750-9: un año o unos años de ese decenio | Producción. Gran Bretaña | 5.230 miles de t (tonelada sin precisar) | 5.230 | sin dato | sin dato | (Wrigley 2010, p. 53) |
+|  | Flinn 1984, según Mitchell | 1750 | Producción. «Reino Unido» en Mitchell | 5.314 miles de t métricas | 5.314 | sin dato | sin dato | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
+|  | Nef y Pollard, según Sieferle | 1751-60, media anual | Producción. Gran Bretaña Sieferle da la tabla sin separar qué cifra es de cada autor. | 4,3 millones de t (tonelada sin precisar) | 4.300 | sin dato | sin dato | (Sieferle 2001, pp. 99, 115) |
+|  | Fouquet y Pearson 1998, tabla 1 | 1750 | Consumo. Reino Unido El total deja fuera las pérdidas de la mina. | 4,3 millones de t largas | 4.369 | sin dato | sin dato | (Fouquet y Pearson 1998, p. 14) |
+| 1775 | Serie de CHE: producción | 1775 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Serie de CHE: consumo aparente | 1775 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Flinn 1984, según Mitchell | 1775 | Producción. «Reino Unido» en Mitchell | 8.992 miles de t métricas | 8.992 | sin dato | sin dato | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
+|  | Buxton y Pollard, según Sieferle | 1771-80, media anual | Producción. Gran Bretaña | 6,4 millones de t (tonelada sin precisar) | 6.400 | sin dato | sin dato | (Sieferle 2001, p. 115) |
+| 1800 | Serie de CHE: producción | 1800 | Reino Unido de hoy | 346,9 PJ | 13.868 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1800 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Etemad y Luciani, World Energy Production (elegida) | 1800 | Producción. Cifra impresa en la fuente, con su unidad | 13.868 miles de t métricas | 13.868 | 13.868 | 0,0 | cifra de la base |
+|  | Flinn 1984, según Allen y Wrigley | 1800 (columna 1800-9 en Wrigley) | Producción. Gran Bretaña | 15.045 miles de t (tonelada sin precisar) | 15.045 | 13.868 | -7,8 | (Allen 2009, p. 96; Wrigley 2010, p. 53) |
+|  | Flinn 1984, según Mitchell | 1800 | Producción. «Reino Unido» en Mitchell | 15.286 miles de t métricas | 15.286 | 13.868 | -9,3 | (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010) |
+|  | Kander, Malanima y Warde 2013 | 1800 | Producción. Gran Bretaña Carbón extraído al año. | 15 millones de t (tonelada sin precisar) | 15.000 | 13.868 | -7,5 | (Kander, Malanima y Warde 2013, p. 127) |
+|  | Smyth 1867 y Comisión Real del Carbón 1871, según Galloway | 1800 | Producción. Reino Unido Estimación redonda, sin estadística exacta. | 10 millones de t (tonelada sin precisar) | 10.000 | 13.868 | 38,7 | (Galloway 1898, p. 398) |
+|  | Buxton y Pollard, según Sieferle | 1791-1800, media anual | Producción. Gran Bretaña | 10 millones de t (tonelada sin precisar) | 10.000 | sin dato | sin dato | (Sieferle 2001, p. 115) |
+|  | Nef y Pollard o Buxton y Pollard, según Sieferle | 1801-10, media anual | Producción. Gran Bretaña | 13,9 millones de t (tonelada sin precisar) | 13.900 | sin dato | sin dato | (Sieferle 2001, pp. 99, 115) |
+|  | Fouquet y Pearson 1998, tabla 1 | 1800 | Consumo. Reino Unido Lectura dudosa: el texto de la tabla salió del reconocimiento óptico con caracteres deformados. | 12,3 millones de t largas | 12.497 | sin dato | sin dato | (Fouquet y Pearson 1998, p. 14) |
+|  | Jevons 1865 | 1801 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 10,225 millones de t (tonelada sin precisar) | 10.225 | sin dato | sin dato | (Jevons 1865, p. 140) |
+| 1815 | Serie de CHE: producción | 1815 | Reino Unido de hoy | 557,5 PJ | 22.285 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1815 | Reino Unido de hoy | sin dato | sin dato |  |  |  |
+|  | Etemad y Luciani, World Energy Production (no elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 17.266 miles de t métricas | 17.266 | 22.285 | 29,1 | cifra de la base |
+|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1815 | Producción. Cifra impresa en la fuente, con su unidad | 22,3 millones de t métricas | 22.300 | 22.285 | -0,1 | cifra de la base |
+|  | Chapman, según Galloway | 1815 | Consumo. Gran Bretaña Sin contar el desperdicio. | 13.040 miles de t (tonelada sin precisar) | 13.040 | sin dato | sin dato | (Galloway 1898, p. 484) |
+|  | Fouquet y Pearson 1998, tabla 1 | 1816 | Consumo. Reino Unido Lectura de la cuarta columna de la tabla en el reconocimiento óptico. | 17 millones de t largas | 17.273 | 22.224 | 28,7 | (Fouquet y Pearson 1998, p. 14) |
+|  | Buxton y Pollard, según Sieferle | 1811-20, media anual | Producción. Gran Bretaña | 17,5 millones de t (tonelada sin precisar) | 17.500 | sin dato | sin dato | (Sieferle 2001, p. 115) |
+| 1830 | Serie de CHE: producción | 1830 | Reino Unido de hoy | 762,5 PJ | 30.480 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1830 | Reino Unido de hoy | 739,3 PJ | 29.554 |  |  |  |
+|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1830 | Producción. Cifra impresa en la fuente, con su unidad | 30,5 millones de t métricas | 30.500 | 30.480 | -0,1 | cifra de la base |
+|  | Fouquet y Pearson 1998, tabla A2 | 1830 | Consumo. Reino Unido Consumo primario del apéndice, en carbón equivalente. | 30,5 millones de t métricas de carbón equivalente | 30.500 | 29.554 | -3,1 | (Fouquet y Pearson 1998, p. 37) |
+|  | Buxton y Pollard, según Sieferle | 1821-30, media anual | Producción. Gran Bretaña | 22,6 millones de t (tonelada sin precisar) | 22.600 | 22.832 | 1,0 | (Sieferle 2001, p. 115) |
+|  | Jevons 1865 | 1831 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 28,7 millones de t (tonelada sin precisar) | 28.700 | 30.529 | 6,4 | (Jevons 1865, p. 140) |
+|  | Hugh Taylor, según Galloway | 1829 | Consumo. Gran Bretaña Sin contar la exportación al extranjero ni las 700.000 t enviadas a Irlanda. | 14.880 miles de t (tonelada sin precisar) | 14.880 | 23.683 | 59,2 | (Galloway 1898, p. 502) |
+|  | Buddle, según Galloway | 1829 | Consumo. Inglaterra y Gales Territorio distinto del de la serie de CHE: no se compara. | 15.300 miles de t (tonelada sin precisar) | 15.300 | sin dato | sin dato | (Galloway 1898, p. 502) |
+| 1850 | Serie de CHE: producción | 1850 | Reino Unido de hoy | 1.562,5 PJ | 62.459 |  |  |  |
+|  | Serie de CHE: consumo aparente | 1850 | Reino Unido de hoy | 1.455,6 PJ | 58.188 |  |  |  |
+|  | Etemad y Luciani, World Energy Production (no elegida) | 1850 | Producción. Cifra impresa en la fuente, con su unidad | 57.404 miles de t métricas | 57.404 | 62.459 | 8,8 | cifra de la base |
+|  | Mitchell, International Historical Statistics (lectura anterior) (elegida) | 1850 | Producción. Cifra impresa en la fuente, con su unidad | 62,5 millones de t métricas | 62.500 | 62.459 | -0,1 | cifra de la base |
+|  | Church 1986, tabla 1.1, según Wrigley | 1850-9, media del decenio | Producción. Gran Bretaña | 74.050 miles de t (tonelada sin precisar) | 74.050 | 74.222 | 0,2 | (Wrigley 2010, p. 53) |
+|  | Buxton y Pollard, según Sieferle | 1841-50, media anual | Producción. Gran Bretaña | 46,3 millones de t (tonelada sin precisar) | 46.300 | 51.786 | 11,8 | (Sieferle 2001, p. 115) |
+|  | Jevons 1865 | 1851 | Consumo. Reino Unido Consumo calculado hacia atrás con una tasa constante, no observado. | 57,107 millones de t (tonelada sin precisar) | 57.107 | 60.734 | 6,4 | (Jevons 1865, p. 140) |
+|  | Fouquet y Pearson 1998, tabla A2 | 1850 | Consumo. Reino Unido Consumo primario del apéndice, en carbón equivalente. | 60,2 millones de t métricas de carbón equivalente | 60.200 | 58.188 | -3,3 | (Fouquet y Pearson 1998, p. 37) |
+|  | Hunt, según Jevons | 1854 (primer año oficial) | Producción. Reino Unido Toneladas extraídas, sin el menudo quemado en las escombreras. | 64,661 millones de t (tonelada sin precisar) | 64.661 | 75.051 | 16,1 | (Jevons 1865, pp. 137, 138) |
+
+
+Cómo leerla. Las cifras de Flinn llegan por tres vías (Allen, Wrigley y Mitchell) y no son tres reconstrucciones independientes. Las filas de producción y las de consumo no se comparan entre sí. Las medias de decenio no son cifras de un año. Las filas de consumo calculado hacia atrás por Jevons no son observaciones. La serie anual de Warde, de Inglaterra y Gales, no está en la tabla por la licencia (véase más arriba), y la comparación con ella está en la sección siguiente de esta ficha.
+
+### Qué usa hoy la base en cada tramo
+
+Estos son los tramos de la serie de CHE para el carbón del Reino Unido, por flujo: los años seguidos con el mismo estado y la misma fuente. «Repartido» quiere decir que la cifra de la fuente es del territorio histórico y se reparte entre los países de hoy con una cuota (véase «Fronteras»). Los años sin cifra se muestran como tales.
+
+**Producción**
+
+| Años | Estado de la cifra | Fuente |
+|---|---|---|
+| 1800 | Observado en la fuente | Etemad y Luciani, World Energy Production |
+| 1801-1802 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1803 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Etemad y Luciani, World Energy Production |
+| 1804-1814 | Sin cifra en la serie |  |
+| 1815 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Mitchell, International Historical Statistics (lectura anterior) |
+| 1816-1829 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1830-1859 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Mitchell, International Historical Statistics (lectura anterior) |
+| 1860-1912 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Mitchell, International Historical Statistics |
+| 1913-1920 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | BGS, World Mineral Statistics |
+| 1921-1948 | Observado en la fuente | Mitchell, International Historical Statistics |
+| 1949 | Observado en la fuente | ONU, World Energy Supplies 1929-1950 |
+| 1950-2023 | Observado en la fuente | ONU, Estadísticas de energía (desde 1950) |
+| 2024 | Observado en la fuente | Energy Institute, Statistical Review of World Energy |
+
+**Consumo aparente**
+
+| Años | Estado de la cifra | Fuente |
+|---|---|---|
+| 1816-1920 | Repartido entre los países de hoy con una cuota: el total es del territorio histórico | Calculado desde la producción, las importaciones, las exportaciones, los búnkeres y las existencias |
+| 1921-2024 | Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias) | Calculado desde la producción, las importaciones, las exportaciones, los búnkeres y las existencias |
+
+**Exportaciones**
+
+| Años | Estado de la cifra | Fuente |
+|---|---|---|
+| 1816-1912 | Observado en la fuente | Mitchell, International Historical Statistics |
+| 1913-1919 | Observado en la fuente | BGS, World Mineral Statistics |
+| 1920 | Observado en la fuente | Mitchell, International Historical Statistics |
+| 1921-1944 | Observado en la fuente | BGS, World Mineral Statistics |
+| 1945-1949 | Observado en la fuente | Mitchell, International Historical Statistics |
+| 1950-2023 | Observado en la fuente | ONU, Estadísticas de energía (desde 1950) |
+| 2024 | Observado, reescalado para empalmar con la fuente siguiente | EIA, International Energy Statistics |
+
+**Importaciones**
+
+| Años | Estado de la cifra | Fuente |
+|---|---|---|
+| 1843-1900 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1901-1905 | Cota mínima: suma de lo que se conoce | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1906-1911 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1912 | Cota mínima: suma de lo que se conoce | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1913-1914 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1915 | Cota mínima: suma de lo que se conoce | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1916-1919 | Estimado para rellenar un hueco (método aparte) | Sin cifra propia de una fuente en esos años: relleno de huecos |
+| 1920-1944 | Observado en la fuente | BGS, World Mineral Statistics |
+| 1945-1949 | Observado, reescalado para empalmar con la fuente siguiente | BGS, World Mineral Statistics |
+| 1950-2023 | Observado en la fuente | ONU, Estadísticas de energía (desde 1950) |
+| 2024 | Observado, reescalado para empalmar con la fuente siguiente | EIA, International Energy Statistics |
+
+
+Entre 1829 y 1830 la producción de CHE cambia de fuente, de Etemad y Luciani, World Energy Production a Mitchell, International Historical Statistics (lectura anterior), y sube un 24,9 %. En una versión anterior de la serie, el estudio previo de la unidad atribuyó la caída de 1829 a un fallo de la cadena de fuentes (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio); las series de Warde y de la Aire and Calder suben entre 1829 y 1830, lo que es compatible con tratarla como un artefacto, aunque no es una comprobación directa de la producción nacional (Warde 2007, p. 120; Zylberberg 2014, p. 276). Antes de 1800 la base no tiene cifra de producción, y entre 1800 y 1830 le faltan los años 1804-1814; el siglo XVIII queda fuera de la serie.
+
+### Fuentes de la base y por qué se eligen o no
+
+La tabla da, para cada flujo del carbón del Reino Unido, cada fuente de la base con alguna cifra para los territorios de origen de la serie. «Celdas» son pares de territorio y año. El motivo es el más frecuente entre las celdas de esa fuente que no se eligieron; «—» quiere decir que todas se eligen.
+
+| Flujo | Fuente | Años con cifra | Celdas con cifra | Celdas elegidas | Motivo principal de no elegirla |
+|---|---|---|---|---|---|
+| Producción | Etemad y Luciani, World Energy Production | 1800-1985 | 155 | 4 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Mitchell, International Historical Statistics (lectura anterior) | 1815-2008 | 180 | 31 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Mitchell, International Historical Statistics | 1815-2008 | 180 | 81 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Statistical Abstract del Reino Unido | 1868-1895 | 27 | 0 | No usada: total incompleto, con productos sin PJ. |
+| Producción | Our World in Data, Energy | 1900-2024 | 125 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | BGS, World Mineral Statistics | 1913-2024 | 88 | 8 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Imperial Institute, Statistical Summary (lectura anterior) | 1925-1928 | 3 | 0 | No usada: no tiene años de solape con la serie. |
+| Producción | Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1925-1965 | 15 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | ONU, World Energy Supplies 1929-1950 | 1929-1950 | 4 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Sociedad de Naciones, materias primas 1939 | 1935-1938 | 2 | 0 | No usada: total incompleto, con productos sin PJ. |
+| Producción | USBM, Minerals Yearbook | 1943-1969 | 13 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | ONU, World Energy Supplies 1929-1950 | 1949-1950 | 2 | 1 | Había otra fuente antes en el orden de fuentes. |
+| Producción | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
+| Producción | AIE, World Energy Balances Highlights | 1971-2023 | 53 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | EIA, International Energy Statistics | 1980-2024 | 45 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Producción | Energy Institute, Statistical Review of World Energy | 1981-2024 | 44 | 1 | Había otra fuente antes en el orden de fuentes. |
+| Producción | World Mining Data | 2019-2023 | 5 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | BGS, World Mineral Statistics | 1920-2024 | 108 | 30 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | Imperial Institute, Statistical Summary (lectura anterior) | 1923-1928 | 4 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | Darmstadter y otros, Energy in the World Economy | 1925-1965 | 15 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
+| Importaciones | AIE, World Energy Balances Highlights | 1971-2023 | 53 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | Mitchell, International Historical Statistics (lectura anterior) | 1971-1988 | 18 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | EIA, International Energy Statistics | 1980-2024 | 45 | 1 | Había otra fuente antes en el orden de fuentes. |
+| Importaciones | UN Comtrade | 1993-2024 | 30 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | Mitchell, International Historical Statistics (lectura anterior) | 1816-2008 | 193 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | Mitchell, International Historical Statistics | 1816-2008 | 193 | 103 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | Statistical Abstract del Reino Unido, búnkeres | 1896-1920 | 16 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | BGS, World Mineral Statistics | 1913-2024 | 91 | 31 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | Imperial Institute, Statistical Summary (lectura anterior) | 1923-1925 | 3 | 0 | No usada: no tiene años de solape con la serie. |
+| Exportaciones | Darmstadter y otros, Energy in the World Economy | 1925-1965 | 15 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
+| Exportaciones | AIE, World Energy Balances Highlights | 1971-2023 | 53 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | EIA, International Energy Statistics | 1980-2024 | 45 | 1 | Había otra fuente antes en el orden de fuentes. |
+| Exportaciones | UN Comtrade | 1993-2024 | 30 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | ONU, World Energy Supplies 1929-1950 | 1929-1937 | 2 | 0 | Sin cifra elegida: el tramo de esta fuente no se empalma con la serie. |
+| Consumo declarado por la fuente | Annual Abstract of Statistics del Reino Unido | 1938-1960 | 11 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | ONU, World Energy Supplies 1929-1950 | 1949-1950 | 2 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
+| Consumo declarado por la fuente | Energy Institute, Statistical Review of World Energy | 1965-2024 | 60 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | Our World in Data, Energy | 1965-2024 | 60 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | AIE, World Energy Balances Highlights | 1971-2023 | 53 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Consumo declarado por la fuente | EIA, International Energy Statistics | 1980-2024 | 45 | 1 | Había otra fuente antes en el orden de fuentes. |
+| Búnkeres | Statistical Abstract del Reino Unido, búnkeres | 1895-1938 | 43 | 25 | Había otra fuente antes en el orden de fuentes. |
+| Búnkeres | BGS, World Mineral Statistics | 1920-1950 | 36 | 30 | Edición anterior de la misma fuente. |
+| Búnkeres | Imperial Institute, Statistical Summary (lectura anterior) | 1925 | 1 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Búnkeres | ONU, World Energy Supplies 1929-1950 | 1949-1950 | 2 | 0 | Había otra fuente antes en el orden de fuentes. |
+| Búnkeres | ONU, Estadísticas de energía (desde 1950) | 1950-1989 | 40 | 40 | — |
+| Variación de existencias | ONU, World Energy Supplies 1929-1950 | 1949-1950 | 2 | 1 | Había otra fuente antes en el orden de fuentes. |
+| Variación de existencias | ONU, Estadísticas de energía (desde 1950) | 1950-2023 | 74 | 74 | — |
+
+
+Dos observaciones sobre lo que la tabla no contiene. El Energy History Project, es decir, la serie de Warde, no es fuente de la serie del Reino Unido: se usa solo para comparar, en la sección siguiente. Y las reconstrucciones de este estudio (Flinn, Church, Hatcher, Pollard, Nef) tampoco están en la base como fuente propia: las cifras de Flinn y de Church llegan solo a través de Mitchell y de lo que Mitchell dice basarse en ellos (Mitchell 2013, cuadro D2 de Europa, nota de fuentes).
+
+### Lo que falta
+
+- **La serie de 1750 a 1800 no tiene energía.** La serie de carbón de CHE empieza en 1800; no hay producción en la base para 1700, 1750 ni 1775, y le faltan los años 1804-1814. Por tanto, el CO2 británico de 1750 a 1815 no tiene hoy energía detrás: cualquier estimación de emisiones de esos años no puede apoyarse en esta serie.
+- **Flinn en la próxima versión.** Las cuatro estimaciones de Flinn que publica Mitchell (3.033, 5.314, 8.992 y 15.286 miles de toneladas métricas para 1700, 1750, 1775 y 1800) están en la fuente de la base (Mitchell 2013, cuadro D2 de Europa, nota 5, p. 4010). La unidad de energía prevé incorporarlas en la versión 2.3 de la base (información de la unidad de energía, sin comprobar en el libro). Con ellas, la serie ganaría cifras de producción para esos cuatro años, con las cautelas de las secciones anteriores sobre la base y la tonelada.
+- **Los libros centrales.** Esta es una revisión parcial, sin los libros centrales: faltan por leer Pollard (1980), Flinn (1984), Church (1986 y 1989), Hatcher (1993), Nef (1932) y Mitchell, British Historical Statistics (1988), y entre las obras de segunda prioridad Duckham (1970) para Escocia, Etemad y Luciani (1991), Mohr y colaboradores (2015), Mitchell (1984 y 1992), Hausman (1987), Langton (1972 y 1979), Dietz (1986), Cromar (1978), el Digest of Welsh Historical Statistics, Wrigley (1988) y Fouquet (2008) (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). Hasta leerlos, las cifras de esos autores se citan siempre como las transmite otro.
+- **Escocia, Irlanda y Gales.** Escocia no tiene ninguna obra propia leída ni crítica de sus cifras: solo columnas de Wrigley y de Allen, un porcentaje de Sieferle, el supuesto de Warde y el comercio de 1828 en Holland; Irlanda solo tiene las estimaciones de Kane sin fecha ni fuente explícitas, la cifra de 1864 de Jevons, la historia de una mina y cifras sueltas de importación; y Gales no tiene fuente propia (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). No hay serie de importaciones irlandesas para 1801-1850 (estudio del estado de la cuestión sobre el carbón británico, versión 0.1).
+- **Las exportaciones de 1697 a 1808.** Están en Schumpeter (1960) y en Mitchell (1988), que no se han consultado todavía (información de la unidad de energía, sin comprobar en el libro).
+- **Lo que el estudio cubre y lo que no.** Queda bien cubierta la distinción entre serie anual e interpolación; las reconstrucciones, la producción frente al consumo y la incertidumbre quedan cubiertas en parte y de segunda mano; Pollard frente a Flinn, la revisión de Church y empalme de 1830 a 1873, y Hatcher frente a Nef solo tienen indicios indirectos; y la pregunta de qué recomienda la literatura no se contesta (estudio del estado de la cuestión sobre el carbón británico, versión 0.1).
+
+### Qué comprobar en los libros pendientes
+
+1. Flinn (1984), tablas de la página 26 (1.2 o 1.3, según Wrigley) y páginas 26-27: año exacto de las columnas de 1750-9 y 1800-9, cifras de 1815 y 1830, tipo de tonelada y si son carbón extraído o vendible (Wrigley 2010, pp. 53, 115; Allen 2009, p. 96).
+2. Flinn, páginas 252-253: reparto por sectores, consumo de las minas y pérdidas (Allen 2009, p. 96; Fouquet y Pearson 1998, p. 14).
+3. Flinn: cómo usa a Pollard y qué cifras de exportación da para 1800-1815 (Fouquet y Pearson 1998, pp. 35, 37).
+4. Pollard (1980), página 229 y su método, y Church (1989): en qué funda que Pollard y las cifras oficiales anteriores a 1874 subestimen (Sieferle 2001, p. 99; Fouquet y Pearson 1998, p. 35).
+5. Church (1986), tabla 1.1 de la página 3 y página 19: cifras de 1830 a 1853, empalme con Hunt y base (Wrigley 2010, p. 115; Fouquet y Pearson 1998, p. 14; Warde 2007, p. 59).
+6. Hatcher (1993), tabla 4.1 de la página 68: cuencas de 1700 y en qué difieren de Flinn, sobre todo en Escocia (Wrigley 2010, p. 53; Allen 2009, p. 96).
+7. Mitchell (1988): las cifras de exportación desde 1816 (Fouquet y Pearson 1998, p. 37).
+8. Nef (1932), volumen 1, página 20: qué celdas de la tabla de Sieferle son suyas (Sieferle 2001, p. 99).
+9. Más datos de importaciones irlandesas: Malanima usa los papeles parlamentarios solo para 1820-22, 1824-27, 1846-47 y 1864 e interpola los años que faltan (Malanima 2022, p. 25).
+
+### Referencias de esta sección
+
+Obras con texto leído por el estudio y citadas arriba, y, al final, obras nombradas que el estudio no ha leído.
+
+- Robert C. Allen (2009). The British Industrial Revolution in Global Perspective. Cambridge University Press.
+- William M. Cavert (2016). Industrial coal consumption in early modern London. Urban History.
+- Gregory Clark and David S. Jacks (2007). Coal and the Industrial Revolution, 1700-1869. European Review of Economic History (working draft read, undated).
+- Roger Fouquet and Peter J. G. Pearson (1998). A Thousand Years of Energy Use in the United Kingdom. The Energy Journal 19(4).
+- Robert Lindsay Galloway (1898). Annals of Coal Mining and the Coal Trade. London: Colliery Guardian.
+- Susan Hegarty (2020). The Arigna iron and coal works during the eighteenth and early nineteenth centuries. Dublin City University.
+- John Holland (1835). The History and Description of Fossil Fuel, the Collieries, and Coal Trade of Great Britain. London: Whittaker.
+- William Stanley Jevons (1865). The Coal Question. London: Macmillan (second edition of 1866 read).
+- Astrid Kander, Paolo Malanima and Paul Warde (2013). Power to the People: Energy in Europe over the Last Five Centuries. Princeton University Press.
+- Robert Kane (1844). The Industrial Resources of Ireland. Dublin: Hodges and Smith.
+- Paolo Malanima (2016). Energy consumption in England and Italy, 1560-1913. Two pathways toward the energy transition. The Economic History Review 69.
+- Paolo Malanima (2022). World Energy Consumption. A Database 1820-2020 (2022 revision).
+- Heinz Schandl and Niels B. Schulz (2002). Changes in the United Kingdom's natural relations in terms of society's metabolism and land-use from 1850 to the present day. Ecological Economics.
+- Rolf Peter Sieferle (2001). The Subterranean Forest: Energy Systems and the Industrial Revolution. The White Horse Press.
+- Peter M. Solar, Oliver Buxton Dunn and Aidan Kane (2023). Shipping in the London coal trade, 1700-1860. The Economic History Review.
+- Paul Warde (2007). Energy Consumption in England & Wales 1560-2000. Consiglio Nazionale delle Ricerche, Istituto di Studi sulle Società del Mediterraneo.
+- E. A. Wrigley (2010). Energy and the English Industrial Revolution. Cambridge University Press.
+- David Zylberberg (2014). Plants and Fossils: Household Fuel Consumption in Hampshire and the West Riding of Yorkshire 1750-1830. York University.
+- B. R. Mitchell (2013). International Historical Statistics: Europe 1750-2005 (table D2, output of coal; the notes are read from the digitised table).
+- John U. Nef (1932). The Rise of the British Coal Industry (2 vols.). London: Routledge.
+- John Hatcher (1993). The History of the British Coal Industry, vol. 1: Before 1700. Oxford: Clarendon Press.
+- Michael W. Flinn, with David S. Stoker (1984). The History of the British Coal Industry, vol. 2: 1700-1830. The Industrial Revolution. Oxford: Clarendon Press.
+- Roy Church, Alan Hall and John Kanefsky (1986). The History of the British Coal Industry, vol. 3: 1830-1913. Victorian Pre-eminence. Oxford: Clarendon Press.
+- Roy A. Church (1989). Production, Employment and Labour Productivity in the British Coalfields, 1830-1913: Some Reinterpretations.
+- Sidney Pollard (1980). A New Estimate of British Coal Production, 1750-1850.
+- Sidney Pollard (1983). Capitalism and rationality: A study of measurements in British coal mining, ca. 1750-1850.
+- B. R. Mitchell (1988). British Historical Statistics. Cambridge University Press.
+- Bouda Etemad and Jean Luciani (1991). World Energy Production 1800-1985 / Production mondiale d'énergie.
+- Steve H. Mohr, Jianliang Wang and Gary Ellem (2015). Projection of world fossil fuels by country. Fuel.
 
 ## Carbón · Producción
 
