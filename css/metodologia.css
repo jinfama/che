@@ -49,7 +49,9 @@ details.todos > summary:hover { background: var(--azul-claro); }
 .parte { padding: 4px 0 0; }
 .parte-tit { font: 300 clamp(28px, 3.6vw, 44px)/1 var(--slab); margin: 26px 0 8px; }
 .indice-parte { display: flex; flex-wrap: wrap; border: 2px solid var(--tinta); background: #fff; margin: 14px 0 6px; }
-.indice-parte a { padding: 8px 12px; text-decoration: none; font: 500 15px/1 var(--slab); border-right: 1px solid var(--linea); }
+.indice-parte a { padding: 8px; text-decoration: none; font: 500 15px/1 var(--slab); border-right: 1px solid var(--linea); flex: 1 1 auto; text-align: center; white-space: nowrap; box-shadow: 0 -1px 0 var(--linea); }
+/* la tira se llena: si parte en dos filas, las pestañas se reparten el ancho y no queda hueco al final (Juan: «ajustad imagen a los textos») */
+.indice-parte a:last-child { border-right: 0; }
 .indice-parte a:hover { background: var(--azul-claro); }
 .indice-parte i { font-style: normal; font-weight: 800; color: var(--naranja); margin-right: 6px; }
 h4.sec { display: flex; align-items: baseline; gap: 12px; font: 700 24px/1.12 var(--slab); margin: 40px 0 8px; padding-top: 12px; border-top: 2px solid var(--tinta); scroll-margin-top: calc(var(--nav) + 12px); }
@@ -237,7 +239,7 @@ ul.det-refs li { margin-bottom: 5px; max-width: 86ch; }
   .indice-parte { position: sticky; top: var(--nav); z-index: 20; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain; scrollbar-width: none; margin: 10px calc(-1 * var(--hueco)) 6px; border-left: 0; border-right: 0; box-shadow: 0 3px 0 rgba(21, 24, 30, .08); }
   .indice-parte::-webkit-scrollbar { display: none; }
-  .indice-parte a { flex: 0 0 auto; display: flex; align-items: center; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+  .indice-parte a { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; white-space: nowrap; }
   .indice-parte a:last-child { border-right: 0; }
   h4.sec { font-size: 22px; gap: 10px; margin-top: 32px; scroll-margin-top: calc(var(--nav) + 56px); }
   h4.sec span { font-size: 28px; }
@@ -256,11 +258,13 @@ ul.det-refs li { margin-bottom: 5px; max-width: 86ch; }
   table.matriz th.fila { position: sticky; left: 0; z-index: 1; background: #fff; width: 150px; min-width: 150px; }
   table.matriz button { min-height: 40px; min-width: 40px; margin: 2px; }
 
-  /* controles de las series y leyendas que se conmutan */
-  .series-sel .pastillas { display: flex; width: 100%; }
+  /* controles de las series y leyendas que se conmutan; cada fila de pastillas llena su ancho (sin hueco al final) */
+  .series-sel .pastillas, .cand-ctl .pastillas { display: flex; width: 100%; }
+  .series-sel .pastillas button, .cand-ctl .pastillas button { flex: 1 1 auto; }
   .pastillas button { min-height: 44px; padding: 8px 12px; }
+  .ehp-quien { font-size: 15px; }
   .leyenda-fuentes { display: flex; flex-wrap: wrap; gap: 6px; }
-  .leyenda-fuentes button { min-height: 40px; padding: 4px 10px; font-size: 13.5px; }
+  .leyenda-fuentes button { min-height: 40px; padding: 4px 10px; font-size: 13.5px; flex: 1 1 auto; }
 
   /* resúmenes de los desplegables: diana de 44 px */
   details.wiki-pais { padding: 0 14px; box-shadow: 4px 4px 0 var(--azul); }
@@ -283,6 +287,32 @@ ul.det-refs li { margin-bottom: 5px; max-width: 86ch; }
   .leyenda-fuentes button { text-align: left; }
   .leyenda-fuentes button i.cuad { flex: none; }
 }
+/* series comparadas (2-dic-2026): conmutadores en una fila, aviso cuando no cambian nada, fuentes recortadas por licencia
+   marcadas en la leyenda, serie final que se puede ocultar y lectura de lo que se ve */
+.cand-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0 0; }
+.cand-ctl .g-modo-nota { margin: 0; flex: 1 1 280px; font-size: 13px; }
+.pastillas.g-modo button[disabled] { cursor: not-allowed; }
+.pastillas.g-modo.apagado { border-color: var(--linea); }
+.pastillas.g-modo.apagado button { opacity: .5; }
+.pastillas.g-modo.apagado button[aria-pressed="true"] { background: #8a8f98; }
+.leyenda-fuentes button svg { display: inline-block; width: 26px; height: 8px; margin-right: 7px; flex: none; }
+.leyenda-fuentes button { max-width: 100%; text-align: left; }
+.leyenda .leyenda-fuentes .ley-txt, .leyenda-fuentes .ley-txt { display: inline; min-width: 0; white-space: normal; }
+.leyenda-fuentes .ley-rec { display: inline-block; margin-left: 7px; font: 500 10.5px/1.2 var(--mono); color: var(--azul-hondo); border: 1px solid currentColor; padding: 1px 4px; white-space: nowrap; vertical-align: 1px; }
+.grafica .g-pie.lectura { color: var(--tinta); border-left: 4px solid var(--azul); padding: 2px 0 2px 10px; margin-top: 4px; }
+table.frente td i.cuad { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; border: 1px solid rgba(21, 24, 30, .25); }
+table.frente td small.nota { font-size: 12px; }
+
+/* Energy History Project: presentación y gráficas por periodo (cada país y todos juntos) */
+.ehp-quien { border-left: 6px solid var(--azul); background: #fff; padding: 8px 12px; font-size: 15px; max-width: 86ch !important; }
+.ehp-paneles, .ehp-gen { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 6px 18px; }
+.ehp-gen { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.ehp-panel { min-width: 0; }
+.ehp-panel-t { font: 700 14px/1.2 var(--slab); margin: 4px 0 2px; display: flex; align-items: center; }
+.ehp-panel-t i.cuad { display: inline-block; width: 12px; height: 12px; margin-right: 7px; border: 1px solid rgba(21, 24, 30, .25); }
+svg .ehp-pct { font-family: var(--mono); font-size: 10.5px; fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+svg .ehp-pais { font-size: 12px; fill: var(--tinta); }
+svg a:hover .ehp-pais { fill: var(--naranja); text-decoration: underline; }
 td.rango-c { padding-top: 2px; padding-bottom: 2px; }
 svg.rango { display: block; }
 .det-ehp .series-sel { margin: 10px 0 4px; }
@@ -309,3 +339,7 @@ svg.rango { display: block; }
   table.fuentes tr.f-det { display: block; padding: 0 8px 10px; }
   table.fuentes tr.f-det td { display: block; padding: 0; font-size: 13.5px; }
 }
+
+/* tramo que la base corrige en su próxima versión (codigos.json > en_revision) */
+.aviso-rev { border-left: 4px solid var(--naranja); background: #fff4ec; padding: 8px 12px; margin: 10px 0; font-size: var(--fs-ley, 14px); }
+.aviso-rev b { color: var(--naranja); margin-right: 4px; }

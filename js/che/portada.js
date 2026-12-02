@@ -478,7 +478,7 @@ function historia() {
   };
   const serie = (fn) => d3.range(1800, Y1 + 1).map((y) => { const r = fn(y); return [y, r[0], r[1]]; });
   if (arriba) {
-    panel(0, t('IDH reestimado', 'Re-estimated HDI'), [{ col: '#fffbe8', pts: serie((y) => vIDH(sel, y)) }], '0-1');
+    panel(0, t('IDH (CHE)', 'HDI (CHE)'), [{ col: '#fffbe8', pts: serie((y) => vIDH(sel, y)) }], '0-1');
     panel(1, t('PIB por habitante', 'GDP per capita'), [{ col: '#ffd66e', pts: serie((y) => vPIB(sel, y)) }], 'int$ 2011');
   } else {
     panel(0, t('CO2 fósil', 'Fossil CO2'), [{ col: '#ff8a5c', pts: serie((y) => vCO2(sel, y)) }], 'Mt');
@@ -526,7 +526,7 @@ canvas.addEventListener('pointermove', (ev) => {
   const [h] = vIDH(iso, anio), [g] = vPIB(iso, anio), [gt] = vPIBT(iso, anio), [e, est] = emision(iso), s = usoSuelo(iso);
   const ud = modoEmi === 'pc' ? ' t/' + t('hab', 'person') : ' Mt';
   tip(arriba
-    ? `<b>${nombre(m)}</b> · ${anio}<br>${t('IDH reestimado', 'Re-estimated HDI')}: <b style="font:600 13px var(--mono)">${h != null ? fmt(h, 3) : '—'}</b><br>${t('PIB por habitante', 'GDP per capita')}: <b style="font:600 13px var(--mono)">${g != null ? fmt(g, 0) : '—'}</b> int$<br>${t('PIB total', 'Total GDP')}: <b style="font:600 13px var(--mono)">${gt != null ? fmt(gt / 1e9, 0) : '—'}</b> ${t('mil millones', 'bn')} int$`
+    ? `<b>${nombre(m)}</b> · ${anio}<br>${t('IDH (CHE)', 'HDI (CHE)')}: <b style="font:600 13px var(--mono)">${h != null ? fmt(h, 3) : '—'}</b><br>${t('PIB por habitante', 'GDP per capita')}: <b style="font:600 13px var(--mono)">${g != null ? fmt(g, 0) : '—'}</b> int$<br>${t('PIB total', 'Total GDP')}: <b style="font:600 13px var(--mono)">${gt != null ? fmt(gt / 1e9, 0) : '—'}</b> ${t('mil millones', 'bn')} int$`
     : `<b>${nombre(m)}</b> · ${anio}<br>${t('CO2 fósil', 'Fossil CO2')}: <b style="font:600 13px var(--mono)">${e != null ? fmt(e) + ud : '—'}</b>${est ? ` <span class="t-est">${t('reestimado por CHE', 're-estimated by CHE')}</span>` : ''}<br>${t('CO2 de usos del suelo', 'Land-use CO2')}: <b style="font:600 13px var(--mono)">${s != null ? fmt(s) + ud : '—'}</b>`, ev);
 });
 canvas.addEventListener('pointerup', (ev) => {

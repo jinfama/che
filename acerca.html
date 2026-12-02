@@ -20,8 +20,13 @@
   .persona .afil { font: 500 12.5px/1.35 var(--mono); }
   .persona .txt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
   .persona .campo { font: 300 21px/1.15 var(--slab); }
-  .enlaces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .enlaces a { border: 2px solid var(--tinta); padding: 6px 10px; font: 600 12.5px/1 var(--txt); text-decoration: none; background: #fff; }
+  /* cuatro enlaces con icono: en una sola fila si la ficha lo permite; si no, rejilla de 2×2 */
+  .persona .txt { container-type: inline-size; }
+  .enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+  .enlaces a { display: flex; align-items: center; justify-content: center; gap: 5px; border: 2px solid var(--tinta); padding: 6px 8px; font: 600 12px/1 var(--txt); text-decoration: none; background: #fff; white-space: nowrap; }
+  .enlaces svg { width: 14px; height: 14px; flex: none; }
+  @container (min-width: 300px) { .enlaces { display: flex; justify-content: space-between; gap: 3px; } .enlaces a { padding: 6px 5px; gap: 3px; font-size: 11.5px; } .enlaces svg { width: 13px; height: 13px; } }
+  @container (min-width: 345px) { .enlaces { gap: 5px; } .enlaces a { padding: 6px 8px; gap: 5px; font-size: 12px; } .enlaces svg { width: 14px; height: 14px; } }
   .enlaces a:hover { background: var(--tinta); color: #fff; box-shadow: 3px 3px 0 var(--naranja); }
   .pubs { display: grid; gap: 14px; margin-top: 18px; }
   .pub { display: grid; grid-template-columns: 90px 1fr; gap: 18px; align-items: start; padding: 4px 0 18px; border-bottom: 1px solid var(--linea); }
@@ -67,8 +72,9 @@
     .persona img { width: 104px; height: 124px; }
     .persona h3 { font-size: 24px; }
     .persona .txt { padding: 12px 14px 14px; }
-    .enlaces { gap: 8px; }
-    .enlaces a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; }
+    .enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .enlaces a { min-height: 44px; padding: 0 12px; font-size: 14px; gap: 7px; }
+    .enlaces svg { width: 17px; height: 17px; }
     .pub { gap: 6px; padding-bottom: 16px; }
     .pub .anio { font-size: 30px; }
     .pub h3 { font-size: 20px; }
@@ -83,6 +89,12 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-web" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.8 6h12.4M1.8 10h12.4"/></g></symbol>
+  <symbol id="i-scholar" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 2.2 15 6 8 9.8 1 6z"/><path d="M4 8.2v3c0 1 1.8 2.2 4 2.2s4-1.2 4-2.2v-3"/><path d="M15 6v4.2"/></g></symbol>
+  <symbol id="i-orcid" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.4" cy="5.1" r=".8" fill="currentColor"/><rect x="4.8" y="6.7" width="1.3" height="4.6" fill="currentColor"/><path d="M7.7 6.7h1.6a2.3 2.3 0 0 1 0 4.6H7.7z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rg" viewBox="0 0 16 16"><rect x="1.2" y="1.2" width="13.6" height="13.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4.4 11.6V4.6h2.2a1.9 1.9 0 0 1 0 3.8H4.4M6.2 8.4l1.6 3.2M9.2 11.6V8.8h2.4M11.6 8.8c0 1.6-.9 2.8-2.2 2.8" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <header class="cabecera naranja grano"><div class="envoltura">
   <p class="etiqueta" data-en="About">Acerca de</p>
   <h1><span data-en="what is">qué es</span> <b>CHE</b></h1>
@@ -108,19 +120,19 @@
       <div class="foto"><img src="img/juaninfante.jpg" alt="Juan Infante-Amate"><div class="nom"><h3>Juan Infante-Amate</h3><p class="afil">Universidad de Granada</p></div></div>
       <div class="txt"><p class="campo" data-en="Environmental and economic history">Historia ambiental y económica</p>
         <p class="nota" data-en="Short biography to be written by Juan.">Biografía breve: la escribe Juan.</p>
-        <div class="enlaces"><a href="https://www.ugr.es/en/staff/juan-infante-amate" target="_blank" rel="noopener">Web</a><a href="https://scholar.google.com/citations?user=s89YchgAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0003-1446-7181" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Juan-Infante-Amate" target="_blank" rel="noopener">ResearchGate</a></div></div>
+        <div class="enlaces"><a href="https://www.ugr.es/en/staff/juan-infante-amate" target="_blank" rel="noopener" title="Web"><svg aria-hidden="true"><use href="#i-web"/></svg>Web</a><a href="https://scholar.google.com/citations?user=s89YchgAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a><a href="https://orcid.org/0000-0003-1446-7181" target="_blank" rel="noopener" title="ORCID"><svg aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a><a href="https://www.researchgate.net/profile/Juan-Infante-Amate" target="_blank" rel="noopener" title="ResearchGate"><svg aria-hidden="true"><use href="#i-rg"/></svg>ResearchGate</a></div></div>
     </article>
     <article class="persona">
       <div class="foto"><img src="img/emiliano.webp" alt="Emiliano Travieso"><div class="nom"><h3>Emiliano Travieso</h3><p class="afil">Universidad Carlos III de Madrid</p></div></div>
       <div class="txt"><p class="campo" data-en="Economic and environmental history">Historia económica y ambiental</p>
         <p class="nota" data-en="Short biography to be written by Emiliano.">Biografía breve: la escribe Emiliano.</p>
-        <div class="enlaces"><a href="https://www.emilianotravieso.com/" target="_blank" rel="noopener">Web</a><a href="https://scholar.google.com/citations?user=i8KskpQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-6692-7680" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Emiliano-Travieso-2" target="_blank" rel="noopener">ResearchGate</a></div></div>
+        <div class="enlaces"><a href="https://www.emilianotravieso.com/" target="_blank" rel="noopener" title="Web"><svg aria-hidden="true"><use href="#i-web"/></svg>Web</a><a href="https://scholar.google.com/citations?user=i8KskpQAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a><a href="https://orcid.org/0000-0002-6692-7680" target="_blank" rel="noopener" title="ORCID"><svg aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a><a href="https://www.researchgate.net/profile/Emiliano-Travieso-2" target="_blank" rel="noopener" title="ResearchGate"><svg aria-hidden="true"><use href="#i-rg"/></svg>ResearchGate</a></div></div>
     </article>
     <article class="persona">
       <div class="foto"><img src="img/eduardo.jpg" alt="Eduardo Aguilera"><div class="nom"><h3>Eduardo Aguilera</h3><p class="afil">CSIC · IEGD</p></div></div>
       <div class="txt"><p class="campo" data-en="Agroecology and climate science">Agroecología y ciencia del clima</p>
         <p class="nota" data-en="Short biography to be written by Eduardo.">Biografía breve: la escribe Eduardo.</p>
-        <div class="enlaces"><a href="https://iegd.csic.es/es/personal/eduardo-manuel-aguilera-fernandez" target="_blank" rel="noopener">Web</a><a href="https://scholar.google.es/citations?user=3c01eqQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0003-4382-124X" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Eduardo-Aguilera" target="_blank" rel="noopener">ResearchGate</a></div></div>
+        <div class="enlaces"><a href="https://iegd.csic.es/es/personal/eduardo-manuel-aguilera-fernandez" target="_blank" rel="noopener" title="Web"><svg aria-hidden="true"><use href="#i-web"/></svg>Web</a><a href="https://scholar.google.es/citations?user=3c01eqQAAAAJ" target="_blank" rel="noopener" title="Google Scholar"><svg aria-hidden="true"><use href="#i-scholar"/></svg>Scholar</a><a href="https://orcid.org/0000-0003-4382-124X" target="_blank" rel="noopener" title="ORCID"><svg aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a><a href="https://www.researchgate.net/profile/Eduardo-Aguilera" target="_blank" rel="noopener" title="ResearchGate"><svg aria-hidden="true"><use href="#i-rg"/></svg>ResearchGate</a></div></div>
     </article>
   </div>
 

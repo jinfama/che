@@ -8,7 +8,8 @@
 .pa-info { display: inline-grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 2px solid var(--tinta); border-radius: 50%; background: #fff; color: var(--tinta); font: 700 13px/1 var(--txt); cursor: pointer; }
 .pa-info:hover, .pa-info:focus-visible { background: var(--naranja); border-color: var(--naranja); color: #fff; }
 .pa-indice { display: flex; flex-wrap: wrap; border: 2px solid var(--tinta); background: var(--blanco); margin: 8px 0 6px; }
-.pa-indice a { padding: 9px 13px; text-decoration: none; font: 500 15.5px/1.1 var(--slab); border-right: 1px solid var(--linea); }
+.pa-indice a { flex: 1 1 auto; text-align: center; padding: 9px 13px; text-decoration: none; font: 500 15.5px/1.1 var(--slab); border-right: 1px solid var(--linea); }
+.pa-indice a:last-child { border-right: 0; }
 .pa-indice a:hover { background: var(--azul-claro); }
 .pa-indice a .num { color: var(--naranja); font-weight: 800; margin-right: 6px; }
 

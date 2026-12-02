@@ -1810,6 +1810,12 @@ async function dibujar(rapido) {
   if (!rapido) await prepararDatos();
   if (turno !== TURNO) return;
   NOTAS = [];
+  // tramos que la base corrige en su próxima versión (codigos.json > en_revision): solo un aviso, las cifras no se tocan
+  (COD.en_revision || []).forEach((r) => {
+    const d0 = E.desde ?? rangoV()[0], d1 = E.hasta ?? rangoV()[1];
+    if (!paisesSel().includes(r.iso) || d1 < r.y0 || d0 > r.y1) return;
+    if (E.tema === 'emi' || (E.tema === 'ene' && (!r.comb || S.ene.sel.includes(r.comb)))) NOTAS.push(t(r.es, r.en));
+  });
   tip(null);
   FS = tamLetra();
   if (!rapido) { cabecera(); pie(); }

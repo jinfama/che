@@ -178,7 +178,7 @@ async function pintarFicha(iso) {
     const COL_CE = { co2e_fossil_co2: '#15181e', co2e_lulucf: '#6f8f3a', co2e_energy: '#575d68', co2e_ippu: '#9aa0a8', co2e_agriculture_livestock: '#a0572f', co2e_agriculture_other: '#d0915c', co2e_waste: '#8c7aa8', co2e_other: '#c8ccd2' };
     const labCE = (k) => t(co2e.series[k].es, co2e.series[k].en);
     const cA = graf(s1, t('Todas las emisiones, por gas y sector', 'All emissions, by gas and sector'),
-      t('CO2 equivalente publicado por la base (GWP100 del IPCC AR6: CH4 de energía e industria 29,8, resto 27,0, N2O 273). Prototipo sin sello. «Solo CO2»: el CO2 por combustible y sector.', 'CO2-equivalent published by the dataset (IPCC AR6 GWP100). Unsealed prototype. "CO2 only": CO2 by fuel and sector.'));
+      t('CO2 equivalente publicado por la base (GWP100 del IPCC AR6: CH4 de energía e industria 29,8, resto 27,0, N2O 273). Cifras provisionales. «Solo CO2»: el CO2 por combustible y sector.', 'CO2-equivalent published by the dataset (IPCC AR6 GWP100). Provisional figures. "CO2 only": CO2 by fuel and sector.'));
     const pintaA = (modo) => {
       if (modo === 'co2e' && co2e) {
         const capas = Object.keys(COL_CE).filter((k) => CE[k]).map((k) => ({ id: k, label: labCE(k), color: COL_CE[k], filas: CE[k] }));
@@ -303,7 +303,9 @@ async function pintarFicha(iso) {
     });
   }
   const BL = { emi: t('emisiones', 'emissions'), ene: t('energía', 'energy'), soc: t('PIB e IDH', 'GDP and HDI') };
-  const LIC = { redistribuible_citando: t('redistribuible', 'redistributable'), citar_sin_redistribuir: t('citar, no redistribuir', 'cite only'), sin_decidir: t('sin decidir', 'undecided'), propia_sin_sello: t('propia, sin sello', 'own, unsealed'), solo_interno: t('solo interno', 'internal only') };
+  const LIC = { redistribuible_citando: t('redistribuible', 'redistributable'), citar_sin_redistribuir: t('citar, no redistribuir', 'cite only'), sin_decidir: t('sin decidir', 'undecided'), propia_sin_sello: t('propia', 'own'), solo_interno: t('solo interno', 'internal only') };
+  // las estimaciones propias de CHE no son una fuente: van en una línea bajo la tabla (Juan, 2-dic: «esto no debería salir nunca»)
+  const propias = uso.get('che'); uso.delete('che');
   const filasF = [...uso.entries()].sort((a, b) => b[1].años.size - a[1].años.size).map(([id, u]) => {
     const f = C.fuentes[id]; const a = [...u.años].sort((x, y) => x - y);
     return `<tr><td><b>${f.corta}</b><br><span class="nota">${f.cita}${f.url ? ` · <a href="${f.url}" target="_blank" rel="noopener">${t('enlace', 'link')}</a>` : ''}</span></td>
@@ -311,6 +313,7 @@ async function pintarFicha(iso) {
       <td><span class="lic ${f.licencia}">${LIC[f.licencia] || f.licencia}</span>${f.condicion ? `<br><span class="nota">${f.condicion}</span>` : ''}</td></tr>`;
   }).join('');
   s6.insertAdjacentHTML('beforeend', `<table class="che"><thead><tr><th>${t('Fuente', 'Source')}</th><th>${t('Bloque', 'Block')}</th><th>${t('Años', 'Years')}</th><th>${t('N.º de años', 'No. of years')}</th><th>${t('Licencia', 'Licence')}</th></tr></thead><tbody>${filasF}</tbody></table>
+    ${propias ? (() => { const a = [...propias.años].sort((x, y) => x - y); return `<p class="nota" style="margin-top:10px">${t(`Además, ${a.length} años de emisiones (${a[0]}–${a[a.length - 1]}) son estimaciones de CHE hechas a partir de estas fuentes; la metodología del país dice cómo se hace cada una.`, `In addition, ${a.length} years of emissions (${a[0]}–${a[a.length - 1]}) are CHE estimates made from these sources; the country methods page explains how each one is made.`)}</p>`; })() : ''}
     <p style="margin-top:18px"><a class="boton naranja" href="metodologia.html?pais=${core.iso3}#pais">${t('Metodología de', 'Methods for')} ${nombre(core)} →</a></p>`);
 }
 

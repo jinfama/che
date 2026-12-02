@@ -167,6 +167,25 @@
 .rc-cuota h4 { margin: 0 0 4px; font: 700 var(--fs-ley)/1.15 var(--slab); flex: none; }
 .rc-cuota-svg { flex: 1 1 auto; }
 @media (max-width: 760px) { .rc-split { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 45%; } .rc-cuota { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); } }
+/* espacio seguro y justo: dispersión con la franja a la izquierda; a la derecha, países por zona año a año y carriles de
+   los países elegidos (en el teléfono, uno debajo de otro) */
+.es-split { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 31%, 640px); gap: 14px; }
+.es-main, .es-cuenta, .es-carriles { position: relative; min-height: 0; min-width: 0; }
+.es-main > svg, .es-cuenta > svg { position: absolute; left: 0; top: 0; }
+.es-lado { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-left: 1px solid var(--linea); padding-left: 10px; }
+.es-lado h4 { margin: 0 0 4px; font: 700 var(--fs-ley)/1.15 var(--slab); flex: none; }
+.es-cuenta { flex: 1 1 0; min-height: 110px; }
+.es-cuenta + h4 { margin-top: 10px; }
+.es-carriles { flex: none; overflow-y: auto; overflow-x: hidden; }
+.es-carriles > svg { display: block; }
+.es-carriles .nota { margin: 4px 0; }
+.an-graf svg .es-etq { font: 700 var(--fs-eje) var(--txt); fill: #22663a; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+@media (max-width: 760px) {
+  .es-split { position: static; display: flex; flex-direction: column; gap: 10px; }
+  .es-main { height: var(--alto-plot, 400px); }
+  .es-lado { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); padding-top: 8px; }
+  .es-cuenta { flex: none; height: 210px; }
+}
 .cita-fig { margin: 6px 0 0; font-size: calc(var(--fs-eje) * .95); line-height: 1.4; color: var(--gris); }
 .cita-fig b { color: var(--tinta); font-weight: 600; }
 .cita-fig a { color: inherit; }

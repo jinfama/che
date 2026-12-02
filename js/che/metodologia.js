@@ -551,7 +551,7 @@ async function pintaFicha() {
     energia: nFuentes ? t(`${nFuentes} fuentes · ${pp.anio_desde}-${pp.anio_hasta}`, `${nFuentes} sources · ${pp.anio_desde}-${pp.anio_hasta}`) : t('sin ficha de energía', 'no energy sheet'),
     afolu: gan.length ? t(`CH4 del ganado reestimado ${gan[0].y}-${gan[gan.length - 1].y}`, `livestock CH4 re-estimated ${gan[0].y}-${gan[gan.length - 1].y}`) : t('tomado de PRIMAP-hist', 'taken from PRIMAP-hist'),
     pib: pib.length ? t(`${pc(pibObs, pib.length, 0)} de los años, de Maddison`, `${pc(pibObs, pib.length, 0)} of years from Maddison`) : t('sin PIB', 'no GDP'),
-    idh: bench ? t(`${bench} años de referencia de Prados`, `${bench} Prados benchmark years`) : t('IDH reestimado', 're-estimated HDI'),
+    idh: bench ? t(`${bench} años de referencia de Prados`, `${bench} Prados benchmark years`) : t('IDH (CHE)', 'HDI (CHE)'),
     general: t('leer una cifra, unidades, responsabilidad', 'reading a figure, units, responsibility'),
   };
   ficha.innerHTML = `<header class="ficha-cab">
@@ -602,7 +602,8 @@ const PAL_F = [COL.naranja, COL.azul, COL.antorcha, COL.suelo, COL.ganado, COL.n
 //    las cifras del proyecto ni una diferencia: con la razón anual a dos decimales se recuperaría la cifra del proyecto
 //    (licencia: citar sin redistribuir). Por eso aquí no se lee comparacion_ehp.anual de esos países.
 const DETALLE_PAISES = new Set(['CAN', 'DEU', 'ESP', 'FRA', 'GBR', 'ITA', 'NLD', 'PRT', 'SWE', 'URY', 'USA']); // los de hoy; un 404 saldría en la consola de los demás
-const hayDetalle = (iso, tab) => DETALLE_PAISES.has(iso) || !!enWiki.get(iso)?.detalle || Object.keys(tab || {}).some((k) => k.startsWith('detalle_ehp_comparacion'));
+// todas las tablas traen la clave detalle_ehp_comparacion_periodos, vacía en los países sin revisión: cuenta solo si tiene filas
+const hayDetalle = (iso, tab) => DETALLE_PAISES.has(iso) || !!enWiki.get(iso)?.detalle || Object.entries(tab || {}).some(([k, v]) => k.startsWith('detalle_ehp_comparacion') && Array.isArray(v) && v.length > 0);
 const cargarDetalle = (iso, tab) => (hayDetalle(iso, tab) ? cargar(`wiki/detalle/${iso}.json`).catch(() => null) : Promise.resolve(null));
 const numL = (v, d = 3) => (v == null || !isFinite(v) ? '—' : v.toLocaleString(EN ? 'en-GB' : 'es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const RAZ_MIN = 0.5, RAZ_MAX = 2;
@@ -760,7 +761,100 @@ function grafDosLineas(el, s, F, porClave, k) {
   return dibuja;
 }
 
-// comparación con el Energy History Project: Reino Unido, dos líneas y razón; los demás, resumen por periodos
+// Resúmenes por periodo del Energy History Project en gráfica (Juan, 2-dic-2026: «lo de comparación con Energy History
+// Project, eso también gráficas»): un panel por combustible; cada periodo es un tramo con la razón mediana (raya gruesa) y la
+// banda de la mínima a la máxima, en escala logarítmica de 0,5 a 2. Solo resúmenes por periodo (licencia: fuera del Reino
+// Unido no se publica nada año a año).
+function grafPeriodosEhp(el, per) {
+  const filasP = per.filter((r) => r.n_anios > 0 && r.razon_mediana != null);
+  const combs = ORD_EHP.filter((k) => filasP.some((r) => r.combustible === k));
+  if (!combs.length) return;
+  const x0 = d3.min(filasP, (r) => r.desde), x1 = d3.max(filasP, (r) => r.hasta) + 1;
+  const tv = [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
+  const pct = (v) => { const p = Math.round(100 * (v - 1)); return p === 0 ? '0 %' : `${p > 0 ? '+' : '−'}${Math.abs(p)} %`; };
+  el.innerHTML = combs.map((k) => `<div class="ehp-panel" data-c="${k}"><p class="ehp-panel-t"><i class="cuad" style="background:${COL_EHP[k]}"></i>${esc(mayus(ETQ_EHP[k]))}</p><div class="ehp-svg"></div></div>`).join('');
+  const dibuja = () => combs.forEach((k) => {
+    const caja = el.querySelector(`.ehp-panel[data-c="${k}"] .ehp-svg`);
+    caja.innerHTML = '';
+    const W = Math.max(220, caja.clientWidth), H = 190, m = { t: 20, r: 10, b: 24, l: 40 };
+    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]);
+    const y = d3.scaleLog().domain([RAZ_MIN, RAZ_MAX]).range([H - m.b, m.t]);
+    const yc = (v) => y(Math.min(RAZ_MAX, Math.max(RAZ_MIN, v)));
+    const svg = d3.select(caja).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', t(`${ETQ_EHP[k]}: razón entre CHE y el Energy History Project por periodo`, `${ETQ_EHP[k]}: ratio between CHE and the Energy History Project by period`));
+    svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickFormat((v) => numL(v, v === 1 || v === 2 ? 0 : 2)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+    const xt = [...new Set([x0, ...d3.ticks(x0, x1, Math.max(2, Math.round((W - m.l) / 70))).filter((v) => v > x0 + 15 && v < x1 - 15), x1 - 1])];
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(d3.format('d')).tickSizeOuter(0));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1)).attr('stroke', COL.tinta).attr('stroke-width', 1.1).attr('stroke-dasharray', '5 4');
+    const col = COL_EHP[k] === COL.tinta ? '#3d4450' : COL_EHP[k];
+    const d0 = d3.min(filasP.filter((r) => r.combustible === k), (r) => r.desde);
+    if (x(d0) - x(x0) >= 125) svg.append('text').attr('class', 'rotulo').attr('x', (x(x0) + x(d0)) / 2).attr('y', y(1) - 8).attr('text-anchor', 'middle').attr('fill', '#9aa0a8').text(t('sin años comparados', 'no years compared'));
+    filasP.filter((r) => r.combustible === k).forEach((r) => {
+      const xa = x(r.desde) + 1, xb = x(r.hasta + 1) - 1;
+      const g = svg.append('g');
+      g.append('rect').attr('x', xa).attr('width', Math.max(2, xb - xa)).attr('y', yc(r.razon_max)).attr('height', Math.max(2, yc(r.razon_min) - yc(r.razon_max))).attr('fill', col).attr('opacity', 0.16);
+      if (r.razon_max > RAZ_MAX) g.append('path').attr('d', `M${(xa + xb) / 2 - 5},${m.t + 7}L${(xa + xb) / 2 + 5},${m.t + 7}L${(xa + xb) / 2},${m.t - 1}Z`).attr('fill', col);
+      if (r.razon_min < RAZ_MIN) g.append('path').attr('d', `M${(xa + xb) / 2 - 5},${H - m.b - 7}L${(xa + xb) / 2 + 5},${H - m.b - 7}L${(xa + xb) / 2},${H - m.b + 1}Z`).attr('fill', col);
+      g.append('line').attr('x1', xa).attr('x2', xb).attr('y1', yc(r.razon_mediana)).attr('y2', yc(r.razon_mediana)).attr('stroke', col).attr('stroke-width', 3.2);
+      const yt = yc(r.razon_mediana) + (r.razon_mediana >= 1 ? -6 : 13);
+      g.append('text').attr('class', 'rotulo ehp-pct').attr('x', (xa + xb) / 2).attr('y', Math.max(m.t + 8, Math.min(H - m.b - 3, yt))).attr('text-anchor', 'middle').text(pct(r.razon_mediana));
+      const h = `<b>${esc(mayus(ETQ_EHP[k]))} · ${span([r.desde, r.hasta])}</b><br>${t('Razón mediana CHE ÷ proyecto', 'Median ratio CHE ÷ project')}: <b class="t-num">${numL(r.razon_mediana, 2)}</b> (${pct(r.razon_mediana)})<br><span class="t-det">${t('Mínima', 'Minimum')} ${numL(r.razon_min, 2)} · ${t('máxima', 'maximum')} ${numL(r.razon_max, 2)} · ${fmt(r.n_anios, 0)} ${t('años comparados', 'years compared')}</span>${CLASE_EHP[r.clase] ? `<br>${CLASE_EHP[r.clase][0]}` : ''}`;
+      g.append('rect').attr('x', xa).attr('width', Math.max(4, xb - xa)).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+        .on('mousemove', (ev) => tip(h, ev)).on('mouseleave', () => tip(null));
+    });
+  });
+  dibuja();
+  let w = el.clientWidth;
+  new ResizeObserver(() => { if (el.isConnected && Math.abs(el.clientWidth - w) > 24) { w = el.clientWidth; dibuja(); } }).observe(el);
+}
+// todos los países con revisión: un panel por combustible, una fila por país y un punto por periodo (razón mediana)
+const PER_EHP = [[1850, '#c6d9ee', t('antes de 1850', 'before 1850')], [1900, '#8ab4e0', '1850-1899'], [1950, '#3f7fc4', '1900-1949'], [Infinity, '#17345a', t('desde 1950', 'from 1950')]];
+function grafEhpGeneral(el, ley, filasE) {
+  const combs = ORD_EHP.filter((k) => filasE.some((r) => r.combustible === k));
+  const isos = [...new Set(filasE.map((r) => r.iso))].sort((a, z) => nombrePais(a).localeCompare(nombrePais(z), EN ? 'en' : 'es'));
+  const perDe = (r) => PER_EHP.findIndex(([lim]) => r.desde < lim);
+  ley.innerHTML = `${PER_EHP.filter((p, i) => filasE.some((r) => perDe(r) === i)).map(([, c, l]) => `<span><i class="cuad" style="background:${c}"></i>${l}</span>`).join('')}<span><svg width="20" height="10" aria-hidden="true"><line x1="10" y1="0" x2="10" y2="10" stroke="${COL.tinta}" stroke-width="1.2" stroke-dasharray="3 2"/></svg>${t('1 = iguales', '1 = equal')}</span>`;
+  el.innerHTML = combs.map((k) => `<div class="ehp-panel" data-c="${k}"><p class="ehp-panel-t"><i class="cuad" style="background:${COL_EHP[k]}"></i>${esc(mayus(ETQ_EHP[k]))}</p><div class="ehp-svg"></div></div>`).join('');
+  const tv = [0.5, 0.67, 0.8, 1, 1.25, 1.5, 2];
+  const dibuja = () => combs.forEach((k) => {
+    const caja = el.querySelector(`.ehp-panel[data-c="${k}"] .ehp-svg`);
+    caja.innerHTML = '';
+    const fila = 21, W = Math.max(260, caja.clientWidth), lab = Math.min(118, W * 0.36), m = { t: 6, r: 10, b: 24 };
+    const H = m.t + isos.length * fila + m.b;
+    const x = d3.scaleLog().domain([RAZ_MIN, RAZ_MAX]).range([lab + 6, W - m.r]);
+    const xc = (v) => x(Math.min(RAZ_MAX, Math.max(RAZ_MIN, v)));
+    const svg = d3.select(caja).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', t(`${ETQ_EHP[k]}: razón mediana entre CHE y el Energy History Project por país y periodo`, `${ETQ_EHP[k]}: median ratio between CHE and the Energy History Project by country and period`));
+    svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(tv).tickSize(-(H - m.b - m.t)).tickFormat(''));
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([0.5, 0.8, 1, 1.25, 2]).tickFormat((v) => numL(v, v === 1 || v === 2 ? 0 : 2)).tickSizeOuter(0));
+    svg.append('line').attr('x1', x(1)).attr('x2', x(1)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', COL.tinta).attr('stroke-width', 1.1).attr('stroke-dasharray', '4 3');
+    isos.forEach((iso, i) => {
+      const yy = m.t + i * fila + fila / 2;
+      const a = svg.append('a').attr('href', `metodologia.html?pais=${iso}&parte=energia`);
+      a.append('text').attr('class', 'rotulo ehp-pais').attr('x', lab).attr('y', yy + 4).attr('text-anchor', 'end').text(nombrePais(iso));
+      if (i % 2 === 0) svg.insert('rect', ':first-child').attr('x', 0).attr('y', yy - fila / 2).attr('width', W).attr('height', fila).attr('fill', '#f7f5ef');
+      const mios = filasE.filter((r) => r.iso === iso && r.combustible === k).sort((p, q) => p.desde - q.desde);
+      if (mios.length > 1) svg.append('line').attr('x1', d3.min(mios, (r) => xc(r.razon_mediana))).attr('x2', d3.max(mios, (r) => xc(r.razon_mediana))).attr('y1', yy).attr('y2', yy).attr('stroke', '#a9b4c2').attr('stroke-width', 1.2);
+      if (!mios.length) svg.append('text').attr('class', 'rotulo').attr('x', lab + 10).attr('y', yy + 4).attr('fill', '#9aa0a8').text(t('sin comparación', 'no comparison'));
+      mios.forEach((r) => {
+        const fuera = r.razon_mediana > RAZ_MAX || r.razon_mediana < RAZ_MIN;
+        const c = PER_EHP[perDe(r)][1];
+        const h = `<b>${esc(nombrePais(iso))} · ${esc(ETQ_EHP[k])} · ${span([r.desde, r.hasta])}</b><br>${t('Razón mediana CHE ÷ proyecto', 'Median ratio CHE ÷ project')}: <b class="t-num">${numL(r.razon_mediana, 2)}</b><br><span class="t-det">${t('Mínima', 'Minimum')} ${numL(r.razon_min, 2)} · ${t('máxima', 'maximum')} ${numL(r.razon_max, 2)} · ${fmt(r.n_anios, 0)} ${t('años comparados', 'years compared')}</span>${CLASE_EHP[r.clase] ? `<br>${CLASE_EHP[r.clase][0]}` : ''}`;
+        const sh = fuera
+          ? svg.append('path').attr('d', r.razon_mediana > RAZ_MAX ? `M${W - m.r},${yy}L${W - m.r - 8},${yy - 5}L${W - m.r - 8},${yy + 5}Z` : `M${lab + 6},${yy}L${lab + 14},${yy - 5}L${lab + 14},${yy + 5}Z`)
+          : svg.append('circle').attr('cx', xc(r.razon_mediana)).attr('cy', yy).attr('r', 5);
+        sh.attr('fill', c).attr('stroke', '#fff').attr('stroke-width', 1.2).style('cursor', 'default').on('mousemove', (ev) => tip(h, ev)).on('mouseleave', () => tip(null));
+      });
+    });
+  });
+  dibuja();
+  let w = el.clientWidth;
+  new ResizeObserver(() => { if (el.isConnected && Math.abs(el.clientWidth - w) > 24) { w = el.clientWidth; dibuja(); } }).observe(el);
+}
+// el proyecto, presentado (Juan, 2-dic-2026: «véndelo como series fiables de historiadores, que son más fiables»)
+const presentaEhp = () => `<p class="ehp-quien">${t('<b>Una referencia más sólida.</b> El Energy History Project reúne series de consumo de energía reconstruidas país a país por historiadores económicos, a partir de las estadísticas nacionales y de la literatura histórica de cada país (la autoría de cada serie se cita abajo). Son series hechas por especialistas de cada país, más finas que las compilaciones internacionales de las que parte CHE: por eso son el contraste más exigente que tiene la base y se comparan aquí combustible a combustible y por periodos.', '<b>A stronger reference.</b> The Energy History Project gathers energy consumption series rebuilt country by country by economic historians, from each country\'s national statistics and historical literature (the authors of each series are cited below). They are series built by specialists on each country, finer than the international compilations CHE starts from: that makes them the most demanding check on the dataset, and they are compared here fuel by fuel and by period.')}</p>`;
+// comparación con el Energy History Project: Reino Unido, dos líneas y razón; todos, resumen por periodos en gráfica y tabla
 function ehpHTML(dt, anual, esUK, cita) {
   const ce = dt.comparacion_ehp || {};
   const terr = t(ce.territorio_es, ce.territorio_en) || '';
@@ -769,12 +863,15 @@ function ehpHTML(dt, anual, esUK, cita) {
   const fuera = esUK && anual ? anual.filas.filter((r) => r.razon_che_ehp != null && (r.razon_che_ehp > RAZ_MAX || r.razon_che_ehp < RAZ_MIN)) : [];
   const lic = t('Las cifras del proyecto se citan y no se redistribuyen.', 'The project figures are cited and not redistributed.');
   const fuente = `${t('Serie comparada', 'Series compared')}: Energy History Project${terr ? `, ${t('territorio', 'territory')}: ${esc(terr)}` : ''}. ${cita ? `${esc(cita)}${/[.!?]$/.test(cita.trim()) ? '' : '.'}` : ''}`;
+  const figPer = `<figure class="grafica ehp-per"><p class="g-titulo">${t('Razón CHE ÷ Energy History Project, por periodo', 'Ratio CHE ÷ Energy History Project, by period')}</p>
+      <p class="g-sub">${t('Consumo aparente de CHE dividido por la serie del proyecto. Cada tramo es un periodo: la raya gruesa es la razón mediana de sus años, con su diferencia en %, y la banda va de la razón mínima a la máxima. La línea de trazos, 1, es «iguales»; por debajo, CHE queda por debajo del proyecto. Escala logarítmica de 0,5 a 2: un triángulo marca la banda que se sale.', 'CHE apparent consumption divided by the project series. Each span is a period: the thick bar is the median ratio of its years, with its difference in %, and the band runs from the minimum to the maximum ratio. The dashed line, 1, means "equal"; below it, CHE is below the project. Logarithmic scale from 0.5 to 2: a triangle marks a band that goes off the scale.')}</p>
+      <div class="ehp-paneles"></div></figure>`;
   if (!esUK) {
     return `<div class="det-ehp" id="rev-ehp">
-      <h5 class="sub">${t('Resumen por periodos: razón CHE ÷ serie comparada', 'Summary by period: ratio CHE ÷ series compared')}</h5>
-      <p class="g-pie">${t('Razón = consumo aparente de CHE dividido por la serie comparada: 1 = iguales. Se resume por combustible y periodo; no se publica la razón año a año ni las cifras del proyecto.', 'Ratio = CHE apparent consumption divided by the series compared: 1 = equal. It is summarised by fuel and period; neither the year-by-year ratio nor the project figures are published.')}</p>
+      <h5 class="sub">${t('CHE frente a las series de los historiadores, por periodos', 'CHE against the historians\' series, by period')}</h5>
+      ${figPer}
       ${tablaPeriodosEhp(per, 2)}
-      <p class="g-pie">${fuente} ${lic}</p>
+      <p class="g-pie">${t('Se resume por combustible y periodo; no se publica la razón año a año ni las cifras del proyecto.', 'It is summarised by fuel and period; neither the year-by-year ratio nor the project figures are published.')} ${fuente} ${lic}</p>
     </div>`;
   }
   const F = ce.figura || {};
@@ -787,6 +884,7 @@ function ehpHTML(dt, anual, esUK, cita) {
     </div>
     <figure class="grafica"><p class="g-titulo" id="ehp-tit"></p><p class="g-sub" id="ehp-sub"></p><div class="leyenda leyenda-fuentes" id="ley-ehp"></div><div class="lienzo" id="g-ehp"></div>
     <figcaption class="g-pie" id="ehp-pie"></figcaption></figure>` : `<p class="nota">${t('La serie anual todavía no está publicada para este país.', 'The annual series is not yet published for this country.')}</p>`}
+    ${figPer}
     ${tablaPeriodosEhp(per, 2)}
     <p class="g-pie" id="ehp-cita">${fuente}</p>
     <template id="ehp-notas" data-fuera="${esc(fuera.map((r) => `${ETQ_EHP[r.combustible] || r.combustible} ${r.anio} (${numL(r.razon_che_ehp, 2)})`).join('; '))}" data-nsin="${nSin}"></template>
@@ -810,11 +908,21 @@ function seccionDetalle(dt, tab, iso) {
     if (filasT.some((r) => r.razon_che_ehp != null)) anual = { filas: filasT };
   }
   const out = [];
+  // con la gráfica por periodos, las frases «Carbón: 1850-1899: razón mediana…» la repiten, y la licencia y la cita del
+  // proyecto ya van al pie del recuadro: no se repiten en la prosa
+  const conPer = (ce.periodos || []).some((r) => r.n_anios > 0) && bl.some((b) => b.tipo === 'tabla');
+  const repite = (c) => conPer && (/^(Carb[oó]n|Petr[oó]leo|Gas|Coal|Oil): \d{4}[-–]\d{4}: /.test(c)
+    || /^(Las cifras del proyecto se citan|The project'?s? figures are cited|Fuente del proyecto:|Source of the project:|Para el Reino Unido se dibujan las dos series|For the United Kingdom,? both series)/.test(c));
+  const tituloH = (bl.find((b) => b.tipo === 'h') || {})[clave] || '';
+  if (/Energy History Project/.test(tituloH)) out.push(presentaEhp());
   bl.forEach((b) => {
     const c = b[clave];
     if (b.tipo === 'h') return;
-    if (b.tipo === 'h3') out.push(`<h5 class="sub">${esc(c)}</h5>`);
-    else if (b.tipo === 'p') out.push(`<p>${conArranque(c)}</p>`);
+    if (b.tipo === 'h3') { out.push(`<h5 class="sub">${esc(c)}</h5>`); if (/Energy History Project/.test(c)) out.push(presentaEhp()); }
+    // «sin explicar con los datos de la base» no dice nada al lector: se dice que el análisis está en marcha (Juan, 2-dic: analizar
+    // en detalle las diferencias con el EHP; lo hace la base)
+    else if (b.tipo === 'p' && /sin explicar con los datos de la base|not explained with the dataset/i.test(c)) out.push(`<p><b>${t('Causa de las diferencias:', 'Cause of the differences:')}</b> ${t('se está analizando país a país; el resultado irá aquí.', 'being analysed country by country; the result will go here.')}</p>`);
+    else if (b.tipo === 'p') { if (!repite(c)) out.push(`<p>${conArranque(c)}</p>`); }
     else if (b.tipo === 'lista') {
       const fs = b.filas || [];
       const conAnios = fs.length && fs.every((f) => /^\d{4}([-–]\d{4})?: /.test(f));
@@ -834,8 +942,11 @@ function seccionDetalle(dt, tab, iso) {
   const etiqueta = bl.some((b) => b.tipo === 'h3') ? t('Revisión detallada', 'Detailed review') : tituloBl;
   return {
     etiqueta,
+    corta: esUK ? etiqueta : t('Historiadores', 'Historians'),
     html: `<section class="detalle">${secH('rev', 0, esc(tituloBl))}${out.join('\n')}</section>`,
     pinta(cont) {
+      const ep = cont.querySelector('#rev-ehp .ehp-paneles');
+      if (ep) grafPeriodosEhp(ep, ce.periodos || []);
       const el = cont.querySelector('#g-ehp');
       if (!el || !esUK) return;
       const F = ce.figura;
@@ -922,7 +1033,7 @@ async function parteEnergia(cont) {
   const final = core?.series?.[`ene_${c}_${fl}`] ? filas(core.series[`ene_${c}_${fl}`]) : [];
   const ejB = ejemplos.filter((e) => e.combustible === ce && e.flujo === fe);
   const ejImg = ejemplos.filter((e) => e.img);
-  const secs = [['e1', t('Fuentes', 'Sources')], ['e2', t('Series comparadas', 'Series compared')], ['e3', t('Deduplicación', 'Deduplication')], ['e4', t('Relleno de huecos', 'Gap filling')], ['e5', t('Fronteras', 'Borders')], ['e6', t('Ver en la fuente', 'See it in the source')], ['e7', t('Del petajulio al CO2', 'From petajoule to CO2')], ['e8', t('Ficha escrita', 'Written sheet')]];
+  const secs = [['e1', t('Fuentes', 'Sources')], ['e2', t('Series comparadas', 'Series compared')], ...(rev ? [['rev', rev.corta, true]] : []), ['e3', t('Deduplicación', 'Deduplication')], ['e4', t('Relleno de huecos', 'Gap filling')], ['e5', t('Fronteras', 'Borders')], ['e6', t('Ver en la fuente', 'See it in the source')], ['e7', t('Del petajulio al CO2', 'From petajoule to CO2')], ['e8', t('Ficha escrita', 'Written sheet')]];
   const resumen = enWiki.get(iso);
   const segEst = EST_ENE.map(([k, color, ray]) => ({ label: esc(etiquetaEstadoEne(k)), v: b[`n_anios_${k}`] || 0, color, rayado: ray, vacio: k === 'sin_dato' }));
   // colores: las fuentes que alguna vez son la elegida, cada una con el suyo; las demás, en gris
@@ -932,7 +1043,55 @@ async function parteEnergia(cont) {
   const sinCand = fuentes.filter((r) => !candS[r.fuente_id]).map((r) => t(r.etiqueta_publica, r.etiqueta_publica_en) || etiquetaFuente(r.fuente_id));
   const colorF = (id) => (elegidas.includes(id) ? PAL_F[elegidas.indexOf(id) % PAL_F.length] : '#b5b0a5');
   const recortadas = (cand._recorte || {})[`${ce}|${fe}`] || [];
+  // Licencias (Juan, 2-dic-2026, sobre Venezuela y Mitchell: «full series y only the years siempre muestra lo mismo»): en
+  // la web, de las fuentes que no se pueden redistribuir solo están los años que usa CHE, que son la serie final; se marcan
+  // en la leyenda y, si ninguna fuente visible tiene años sin usar, el conmutador se apaga y dice por qué
+  const pubRec = (id) => !interno && recortadas.includes(id);
+  const recSin = recortadas.filter((id) => !(candS[id] || []).length);   // sin ninguna cifra que dibujar en la web
   const finalY = new Map(final.filter((f) => f.v != null && f.e !== 'sin').map((f) => [f.y, f.v]));
+  const finalE = new Map(final.filter((f) => f.v != null && f.e !== 'sin').map((f) => [f.y, f.e]));
+  // años en que la serie final es una parte, repartida con una cuota, de un territorio mayor (India en la India británica):
+  // las fuentes dan el territorio entero y no entran en las series comparadas
+  const repY = [...new Set(front.filter((r) => /^reparto/.test(r.metodo_fronteras || '')).flatMap((r) => d3.range(r.desde, r.hasta + 1)))].filter((y) => finalY.has(y));
+  const igualF = (a, b) => b != null && a != null && (b === 0 ? a === 0 : Math.abs(a / b - 1) <= 0.005);
+  // qué se ve (Juan, 2-dic-2026, sobre Venezuela: «sospechosamente todas las fuentes coinciden, ¿es así?»): se cuentan las
+  // cifras dibujadas que son de la fuente elegida (iguales a la serie final por construcción, salvo reescalado), las de
+  // fuentes no elegidas que coinciden con la final y los pares de fuentes que dan la misma cifra. Solo cuentas del visor.
+  const lectura = (() => {
+    let nPts = 0, nEl = 0, nReesc = 0, nNoIg = 0;
+    const razObs = [];
+    idsC.forEach((id) => candS[id].forEach(([y, v, el]) => {
+      nPts++;
+      const fv = finalY.get(y), fe = finalE.get(y);
+      if (el) {
+        nEl++;
+        if (fe === 'obs_reesc') nReesc++;
+        else if (fe === 'obs' && fv > 0 && !parcialY.includes(y)) razObs.push(v / fv);
+      } else if (igualF(v, fv)) nNoIg++;
+    }));
+    const pares = [];
+    idsC.forEach((a, i) => idsC.slice(i + 1).forEach((z) => {
+      const B = new Map(candS[z].map((p) => [p[0], p[1]]));
+      const com = candS[a].filter((p) => B.has(p[0]) && !(p[2] && candS[z].find((q) => q[0] === p[0])?.[2]));
+      if (com.length < 10) return;
+      const n = com.filter((p) => igualF(p[1], B.get(p[0]))).length;
+      if (n / com.length >= 0.9) pares.push({ a, z, n, m: com.length });
+    }));
+    pares.sort((p, q) => q.n - p.n);
+    const distintas = razObs.filter((r) => Math.abs(r - 1) > 0.005);
+    const visRec = idsC.filter(pubRec);
+    const lista = (ids) => esc(ids.map(etiquetaFuente).join('; '));
+    const otroFactor = razObs.length >= 10 && distintas.length > razObs.length / 2;
+    let s = `<b>${t('Qué se ve.', 'What you see.')}</b> ${t(`${fmt(nPts, 0)} cifras de ${idsC.length} fuentes, cada una tal como la publica su fuente, pasada a petajulios y sin reescalar.`, `${fmt(nPts, 0)} figures from ${idsC.length} sources, each as published by its source, converted to petajoules and not rescaled.`)}`;
+    if (nEl && otroFactor) s += ` ${t(`En ${fmt(nEl, 0)} de ellas la fuente es la elegida (punto grande): es la cifra que entra en la serie final.`, `In ${fmt(nEl, 0)} of them the source is the chosen one (large dot): it is the figure that enters the final series.`)}`;
+    else if (nEl) s += ` ${t(`En ${fmt(nEl, 0)} de ellas la fuente es la elegida (punto grande): esa cifra es la de la serie final, así que coincide con la línea negra por construcción${nReesc ? `, salvo en ${nReesc === 1 ? 'un año' : `${fmt(nReesc, 0)} años`} en que la serie final está reescalada para empalmar fuentes y se separa un poco` : ''}.`, `In ${fmt(nEl, 0)} of them the source is the chosen one (large dot): that figure is the final series' figure, so it matches the black line by construction${nReesc ? `, except in ${nReesc === 1 ? 'one year' : `${fmt(nReesc, 0)} years`} in which the final series is rescaled to splice sources and moves slightly apart` : ''}.`)}`;
+    if (nNoIg) s += ` ${t(`Otras ${fmt(nNoIg, 0)} cifras de fuentes no elegidas coinciden con la serie final a menos del 0,5 %: hay fuentes que copian a otras o que salen de la misma estadística`, `Another ${fmt(nNoIg, 0)} figures from sources not chosen match the final series within 0.5 %: some sources copy others or come from the same statistics`)}${pares.length ? t(` (por ejemplo, ${esc(etiquetaFuente(pares[0].a))} y ${esc(etiquetaFuente(pares[0].z))} dan la misma cifra en ${pares[0].n} de ${pares[0].m} años comunes)`, ` (for example, ${esc(etiquetaFuente(pares[0].a))} and ${esc(etiquetaFuente(pares[0].z))} give the same figure in ${pares[0].n} of ${pares[0].m} common years)`) : ''}.`;
+    if (otroFactor) s += ` ${t(`En ${distintas.length} de ${razObs.length} años elegidos sin reescalar, la cifra de la fuente elegida y la serie final no coinciden (razón mediana ${numL(d3.median(razObs), 3)}): la base pasa esa cifra a petajulios con otro factor que la serie final; está por aclarar.`, `In ${distintas.length} of ${razObs.length} chosen years without rescaling, the chosen source's figure and the final series differ (median ratio ${numL(d3.median(razObs), 3)}): the dataset converts that figure to petajoules with a different factor from the final series; this is to be clarified.`)}`;
+    if (visRec.length) s += ` ${t(`En la web, ${visRec.length === 1 ? 'una fuente (marcada en la leyenda) solo trae' : `${visRec.length} fuentes (marcadas en la leyenda) solo traen`} los años en que CHE la${visRec.length === 1 ? '' : 's'} usa, porque su licencia no permite reproducir la serie completa: ${visRec.length === 1 ? 'esa línea es' : 'esas líneas son'} la serie final.`, `On the website, ${visRec.length === 1 ? 'one source (marked in the legend) only carries' : `${visRec.length} sources (marked in the legend) only carry`} the years in which CHE uses ${visRec.length === 1 ? 'it' : 'them'}, because their licence does not allow reproducing the full series: ${visRec.length === 1 ? 'that line is' : 'those lines are'} the final series.`)}`;
+    if (!interno && recSin.length) s += ` ${t(`No se dibuja${recSin.length === 1 ? '' : 'n'} ${lista(recSin)}: CHE no usa ninguna de sus cifras en esta serie y su licencia no permite reproducirlas (sus años con cifra salen en la matriz de la sección 3).`, `Not drawn: ${lista(recSin)}. CHE uses none of ${recSin.length === 1 ? 'its' : 'their'} figures in this series and the licence does not allow reproducing them (their years with a figure appear in the matrix of section 3).`)}`;
+    if (interno && recortadas.length) s += ` ${t('Copia local: se dibujan completas también las fuentes cuya licencia no permite publicarlas (marcadas en la leyenda); en la web solo salen los años que usa CHE.', 'Local copy: sources whose licence does not allow publishing them are drawn in full too (marked in the legend); on the website only the years CHE uses are shown.')}`;
+    return s;
+  })();
   const partes = (txt) => String(txt || '').split(/;\s*/).map((x) => x.trim()).filter(Boolean);
   const tablaFrente = idsC.map((id) => {
     const pts = candS[id], lab = etiquetaFuente(id), labs = [lab, t(...[lab, lab])];
@@ -951,12 +1110,16 @@ async function parteEnergia(cont) {
       const manda = [...new Set(filasCon.flatMap((r) => partes(t(r.elegida, r.elegida_en))))].filter((x) => !labs.includes(x));
       porque = manda.length ? t(`No se elige: en sus años manda ${esc(manda.slice(0, 3).join('; '))}, por el orden de fuentes firmado.`, `Not chosen: in its years ${esc(manda.slice(0, 3).join('; '))} prevails, by the signed ranking of sources.`) : t('No se elige.', 'Not chosen.');
     } else porque = nEl ? t('Única fuente con cifra en esos años.', 'Only source with a figure in those years.') : t('No se elige: sus años los cubre otra fuente o quedan fuera de la serie.', 'Not chosen: its years are covered by another source or fall outside the series.');
-    const a0 = pts[0]?.[0], a1 = pts[pts.length - 1]?.[0];
-    const restr = interno && recortadas.includes(id) ? `<br><small class="nota">${t('serie completa solo en la copia local', 'full series in the local copy only')}</small>` : '';
+    // en la web, de una fuente recortada solo están los años usados: los años con cifra salen de la base (sin la cifra) y la
+    // diferencia no se puede calcular (en esos años la fuente es la serie final)
+    const ys = pubRec(id) && aniosRec[id]?.length ? aniosRec[id] : pts.map((p) => p[0]);
+    const a0 = ys[0], a1 = ys[ys.length - 1];
+    const restr = recortadas.includes(id) ? `<br><small class="nota">${interno ? t('en la web, solo los años que usa CHE (licencia)', 'on the website, only the years CHE uses (licence)') : t('solo los años que usa CHE (licencia)', 'only the years CHE uses (licence)')}</small>` : '';
     const av = avisoS[id] ? `<br><small class="nota">${t('Aviso de la base', 'Dataset warning')} (${spansTxt(tramosDe(avisoS[id].anios), 3)}): ${esc(avisoS[id].texto)}. ${t('Esos años se dibujan huecos y quedan fuera de la diferencia.', 'Those years are drawn hollow and left out of the difference.')}</small>` : '';
-    return `<tr><td><i class="cuad" style="background:${colorF(id)}"></i>${esc(lab)}${restr}${av}</td><td class="n">${a0 === a1 ? a0 : `${a0}-${a1}`} · ${pts.length}</td><td class="n">${nEl || '—'}</td><td class="n">${med == null ? '—' : `${med >= 0 ? '+' : '−'}${fmt(Math.abs(100 * med), 1)} %`}</td><td>${porque}</td></tr>`;
+    const difTxt = pubRec(id) ? `<small class="nota">${t('sin comparar: aquí solo están los años en que es la serie final', 'not compared: only the years in which it is the final series are here')}</small>` : med == null ? '—' : `${med >= 0 ? '+' : '−'}${fmt(Math.abs(100 * med), 1)} %`;
+    return `<tr><td><i class="cuad" style="background:${colorF(id)}"></i>${esc(lab)}${restr}${av}</td><td class="n">${a0 === a1 ? a0 : `${a0}-${a1}`} · ${ys.length}</td><td class="n">${nEl || '—'}</td><td class="n">${difTxt}</td><td>${porque}</td></tr>`;
   }).join('');
-  const recorteTxt = recortadas.length ? ` ${t(`De ${esc(recortadas.map(etiquetaFuente).join('; '))} solo se dibujan los años que usa CHE: su licencia no permite reproducir la serie completa.`, `For ${esc(recortadas.map(etiquetaFuente).join('; '))} only the years CHE uses are drawn: their licence does not allow reproducing the full series.`)}` : '';
+  const repartoTxt = repY.length ? ` ${t(`En ${spansTxt(tramosDe(repY), 4)} la serie final es la parte de este país en un territorio histórico mayor, repartida con una cuota (sección «Fronteras»): las fuentes dan la cifra del territorio entero y aquí no se dibujan (franja rayada).`, `In ${spansTxt(tramosDe(repY), 4)} the final series is this country's share of a larger historical territory, split with a quota (see "Borders"): sources give the whole territory's figure and are not drawn here (hatched band).`)}` : '';
   cont.innerHTML =`${cabParte(t('energía fósil', 'fossil energy'), resumen ? esc(t(resumen.resumen_es, resumen.resumen_en)) : '', secs)}
     ${selectorHTML(c, fl, disponibles)}
     <div class="serie-cab"><h3>${nomSerie}</h3><span class="nota">${b.anio_desde}-${b.anio_hasta} · ${fmt(b.n_anios_serie, 0)} ${t('años', 'years')}</span></div>
@@ -969,13 +1132,17 @@ async function parteEnergia(cont) {
       </tbody></table></div>` : `<p class="nota">${fl === 'cons' ? t('El consumo aparente no se lee en ninguna fuente: se calcula con la producción, el comercio, los búnkeres y las existencias de las demás series.', 'Apparent consumption is not read in any source: it is computed from production, trade, bunkers and stock changes in the other series.') : t('Ninguna fuente aporta cifras a esta serie.', 'No source contributes figures to this series.')}</p>`}
 
     ${secH('e2', 2, t('Series comparadas: todas las fuentes y la serie final', 'Series compared: all candidate sources and the final series'))}
-    ${idsC.length ? `<p>${t('Cada línea de color es la serie de una fuente, ya pasada a petajulios; los puntos marcan los años en que esa fuente es la elegida. La línea negra es la serie final de CHE, con empalmes, relleno de huecos y fronteras de hoy. Pulse una fuente en la leyenda para ocultarla o volver a verla.', 'Each coloured line is one source\'s series, already in petajoules; dots mark the years in which that source is chosen. The black line is the final CHE series, with splices, gap filling and present-day borders. Click a source in the legend to hide it or show it again.')}</p>
-      <div class="pastillas g-modo" id="cand-modo" role="group"><button type="button" data-vs="completas" aria-pressed="${ST.vs !== 'usadas'}">${t('series completas', 'full series')}</button><button type="button" data-vs="usadas" aria-pressed="${ST.vs === 'usadas'}">${t('solo los años en que se usan', 'only the years they are used')}</button></div>
+    ${idsC.length ? `<p>${t('Cada línea de color es la serie de una fuente, ya pasada a petajulios; los puntos marcan los años en que esa fuente es la elegida. La línea negra es la serie final de CHE, con empalmes, relleno de huecos y fronteras de hoy. Pulse una fuente en la leyenda, o la serie final, para ocultarla o volver a verla.', 'Each coloured line is one source\'s series, already in petajoules; dots mark the years in which that source is chosen. The black line is the final CHE series, with splices, gap filling and present-day borders. Click a source in the legend, or the final series, to hide it or show it again.')}</p>
+      <div class="cand-ctl"><div class="pastillas g-modo" id="cand-modo" role="group"><button type="button" data-vs="completas" aria-pressed="${ST.vs !== 'usadas'}">${t('series completas', 'full series')}</button><button type="button" data-vs="usadas" aria-pressed="${ST.vs === 'usadas'}">${t('solo los años en que se usan', 'only the years they are used')}</button></div>
+        <div class="pastillas g-modo" id="cand-escala" role="group"><button type="button" data-esc="lineal" aria-pressed="true">${t('escala lineal', 'linear scale')}</button><button type="button" data-esc="log" aria-pressed="false">${t('logarítmica', 'logarithmic')}</button></div>
+        <p class="nota g-modo-nota" id="cand-modo-nota" hidden></p></div>
+      ${(C.en_revision || []).filter((r) => r.iso === iso && (ST.serie.startsWith(`${r.comb}_`) || ST.serie.startsWith('total_'))).map((r) => `<p class="aviso-rev"><b>${t('En revisión', 'Under review')}</b> ${t(r.es, r.en).replace(/^(En revisión|Under review): /, '')}</p>`).join('')}
       <figure class="grafica"><div class="leyenda leyenda-fuentes" id="ley-cand"></div><div class="lienzo" id="g-cand"></div>
-      <figcaption class="g-pie">${t(`${idsC.length} fuentes con cifra en estas fronteras; ${idsC.filter((id) => elegidas.includes(id)).length} aportan cifras a la serie. En gris, las que nunca se eligen.`, `${idsC.length} sources with figures within these borders; ${idsC.filter((id) => elegidas.includes(id)).length} contribute figures to the series. In grey, those never chosen.`)}${sinCand.length ? ` ${t(`Aportan cifras pero no tienen aquí una serie propia que comparar: ${esc(sinCand.join('; '))}. Véase la sección «Fronteras».`, `They contribute figures but have no candidates drawn here: ${esc(sinCand.join('; '))}. See the "Borders" section.`)}` : ''}${parcialTxt}${interno ? ` ${t('Copia local: se dibujan completas también las fuentes cuya licencia no permite publicarlas; en la web solo salen los años que usa CHE.', 'Local copy: sources whose licence does not allow publishing them are drawn in full too; on the website only the years CHE uses are shown.')}` : recorteTxt}</figcaption></figure>
+      <figcaption class="g-pie">${t(`${idsC.length} fuentes con cifra en estas fronteras; ${idsC.filter((id) => elegidas.includes(id)).length} aportan cifras a la serie. En gris, las que nunca se eligen.`, `${idsC.length} sources with figures within these borders; ${idsC.filter((id) => elegidas.includes(id)).length} contribute figures to the series. In grey, those never chosen.`)}${sinCand.length ? ` ${t(`Aportan cifras pero no tienen aquí una serie propia que comparar: ${esc(sinCand.join('; '))}. Véase la sección «Fronteras».`, `They contribute figures but have no candidates drawn here: ${esc(sinCand.join('; '))}. See the "Borders" section.`)}` : ''}${parcialTxt}${repartoTxt}</figcaption>
+      <p class="g-pie lectura">${lectura}</p></figure>
       <h5 class="sub">${t('Cada fuente frente a la serie final, y por qué se elige o no', 'Each source against the final series, and why it is chosen or not')}</h5>
-      <div class="tabla-desliza"><table class="che fuentes"><thead><tr><th>${t('Fuente', 'Source')}</th><th>${t('Años con cifra', 'Years with a figure')}</th><th>${t('Años elegida', 'Years chosen')}</th><th>${t('Diferencia con la serie final', 'Difference from the final series')}</th><th>${t('Por qué', 'Why')}</th></tr></thead><tbody>${tablaFrente}</tbody></table></div>
-      <p class="nota">${t('Diferencia: la mediana, en los años en que la fuente y la serie final tienen cifra, de (fuente ÷ serie final − 1), en %. Es una cuenta del visor sobre cifras de la base. El porqué sale de la tabla de deduplicación de la base (sección 3).', 'Difference: the median, over the years in which both the source and the final series have a figure, of (source ÷ final series − 1), in %. It is a viewer calculation on dataset figures. The reason comes from the dataset deduplication table (section 3).')}</p>`
+      <div class="tabla-desliza"><table class="che frente"><thead><tr><th>${t('Fuente', 'Source')}</th><th>${t('Años con cifra', 'Years with a figure')}</th><th>${t('Años elegida', 'Years chosen')}</th><th>${t('Diferencia con la serie final', 'Difference from the final series')}</th><th>${t('Por qué', 'Why')}</th></tr></thead><tbody>${tablaFrente}</tbody></table></div>
+      <p class="nota">${t('Diferencia: la mediana, en los años en que la fuente y la serie final tienen cifra, de (fuente ÷ serie final − 1), en %. Es una cuenta del visor sobre cifras de la base, como los recuentos de «Qué se ve». El porqué sale de la tabla de deduplicación de la base (sección 3).', 'Difference: the median, over the years in which both the source and the final series have a figure, of (source ÷ final series − 1), in %. It is a viewer calculation on dataset figures, like the counts under "What you see". The reason comes from the dataset deduplication table (section 3).')}</p>`
     : `<p class="nota">${t('Esta serie no tiene series por fuente que comparar: ', 'This series has no candidates by source: ')}${fl === 'cons' ? t('el consumo aparente se calcula. Abajo, la serie final.', 'apparent consumption is computed. Below, the final series.') : t('abajo, la serie final.', 'below, the final series.')}</p>${figura({ id: 'g-cand' })}`}
     ${rev ? rev.html : ''}
 
@@ -1013,20 +1180,44 @@ async function parteEnergia(cont) {
   rev?.pinta(cont);
   cont.querySelectorAll('[data-pagina]').forEach((el) => el.addEventListener('click', () => abrirPagina(el.dataset.pagina, el.dataset.pie)));
   // gráficas
-  const ocultas = new Set();
+  const ocultas = new Set();   // fuentes ocultas; '_final' es la serie final de CHE
+  let escalaLog = false;
+  const setRec = new Set(recortadas);
+  const ctlModo = document.getElementById('cand-modo'), notaModo = document.getElementById('cand-modo-nota');
+  // el conmutador solo cambia algo si alguna fuente visible tiene años en que no se usa
+  const actualizaModo = () => {
+    if (!ctlModo) return;
+    const vis = idsC.filter((id) => !ocultas.has(id));
+    const cambia = vis.some((id) => candS[id].some((p) => !p[2]));
+    ctlModo.querySelectorAll('button').forEach((b) => { b.disabled = !cambia; });
+    ctlModo.classList.toggle('apagado', !cambia);
+    notaModo.hidden = cambia;
+    notaModo.textContent = cambia ? '' : !vis.length ? t('No hay ninguna fuente visible: las dos vistas son iguales.', 'No source is visible: both views are the same.')
+      : vis.every(pubRec) ? t('Las fuentes que se ven solo traen los años en que CHE las usa: las dos vistas son iguales.', 'The sources shown only carry the years in which CHE uses them: both views are the same.')
+        : t('Las fuentes que se ven solo tienen cifra en los años en que se usan: las dos vistas son iguales.', 'The sources shown only have figures in the years they are used: both views are the same.');
+  };
   const pintaCand = () => {
     const capas = idsC.filter((id) => !ocultas.has(id));
-    grafCand(document.getElementById('g-cand'), capas.map((id) => ({ id, label: etiquetaFuente(id), color: colorF(id), elegida: elegidas.includes(id), pts: candS[id], aviso: new Set(avisoS[id]?.anios || []) })), final, { soloUsadas: ST.vs === 'usadas', parcial: parcialY });
+    grafCand(document.getElementById('g-cand'), capas.map((id) => ({ id, label: etiquetaFuente(id), color: colorF(id), elegida: elegidas.includes(id), pts: candS[id], aviso: new Set(avisoS[id]?.anios || []) })), final,
+      { soloUsadas: ST.vs === 'usadas', parcial: parcialY, reparto: repY, verFinal: !ocultas.has('_final'), log: escalaLog, recorte: setRec });
+    actualizaModo();
   };
-  document.getElementById('cand-modo')?.addEventListener('click', (e) => {
-    const bt = e.target.closest('[data-vs]'); if (!bt) return;
+  ctlModo?.addEventListener('click', (e) => {
+    const bt = e.target.closest('[data-vs]:not([disabled])'); if (!bt) return;
     ST.vs = bt.dataset.vs;
     bt.parentElement.querySelectorAll('[data-vs]').forEach((b) => b.setAttribute('aria-pressed', b === bt));
     guardaURL(); pintaCand();
   });
+  document.getElementById('cand-escala')?.addEventListener('click', (e) => {
+    const bt = e.target.closest('[data-esc]'); if (!bt) return;
+    escalaLog = bt.dataset.esc === 'log';
+    bt.parentElement.querySelectorAll('[data-esc]').forEach((b) => b.setAttribute('aria-pressed', b === bt));
+    pintaCand();
+  });
   const ley = document.getElementById('ley-cand');
   if (ley) {
-    ley.innerHTML = `<span><svg width="26" height="8"><line x1="0" y1="4" x2="26" y2="4" stroke="${COL.tinta}" stroke-width="3"/></svg>${t('Serie final de CHE', 'Final CHE series')}</span>${idsC.map((id) => `<button type="button" data-id="${id}" aria-pressed="true"><i class="cuad" style="background:${colorF(id)}"></i>${esc(etiquetaFuente(id))}</button>`).join('')}`;
+    const marcaRec = (id) => (setRec.has(id) ? `<small class="ley-rec">${interno ? t('en la web, solo los años que usa CHE', 'on the website, only the years CHE uses') : t('solo los años que usa CHE', 'only the years CHE uses')}</small>` : '');
+    ley.innerHTML = `<button type="button" class="ley-final" data-id="_final" aria-pressed="true"><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" stroke="${COL.tinta}" stroke-width="2"/></svg><span class="ley-txt">${t('Serie final de CHE', 'Final CHE series')}</span></button>${idsC.map((id) => `<button type="button" data-id="${id}" aria-pressed="true"><i class="cuad" style="background:${colorF(id)}"></i><span class="ley-txt">${esc(etiquetaFuente(id))}${marcaRec(id)}</span></button>`).join('')}`;
     ley.addEventListener('click', (e) => {
       const bt = e.target.closest('button[data-id]');
       if (!bt) return;
@@ -1089,6 +1280,11 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
     const u = tramosP[tramosP.length - 1];
     if (u && u.k === k && u.b === f.y - 1) u.b = f.y; else tramosP.push({ k, a: f.y, b: f.y, faltan: f.faltan });
   });
+  // primer año con cifra de cada combustible en este flujo: si el total es parcial porque la serie de un combustible todavía no
+  // ha empezado (España antes del gas, 1913), se dice así (Juan, 2-dic-2026: «en España solo energía desde 1914»)
+  const CB = { coal: 'carbon', oil: 'petroleo', gas: 'gas' };
+  const primerAnio = (k) => { const s = DOC.core?.series?.[`ene_${CB[k]}_${fl}`]; if (!s) return null; const f = filas(s).find((q) => q.v != null && q.e !== 'sin'); return f ? f.y : null; };
+  const empieza = (xs, hasta) => xs.map((k) => { const y = primerAnio(k); return y == null ? t(`la base no tiene serie de ${PARTE_COMB[k]?.[0] || k} para este país`, `the dataset has no ${PARTE_COMB[k]?.[0] || k} series for this country`) : y > hasta ? t(`la serie de ${PARTE_COMB[k]?.[0] || k} de la base empieza en ${y}: antes no tiene cifra, ni un cero`, `the dataset's ${PARTE_COMB[k]?.[0] || k} series starts in ${y}: before that it has no figure, not even a zero`) : ''; }).filter(Boolean).join('; ');
   const colE = Object.fromEntries(EST_ENE.map(([k, col, ray]) => [k, [col, ray]]));
   const segs = [...d3.rollup(conDato, (v) => v.length, (f) => f.e).entries()].map(([k, n]) => ({ label: esc(etiquetaEstadoEne(k)), v: n, color: colE[k]?.[0] || COL.gris, rayado: colE[k]?.[1] }));
   const flTxt = FLUJO.find((x) => x[0] === fl)[2];
@@ -1101,7 +1297,7 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
     ${barra100(segs, t('Años del total según la clase de cifra', 'Years of the total by kind of figure'))}
     ${figura({ id: 'g-total', titulo: t('El total y sus partes', 'The total and its parts'), sub: t('Petajulios. Áreas: carbón, petróleo y gas; línea: el total, continua si está completo y punteada gris si es parcial. La franja rayada bajo el eje marca los años con total parcial.', 'Petajoules. Areas: coal, oil and gas; line: the total, solid when complete and dotted grey when partial. The hatched band under the axis marks years with a partial total.') })}
     ${tramosP.length ? `<h5 class="sub">${t('Años con total parcial', 'Years with a partial total')}</h5><div class="tabla-desliza"><table class="che"><thead><tr><th>${t('Años', 'Years')}</th><th>${t('Qué falta', 'What is missing')}</th></tr></thead><tbody>
-      ${tramosP.map((r) => `<tr><td class="anios">${span([r.a, r.b])}</td><td>${esc(plantilla.replace('{falta}', falta(r.faltan)))}</td></tr>`).join('')}</tbody></table></div>` : `<p class="nota">${t('Ningún año de esta serie es un total parcial.', 'No year of this series is a partial total.')}</p>`}`;
+      ${tramosP.map((r) => { const em = empieza(r.faltan, r.b); return `<tr><td class="anios">${span([r.a, r.b])}</td><td>${esc(plantilla.replace('{falta}', falta(r.faltan)))}${em ? `<br><small class="nota">${esc(mayus(em))}.</small>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="nota">${t('Ningún año de esta serie es un total parcial.', 'No year of this series is a partial total.')}</p>`}`;
   enlazaSelector(cont, 'total', fl, disponibles);
   rev?.pinta(cont);
   const el = document.getElementById('g-total');
@@ -1166,48 +1362,74 @@ function tarjetaEj(e, grande = false) {
   if (e.img) return `<button type="button" class="ej con-img${grande ? ' grande' : ''}" data-pagina="data/che/${esc(e.img)}" data-pie="${esc(pie)}"><img src="data/che/${esc(e.img)}" alt="${esc(pie)}">${cuerpo}<span class="ej-ver">${e.recorte ? t('ver el fragmento', 'see the excerpt') : t('ver la página', 'see the page')}</span></button>`;
   return `<div class="ej">${cuerpo}</div>`;
 }
+// marcas de un eje logarítmico: 1, 2 y 5 por década (solo las potencias de 10 si salen demasiadas)
+function ticksLog(y) {
+  const [a, b] = y.domain(), out = [];
+  for (let e = Math.floor(Math.log10(a)); e <= Math.ceil(Math.log10(b)); e++) [1, 2, 5].forEach((k) => { const v = k * 10 ** e; if (v >= a && v <= b) out.push(v); });
+  return out.length > 7 ? out.filter((v) => Math.abs(Math.log10(v) % 1) < 1e-9) : out;
+}
+// o: { soloUsadas, parcial (años), reparto (años), verFinal, log, recorte (Set de fuentes que en la web solo traen los años usados) }
 function grafCand(cont, fuentes, final, o = {}) {
   vivo(cont, () => {
     cont.innerHTML = '';
     const W = Math.max(300, cont.clientWidth), H = 340, m = { t: 26, r: 14, b: 26, l: 58 };
-    const fin = final.filter((f) => f.v != null && f.e !== 'sin');
-    const todos = [...fuentes.flatMap((s) => s.pts.map((p) => [p[0], p[1]])), ...fin.map((f) => [f.y, f.v])];
+    const verF = o.verFinal !== false;
+    const vale = (v) => v != null && (!o.log || v > 0);   // en escala logarítmica, los ceros y negativos no se pueden dibujar
+    const fin = final.filter((f) => vale(f.v) && f.e !== 'sin');
+    const todos = [...fuentes.flatMap((s) => s.pts.filter((p) => vale(p[1])).map((p) => [p[0], p[1]])), ...fin.map((f) => [f.y, f.v])];
     if (!todos.length) { cont.innerHTML = `<p class="nota">${t('Sin cifras.', 'No figures.')}</p>`; return; }
-    const x = d3.scaleLinear().domain(d3.extent(todos, (p) => p[0])).range([m.l, W - m.r]);
-    const y = d3.scaleLinear().domain([Math.min(0, d3.min(todos, (p) => p[1])), d3.max(todos, (p) => p[1]) * 1.05 || 1]).nice().range([H - m.b, m.t]);
+    // el eje de años va siempre de la primera a la última cifra de la serie final, aunque esté oculta
+    const x = d3.scaleLinear().domain(d3.extent([...todos, ...final.filter((f) => f.v != null && f.e !== 'sin').map((f) => [f.y])], (p) => p[0])).range([m.l, W - m.r]);
+    const yMax = d3.max(todos, (p) => p[1]);
+    const y = o.log
+      ? d3.scaleLog().domain([d3.min(todos, (p) => p[1]) * 0.8, yMax * 1.25]).range([H - m.b, m.t])
+      : d3.scaleLinear().domain([Math.min(0, d3.min(todos, (p) => p[1])), yMax * 1.05 || 1]).nice().range([H - m.b, m.t]);
+    const tv = o.log ? ticksLog(y) : y.ticks(5);
     const svg = d3.select(cont).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
-    svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    const id = pid();
+    patron(svg, id, '#cfc6b3', 1);
+    svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickSize(-(W - m.l - m.r)).tickFormat(''));
     svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(10, Math.round(W / 85))).tickFormat(d3.format('d')).tickSizeOuter(0));
-    svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => fmt(v)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
-    svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', 12).text('PJ');
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickFormat((v) => fmt(v)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+    svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', 12).text(o.log ? t('PJ (escala logarítmica)', 'PJ (logarithmic scale)') : 'PJ');
+    const franja = (ys, fill, op) => tramosDe(ys || []).forEach(([a, b]) => {
+      const xa = x(Math.max(a - 0.5, x.domain()[0])), xb = x(Math.min(b + 0.5, x.domain()[1]));
+      svg.append('rect').attr('x', xa).attr('width', Math.max(1, xb - xa)).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', fill).attr('opacity', op);
+    });
     // años en que la serie final suma varias partes: franja clara (las fuentes son del territorio principal)
-    tramosDe(o.parcial || []).forEach(([a, b]) => svg.append('rect').attr('x', x(Math.max(a - 0.5, x.domain()[0]))).attr('width', Math.max(1, x(Math.min(b + 0.5, x.domain()[1])) - x(Math.max(a - 0.5, x.domain()[0])))).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', '#efe9dc').attr('opacity', 0.75));
-    // las fuentes en líneas de color (o solo sus años elegidos); encima, la serie final en negro y los puntos elegidos
-    // (Juan, 2-dic-2026: «que los puntos sean más grandes, nuestra serie línea negra»)
+    franja(o.parcial, '#efe9dc', 0.75);
+    // años en que la serie final es una parte, repartida con una cuota, de un territorio mayor: franja rayada (las fuentes
+    // dan el territorio entero y no se dibujan aquí; Juan, 2-dic-2026: «los datos de energía en India solo desde 1950»)
+    franja(o.reparto, `url(#${id})`, 0.55);
+    // las fuentes en líneas de color (o solo sus años elegidos); encima, la serie final en negro, fina para que se vean las
+    // fuentes de debajo, y los puntos elegidos (Juan, 2-dic-2026: «que los puntos sean más grandes, nuestra serie línea negra»;
+    // y sobre España: «lo de Etemad y Luciani no se ve casi; poder quitar lo de final CHE series»)
     const linea = d3.line().x((d) => x(d[0])).y((d) => y(d[1]));
     if (!o.soloUsadas) {
       fuentes.slice().sort((a, z) => a.elegida - z.elegida).forEach((s) => {
         const segs = [];
-        const ok = s.pts.filter((p) => !s.aviso?.has(p[0]));
+        const ok = s.pts.filter((p) => !s.aviso?.has(p[0]) && vale(p[1]));
         ok.forEach((p, i) => { if (i && p[0] === ok[i - 1][0] + 1) segs[segs.length - 1].push(p); else segs.push([p]); });
         segs.forEach((sg) => {
           if (sg.length > 1) svg.append('path').attr('d', linea(sg.map((p) => [p[0], p[1]]))).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.elegida ? 1.8 : 1.3).attr('stroke-opacity', s.elegida ? 0.95 : 0.85);
           else svg.append('circle').attr('cx', x(sg[0][0])).attr('cy', y(sg[0][1])).attr('r', 2.2).attr('fill', 'none').attr('stroke', s.color);
         });
         // cifras con aviso de la base (escala o alcance por confirmar): círculos huecos, sin unir
-        s.pts.filter((p) => s.aviso?.has(p[0])).forEach((p) => svg.append('circle').attr('cx', x(p[0])).attr('cy', y(p[1])).attr('r', 2).attr('fill', '#fff').attr('stroke', s.color).attr('stroke-dasharray', '1.5 1.2'));
+        s.pts.filter((p) => s.aviso?.has(p[0]) && vale(p[1])).forEach((p) => svg.append('circle').attr('cx', x(p[0])).attr('cy', y(p[1])).attr('r', 2).attr('fill', '#fff').attr('stroke', s.color).attr('stroke-dasharray', '1.5 1.2'));
       });
     }
-    let cur = null;
-    const trs = [];
-    final.forEach((f) => {
-      if (f.v == null || f.e === 'sin') { cur = null; return; }
-      const d = CLASE_DIB(f.e);
-      if (!cur || cur.d !== d) { const prev = cur && cur.pts[cur.pts.length - 1]; cur = { d, pts: prev ? [prev] : [] }; trs.push(cur); }
-      cur.pts.push([f.y, f.v]);
-    });
-    trs.forEach((tr) => { if (tr.pts.length > 1) svg.append('path').attr('d', linea(tr.pts)).attr('fill', 'none').attr('stroke', COL.tinta).attr('stroke-width', 2).attr('stroke-dasharray', DASH[tr.d]).attr('stroke-linejoin', 'round'); });
-    fuentes.forEach((s) => s.pts.filter((p) => p[2]).forEach((p) => svg.append('circle').attr('cx', x(p[0])).attr('cy', y(p[1])).attr('r', 3.8).attr('fill', s.color).attr('stroke', '#fff').attr('stroke-width', 0.9)));
+    if (verF) {
+      let cur = null;
+      const trs = [];
+      final.forEach((f) => {
+        if (!vale(f.v) || f.e === 'sin') { cur = null; return; }
+        const d = CLASE_DIB(f.e);
+        if (!cur || cur.d !== d) { const prev = cur && cur.pts[cur.pts.length - 1]; cur = { d, pts: prev ? [prev] : [] }; trs.push(cur); }
+        cur.pts.push([f.y, f.v]);
+      });
+      trs.forEach((tr) => { if (tr.pts.length > 1) svg.append('path').attr('d', linea(tr.pts)).attr('fill', 'none').attr('stroke', COL.tinta).attr('stroke-width', 1.5).attr('stroke-dasharray', DASH[tr.d]).attr('stroke-linejoin', 'round'); });
+    }
+    fuentes.forEach((s) => s.pts.filter((p) => p[2] && vale(p[1])).forEach((p) => svg.append('circle').attr('cx', x(p[0])).attr('cy', y(p[1])).attr('r', 3.8).attr('fill', s.color).attr('stroke', '#fff').attr('stroke-width', 0.9)));
     const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', COL.tinta).style('display', 'none');
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
       .on('mousemove', (ev) => {
@@ -1215,9 +1437,10 @@ function grafCand(cont, fuentes, final, o = {}) {
         regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
         const f = final.find((q) => q.y === yr);
         let h = `<b>${yr}</b>`;
-        if (f && f.v != null && f.e !== 'sin') h += `<div class="t-proc"><span class="t-cuad" style="background:${COL.tinta}"></span>${t('Serie final', 'Final series')}: <b class="t-num">${fmt(f.v)}</b> PJ<br><span class="t-det">${esc(etiquetaEstado(f.e))}</span></div>`;
+        if (verF && f && f.v != null && f.e !== 'sin') h += `<div class="t-proc"><span class="t-cuad" style="background:${COL.tinta}"></span>${t('Serie final', 'Final series')}: <b class="t-num">${fmt(f.v)}</b> PJ<br><span class="t-det">${esc(etiquetaEstado(f.e))}</span></div>`;
+        if (o.reparto?.includes(yr)) h += `<div class="t-det">${t('Serie final repartida desde un territorio mayor: sus fuentes no se dibujan aquí', 'Final series split from a larger territory: its sources are not drawn here')}</div>`;
         fuentes.map((s) => [s, s.pts.find((p) => p[0] === yr)]).filter(([, p]) => p).sort((a, z) => z[1][2] - a[1][2])
-          .forEach(([s, p]) => { h += `<div class="t-proc"><span class="t-cuad" style="background:${s.color}"></span>${esc(s.label)}: <b class="t-num">${fmt(p[1])}</b> PJ${p[2] ? ` · <b>${t('elegida', 'chosen')}</b>` : ''}</div>`; });
+          .forEach(([s, p]) => { h += `<div class="t-proc"><span class="t-cuad" style="background:${s.color}"></span>${esc(s.label)}: <b class="t-num">${fmt(p[1])}</b> PJ${p[2] ? ` · <b>${t('elegida', 'chosen')}</b>` : ''}${o.recorte?.has(s.id) ? `<br><span class="t-det">${t('en la web, solo los años que usa CHE', 'on the website, only the years CHE uses')}</span>` : ''}</div>`; });
         tip(h, ev);
       })
       .on('mouseleave', () => { regla.style('display', 'none'); tip(null); });
@@ -1319,7 +1542,8 @@ async function parteAfolu(cont) {
       </tbody></table></div>` : ''}
     ${secH('a3', 3, t('CO2 de usos del suelo', 'Land-use CO2'))}
     <p>${t(`De 1750 a 1849, CHE sigue la tendencia del carbono de la vegetación de LUH2, anclada en 1850 al nivel de Jones y otros, con la banda que dan tres modelos de contabilidad del carbono ${cita('gcb25')}. Desde 1850 usa Jones y otros tal cual, como media de esos tres modelos (BLUE, LUCE y OSCAR).`, `From 1750 to 1849, CHE follows the LUH2 vegetation carbon trend, anchored in 1850 to the Jones and others level, with the band given by three carbon bookkeeping models ${cita('gcb25')}. From 1850 it uses Jones and others as published, as the mean of those three models (BLUE, LUCE and OSCAR).`)}</p>
-    ${bloqueSerie('co2_suelo', 'g-suelo', t('CO2 de usos del suelo', 'Land-use CO2'), t('Millones de toneladas de CO2. La sombra es la banda entre modelos antes de 1850.', 'Million tonnes of CO2. The shading is the band between models before 1850.'))}
+    <p class="caja-aviso azul">${t('<b>Por qué la banda acaba en 1850.</b> La banda de incertidumbre solo existe donde la cifra es de CHE, de 1750 a 1849. Desde 1850 la cifra es la que publica el Global Carbon Project (Jones y otros), la media de los modelos de contabilidad, y esa publicación no da por país el rango entre modelos. Por eso aquí no se dibuja: no se inventa una banda. El rango entre modelos para toda la serie llegará en la siguiente versión de la base.', '<b>Why the band stops in 1850.</b> The uncertainty band only exists where the figure is CHE\'s, from 1750 to 1849. From 1850 the figure is the one published by the Global Carbon Project (Jones and others), the mean of the bookkeeping models, and that publication gives no range between models by country. So none is drawn here: no band is invented. The range between models for the whole series will come in the next version of the dataset.')}</p>
+    ${bloqueSerie('co2_suelo', 'g-suelo', t('CO2 de usos del suelo', 'Land-use CO2'), t('Millones de toneladas de CO2. La sombra es la banda entre modelos de 1750 a 1849, los años que estima CHE; desde 1850, cifra publicada sin rango (véase arriba).', 'Million tonnes of CO2. The shading is the band between models from 1750 to 1849, the years CHE estimates; from 1850, published figure with no range (see above).'))}
     ${secH('a4', 4, t('N2O de los suelos y otra agricultura', 'N2O from soils and other agriculture'))}
     ${bloqueSerie('n2o_agri', 'g-n2o', t('N2O de los suelos y otra agricultura', 'N2O from soils and other agriculture'), t('Millones de toneladas de N2O. La sombra es la banda; gris fino: lo que publica PRIMAP-hist.', 'Million tonnes of N2O. The shading is the band; thin grey: what PRIMAP-hist publishes.'))}
     ${secH('a5', 5, t('Todos los gases juntos', 'All gases together'))}
@@ -1390,7 +1614,7 @@ async function parteIdh(cont) {
   const mdHTML = (md) => md.split(/\n\s*\n/).map((b) => (b.trim().startsWith('- ')
     ? `<ul>${b.trim().slice(2).split(/\n- /).map((x) => `<li>${negrita(x)}</li>`).join('')}</ul>`
     : `<p>${negrita(b)}</p>`)).join('');
-  cont.innerHTML = `${cabParte(t('IDH: reestimado desde sus componentes', 'HDI: re-estimated from its components'), t(`El IDH de CHE sí se reestima: es la fórmula del PNUD aplicada a los componentes históricos de Leandro Prados de la Escosura (renta, esperanza de vida y escolarización) ${cita('prados_db', 'prados_ehr', 'prados_libro')}, como en Infante-Amate, Travieso y Aguilera (2024) ${cita('infante')}. En ${nombrePais(iso)}, Prados publica ${bench.length} años de referencia${bench.length ? ` (${spansTxt(bench.map((y) => [y, y]), 30)})` : ''}; entre ellos, cada año sale de los métodos que se detallan abajo.`, `The CHE HDI is re-estimated: the UNDP formula applied to Leandro Prados de la Escosura's historical components (income, life expectancy and schooling) ${cita('prados_db', 'prados_ehr', 'prados_libro')}, as in Infante-Amate, Travieso and Aguilera (2024) ${cita('infante')}. For ${nombrePais(iso)}, Prados publishes ${bench.length} benchmark years${bench.length ? ` (${spansTxt(bench.map((y) => [y, y]), 30)})` : ''}; between them, each year comes from the methods detailed below.`), secs)}
+  cont.innerHTML = `${cabParte(t('IDH (CHE): calculado desde sus componentes', 'HDI (CHE): computed from its components'), t(`El IDH de CHE sí se reestima: es la fórmula del PNUD aplicada a los componentes históricos de Leandro Prados de la Escosura (renta, esperanza de vida y escolarización) ${cita('prados_db', 'prados_ehr', 'prados_libro')}, como en Infante-Amate, Travieso y Aguilera (2024) ${cita('infante')}. En ${nombrePais(iso)}, Prados publica ${bench.length} años de referencia${bench.length ? ` (${spansTxt(bench.map((y) => [y, y]), 30)})` : ''}; entre ellos, cada año sale de los métodos que se detallan abajo.`, `The CHE HDI is re-estimated: the UNDP formula applied to Leandro Prados de la Escosura's historical components (income, life expectancy and schooling) ${cita('prados_db', 'prados_ehr', 'prados_libro')}, as in Infante-Amate, Travieso and Aguilera (2024) ${cita('infante')}. For ${nombrePais(iso)}, Prados publishes ${bench.length} benchmark years${bench.length ? ` (${spansTxt(bench.map((y) => [y, y]), 30)})` : ''}; between them, each year comes from the methods detailed below.`), secs)}
     ${secH('i1', 1, t('IDH de CHE, IDH aumentado de Prados e IDH del PNUD', 'CHE HDI, Prados augmented HDI and UNDP HDI'))}
     ${figura({ id: 'g-idh', sub: t('Índice de 0 a 1. Los puntos son los años de referencia de Prados; el IDH del PNUD (1990-2023) se muestra como referencia y nunca se rellena.', 'Index from 0 to 1. Dots are Prados benchmark years; the UNDP HDI (1990-2023) is shown as a reference and never filled.') })}
     ${secH('i5', 2, t('Por qué difieren el IDH de CHE, el del PNUD y el AHDI de Prados', 'Why the CHE HDI, UNDP\'s HDI and Prados\' AHDI differ'))}
@@ -1446,7 +1670,12 @@ async function parteGeneral(cont) {
   const cmpF = mundo.comparaciones?.co2_fosil || {}, cmpG = mundo.comparaciones?.ch4_ganado || {};
   const aniosF = Object.keys(cmpF).map(Number).filter((y) => y < 1950 && cmpF[y][2] >= 5).sort((a, b) => a - b);
   const aniosG = Object.keys(cmpG).map(Number).filter((y) => cmpG[y][2] >= 5).sort((a, b) => a - b);
-  const secs = [['g1', t('Leer una cifra', 'Reading a figure')], ['g2', t('Unidades', 'Units')], ['g3', t('El mundo frente a las bases de referencia', 'The world against the reference datasets')], ['g4', t('Responsabilidad histórica', 'Historical responsibility')]];
+  const secs = [['g1', t('Leer una cifra', 'Reading a figure')], ['g2', t('Unidades', 'Units')], ['g3', t('El mundo frente a las bases de referencia', 'The world against the reference datasets')], ['g5', t('Frente a los historiadores', 'Against the historians')], ['g4', t('Responsabilidad histórica', 'Historical responsibility')]];
+  // resúmenes por periodo del Energy History Project de los países con revisión (solo periodos: licencia)
+  const docsEhp = await Promise.all([...DETALLE_PAISES].map((iso) => cargar(`wiki/detalle/${iso}.json`).then((d) => [iso, d]).catch(() => [iso, null])));
+  const detEhp = docsEhp.flatMap(([iso, d]) => (d?.comparacion_ehp?.periodos || []).filter((r) => r.n_anios > 0 && r.razon_mediana != null).map((r) => ({ ...r, iso })));
+  // países donde la propia ficha avisa de que el consumo publicado del proyecto entra en cifras de CHE
+  const noIndep = docsEhp.filter(([, d]) => (d?.bloques_es || []).some((b) => /no son independientes/.test(b.contenido_es || ''))).map(([iso]) => nombrePais(iso));
   cont.innerHTML = `${cabParte(t('general: lo que vale para todos los países', 'general: what applies to every country'), t(`Una regla gobierna todo el proyecto: cada cifra dice de dónde sale. Si se leyó en una fuente, se dice en cuál; si se estimó, con qué método; si no hay dato, queda un hueco, nunca un cero inventado. La energía fósil sale de la base de combustibles fósiles históricos del proyecto (versión 2.1.0), con más de treinta fuentes y ${fmt(CIF.celdas_fuente_fosiles, 0)} cifras de fuente, todas en petajulios de poder calorífico inferior.`, `One rule governs the whole project: every figure says where it comes from. If it was read in a source, the source is named; if it was estimated, the method is given; if there is no figure, a gap is left, never an invented zero. Fossil energy comes from the project's historical fossil fuels dataset (version 2.1.0), with over thirty sources and ${fmt(CIF.celdas_fuente_fosiles, 0)} source figures, all in petajoules of net calorific value.`), secs)}
     ${secH('g1', 1, t('Cómo leer cada cifra', 'How to read every figure'))}
     <div class="tabla-desliza"><table class="che estados"><thead><tr><th>${t('Etiqueta', 'Label')}</th><th>${t('Dibujo', 'Drawing')}</th><th>${t('Qué quiere decir', 'What it means')}</th></tr></thead><tbody>
@@ -1462,9 +1691,16 @@ async function parteGeneral(cont) {
       ${figura({ id: 'g-mco2', titulo: t('CO2 fósil antes de 1950: CHE y el GCP', 'Fossil CO2 before 1950: CHE and GCP'), sub: t('Suma de los países con cifra en las dos bases ese año (al menos cinco). Mt CO2.', 'Sum of countries with a figure in both datasets that year (at least five). Mt CO2.') })}
       ${figura({ id: 'g-mch4', titulo: t('CH4 del ganado: CHE y PRIMAP-hist', 'Livestock CH4: CHE and PRIMAP-hist'), sub: t('Suma de los países con cifra nueva de CHE, 1850-1960. Mt CH4.', 'Sum of countries with a new CHE figure, 1850-1960. Mt CH4.') })}
     </div>
-    ${secH('g4', 4, t('Responsabilidad histórica: muchas medidas', 'Historical responsibility: many measures'))}
+    ${secH('g5', 4, t('CHE frente a las series de los historiadores de la energía', 'CHE against the energy historians\' series'))}
+    ${presentaEhp()}
+    ${detEhp.length ? `<figure class="grafica"><p class="g-titulo">${t(`Razón mediana CHE ÷ Energy History Project, en ${new Set(detEhp.map((r) => r.iso)).size} países`, `Median ratio CHE ÷ Energy History Project, in ${new Set(detEhp.map((r) => r.iso)).size} countries`)}</p>
+      <p class="g-sub">${t('Consumo aparente. Cada punto es un periodo de un país: su razón mediana (1 = iguales; a la izquierda, CHE queda por debajo del proyecto). Escala logarítmica de 0,5 a 2; los puntos fuera se marcan en el borde. Pulse un país para ver su comparación completa.', 'Apparent consumption. Each dot is one period of one country: its median ratio (1 = equal; to the left, CHE is below the project). Logarithmic scale from 0.5 to 2; dots outside are marked on the edge. Click a country to see its full comparison.')}</p>
+      <div class="leyenda" id="ley-ehp-gen"></div><div class="ehp-gen" id="g-ehp-gen"></div>
+      <figcaption class="g-pie">${t('Solo resúmenes por periodo: las cifras del proyecto se citan y no se redistribuyen.', 'Period summaries only: the project figures are cited and not redistributed.')}${noIndep.length ? ` ${t(`En ${esc(noIndep.join(', '))}, el consumo publicado del proyecto entra en algunas cifras de CHE: allí la comparación no es del todo independiente (la ficha de cada país dice en cuántas).`, `In ${esc(noIndep.join(', '))}, the project's published consumption enters some CHE figures: there the comparison is not fully independent (each country sheet says in how many).`)}` : ''}</figcaption></figure>` : ''}
+    ${secH('g4', 5, t('Responsabilidad histórica: muchas medidas', 'Historical responsibility: many measures'))}
     <div id="g-resp"></div>`;
   enlazaIndice(cont);
+  if (detEhp.length) grafEhpGeneral(document.getElementById('g-ehp-gen'), document.getElementById('ley-ehp-gen'), detEhp);
   const cmpCapa = (cmp, ys, i) => ys.map((y) => ({ y, v: cmp[y][i], e: i === 0 ? 'est' : 'pub', s: '', m: '' }));
   const dibM = (id, cmp, ys, refLabel, unidad) => {
     const el = document.getElementById(id);

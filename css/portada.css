@@ -9,7 +9,12 @@ body.portada .che-pie { display: none; }
 #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #lienzo:active { cursor: grabbing; }
 .cabeza { position: absolute; left: var(--hueco); top: clamp(12px, 3vh, 36px); z-index: 5; pointer-events: none; max-width: 40vw; }
-.titulo-cartel { margin: 0; color: #fff; font: 300 clamp(32px, min(7vh, 6vw), 104px)/.88 var(--slab); letter-spacing: -.01em; }
+/* Marca de la portada, arriba: «CHE» muy grande y «data» debajo. */
+.marca-cartel { margin: 0; color: #fff; display: flex; flex-direction: column; align-items: flex-start; text-shadow: 0 2px 14px rgba(15,35,70,.35); }
+.marca-che { font: 900 clamp(52px, min(13vh, 8.4vw), 160px)/.8 var(--slab); letter-spacing: -.01em; }
+.marca-data { font: 300 clamp(24px, min(6.5vh, 4.2vw), 78px)/1 var(--slab); margin-top: .1em; padding-left: .04em; }
+/* «comparative historical emissions», abajo, en la mitad de las emisiones, sobre el humo oscuro */
+.titulo-cartel { position: absolute; left: var(--hueco); bottom: 64px; z-index: 5; pointer-events: none; margin: 0; color: #fff; font: 300 clamp(30px, min(6.4vh, 5vw), 96px)/.9 var(--slab); letter-spacing: -.01em; text-shadow: 0 2px 10px rgba(60,12,0,.6), 0 0 3px rgba(60,12,0,.5); }
 .titulo-cartel b { font-weight: 800; }
 .lema:empty { display: none; }
 .lema { color: #fff; font: 400 clamp(13px, 1.7vh, 16px)/1.4 var(--txt); margin: clamp(8px, 1.4vh, 16px) 0 0; max-width: 42ch; }
@@ -18,8 +23,6 @@ body.portada .che-pie { display: none; }
 .anio-cartel { font: 800 clamp(44px, min(10vh, 8vw), 124px)/.85 var(--slab); font-variant-numeric: tabular-nums; }
 .contador { font: 400 13px/1.35 var(--txt); margin-top: 8px; max-width: 30ch; margin-left: auto; }
 .contador b { font: 800 clamp(20px, 3vh, 30px)/1 var(--slab); display: block; }
-.che-sello { position: absolute; left: var(--hueco); bottom: 64px; z-index: 5; color: #fff; pointer-events: none; font: 900 clamp(40px, min(8vh, 6vw), 110px)/.8 var(--slab); }
-.che-sello span { font-weight: 300; }
 /* Leyendas pegadas a la franja blanca, en el extremo del «paralelo 38» y en espejo: la de la luz encima (la escala junto
    a la franja) y la del humo debajo. --hor lo pone portada.js: altura de la mitad de arriba. */
 .ley { position: absolute; right: var(--hueco); z-index: 5; color: #fff; font: 500 12px/1.3 var(--txt); text-align: right; pointer-events: none; text-shadow: 0 0 6px rgba(21,24,30,.25); }
@@ -42,7 +45,7 @@ body.portada .che-pie { display: none; }
 .puertas-tira a:hover b { color: #fff; }
 .puertas-tira span { font: 700 clamp(17px, 2.2vh, 24px)/1 var(--slab); }
 .puertas-tira i { font: 400 12px/1.25 var(--txt); font-style: normal; opacity: .75; }
-@media (max-width: 1100px) { .puertas-tira i { display: none; } .lema { display: none; } .che-sello { display: none; } }
+@media (max-width: 1100px) { .puertas-tira i { display: none; } .lema { display: none; } .titulo-cartel { font-size: clamp(24px, 4vw, 40px); } .marca-che { font-size: clamp(52px, min(12vh, 8vw), 90px); } }
 @media (min-width: 761px) { .sello-movil { display: none; } }
 /* tableta táctil: mandos de dedo */
 @media (pointer: coarse) and (min-width: 761px) {
@@ -62,7 +65,10 @@ body.portada .che-pie { display: none; }
    libres esas bandas (portada.js, medir). Tocar una mitad la enfoca; tocar un país abre su historia; tocarla la cierra. */
 @media (max-width: 760px) {
   .cabeza { left: 14px; top: 12px; max-width: 62%; right: auto; }
-  .titulo-cartel { font-size: clamp(26px, 8.4vw, 36px); }
+  .marca-che { font-size: clamp(44px, 13vw, 56px); }
+  .marca-data { font-size: clamp(20px, 6vw, 25px); }
+  /* el nombre completo baja a la mitad de las emisiones, bajo la etiqueta de la historia y junto a la leyenda del humo */
+  .titulo-cartel { left: 14px; bottom: auto; top: calc(var(--hor, 50%) + 40px); font-size: clamp(15px, 4.4vw, 18px); line-height: 1; }
   .marcador { top: 10px; right: 14px; bottom: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
   .anio-cartel { font-size: clamp(38px, 12vw, 52px); }
   .contador { display: none; }
@@ -103,7 +109,9 @@ body.portada .che-pie { display: none; }
 /* teléfono apaisado (poca altura): sin el contador, título y año más pequeños y la tira de secciones en una línea baja */
 @media (max-height: 520px) and (min-width: 761px) and (pointer: coarse) {
   .contador { display: none; }
-  .titulo-cartel { font-size: 26px; }
+  .marca-che { font-size: 46px; }
+  .marca-data { font-size: 20px; }
+  .titulo-cartel { font-size: 22px; }
   .anio-cartel { font-size: 40px; }
   .puertas-tira a { grid-template-columns: 1fr; padding: 4px 10px; min-height: 40px; align-items: center; }
   .puertas-tira b { display: none; }
@@ -112,5 +120,5 @@ body.portada .che-pie { display: none; }
 }
 @media (max-width: 380px) { .mandos .pastillas button { padding: 0 8px; font-size: 13px; } .puertas-tira b { display: none; } }
 
-.con-historia .che-sello, .con-historia .cabeza { display: none; }
+.con-historia .titulo-cartel, .con-historia .cabeza { display: none; }
 @media (max-width: 1100px) { .con-historia .ley { display: none; } }   /* en pantallas estrechas la historia ocupa la derecha */
