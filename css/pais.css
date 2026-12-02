@@ -102,8 +102,6 @@
   .f-sec h2.seccion { margin-top: 40px; }
   .controles .pastillas button { min-height: 44px; padding: 0 12px; }
   .grafica { padding: 10px 10px 6px; }
-  .tiras-caja { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .tiras-lienzo { min-width: 540px; }
   #f-fue table.che thead { display: none; }
   #f-fue table.che, #f-fue table.che tbody, #f-fue table.che tr { display: block; }
   #f-fue table.che tr { border-bottom: 1px solid var(--linea); padding: 8px 10px; }

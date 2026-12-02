@@ -255,3 +255,66 @@ table.se-tabla tr.sel td:first-child { font-weight: 700; box-shadow: inset 4px 0
 .se-nativo { margin-top: 12px; border: 1px solid var(--linea); padding: 0 8px 8px; background: #fff; }
 .se-nativo summary { cursor: pointer; padding: 6px 0; font: 600 var(--fs-ui-s)/1.25 var(--txt); color: var(--gris); }
 .se-nativo[open] summary { color: var(--tinta); }
+
+/* ───────── móvil (2-dic-2026, «prepara versión móvil») ─────────
+   Flujo vertical: la fila de temas que se desliza; el botón «Opciones» (series.js) que despliega indicadores, países y
+   escala; la gráfica a todo lo ancho con la letra algo mayor; la barra de años con topes y bola de dedo; y el pie (CSV y
+   metodología) compacto, debajo. El aside de opciones se deshace (display: contents) para ordenar sus dos piezas. */
+@media (min-width: 761px) { .se-opc-boton { display: none; } }
+@media (max-width: 760px) {
+  :root { --fs-eje: 13px; --fs-ley: 14.5px; }
+  .se { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .se > * { min-width: 0; }
+  .se-cat { order: 0; }
+  .se-opc-boton { order: 1; }
+  .se-opc { display: contents; }
+  .se-opc-pasos { order: 2; display: block; background: #fff; border-bottom: 2px solid var(--tinta); }
+  .se:not(.opc-abierta) .se-opc-pasos { display: none; }
+  .se-opc-tit { display: none; }
+  .se-centro { order: 3; padding: 10px 12px 12px; }
+  .se-opc-pie { order: 4; margin: 0 12px; border: 2px solid var(--tinta); border-top-width: 2px; padding: 8px; }
+  .se-pie-nota { display: none; }
+  .se-pie-bt .boton { min-height: 44px; font-size: 14.5px; }
+  /* temas: fichas de dedo */
+  .se-temas { scrollbar-width: none; scroll-snap-type: x proximity; }
+  .se-temas::-webkit-scrollbar { display: none; }
+  .se-tema { min-height: 52px; scroll-snap-align: start; }
+  .se-tema-tit { font-size: 18px; }
+  /* cabecera y vistas */
+  .se-titulo { font-size: 23px; }
+  .se-vistas { display: flex; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .se-vistas button { flex: 1 0 auto; min-height: 44px; padding: 0 .8em; font-size: 14.5px; }
+  .se-graf { padding: 8px 8px 6px; }
+  /* barra de años: reproducir, año y «todo el periodo» arriba; la regla a todo lo ancho debajo, con topes de dedo */
+  .se-mandos { flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px 4px; }
+  .se-mandos .boton { min-width: 48px; min-height: 44px; justify-content: center; font-size: 17px; }
+  .se-anio { font-size: 28px; }
+  .se-rango { display: block; margin-left: auto; }
+  .se-todo { min-height: 40px; padding: 0 .7em; font-size: 13px; }
+  .se-regla { order: 3; flex: 1 0 100%; min-width: 0; height: 54px; padding: 0 34px; }
+  .se-asa { width: 16px; height: 40px; }
+  .se-asa::before { content: ""; position: absolute; inset: -7px -14px; }
+  .se-asa span { font-size: 12px; }
+  .se-bola { width: 24px; height: 24px; }
+  .se-pista { height: 6px; }
+  .se-tramo, .se-hecho { height: 8px; }
+  .che-tip:has(.t-ancho) { max-width: calc(100vw - 16px); }
+}
+/* mandos de dedo en las opciones (teléfono y tableta táctil): pestañas, casillas, capas y botones de 44 px */
+@media (max-width: 760px), (pointer: coarse) {
+  .se-paso-cab { min-height: 50px; }
+  .se-past button, .se-grp button, .se-apilar button, .se-flujo button, .se-esc button { min-height: 44px; }
+  .se-comp, .se-toque { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+  .se-comp input, .se-toque input, .se-bq input, .se-paso .an-fila input { width: 20px; height: 20px; flex: none; }
+  .se-bq { min-height: 48px; }
+  .se-bq-acc button { min-height: 44px; padding: 0 1em; }
+  .se-paso .se-fac { min-height: 48px; }
+  .se-vaciar { min-height: 46px; }
+  .se-nativo summary { min-height: 44px; display: flex; align-items: center; }
+  .se-opc .preajustes button { min-height: 44px; padding: 0 .8em; }
+  .se-vacio-bt .boton { min-height: 44px; }
+  .se-vistas button { min-height: 44px; }
+  .se-mandos .boton { min-height: 44px; min-width: 46px; justify-content: center; }
+  .se-todo { min-height: 40px; }
+  .se-pie-bt .boton { min-height: 44px; }
+}

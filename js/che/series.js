@@ -571,7 +571,7 @@ function pintarTemas() {
 }
 cat.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-tema]'); if (!b) return;
-  if (b.dataset.tema === E.tema) { abrirPaso('ind'); opc.querySelector('.se-paso[data-k="ind"]')?.scrollIntoView({ block: 'nearest' }); return; }
+  if (b.dataset.tema === E.tema) { if (ESTRECHA.matches) abrirPanel(); abrirPaso('ind'); opc.querySelector('.se-paso[data-k="ind"]')?.scrollIntoView({ block: 'nearest' }); return; }
   await cambiarSel(() => { E.tema = b.dataset.tema; });
 });
 // cambia lo marcado: el periodo y el año por defecto pasan a los de la nueva serie; con capas apiladas y varios países,
@@ -608,6 +608,22 @@ vistas.addEventListener('click', (e) => { const b = e.target.closest('button'); 
 // uno o agregados: como CO2, CH4, N2O, o bien fósiles y AFOLU, o bien de uno en uno».
 const opc = document.getElementById('opciones');
 const pasosEl = document.getElementById('pasos'), pieOpc = document.getElementById('opc-pie');
+// móvil (2-dic-2026, «prepara versión móvil»): las opciones se pliegan tras un botón «Opciones» bajo la fila de temas;
+// el pie (CSV y metodología) va debajo de la barra de años (css/series.css). En escritorio el botón no se ve.
+const ESTRECHA = window.matchMedia('(max-width: 760px)');
+let altoBase = innerHeight;   // alto de la pantalla al abrir o al girar (altoGrafica)
+const opcBoton = document.createElement('button');
+opcBoton.type = 'button'; opcBoton.className = 'an-opc-boton se-opc-boton';
+opcBoton.setAttribute('aria-controls', 'pasos'); opcBoton.setAttribute('aria-expanded', 'false');
+opc.parentElement.insertBefore(opcBoton, opc);
+function abrirPanel(si = true) {
+  opc.parentElement.classList.toggle('opc-abierta', si); opcBoton.setAttribute('aria-expanded', String(si));
+}
+opcBoton.addEventListener('click', () => {
+  const ab = !opc.parentElement.classList.contains('opc-abierta');
+  abrirPanel(ab);
+  if (!ab) opcBoton.scrollIntoView({ block: 'nearest' });
+});
 const PASOS_DEF = { ind: true, paises: true, escala: true };
 function paso(k, n, titulo, resumen, cuerpo, apagado) {
   const pl = LS.get('che-series-pasos', PASOS_DEF);
@@ -744,6 +760,7 @@ function pintarOpciones(focoBuscar) {
     : t('Todas las cifras se dibujan igual; la ficha emergente y el CSV dicen cuáles son estimadas.', 'Every figure is drawn the same; the tooltip and the CSV say which are estimated.'));
   p3 += `<p class="nota se-nota-paso se-nota-s">${n3.join(' ')}</p>`;
   const r3 = [tiempo ? `${NE[esc]}${esc === 'indice' ? ` ${E.base}` : ''}` : null, pcOn ? t('por hab.', 'per cap.') : null, E.marcar ? t('estimado señalado', 'estimates flagged') : null].filter(Boolean).join(' · ') || t('lineal', 'linear');
+  opcBoton.innerHTML = `<span>${t('Opciones', 'Options')}</span><small>${t('indicadores, países y escala', 'indicators, countries and scale')} · ${E.p.length}</small><i aria-hidden="true"></i>`;
   pasosEl.innerHTML = `<p class="se-opc-tit">${t('opciones', 'options')}</p>`
     + paso('ind', 1, `${t('Indicadores', 'Indicators')} <span class="se-paso-tema ${TEMA[5]}">${minus(t(TEMA[1], TEMA[2]))}</span>`, E.tema === 'pob' ? '' : resumenTema(E.tema), p0)
     + paso('paises', 2, t('Países y facetas', 'Countries and facets'), r1, p1)
@@ -897,7 +914,8 @@ reglaEl.addEventListener('pointerdown', (e) => {
   if (!cual) {
     // clic en la pista: la bola va ahí; muy cerca de un tope, se coge el tope
     const y = anioDeX(e.clientX), r = reglaIn.getBoundingClientRect(), [y0, y1] = rangoV(), px = (yy) => r.left + ((yy - y0) / Math.max(1, y1 - y0)) * r.width;
-    cual = Math.abs(px(E.desde) - e.clientX) < 7 && y < E.a ? 'desde' : Math.abs(px(E.hasta) - e.clientX) < 7 && y > E.a ? 'hasta' : 'a';
+    const cerca = e.pointerType === 'mouse' ? 7 : 22;   // con el dedo, el tope se coge desde más lejos
+    cual = Math.abs(px(E.desde) - e.clientX) < cerca && y < E.a ? 'desde' : Math.abs(px(E.hasta) - e.clientX) < cerca && y > E.a ? 'hasta' : 'a';
     if (moverAsa(cual, y)) aplicarRegla(false);
   }
   arrastre = { cual, id: e.pointerId };
@@ -959,7 +977,7 @@ const vacioPaises = () => vacio(t('Ningún país elegido', 'No country selected'
   `<div class="se-vacio-bt">${PRE.map(([k], n) => `<button type="button" class="boton" data-pre="${n}">${k}</button>`).join('')}<button type="button" class="boton" data-top="1">${t(`10 mayores en ${anioTop()}`, `top 10 in ${anioTop()}`)}</button><button type="button" class="boton lleno" data-foco="1">${t('buscar un país', 'search a country')}</button></div>`);
 G.addEventListener('click', (e) => {
   const b = e.target.closest('.se-vacio button'); if (!b) return;
-  if (b.dataset.foco) { abrirPaso('paises'); opc.querySelector('#pb')?.focus(); return; }
+  if (b.dataset.foco) { if (ESTRECHA.matches) abrirPanel(); abrirPaso('paises'); opc.querySelector('#pb')?.focus(); return; }
   if (elegirPaises(b)) todo();
 });
 let trama = 0;
@@ -1340,7 +1358,9 @@ function vistaMapa(bolas, alto) {
   G.innerHTML = '';
   G.style.height = alto + 'px';
   const fl = FS.ley, W = Math.max(300, G.clientWidth), estrecho = W < 660 + fl * 20;
-  const hLey = Math.ceil(estrecho ? fl * 5 : fl * 3);
+  // teléfono: «color en escala logarítmica» baja a su propia línea de la leyenda (no cabe al lado de la escala)
+  const partir = estrecho && W < 440 && SUMABLE(E.v) && !pc();
+  const hLey = Math.ceil(estrecho ? fl * (partir ? 6.4 : 5) : fl * 3);
   // en pantallas estrechas el mapa manda el ancho: la caja se ajusta a su alto y no deja hueco
   const H = estrecho ? Math.min(alto, Math.round((W - 4) / 2.05) + hLey + 30) : alto, Hm = H - hLey;
   G.style.height = H + 'px';
@@ -1371,10 +1391,12 @@ function vistaMapa(bolas, alto) {
     const wg = Math.round(fl * 13);
     lg.append('rect').attr('width', wg).attr('height', ch).attr('fill', `url(#${gid})`).attr('stroke', '#15181e');
     const dom = esc.domain();
-    const txt1 = `${fmtEje(dom[0])} – ${fmtEje(dom[dom.length - 1])} ${u}${extensiva ? ' · ' + t('color en escala logarítmica', 'log colour scale') : ''}`;
+    const sufLog = t('color en escala logarítmica', 'log colour scale');
+    const txt1 = `${fmtEje(dom[0])} – ${fmtEje(dom[dom.length - 1])} ${u}${extensiva && !partir ? ' · ' + sufLog : ''}`;
     rot(lg, 0, ch + 3, txt1);
+    if (partir) rot(lg, 0, ch + 3 + fila, sufLog);
     const x2 = Math.max(wg, anchoTexto(txt1, fl, 'txt', 500)) + fl * 2;
-    const g2 = lg.append('g').attr('transform', estrecho ? `translate(0,${ch + 3 + fila})` : `translate(${Math.round(x2)},0)`);
+    const g2 = lg.append('g').attr('transform', estrecho ? `translate(0,${ch + 3 + fila * (partir ? 2 : 1)})` : `translate(${Math.round(x2)},0)`);
     let x3 = 0;
     if (E.marcar) {
       g2.append('rect').attr('width', cs).attr('height', ch).attr('fill', '#9e2f0e').attr('stroke', '#15181e');
@@ -1525,7 +1547,8 @@ function pie() {
     <p class="se-pie-nota">${t('El CSV trae lo que se ve, con la fuente y la marca de estimado de cada cifra; la metodología cuenta cómo se hizo cada serie.', 'The CSV holds what is shown, with the source and estimated flag of every figure; the methodology explains how each series was made.')}</p>`;
 }
 function altoGrafica() {
-  if (innerWidth < 760) return Math.round(Math.max(320, Math.min(innerHeight * 0.66, 560)));
+  // móvil: con el alto de la pantalla al abrir (la barra de direcciones lo cambia al desplazar y no debe redibujar)
+  if (innerWidth < 760) return Math.round(Math.max(320, Math.min(altoBase * 0.66, 560)));
   const graf = document.querySelector('.se-graf');
   const top = graf.getBoundingClientRect().top + scrollY;
   const bajo = document.querySelector('.se-bajo').offsetHeight + 8 + 12;
@@ -1620,8 +1643,9 @@ let espera = null, anchoPrevio = innerWidth, altoPrevio = innerHeight;
 addEventListener('resize', () => {
   clearTimeout(espera);
   espera = setTimeout(() => {
-    if (Math.abs(innerWidth - anchoPrevio) < 8 && Math.abs(innerHeight - altoPrevio) < 8) return;
-    anchoPrevio = innerWidth; altoPrevio = innerHeight;
+    // en el teléfono solo cuenta el ancho (girar): el alto cambia con la barra de direcciones al desplazar
+    if (Math.abs(innerWidth - anchoPrevio) < 8 && (ESTRECHA.matches || Math.abs(innerHeight - altoPrevio) < 8)) return;
+    anchoPrevio = innerWidth; altoPrevio = innerHeight; altoBase = innerHeight;
     dibujar(true);
   }, 160);
 });

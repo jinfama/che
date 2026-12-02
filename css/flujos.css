@@ -112,3 +112,36 @@
   .fl-split, .fl-msplit { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
   .fl-co2, .fl-rank { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); max-height: 45%; }
 }
+
+/* ───────── móvil (2-dic-2026, «prepara versión móvil») ─────────
+   Vistas en fichas que se deslizan y opciones tras el botón «Opciones» (css/analisis.css y flujos.js); la caja de la
+   gráfica crece con su contenido; en el balance, la columna del CO2 va debajo del diagrama; en el mapa, el ranking
+   debajo del mapa con filas de dedo; botones «?» y de acción de 44 px. */
+@media (max-width: 760px) {
+  .fl3 { height: auto; min-height: 0; }
+  .fl-lienzo { padding: 10px 12px 20px; }
+  .fl-lienzo .an-pregunta { font-size: 22px; line-height: 1.12; }
+  .fl3 .fl-graf { height: auto; --alto-plot: min(62vh, 470px); padding: 8px 8px 6px; }
+  .fl-graf .g-plot.fl-plot-balance, .fl-graf .g-plot.fl-plot-mapa { height: auto; }
+  .fl-plot-balance .fl-split, .fl-plot-mapa .fl-msplit { position: static; display: flex; flex-direction: column; gap: 12px; }
+  .fl-plot-balance .fl-sankey { height: min(112vw, 480px); }
+  .fl-plot-balance .fl-co2 { max-height: none; overflow: visible; padding-top: 10px; }
+  .fl-plot-mapa .fl-mapa { height: calc((100vw - 44px) * .56); }
+  .fl-plot-mapa .fl-rank { height: 440px; max-height: none; padding-top: 6px; }
+  .fl-graf svg .fl-cab { font-size: var(--fs-ley); }
+  .fl-tabla { column-gap: .4em; }
+  .fl-tabla .ti { font-size: calc(var(--fs-eje) * .82); }
+  .fl-acc { width: 100%; }
+  .fl-acc .boton { flex: 1 1 0; justify-content: center; }
+  .fl-lienzo .an-mandos .anio-grande { font-size: 26px; }
+}
+/* con tacto (teléfono y tableta): «?» de 44 px, filas del ranking y botones de dedo; los enlaces de texto que abren una
+   ventana tienen una diana invisible más alta, para no romper la línea */
+@media (max-width: 760px), (pointer: coarse) {
+  .fl3 .an-info { width: 44px; height: 44px; font-size: 17px; }
+  .fl3 .an-info-txt { position: relative; }
+  .fl3 .an-info-txt::after { content: ""; position: absolute; inset: -11px -3px; }
+  .fl-acc .boton, .fl-met { min-height: 44px; }
+  .fl-r { min-height: 40px; align-items: center; }
+  .fl-r i { bottom: .3em; }
+}

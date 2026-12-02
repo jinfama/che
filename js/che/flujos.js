@@ -149,8 +149,20 @@ modos.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
   E.v = b.dataset.m;
   if (E.v === 'mapa' && E.med === 'co2' && E.comb === 'total') E.comb = 'carbon';
-  pintarModos(); montar();
+  pintarModos(); centrarModo(); montar();
 });
+// móvil (2-dic-2026): las vistas son una fila de fichas que se desliza de lado (css/analisis.css); la elegida, a la vista
+const ESTRECHA = window.matchMedia('(max-width: 760px)');
+function centrarModo() {
+  if (!ESTRECHA.matches) return;
+  const b = modos.querySelector('[aria-pressed="true"]');
+  if (b) modos.scrollTo({ left: b.offsetLeft - (modos.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+}
+centrarModo();
+// tacto: en el mapa, el primer toque en un país enseña sus cifras; el segundo abre su balance
+let tactilFl = false, ultToque = { iso: null, t: 0 };
+window.addEventListener('pointerdown', (e) => { tactilFl = e.pointerType !== 'mouse'; }, true);
+const TACTIL = window.matchMedia('(pointer: coarse)');
 
 // ───────── ventana flotante (como en análisis: los textos largos, fuera de la columna de opciones) ─────────
 const dlg = document.createElement('dialog');
@@ -226,6 +238,16 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-in
 
 // ───────── columna de opciones ─────────
 const opc = document.getElementById('opc');
+// móvil: la columna de opciones se pliega tras un botón «Opciones» entre las vistas y la gráfica (como en análisis)
+const opcBoton = document.createElement('button');
+opcBoton.type = 'button'; opcBoton.className = 'an-opc-boton';
+opcBoton.setAttribute('aria-controls', 'opc'); opcBoton.setAttribute('aria-expanded', 'false');
+opc.before(opcBoton);
+opcBoton.addEventListener('click', () => {
+  const ab = !opc.classList.contains('abierta');
+  opc.classList.toggle('abierta', ab); opcBoton.setAttribute('aria-expanded', String(ab));
+  if (!ab) opcBoton.scrollIntoView({ block: 'nearest' });
+});
 const ATAJO_P = ['GBR', 'USA', 'DEU', 'RUS', 'CHN', 'SAU', 'JPN', 'IND', 'ESP'];
 const grupo = (id, ops, sel) => `<div class="pastillas" id="${id}" data-g="${id}">${ops.map(([k, l, off]) => `<button type="button" data-k="${k}" aria-pressed="${sel === k}" ${off ? 'disabled' : ''}>${l}</button>`).join('')}</div>`;
 const casilla = (id, on, txt) => `<label class="an-fila"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${txt}</label>`;
@@ -249,6 +271,7 @@ function montarOpciones() {
   h += paso(t('Presentación', 'Display')) + `<div class="an-con-info">${casilla('est', E.est, t('señalar lo estimado', 'mark estimated figures'))}${btnInfo('est', t('lo estimado', 'estimated figures'))}</div>`;
   h += `<div class="fl-mas">${btnTxt('flujos', t('¿Qué es cada flujo?', 'What is each flow?'))}${CO2_EXTRACCION ? btnTxt('co2', t('¿Qué CO2 es cada uno?', 'Which CO2 is which?')) : ''}<a class="boton fl-met" href="metodologia.html?pais=${E.iso}&amp;parte=energia">${t('Metodología', 'Methods')} →</a></div>`;
   opc.innerHTML = h;
+  opcBoton.innerHTML = `<span>${t('Opciones', 'Options')}</span><small>${nombre(p)} · ${NOMC[E.comb]}</small><i aria-hidden="true"></i>`;
   opc.querySelectorAll('.pastillas button').forEach((b) => b.addEventListener('click', () => {
     const g = b.parentElement.dataset.g; E[g] = b.dataset.k;
     if (g === 'med' && E.med === 'co2' && E.comb === 'total') E.comb = 'carbon';
@@ -395,6 +418,7 @@ async function balance() {
     + (neg.length ? nota1(t(`Cifra negativa en la base (${neg.map((d) => d.nom).join(', ')}): no se dibuja.`, `Negative figure in the dataset (${neg.map((d) => d.nom).join(', ')}): not drawn.`)) : '')
     + '</div>';
   const plot = armar('', abajo);
+  plot.classList.add('fl-plot-balance');   // móvil: la columna del CO2 debajo del diagrama (css/flujos.css)
   plot.innerHTML = '<div class="fl-split"><div class="fl-sankey"></div><div class="fl-co2"></div></div>';
   dibujarSankey(plot.querySelector('.fl-sankey'), D, T);
   const co2 = plot.querySelector('.fl-co2');
@@ -413,9 +437,14 @@ function dibujarSankey(cont, D, T) {
   const fH = F.fl * 1.05, fS = F.fe;
   const cabVal = (f) => (T[f].v == null ? t('sin cifra', 'no figure') : `${fmt(T[f].v)}${T[f].e & PARC ? '*' : ''}`);
   const cabTxt = (f) => `${NOMF[f]} ${cabVal(f)}`;
+  // teléfono (diagrama estrecho): cada cabecera en dos líneas, nombre corto y cifra, para que quepa en su margen
+  const estrecho = W < 520;
+  const NOMF_C = { prod: NOMF.prod, imp: NOMF.imp, exp: NOMF.exp, cons: t('Consumo', 'Consumption') };
+  const cabAncho = (f) => (estrecho ? Math.max(anchoTxt(NOMF_C[f], fH, 'slab', 700), anchoTxt(cabVal(f), fH, 'slab', 700)) : anchoTxt(cabTxt(f), fH, 'slab', 700));
   const segTxt = (d, f) => { if (uno) return null; const c = d[f]; if (c.v == null) return `${d.nom}: ${t('sin cifra', 'no figure')}`; if (c.v <= 0) return c.v < 0 ? `${d.nom} ${fmt(c.v)}` : null; return `${d.nom} ${fmt(c.v)}`; };
-  const anchoLado = (fs) => Math.max(...fs.map((f) => anchoTxt(cabTxt(f), fH, 'slab', 700)), ...fs.flatMap((f) => D.map((d) => segTxt(d, f))).filter(Boolean).map((s) => anchoTxt(s, fS, 'txt', 500)));
-  const Lm = Math.min(W * 0.3, Math.ceil(anchoLado(['prod', 'imp'])) + 14), Rm = Math.min(W * 0.3, Math.ceil(anchoLado(['cons', 'exp'])) + 14);
+  const anchoLado = (fs) => Math.max(...fs.map(cabAncho), ...fs.flatMap((f) => D.map((d) => segTxt(d, f))).filter(Boolean).map((s) => anchoTxt(s, fS, 'txt', 500)));
+  const mx = estrecho ? 0.34 : 0.3;
+  const Lm = Math.min(W * mx, Math.ceil(anchoLado(['prod', 'imp'])) + 14), Rm = Math.min(W * mx, Math.ceil(anchoLado(['cons', 'exp'])) + 14);
   const bw = Math.round(Math.max(10, Math.min(30, W * 0.03)));
   const xL = Lm, xR = W - Rm - bw, xM = Math.round((xL + bw + xR) / 2 - bw);
   const yT = Math.round(F.fe * 1.5 + fH * 1.5), yB = H - 4;
@@ -483,14 +512,16 @@ function dibujarSankey(cont, D, T) {
     const items = [];
     fs.forEach((f) => {
       const B = C[f];
-      items.push({ y: B.top - fH * 0.15, h: fH * 1.3, cab: true, f });
+      items.push(estrecho ? { y: B.top - fH * 0.6, h: fH * 2.4, cab: true, f } : { y: B.top - fH * 0.15, h: fH * 1.3, cab: true, f });
       B.segs.forEach((s) => { const txt = segTxt(s.d, s.f); if (txt) items.push({ y: s.y1 > s.y0 ? xm(s.y0, s.y1) : B.bot + fS * 0.4, h: fS * 1.28, txt, s, gris: s.d[s.f].v == null || s.d[s.f].v < 0 }); });
     });
     apartar(items, F.fe * 1.5, H - 2);
     const x = izq ? xL - 8 : xR + bw + 8, anc = izq ? 'end' : 'start';
     items.forEach((it) => {
       if (it.cab) {
-        const tx = svg.append('text').attr('class', `fl-cab${T[it.f].v == null || T[it.f].e & PARC ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('dy', '0.35em').attr('text-anchor', anc).text(cabTxt(it.f));
+        const tx = svg.append('text').attr('class', `fl-cab${T[it.f].v == null || T[it.f].e & PARC ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('text-anchor', anc);
+        if (estrecho) { tx.append('tspan').attr('x', x).attr('dy', '-0.25em').text(NOMF_C[it.f]); tx.append('tspan').attr('x', x).attr('dy', '1.15em').text(cabVal(it.f)); }
+        else tx.attr('dy', '0.35em').text(cabTxt(it.f));
         if (T[it.f].e & PARC) hover(tx, `<b>${NOMF[it.f]}</b> · ${E.a}<br>${t('Total parcial: falta la cifra de', 'Partial total: no figure for')} ${D.filter((d) => d[it.f].v == null).map((d) => d.nom).join(', ') || t('algún combustible', 'some fuel')}.`);
         return;
       }
@@ -617,11 +648,15 @@ async function tiempo() {
   const ult = (get) => { for (let i = filas.length - 1; i >= 0; i--) { const q = get(filas[i]); if (q && q.v != null) return { r: filas[i], q }; } return null; };
   const fin = [];
   const uA = ult((r) => r.ta), uB = ult((r) => r.tb), uN = verNeto ? ult((r) => r.neto) : null;
-  if (uA) fin.push({ txt: `${arribaTxt} ${fmt(uA.q.v)}${uA.q.e & PARC ? '*' : ''}${uA.r.y !== a1 ? ` (${uA.r.y})` : ''}`, val: uA.q.v, clase: 'fl-fin' });
-  if (uB) fin.push({ txt: `${abajoTxt} ${fmt(uB.q.v)}${uB.q.e & PARC ? '*' : ''}${uB.r.y !== a1 ? ` (${uB.r.y})` : ''}`, val: -uB.q.v, clase: 'fl-fin' });
-  if (uN) fin.push({ txt: `${t('neto', 'net')} ${signo(uN.q.v)}${uN.r.y !== a1 ? ` (${uN.r.y})` : ''}`, val: uN.q.v, clase: 'fl-fin neto' });
-  const anchoFin = fin.length ? d3.max(fin, (f) => anchoTxt(f.txt, F.fe, 'txt', 600)) : 0;
-  const m = { t: Math.round(F.fe * 1.2), b: Math.round(F.fe * 2.3), r: Math.min(Math.round(W * 0.3), Math.ceil(anchoFin) + Math.round(F.fe * 1.2)), l: 40 };
+  // a: nombre, b: cifra (en pantalla estrecha, si no cabe en una línea, van en dos)
+  const finTxt = (a, b) => ({ a, b, txt: `${a} ${b}` });
+  if (uA) fin.push({ ...finTxt(arribaTxt, `${fmt(uA.q.v)}${uA.q.e & PARC ? '*' : ''}${uA.r.y !== a1 ? ` (${uA.r.y})` : ''}`), val: uA.q.v, clase: 'fl-fin' });
+  if (uB) fin.push({ ...finTxt(abajoTxt, `${fmt(uB.q.v)}${uB.q.e & PARC ? '*' : ''}${uB.r.y !== a1 ? ` (${uB.r.y})` : ''}`), val: -uB.q.v, clase: 'fl-fin' });
+  if (uN) fin.push({ ...finTxt(t('neto', 'net'), `${signo(uN.q.v)}${uN.r.y !== a1 ? ` (${uN.r.y})` : ''}`), val: uN.q.v, clase: 'fl-fin neto' });
+  // gráfica estrecha (teléfono): margen derecho algo mayor y, el rótulo que no quepa, en dos líneas
+  const capR = W < 520 ? 0.36 : 0.3, anchoUna = W * capR - F.fe * 1.2;
+  const anchoFin = fin.length ? d3.max(fin, (f) => { const w = anchoTxt(f.txt, F.fe, 'txt', 600); return w <= anchoUna ? w : Math.max(anchoTxt(f.a, F.fe, 'txt', 600), anchoTxt(f.b, F.fe, 'txt', 600)); }) : 0;
+  const m = { t: Math.round(F.fe * 1.2), b: Math.round(F.fe * 2.3), r: Math.min(Math.round(W * capR), Math.ceil(anchoFin) + Math.round(F.fe * 1.2)), l: 40 };
   const y = d3.scaleLinear().domain([-maxDn, maxUp]).range([H - m.b, m.t]).nice();
   const nT = Math.max(3, Math.min(10, Math.floor((H - m.t - m.b) / (F.fe * 2.6))));
   const vals = y.ticks(nT);
@@ -673,9 +708,15 @@ async function tiempo() {
   svg.append('text').attr('class', 'fl-lado').attr('x', m.l + 8).attr('y', H - m.b - F.fl * 0.7).text(`↓ ${abajoTxt}`);
   svg.append('text').attr('class', 'g-unidad').attr('x', W - m.r).attr('y', m.t + F.fe * 0.4).attr('text-anchor', 'end').attr('fill', '#646a73').text(U);
   // rótulos finales sin pisarse
-  const its = fin.map((f) => ({ ...f, y: y(f.val), h: F.fe * 1.3 })).sort((a, b) => a.y - b.y);
+  const cabeFin = m.r - 8;
+  const its = fin.map((f) => { const dos = anchoTxt(f.txt, F.fe, 'txt', 600) > cabeFin; return { ...f, dos, y: y(f.val), h: F.fe * (dos ? 2.5 : 1.3) }; }).sort((a, b) => a.y - b.y);
   apartar(its, m.t, H - m.b);
-  its.forEach((it) => svg.append('text').attr('class', it.clase).attr('x', W - m.r + 6).attr('y', it.yy).attr('dy', '0.35em').text(it.txt));
+  its.forEach((it) => {
+    const tx = svg.append('text').attr('class', it.clase).attr('x', W - m.r + 6).attr('y', it.yy);
+    if (!it.dos) { tx.attr('dy', '0.35em').text(it.txt); return; }
+    tx.append('tspan').attr('x', W - m.r + 6).attr('dy', '-0.25em').text(it.a);
+    tx.append('tspan').attr('x', W - m.r + 6).attr('dy', '1.15em').text(it.b);
+  });
   // lectura al pasar el ratón
   const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#15181e').attr('stroke-width', 1).attr('stroke-dasharray', '3 3').style('display', 'none').attr('pointer-events', 'none');
   const linea = (l, q) => `<div class="t-fila"><i class="t-cuad" style="background:${l.col}"></i>${l.nom}: <span class="t-num">${q.v == null ? t('sin cifra', 'no figure') : fmt(q.v)}</span>${estTxt(q.e)}</div>`;
@@ -767,8 +808,9 @@ async function mapa() {
   if (nParc) notas.push(nota1(t(`${nParc} sin color por total parcial (falta algún combustible)`, `${nParc} uncoloured: partial total (a fuel missing)`)));
   if (nMal) notas.push(nota1(t(`${nMal} sin cociente: consumo aparente negativo o menor del 2 % de la extracción`, `${nMal} without ratio: apparent consumption negative or below 2 % of extraction`)));
   if (co2) notas.push(`<span class="nota">${notaFactores(null, [E.comb])}</span>`, `<span class="nota">${lineaLim()}</span>`);
-  notas.push(`<span class="nota">${t('Pulsa un país para ver su balance.', 'Click a country to see its balance.')}</span>`);
+  notas.push(`<span class="nota">${TACTIL.matches ? t('Toca un país para ver sus cifras; tócalo otra vez para ver su balance.', 'Tap a country to see its figures; tap it again to see its balance.') : t('Pulsa un país para ver su balance.', 'Click a country to see its balance.')}</span>`);
   const plot = armar('', ley + `<div class="leyenda fl-notas">${notas.join('')}</div>`);
+  plot.classList.add('fl-plot-mapa');   // móvil: mapa y ranking uno encima del otro (css/flujos.css)
   plot.innerHTML = '<div class="fl-msplit"><div class="fl-mapa"></div><div class="fl-rank"></div></div>';
   // mapa (Equal Earth, sin la Antártida)
   const cont = plot.querySelector('.fl-mapa');
@@ -790,13 +832,19 @@ async function mapa() {
     .attr('class', (f) => (conIso(f) ? 'pais-mapa' : null))
     .on('mousemove', (ev, f) => { const r = conIso(f) && porI.get(f.iso3); if (r) tip(tipP(r), ev); else tip(null); })
     .on('mouseleave', () => tip(null))
-    .on('click', (ev, f) => { if (conIso(f)) abrirPais(f.iso3); });
+    .on('click', (ev, f) => {
+      if (!conIso(f)) return;
+      if (tactilFl && !(ultToque.iso === f.iso3 && performance.now() - ultToque.t < 8000)) { ultToque = { iso: f.iso3, t: performance.now() }; return; }
+      ultToque = { iso: null, t: 0 };
+      abrirPais(f.iso3);
+    });
   svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => { const r = porI.get(f.iso3); return r && r.m.v == null && r.m.e & PARC; })).join('path').attr('d', path).attr('fill', tr.parc);
   if (E.est) svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => { const r = porI.get(f.iso3); return r && r.m.v != null && r.m.e & EST; })).join('path').attr('d', path).attr('fill', tr.est);
   svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => f.iso3 === E.iso)).join('path').attr('d', path).attr('fill', 'none').attr('stroke', '#15181e').attr('stroke-width', Math.max(1.8, F.fe / 6));
   // a la derecha: los mayores de cada lado (comercio neto o CO2) o los mayores consumidores y cuánto cubren (autosuficiencia)
   const rk = plot.querySelector('.fl-rank');
-  const filasMax = Math.max(3, Math.floor((rk.clientHeight - F.fl * 4.4) / (F.fl * 1.72)));
+  // con tacto, filas de dedo (40 px, css/flujos.css): caben menos
+  const filasMax = Math.max(3, Math.floor((rk.clientHeight - F.fl * 4.4) / (TACTIL.matches ? Math.max(40, F.fl * 1.72) : F.fl * 1.72)));
   const fila = (r, i, txt, frac, col) => `<button type="button" class="fl-r" data-iso="${r.iso}"${r.iso === E.iso ? ' aria-current="true"' : ''}><span class="i">${i + 1}</span><span class="nm">${nombre(r.p)}</span><span class="v">${txt}</span><i style="width:${Math.max(1, frac * 100).toFixed(1)}%;background:${col}"></i></button>`;
   let hr = '';
   if (med === 'auto') {
@@ -813,6 +861,7 @@ async function mapa() {
       + `<p class="nota">${U}</p>`;
   }
   rk.innerHTML = hr;
+  if (ESTRECHA.matches) rk.style.height = 'auto';   // móvil: medido el sitio, la caja se ajusta a lo que lleva
   rk.querySelectorAll('.fl-r').forEach((b) => b.addEventListener('click', () => abrirPais(b.dataset.iso)));
 }
 
@@ -833,6 +882,7 @@ function bajarCSV() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = `che_flujos_${E.v}_${E.iso}.csv`; a.click();
 }
 let _ancho = window.innerWidth, _alto = window.innerHeight;
-window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - _ancho) > 30 || Math.abs(window.innerHeight - _alto) > 30) { _ancho = window.innerWidth; _alto = window.innerHeight; medirLetra(); dibujar(true); } });
+// en el teléfono, la barra de direcciones cambia el alto al desplazar: solo un cambio de ancho (girar) redibuja
+window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - _ancho) > 30 || (!ESTRECHA.matches && Math.abs(window.innerHeight - _alto) > 30)) { _ancho = window.innerWidth; _alto = window.innerHeight; medirLetra(); dibujar(true); } });
 await montar();
 window.__che = { listo: true };

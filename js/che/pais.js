@@ -268,16 +268,13 @@ async function pintarFicha(iso) {
   const s5 = sec('f-cal', '05', t('calidad del dato', 'data quality'),
     t('Una tira por serie y una marca por año: negro, observado o tomado de fuente; azul, empalmado o derivado; gris, estimado por la base publicada; naranja, estimado aquí; beige, cero publicado o con prueba; vacío, sin dato.',
       'One strip per series, one mark per year: black, observed or taken from source; blue, spliced or derived; grey, estimated by the published dataset; orange, estimated here; beige, published or evidenced zero; blank, no data.'));
+  // en el teléfono, tiras() pone el rótulo de cada serie encima de su tira (js/che/graficas.js)
   const cajaT = document.createElement('div'); cajaT.className = 'grafica'; s5.append(cajaT);
-  // en el teléfono las tiras se dibujan más anchas que la pantalla (para que quepan los rótulos) y se desplazan de lado
-  // dentro de su caja (css/pais.css); en escritorio, como siempre
-  let lienzoT = cajaT;
-  if (window.matchMedia('(max-width: 600px)').matches) { cajaT.classList.add('tiras-caja'); lienzoT = document.createElement('div'); lienzoT.className = 'tiras-lienzo'; cajaT.append(lienzoT); }
   const filasT = [];
   ['co2_fosil', 'co2_suelo', 'ch4_ganado', 'ch4_total', 'n2o_total'].forEach((k) => S[k] && filasT.push({ label: lab(k), filas: S[k] }));
   COMBS.forEach(([c, ces, cen]) => FLUJOS.forEach(([f, fes, fen]) => S[`ene_${c}_${f}`] && filasT.push({ label: `${t(ces, cen)} · ${t(fes, fen).replace(' (extracción)', '').replace(' (extraction)', '')}`, filas: S[`ene_${c}_${f}`] })));
   ['pib_pc', 'pob', 'idh', 'idha'].forEach((k) => S[k] && filasT.push({ label: lab(k), filas: S[k] }));
-  if (filasT.length) tiras(lienzoT, filasT, { ficha: F });
+  if (filasT.length) tiras(cajaT, filasT, { ficha: F });
 
   // ── 06 fuentes ──
   const s6 = sec('f-fue', '06', t('fuentes', 'sources'),

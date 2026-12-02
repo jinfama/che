@@ -320,16 +320,21 @@ export function tiras(cont, filasSeries, opts = {}) {
   cont.innerHTML = '';
   const W = Math.max(300, cont.clientWidth);
   const fs = tamLetra();
-  const fila = Math.max(15, Math.round(fs.eje * 1.2)), gap = 7, lab = Math.min(Math.max(230, fs.eje * 18), W * 0.34);
+  // estrecha (teléfono, 2-dic-2026): el rótulo de cada serie va encima de su tira, que ocupa todo el ancho
+  const estrecha = W < 520;
+  const fila = Math.max(15, Math.round(fs.eje * 1.2)), gap = 7, lab = estrecha ? Math.ceil(anchoTexto('0000', fs.eje) / 2) + 2 : Math.min(Math.max(230, fs.eje * 18), W * 0.34);
+  const encima = estrecha ? Math.round(fs.eje * 1.45) : 0, paso = fila + gap + encima;
   const x0 = opts.x0 ?? d3.min(filasSeries, (s) => s.filas[0]?.y);
   const x1 = opts.x1 ?? d3.max(filasSeries, (s) => s.filas[s.filas.length - 1]?.y);
-  const H = filasSeries.length * (fila + gap) + Math.ceil(fs.eje * 1.3 + 12);
+  const H = filasSeries.length * paso + Math.ceil(fs.eje * 1.3 + 12);
   const xr = W - 8 - Math.ceil(anchoTexto('0000', fs.eje) / 2);
   const x = d3.scaleLinear().domain([x0, x1 + 1]).range([lab, xr]);
   const svg = d3.select(cont).append('svg').attr('viewBox', `0 0 ${W} ${H}`);
   filasSeries.forEach((s, i) => {
-    const g = svg.append('g').attr('transform', `translate(0,${i * (fila + gap)})`);
-    g.append('text').attr('x', lab - 8).attr('y', fila - 3).attr('text-anchor', 'end').attr('class', 'rotulo').text(s.label);
+    const g0 = svg.append('g').attr('transform', `translate(0,${i * paso})`);
+    if (estrecha) g0.append('text').attr('x', lab).attr('y', encima - 4).attr('class', 'rotulo').text(s.label);
+    else g0.append('text').attr('x', lab - 8).attr('y', fila - 3).attr('text-anchor', 'end').attr('class', 'rotulo').text(s.label);
+    const g = estrecha ? g0.append('g').attr('transform', `translate(0,${encima})`) : g0;
     g.append('rect').attr('x', lab).attr('y', 0).attr('width', xr - lab).attr('height', fila).attr('fill', '#fff').attr('stroke', '#15181e').attr('stroke-width', 0.8);
     let ini = null;
     s.filas.forEach((f, k) => {
@@ -351,7 +356,7 @@ export function tiras(cont, filasSeries, opts = {}) {
     .attr('patternTransform', 'rotate(45)').append('rect').attr('width', 1.6).attr('height', 4).attr('fill', '#a9a397');
   // primer y último año siempre rotulados (la marca va al comienzo de cada año)
   const tk = ticksAnios(x0, x1, xr - lab, fs.eje, (xr - lab) / (x1 + 1 - x0));
-  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${filasSeries.length * (fila + gap)})`)
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${filasSeries.length * paso})`)
     .call(d3.axisBottom(x).tickValues(tk).tickFormat(d3.format('d')).tickSizeOuter(0));
 }
 
