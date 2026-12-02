@@ -52,6 +52,34 @@
   .cascorro-mini img { width: 100%; display: block; border-bottom: 2px solid var(--tinta); }
   .cascorro-mini figcaption { font-size: 10px; line-height: 1.2; color: var(--gris); padding: 4px 8px; }
   .acerca .equipo { clear: both; }
+  /* móvil (2-dic-2026): una columna legible, índice de secciones en una fila bajo la barra, fichas del equipo apiladas
+     con enlaces de dedo y publicaciones sin columna del año */
+  @media (max-width: 600px) {
+    .cabecera h1 { font-size: 44px; }
+    .cabecera .entradilla { font-size: 16px; }
+    .indice-acerca { flex-wrap: nowrap; overflow-x: auto; margin: 14px 0; scrollbar-width: none; }
+    .indice-acerca a { display: flex; align-items: center; min-height: 46px; flex: 1 0 auto; white-space: nowrap; padding: 0 12px; }
+    .acerca p { font-size: 16px; }
+    .acerca h2.seccion { margin-top: 40px; scroll-margin-top: calc(var(--nav) + 64px); }
+    .cascorro-mini { width: 96px; margin: 4px 0 10px 14px; }
+    .equipo { gap: 18px; margin-top: 20px; }
+    .persona .foto { grid-template-columns: 104px 1fr; }
+    .persona img { width: 104px; height: 124px; }
+    .persona h3 { font-size: 24px; }
+    .persona .txt { padding: 12px 14px 14px; }
+    .enlaces { gap: 8px; }
+    .enlaces a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; }
+    .pub { gap: 6px; padding-bottom: 16px; }
+    .pub .anio { font-size: 30px; }
+    .pub h3 { font-size: 20px; }
+    .pub .ref { font-size: 14.5px; }
+    .pub .botones { margin-top: 0; gap: 10px; }
+    .pub .botones a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 15px; }
+    .citar { padding: 14px 14px; overflow-wrap: anywhere; }
+    .ir { grid-template-columns: 1fr; }
+  }
+  /* la regla de .pub .botones (columna 2) pisaba la de una columna de arriba: en estrecho, todo en una columna */
+  @media (max-width: 760px) { .pub .botones { grid-column: 1; } }
 </style>
 </head>
 <body>

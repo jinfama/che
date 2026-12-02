@@ -16,25 +16,34 @@
      catálogo plegables; opciones detalladas a la derecha por pasos; la gráfica ocupa el alto de la pantalla y los mandos
      de tiempo van siempre debajo. -->
 <main class="se">
-  <aside class="se-cat" id="catalogo" aria-label="Variables"></aside>
+  <!-- Juan, 2-dic: a la izquierda, cinco temas con su dibujo (emisiones y energía en un tono, socioeconomía en otro);
+       a la derecha, el bloque de indicadores con las capas en casillas -->
+  <nav class="se-cat se-temas" id="catalogo" aria-label="Temas"></nav>
   <section class="se-centro">
     <div class="se-cab">
       <div class="se-cab-txt"><p class="etiqueta" id="se-bloque"></p><h1 class="se-titulo" id="se-titulo"></h1><p class="se-sub" id="se-sub"></p></div>
       <div class="se-vistas pastillas" id="vistas" role="group" aria-label="Vista"></div>
     </div>
     <div class="grafica se-graf"><div id="grafico" class="lienzo"></div></div>
-    <!-- Juan, 2-dic: «abajo no poner fuente ni nada, solo un botón a metodología» (la fuente va en la cabecera del CSV) -->
+    <!-- Juan, 2-dic: debajo, solo la barra de años; sus dos topes acotan el primer y el último año (la metodología y la
+         descarga van en el pie fijo de las opciones) -->
     <div class="se-bajo">
       <div class="se-mandos" id="mandos">
         <button class="boton" id="play" type="button" aria-label="Reproducir">▶</button>
-        <span class="se-anio" id="anio-txt"></span>
-        <input type="range" id="regla" aria-label="Año">
+        <span class="se-anio" id="anio-txt" aria-live="off"></span>
+        <div class="se-regla" id="regla">
+          <div class="se-regla-in">
+            <div class="se-pista"></div><div class="se-tramo"></div><div class="se-hecho"></div>
+            <div class="se-asa se-asa-d" data-asa="desde" role="slider" tabindex="0" aria-label="Primer año"><span></span></div>
+            <div class="se-asa se-asa-h" data-asa="hasta" role="slider" tabindex="0" aria-label="Último año"><span></span></div>
+            <div class="se-bola" data-asa="a" role="slider" tabindex="0" aria-label="Año"></div>
+          </div>
+        </div>
         <span class="se-rango" id="rango-txt"></span>
       </div>
-      <div class="se-pie" id="pie"></div>
     </div>
   </section>
-  <aside class="se-opc" id="opciones" aria-label="Opciones"></aside>
+  <aside class="se-opc" id="opciones" aria-label="Opciones"><div class="se-opc-pasos" id="pasos"></div><div class="se-opc-pie" id="opc-pie"></div></aside>
 </main>
 <script type="module" src="js/che/series.js"></script>
 </body>

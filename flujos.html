@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flujos · CHE data</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/analisis.css">
+<link rel="stylesheet" href="css/flujos.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<!-- Juan, 2-dic-2026: «una sección para los flujos de emisiones y energía!» (la casa propia del antiguo «extraer o
+     quemar» de análisis). Vistas en una columna, opciones en otra y la gráfica con sus mandos debajo, todo en una
+     pantalla (alto por CSS: css/flujos.css). Reutiliza el aspecto de análisis (css/analisis.css). -->
+<main class="an3 fl3">
+  <nav class="an-modos" id="modos" aria-label="Vistas"></nav>
+  <aside class="an-opc" id="opc" aria-label="País, combustible y unidades"></aside>
+  <section class="fl-lienzo">
+    <h1 class="an-pregunta" id="pregunta"></h1>
+    <div class="grafica an-graf fl-graf"><div id="grafico" class="lienzo"></div></div>
+    <div class="an-mandos" id="mandos"></div>
+  </section>
+</main>
+<script type="module" src="js/che/flujos.js"></script>
+</body>
+</html>

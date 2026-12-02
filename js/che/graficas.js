@@ -75,22 +75,46 @@ export function limpiaRef(x) {
   return String(x || '').replace(/\bmo_[0-9a-f]{8,}\b/g, '').replace(/\b[a-z0-9]+(?:_[a-z0-9]+)*_v\d+(?:_\d+)*\b/g, '')
     .replace(/^.*\//, '').replace(/\.xlsx?/g, '').replace(/\|/g, ' · ').replace(/(\s*·\s*)+$/g, '').replace(/\s{2,}/g, ' ').trim();
 }
+// Nombre público de la fuente de una cifra. En las fichas por país, «s» es la clave de la fuente (codigos.json >
+// fuentes); en las fichas CO2e es ya la etiqueta escrita por la base, con «s_en» en inglés (vacías hasta que la base
+// las rellene: entonces no se pone fuente y manda la clase). Las claves de las bases de emisiones llevan el mismo
+// nombre que da la base en sus etiquetas (Juan, 2-dic-2026: «¿de qué fuente?»).
+const NOMBRE_FUENTE = {
+  gutschow_2025_primap_hist: ['PRIMAP-hist (Gütschow y otros, 2025)', 'PRIMAP-hist (Gütschow et al., 2025)'],
+  jones_2025_national_contributions: ['Jones y otros (2025)', 'Jones et al. (2025)'],
+  andrew_peters_2026_gcp: ['Global Carbon Project (Andrew y Peters, 2026)', 'Global Carbon Project (Andrew & Peters, 2026)'],
+  andrew_peters_2025_gcp: ['Global Carbon Project (Andrew y Peters, 2025)', 'Global Carbon Project (Andrew & Peters, 2025)'],
+  che: ['reestimación de CHE', 'CHE re-estimate'],
+  estimated: ['reestimación de CHE', 'CHE re-estimate'],
+  OWID_population_long_run_20251031: ['Our World in Data, población a largo plazo (2025)', 'Our World in Data, long-run population (2025)'],
+};
+export function fuenteNombre(f) {
+  const s = f && f.s;
+  if (!s) return '';
+  if (NOMBRE_FUENTE[s]) return t(...NOMBRE_FUENTE[s]);
+  if (C && C.fuentes[s]) return C.fuentes[s].corta;
+  if (/[\s(]/.test(s)) return t(s, f.s_en || s);
+  return '';
+}
+// fuente arriba, en letra normal; la clase de la cifra y el método debajo, en letra pequeña (t-met). Sin fuente, la
+// clase va arriba.
 export function procedenciaHTML(f, ficha) {
   if (!C) return '';
   const est = C.estados[f.e] || { es: f.e };
-  const fu = f.s && C.fuentes[f.s];
-  let h = `<span class="${f.e === 'est' ? 't-est' : 't-obs'}">${t(est.es, est.en)}</span>`;
-  if (fu) h += ` · ${fu.corta}`;
+  const fu = fuenteNombre(f);
+  const clase = `<span class="${f.e === 'est' ? 't-est' : 't-obs'}">${t(est.es, est.en)}</span>`;
+  let me = '';
   if (f.m) {
-    let me;
     if (f.m.startsWith('primap:')) {
       // «primap:» marca el método de la base publicada; el CO2 del suelo de Jones et al. llega con el mismo prefijo
       const b = f.m.slice(7);
       me = /^JONES:/i.test(b) ? t('Jones et al. 2025: media de los modelos de contabilidad de carbono del Global Carbon Budget', 'Jones et al. 2025: mean of the Global Carbon Budget bookkeeping models')
         : C.primap_base[b] || `PRIMAP-hist: ${b.replaceAll('_', ' ')}`;
     } else me = C.metodos[f.m] ? t(C.metodos[f.m].es, C.metodos[f.m].en) : f.m.replaceAll('_', ' ');
-    h += `<br>${t('Método', 'Method')}: ${me}`;
+    me = `${t('Método', 'Method')}: ${me}`;
   }
+  let h = fu ? `<span class="t-fu">${t('Fuente', 'Source')}: ${fu}</span><br><span class="t-met">${clase}${me ? ` · ${me}` : ''}</span>`
+    : `${clase}${me ? `<br><span class="t-met">${me}</span>` : ''}`;
   if (f.imp) {
     const u = ficha?.unidades?.[f.imp[2]] || '';
     const ed = ficha?.ediciones?.[f.imp[3]] || [];

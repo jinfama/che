@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Energía fósil en Reino Unido: cómo se reconstruye
 
 Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
@@ -508,18 +508,32 @@ Fouquet (2020): coincide en el siglo XX (razón mediana de 1,029 en 1900-1949 y 
 
 Energy History Project (Warde): cubre Inglaterra y Gales, sin Escocia ni Irlanda. Aun así, su carbón sigue año a año la producción menos las exportaciones del Reino Unido de esta base (razón de su serie a esa cantidad entre 1,010 y 1,030 en 1895-1938) y no nuestro consumo aparente (entre 0,906 y 1,167): su serie lleva dentro los búnkeres.
 
-Consumo aparente de esta base (fronteras de hoy) frente al Energy History Project (Inglaterra y Gales), por combustible y periodo. Las cifras del proyecto se citan pero no se redistribuyen: aquí solo va la razón entre las dos series.
+### Comparación con el Energy History Project
+
+Comparamos nuestro consumo aparente de Reino Unido, con las fronteras de hoy, con el consumo de energía que reconstruyen los historiadores del Energy History Project para Inglaterra y Gales. La serie del proyecto es la que publica en PJ para cada combustible. Razón = nuestra serie dividida por la del proyecto (1,00 = iguales).
+
+Carbón: 1800-1849: razón mediana 1,00 (cuadra); 1850-1899: razón mediana 0,95 (cuadra); 1900-1949: razón mediana 0,89 (difiere menos del 15 %); 1950-2001: razón mediana 0,95 (difiere menos del 15 %).
+
+Petróleo: 1857-1899: razón mediana 1,07 (difiere menos del 15 %); 1900-1949: razón mediana 1,00 (cuadra); 1950-2001: razón mediana 0,96 (cuadra).
+
+Gas: 1958-2001: razón mediana 1,01 (cuadra).
 
 | Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
 |---|---|---|---|---|---|
-| Carbón | 1800-1849 | 34 | 1,004 | 0,689 | 1,366 |
-| Carbón | 1850-1899 | 50 | 0,954 | 0,905 | 1,036 |
-| Carbón | 1900-1949 | 50 | 0,885 | 0,775 | 1,104 |
-| Carbón | 1950-2001 | 52 | 0,947 | 0,661 | 1,353 |
-| Petróleo | 1850-1899 | 21 | 1,069 | 1,051 | 1,115 |
-| Petróleo | 1900-1949 | 50 | 1,004 | 0,911 | 1,414 |
-| Petróleo | 1950-2001 | 52 | 0,961 | 0,629 | 1,186 |
-| Gas | 1950-2001 | 43 | 1,015 | 0,560 | 25,128 |
+| Carbón | 1800-1849 | 34 | 1,00 | 0,69 | 1,37 |
+| Carbón | 1850-1899 | 50 | 0,95 | 0,91 | 1,04 |
+| Carbón | 1900-1949 | 50 | 0,89 | 0,78 | 1,10 |
+| Carbón | 1950-2001 | 52 | 0,95 | 0,66 | 1,35 |
+| Gas | 1958-2001 | 43 | 1,01 | 0,56 | 25,13 |
+| Petróleo | 1857-1899 | 21 | 1,07 | 1,05 | 1,11 |
+| Petróleo | 1900-1949 | 50 | 1,00 | 0,91 | 1,41 |
+| Petróleo | 1950-2001 | 52 | 0,96 | 0,63 | 1,19 |
+
+Causa probable de las diferencias: el territorio (el proyecto cubre Inglaterra y Gales y nuestra serie, el país con las fronteras de hoy) y la definición en carbón: el proyecto se parece más a nuestra producción más importaciones menos exportaciones, sin restar los búnkeres ni la variación de existencias (razón mediana 0,99 frente a 0,94).
+
+Para el Reino Unido se dibujan las dos series, citando al proyecto; no hay fichero de descarga con sus cifras.
+
+Fuente del proyecto: Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Nápoles: Consiglio Nazionale delle Ricerche.
 
 Petróleo y gas frente a la serie oficial: nuestro petróleo va en línea en 1950-1999 (razón mediana 0,996) y queda por debajo en 2000-2024 (0,851); el gas queda en 0,937 en 1950-1999 y 0,905 en 2000-2024. Las dos diferencias están todavía sin explicar.
 

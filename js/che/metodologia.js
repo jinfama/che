@@ -589,29 +589,55 @@ const EST_ENE = [['observado', COL.tinta], ['observado_reescalado', COL.azulH], 
 const PAL_F = [COL.naranja, COL.azul, COL.antorcha, COL.suelo, COL.ganado, COL.noche, COL.naranjaH];
 // ───────── revisión detallada de un país (Juan, 2-dic-2026, sobre el Reino Unido: «para UK teníamos una revisión mucho más
 // detallada para paper de datos… que se compare consumo aparente con datos de Energy History Project»).
-// Solo la tienen los países con wiki/detalle/<ISO>.json. El texto sale tal cual de ese fichero; la razón CHE ÷ EHP, de la
-// tabla anual de la wiki. Las cifras del EHP no se muestran ni se derivan (licencia: citar sin redistribuir): solo el
-// consumo aparente de CHE y la razón entre las dos series.
-const DETALLE_PAISES = new Set(['GBR']); // un 404 saldría en la consola de todos los demás países: se pide solo a estos
-const hayDetalle = (iso) => !!enWiki.get(iso)?.detalle || DETALLE_PAISES.has(iso);
-const cargarDetalle = (iso) => (hayDetalle(iso) ? cargar(`wiki/detalle/${iso}.json`).catch(() => null) : Promise.resolve(null));
+// Solo la tienen los países con wiki/detalle/<ISO>.json. El texto sale tal cual de ese fichero.
+//  · Reino Unido (EHP-UK-COMPARAR-0212 A, firmado por Juan): se dibujan las dos series, la de CHE y la del EHP (Warde 2007,
+//    Inglaterra y Gales), con su territorio y su cita; sin fichero de descarga. Y la razón CHE ÷ EHP año a año.
+//  · Los demás países: SOLO los resúmenes por periodo (razón mediana, mínima, máxima y si cuadra). Nunca la razón anual ni
+//    las cifras del proyecto ni una diferencia: con la razón anual a dos decimales se recuperaría la cifra del proyecto
+//    (licencia: citar sin redistribuir). Por eso aquí no se lee comparacion_ehp.anual de esos países.
+const DETALLE_PAISES = new Set(['CAN', 'DEU', 'ESP', 'FRA', 'GBR', 'ITA', 'NLD', 'PRT', 'SWE', 'URY', 'USA']); // los de hoy; un 404 saldría en la consola de los demás
+const hayDetalle = (iso, tab) => DETALLE_PAISES.has(iso) || !!enWiki.get(iso)?.detalle || Object.keys(tab || {}).some((k) => k.startsWith('detalle_ehp_comparacion'));
+const cargarDetalle = (iso, tab) => (hayDetalle(iso, tab) ? cargar(`wiki/detalle/${iso}.json`).catch(() => null) : Promise.resolve(null));
 const numL = (v, d = 3) => (v == null || !isFinite(v) ? '—' : v.toLocaleString(EN ? 'en-GB' : 'es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }));
 const RAZ_MIN = 0.5, RAZ_MAX = 2;
 const COL_EHP = { coal: COL.tinta, oil: COL.naranja, gas: COL.azul };
 const ETQ_EHP = { coal: t('carbón', 'coal'), oil: t('petróleo', 'oil'), gas: t('gas natural', 'natural gas') };
+const ORD_EHP = ['coal', 'oil', 'gas'];
+const CLASE_EHP = { cuadra: [t('cuadra', 'matches'), 'si'], moderada: [t('difiere menos del 15 %', 'differs by less than 15 %'), 'medio'], no: [t('no cuadra', 'does not match'), 'no'], pocos: [t('menos de cinco años comparados', 'fewer than five years compared'), 'pend'] };
 // «Fouquet (2020): …»: el arranque hasta los dos puntos va en negrita cuando es corto
 const conArranque = (s) => { const i = s.indexOf(':'); return i > 0 && i <= 72 && !s.slice(0, i).includes('.') ? `<b>${esc(s.slice(0, i + 1))}</b>${esc(s.slice(i + 1))}` : esc(s); };
 
-function tablaPeriodosEhp(per) {
+// barra de la razón de un periodo: de la mínima a la máxima, con la mediana marcada y la línea de 1 (escala logarítmica de 0,5 a 2)
+function rangoSVG(r) {
+  const W = 150, H = 18, x = d3.scaleLog().domain([RAZ_MIN, RAZ_MAX]).range([5, W - 5]);
+  const c = (v) => x(Math.min(RAZ_MAX, Math.max(RAZ_MIN, v)));
+  const col = 'var(--azul)';
+  return `<svg class="rango" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${numL(r.razon_min, 2)} – ${numL(r.razon_max, 2)}`)}">
+    <line x1="${x(1)}" x2="${x(1)}" y1="1" y2="${H - 1}" stroke="${COL.tinta}" stroke-width="1" stroke-dasharray="3 2"/>
+    <rect x="${c(r.razon_min)}" y="6" width="${Math.max(2, c(r.razon_max) - c(r.razon_min))}" height="6" fill="${col}" opacity=".35"/>
+    ${r.razon_max > RAZ_MAX ? `<path d="M${W - 1},9L${W - 7},4L${W - 7},14Z" fill="${col}"/>` : ''}${r.razon_min < RAZ_MIN ? `<path d="M1,9L7,4L7,14Z" fill="${col}"/>` : ''}
+    <rect x="${c(r.razon_mediana) - 1.5}" y="2" width="3" height="14" fill="${COL.tinta}"/></svg>`;
+}
+
+function tablaPeriodosEhp(per, dec) {
   const filasP = per.filter((r) => r.n_anios > 0 && r.razon_mediana != null);
   if (!filasP.length) return '';
   const hayCero = filasP.some((r) => r.anios_ehp_cero_con_che > 0);
-  return `<div class="tabla-desliza"><table class="che"><thead><tr><th>${t('Combustible', 'Fuel')}</th><th>${t('Periodo', 'Period')}</th><th>${t('Años comparados', 'Years compared')}</th><th>${t('Razón mediana', 'Median ratio')}</th><th>${t('Mínima', 'Minimum')}</th><th>${t('Máxima', 'Maximum')}</th><th>${t('Años sin cifra de CHE', 'Years with no CHE figure')}</th>${hayCero ? `<th>${t('Años con cero en el EHP', 'Years with zero in the EHP')}</th>` : ''}</tr></thead><tbody>
-    ${filasP.map((r) => `<tr><td><i class="cuad" style="background:${COL_EHP[r.combustible] || COL.gris}"></i>${esc(ETQ_EHP[r.combustible] || r.combustible)}</td><td class="anios">${span([r.desde, r.hasta])}</td><td class="n">${fmt(r.n_anios, 0)}</td><td class="n"><b>${numL(r.razon_mediana)}</b></td><td class="n">${numL(r.razon_min)}</td><td class="n">${numL(r.razon_max)}</td><td class="n">${r.anios_sin_cifra_che ? fmt(r.anios_sin_cifra_che, 0) : '—'}</td>${hayCero ? `<td class="n">${r.anios_ehp_cero_con_che ? fmt(r.anios_ehp_cero_con_che, 0) : '—'}</td>` : ''}</tr>`).join('')}
+  const haySin = filasP.some((r) => r.anios_sin_cifra_che != null);
+  const hayClase = filasP.some((r) => CLASE_EHP[r.clase]);
+  return `<div class="tabla-desliza"><table class="che"><thead><tr><th>${t('Combustible', 'Fuel')}</th><th>${t('Periodo', 'Period')}</th><th>${t('Años comparados', 'Years compared')}</th><th>${t('Razón mediana', 'Median ratio')}</th><th>${t('Mínima', 'Minimum')}</th><th>${t('Máxima', 'Maximum')}</th><th title="${t('Escala logarítmica de 0,5 a 2; la línea de trazos es 1; la marca gruesa, la mediana', 'Logarithmic scale from 0.5 to 2; the dashed line is 1; the thick mark is the median')}">${t('Rango', 'Range')}</th>${hayClase ? `<th>${t('Lectura', 'Reading')}</th>` : ''}${haySin ? `<th>${t('Años sin cifra de CHE', 'Years with no CHE figure')}</th>` : ''}${hayCero ? `<th>${t('Años con cero en el EHP', 'Years with zero in the EHP')}</th>` : ''}</tr></thead><tbody>
+    ${filasP.map((r) => `<tr><td><i class="cuad" style="background:${COL_EHP[r.combustible] || COL.gris}"></i>${esc(ETQ_EHP[r.combustible] || r.combustible)}</td><td class="anios">${span([r.desde, r.hasta])}</td><td class="n">${fmt(r.n_anios, 0)}</td><td class="n"><b>${numL(r.razon_mediana, dec)}</b></td><td class="n">${numL(r.razon_min, dec)}</td><td class="n">${numL(r.razon_max, dec)}</td><td class="rango-c">${rangoSVG(r)}</td>${hayClase ? `<td>${CLASE_EHP[r.clase] ? `<span class="lic ${CLASE_EHP[r.clase][1]}">${CLASE_EHP[r.clase][0]}</span>` : ''}</td>` : ''}${haySin ? `<td class="n">${r.anios_sin_cifra_che ? fmt(r.anios_sin_cifra_che, 0) : '—'}</td>` : ''}${hayCero ? `<td class="n">${r.anios_ehp_cero_con_che ? fmt(r.anios_ehp_cero_con_che, 0) : '—'}</td>` : ''}</tr>`).join('')}
     </tbody></table></div>`;
 }
 
-// razón anual CHE ÷ EHP, una línea por combustible, escala logarítmica, hueco donde no hay razón (nunca se interpola)
+// ejes comunes: el primer y el último año siempre rotulados, y los intermedios que no se les peguen
+function ejeAnios(svg, x, x0, x1, W, H, m) {
+  const sp = x1 - x0;
+  const xt = [x0, ...d3.ticks(x0, x1, Math.min(10, Math.round(W / 85))).filter((v) => v - x0 > sp * 0.06 && x1 - v > sp * 0.06), x1];
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(d3.format('d')).tickSizeOuter(0));
+}
+
+// razón anual CHE ÷ EHP (solo Reino Unido): una línea por combustible, escala logarítmica, hueco donde no hay razón (nunca se interpola)
 function grafRazonEhp(el, ley, rows, combs) {
   const act = new Set(combs);
   const valida = (r) => r.razon_che_ehp != null && isFinite(r.razon_che_ehp) && r.razon_che_ehp > 0;
@@ -622,8 +648,7 @@ function grafRazonEhp(el, ley, rows, combs) {
   const dibuja = () => {
     el.innerHTML = '';
     const W = Math.max(300, el.clientWidth), H = 310, m = { t: 22, r: 16, b: 28, l: 52 };
-    const vis = todos.filter((r) => act.has(r.combustible));
-    if (!vis.length) { el.innerHTML = `<p class="nota">${t('Sin razones que dibujar.', 'No ratios to draw.')}</p>`; return; }
+    if (!todos.some((r) => act.has(r.combustible))) { el.innerHTML = `<p class="nota">${t('Sin razones que dibujar.', 'No ratios to draw.')}</p>`; return; }
     // la escala es fija (0,5 a 2): los pocos años que se salen se marcan en el borde con un triángulo y se leen al pasar el ratón
     const y = d3.scaleLog().domain([RAZ_MIN, RAZ_MAX]).range([H - m.b, m.t]);
     const yc = (v) => y(Math.min(RAZ_MAX, Math.max(RAZ_MIN, v)));
@@ -632,10 +657,7 @@ function grafRazonEhp(el, ley, rows, combs) {
     const idc = pid();
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', t('Razón anual entre el consumo aparente de CHE y el del Energy History Project', 'Annual ratio between CHE apparent consumption and that of the Energy History Project'));
     svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickSize(-(W - m.l - m.r)).tickFormat(''));
-    // años del eje: el primero y el último siempre, y los intermedios que no se les peguen
-    const sp = x1 - x0;
-    const xt = [x0, ...d3.ticks(x0, x1, Math.min(10, Math.round(W / 85))).filter((v) => v - x0 > sp * 0.06 && x1 - v > sp * 0.06), x1];
-    svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt).tickFormat(d3.format('d')).tickSizeOuter(0));
+    ejeAnios(svg, x, x0, x1, W, H, m);
     svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(tv).tickFormat((v) => numL(v, v < 1 || v % 1 ? 2 : 0)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
     svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', 12).text(t('razón CHE ÷ EHP (escala logarítmica)', 'ratio CHE ÷ EHP (logarithmic scale)'));
     svg.append('defs').append('clipPath').attr('id', idc).append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.b - m.t);
@@ -673,54 +695,117 @@ function grafRazonEhp(el, ley, rows, combs) {
       })
       .on('mouseleave', () => { regla.style('display', 'none'); marcas.selectAll('*').remove(); tip(null); });
   };
-  ley.addEventListener('click', (e) => {
+  ley.onclick = (e) => {
     const bt = e.target.closest('button[data-id]');
     if (!bt) return;
     if (act.has(bt.dataset.id)) { if (act.size > 1) act.delete(bt.dataset.id); } else act.add(bt.dataset.id);
     ley.querySelectorAll('button[data-id]').forEach((b) => b.setAttribute('aria-pressed', act.has(b.dataset.id)));
     dibuja();
-  });
-  vivo(el, dibuja);
+  };
+  dibuja();
+  return dibuja;
 }
 
-// comparación con el Energy History Project: texto de lectura, gráfica de la razón y tabla por periodos
-function ehpHTML(intro, dt, anual) {
+// las dos series de un combustible (solo Reino Unido): la de CHE, continua, y la del EHP (Warde 2007), a trazos
+function grafDosLineas(el, s, F, porClave, k) {
+  const idx = new Map(s.anios.map((a, i) => [a, i]));
+  const hay = (i) => s.che_pj[i] != null || s.ehp_pj[i] != null;
+  const ys = s.anios.filter((a, i) => hay(i));
+  const x0 = d3.min(ys), x1 = d3.max(ys);
+  const dibuja = () => {
+    el.innerHTML = '';
+    const W = Math.max(300, el.clientWidth), H = 310, m = { t: 22, r: 16, b: 28, l: 60 };
+    const vals = [...s.che_pj, ...s.ehp_pj].filter((v) => v != null);
+    const x = d3.scaleLinear().domain([x0, x1]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(vals) * 1.05 || 1]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', t(`Consumo aparente de ${ETQ_EHP[k]}: esta base y el Energy History Project`, `Apparent consumption of ${ETQ_EHP[k]}: this database and the Energy History Project`));
+    svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    ejeAnios(svg, x, x0, x1, W, H, m);
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => fmt(v)).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+    svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', 12).text('PJ');
+    // un punto por año, con null donde no hay cifra: la línea se corta y no cruza el hueco
+    const pinta = (arr, color, ancho, dash) => {
+      const pts = s.anios.map((a, i) => ({ a, v: arr[i] }));
+      svg.append('path').attr('d', d3.line().defined((d) => d.v != null).x((d) => x(d.a)).y((d) => y(d.v))(pts)).attr('fill', 'none').attr('stroke', color).attr('stroke-width', ancho).attr('stroke-dasharray', dash).attr('stroke-linejoin', 'round');
+      pts.forEach((d, i) => { if (d.v != null && pts[i - 1]?.v == null && pts[i + 1]?.v == null) svg.append('circle').attr('cx', x(d.a)).attr('cy', y(d.v)).attr('r', 2.4).attr('fill', color); });
+    };
+    pinta(s.ehp_pj, COL.naranja, 2, '6 3');
+    pinta(s.che_pj, COL.tinta, 2.4, null);
+    const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', COL.tinta).style('display', 'none');
+    const marcas = svg.append('g');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const yr = Math.round(x.invert(d3.pointer(ev)[0]));
+        const i = idx.get(yr);
+        marcas.selectAll('*').remove();
+        if (i == null || !hay(i)) { regla.style('display', 'none'); tip(null); return; }
+        regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
+        const r = porClave.get(`${k}|${yr}`);
+        [[s.che_pj[i], COL.tinta], [s.ehp_pj[i], COL.naranja]].forEach(([v, c]) => { if (v != null) marcas.append('circle').attr('cx', x(yr)).attr('cy', y(v)).attr('r', 3.8).attr('fill', c).attr('stroke', '#fff').attr('stroke-width', 1.2); });
+        let h = `<b>${yr}</b> · ${esc(ETQ_EHP[k])}`;
+        h += `<div class="t-proc"><span class="t-cuad" style="background:${COL.tinta}"></span>${esc(t(F.nombre_che_es, F.nombre_che_en))}: ${s.che_pj[i] == null ? `<span class="t-det">${t('sin cifra', 'no figure')}</span>` : `<b class="t-num">${fmt(s.che_pj[i])}</b> PJ`}${r?.estado_che ? `<br><span class="t-det">${esc(etiquetaEstadoEne(r.estado_che))}</span>` : ''}</div>`;
+        h += `<div class="t-proc"><span class="t-cuad" style="background:${COL.naranja}"></span>${esc(t(F.nombre_ehp_es, F.nombre_ehp_en))}: ${s.ehp_pj[i] == null ? `<span class="t-det">${t('sin cifra', 'no figure')}</span>` : `<b class="t-num">${fmt(s.ehp_pj[i])}</b> PJ`}</div>`;
+        if (r && r.razon_che_ehp != null) h += `<div class="t-det">${t('razón CHE ÷ EHP', 'ratio CHE ÷ EHP')}: ${numL(r.razon_che_ehp)}</div>`;
+        tip(h, ev);
+      })
+      .on('mouseleave', () => { regla.style('display', 'none'); marcas.selectAll('*').remove(); tip(null); });
+  };
+  dibuja();
+  return dibuja;
+}
+
+// comparación con el Energy History Project: Reino Unido, dos líneas y razón; los demás, resumen por periodos
+function ehpHTML(dt, anual, esUK, cita) {
   const ce = dt.comparacion_ehp || {};
-  const terr = t(ce.territorio_ehp_es, ce.territorio_ehp_en) || t('Inglaterra y Gales', 'England and Wales');
-  const cita = t(ce.cita_es, ce.cita_en);
-  const per = (anual?.periodos?.length ? anual.periodos : ce.periodos) || [];
+  const terr = t(ce.territorio_es, ce.territorio_en) || '';
+  const per = ce.periodos || [];
   const nSin = d3.sum(per, (r) => r.anios_sin_cifra_che || 0);
-  const fuera = (anual?.filas || []).filter((r) => r.razon_che_ehp != null && (r.razon_che_ehp > RAZ_MAX || r.razon_che_ehp < RAZ_MIN)).map((r) => [r.combustible, r]);
+  const fuera = esUK && anual ? anual.filas.filter((r) => r.razon_che_ehp != null && (r.razon_che_ehp > RAZ_MAX || r.razon_che_ehp < RAZ_MIN)) : [];
+  const lic = t('Las cifras del proyecto se citan y no se redistribuyen.', 'The project figures are cited and not redistributed.');
+  const fuente = `${t('Serie comparada', 'Series compared')}: Energy History Project${terr ? `, ${t('territorio', 'territory')}: ${esc(terr)}` : ''}. ${cita ? `${esc(cita)}${/[.!?]$/.test(cita.trim()) ? '' : '.'}` : ''}`;
+  if (!esUK) {
+    return `<div class="det-ehp" id="rev-ehp">
+      <h5 class="sub">${t('Resumen por periodos: razón CHE ÷ serie comparada', 'Summary by period: ratio CHE ÷ series compared')}</h5>
+      <p class="g-pie">${t('Razón = consumo aparente de CHE dividido por la serie comparada: 1 = iguales. Se resume por combustible y periodo; no se publica la razón año a año ni las cifras del proyecto.', 'Ratio = CHE apparent consumption divided by the series compared: 1 = equal. It is summarised by fuel and period; neither the year-by-year ratio nor the project figures are published.')}</p>
+      ${tablaPeriodosEhp(per, 2)}
+      <p class="g-pie">${fuente} ${lic}</p>
+    </div>`;
+  }
+  const F = ce.figura || {};
+  const combs = ORD_EHP.filter((k) => (F.series || []).some((s) => s.combustible === k));
   return `<div class="det-ehp" id="rev-ehp">
-    <h5 class="sub">${t('Comparación con el Energy History Project', 'Comparison with the Energy History Project')}</h5>
-    ${intro ? `<p>${esc(intro)}</p>` : ''}
-    <p class="det-leer"><b>${t('Cómo leer la razón.', 'How to read the ratio.')}</b> ${t(
-    `La razón divide el consumo aparente de CHE entre la serie de Warde (2007) del Energy History Project. CHE mide el Reino Unido dentro de sus fronteras de hoy; Warde mide ${terr}, sin Escocia ni Irlanda, y su serie de carbón lleva dentro los búnkeres, que el consumo aparente de CHE resta. No miden lo mismo, así que no cabe esperar una razón de 1: Escocia e Irlanda del Norte empujan la razón hacia arriba y los búnkeres hacia abajo, y por eso puede quedar por debajo de 1 sin que haya un error. Lo que se mira es si la razón se mantiene estable a lo largo de un periodo, es decir, si las dos series se mueven juntas.`,
-    `The ratio divides CHE apparent consumption by the series of Warde (2007) in the Energy History Project. CHE measures the United Kingdom within its present-day borders; Warde measures ${terr}, without Scotland or Ireland, and his coal series includes bunkers, which CHE apparent consumption subtracts. They do not measure the same thing, so a ratio of 1 is not to be expected: Scotland and Northern Ireland push the ratio up and bunkers push it down, so it can fall below 1 without there being an error. What matters is whether the ratio stays stable over a period, that is, whether the two series move together.`)}</p>
-    ${anual?.filas?.length ? figura({
-    id: 'g-ehp',
-    titulo: t('Razón anual: consumo aparente de CHE ÷ Energy History Project', 'Annual ratio: CHE apparent consumption ÷ Energy History Project'),
-    sub: t(`Reino Unido de hoy (CHE) frente a ${terr} (Warde). Escala logarítmica de 0,5 a 2: una razón de 2 y una de 0,5 quedan a la misma distancia de 1. Pulse un combustible para ocultarlo o volver a verlo. Los años sin razón quedan en blanco: no se interpola.`, `Present-day United Kingdom (CHE) against ${terr} (Warde). Logarithmic scale from 0.5 to 2: ratios of 2 and 0.5 sit at the same distance from 1. Click a fuel to hide it or show it again. Years with no ratio are left blank: nothing is interpolated.`),
-    controles: '<div class="leyenda leyenda-fuentes" id="ley-ehp"></div>',
-    pie: `${fuera.length ? t(`Fuera de la escala (triángulo en el borde; la cifra exacta, al pasar el ratón): ${fuera.map(([k, r]) => `${ETQ_EHP[k] || k} ${r.anio} (${numL(r.razon_che_ehp, 2)})`).join('; ')}. `, `Off the scale (triangle on the edge; the exact figure on hover): ${fuera.map(([k, r]) => `${ETQ_EHP[k] || k} ${r.anio} (${numL(r.razon_che_ehp, 2)})`).join('; ')}. `) : ''}${nSin ? t(`En ${fmt(nSin, 0)} años del tramo comparado CHE no tiene cifra de consumo aparente; la comparación los deja en blanco. `, `In ${fmt(nSin, 0)} years of the compared span CHE has no apparent-consumption figure; the comparison leaves them blank. `) : ''}${t('Solo se dibuja la razón y, al pasar el ratón, el consumo aparente de CHE: las cifras del Energy History Project se citan y no se redistribuyen.', 'Only the ratio and, on hover, CHE apparent consumption are shown: the figures of the Energy History Project are cited and not redistributed.')}${cita ? ` ${t('Fuente comparada', 'Source compared')}: ${esc(cita)}` : ''}`,
-  }) : ''}
-    ${anual?.filas?.length ? '' : `<p class="nota">${t('La serie anual de razones todavía no está publicada para este país.', 'The annual series of ratios is not yet published for this country.')}</p>`}
-    ${tablaPeriodosEhp(per)}
+    <h5 class="sub">${esc(t(F.titulo_es, F.titulo_en) || t('Comparación con el Energy History Project', 'Comparison with the Energy History Project'))}</h5>
+    ${anual || combs.length ? `<div class="series-sel">
+      <div class="pastillas" data-grupo="vista"><button type="button" data-v="dos" aria-pressed="true">${t('dos líneas', 'two lines')}</button><button type="button" data-v="razon" aria-pressed="false" ${anual ? '' : 'disabled'}>${t('razón CHE ÷ EHP', 'ratio CHE ÷ EHP')}</button></div>
+      <div class="pastillas" data-grupo="comb-dos">${combs.map((k, i) => `<button type="button" data-v="${k}" aria-pressed="${i === 0}">${esc(ETQ_EHP[k])}</button>`).join('')}</div>
+    </div>
+    <figure class="grafica"><p class="g-titulo" id="ehp-tit"></p><p class="g-sub" id="ehp-sub"></p><div class="leyenda leyenda-fuentes" id="ley-ehp"></div><div class="lienzo" id="g-ehp"></div>
+    <figcaption class="g-pie" id="ehp-pie"></figcaption></figure>` : `<p class="nota">${t('La serie anual todavía no está publicada para este país.', 'The annual series is not yet published for this country.')}</p>`}
+    ${tablaPeriodosEhp(per, 2)}
+    <p class="g-pie" id="ehp-cita">${fuente}</p>
+    <template id="ehp-notas" data-fuera="${esc(fuera.map((r) => `${ETQ_EHP[r.combustible] || r.combustible} ${r.anio} (${numL(r.razon_che_ehp, 2)})`).join('; '))}" data-nsin="${nSin}"></template>
   </div>`;
 }
 
-// los bloques del fichero, como prosa; el bloque de la tabla se sustituye por la gráfica y la tabla de la comparación
+// los bloques del fichero, como prosa; el bloque de la tabla se sustituye por la comparación (sin la columna de diferencias)
 function seccionDetalle(dt, tab, iso) {
   const bl = (EN ? dt.bloques_en : dt.bloques_es) || [];
   const clave = EN ? 'contenido_en' : 'contenido_es';
-  const filasAnual = (tab?.[`detalle_${iso}_comparacion_ehp`] || []).filter((r) => r && r.combustible && r.anio != null);
-  const periodos = tab?.[`detalle_${iso}_comparacion_ehp_periodos`];
-  const anual = filasAnual.length ? { filas: filasAnual, periodos } : null;
+  const ce = dt.comparacion_ehp || {};
+  // la cita del proyecto: la del fichero; si viene vacía («Fuente del proyecto: »), la de Warde en la lista de referencias de los bloques
+  const citaF = t(ce.cita_es, ce.cita_en) || '';
+  const refWarde = bl.filter((b) => b.tipo === 'lista').flatMap((b) => b.filas || []).find((f) => /Warde/.test(f));
+  const cita = citaF.replace(/^[^:]*:\s*/, '').trim().length > 12 ? citaF : (refWarde || citaF);
+  const esUK = !!ce.figura; // solo el Reino Unido tiene las dos líneas y la razón anual
+  // razón anual del Reino Unido: sale solo de comparacion_ehp.anual del fichero de detalle (por combustible: anios, che_pj, razon)
+  let anual = null;
+  if (esUK) {
+    const filasT = (Array.isArray(ce.anual) ? ce.anual : []).flatMap((q) => (q.anios || []).map((anio, i) => ({ combustible: q.combustible, anio, consumo_aparente_che_pj: q.che_pj?.[i] ?? null, estado_che: q.estado_che?.[i] ?? null, razon_che_ehp: q.razon?.[i] ?? null })));
+    if (filasT.some((r) => r.razon_che_ehp != null)) anual = { filas: filasT };
+  }
   const out = [];
-  let pend = null;
-  bl.forEach((b, i) => {
+  bl.forEach((b) => {
     const c = b[clave];
-    if (b.tipo === 'p' && bl[i + 1]?.tipo === 'tabla') { pend = c; return; }
     if (b.tipo === 'h') return;
     if (b.tipo === 'h3') out.push(`<h5 class="sub">${esc(c)}</h5>`);
     else if (b.tipo === 'p') out.push(`<p>${conArranque(c)}</p>`);
@@ -731,22 +816,57 @@ function seccionDetalle(dt, tab, iso) {
         ? `<ul class="fronteras det-per">${fs.map((f) => { const k = f.indexOf(': '); return `<li><span class="anios">${esc(f.slice(0, k))}</span><div>${esc(f.slice(k + 2))}</div></li>`; }).join('')}</ul>`
         : `<ul class="det-refs">${fs.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`);
     } else if (b.tipo === 'tabla') {
-      const [cab, cuerpo] = b.filas || [[], []];
-      out.push(`${ehpHTML(pend, dt, anual)}`);
-      if (!anual && !(dt.comparacion_ehp?.periodos || []).length) {
-        out.push(`<div class="tabla-desliza"><table class="che"><thead><tr>${cab.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${cuerpo.map((r) => `<tr>${r.map((v, j) => `<td${j > 1 ? ' class="n"' : ''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      if ((ce.periodos || []).some((r) => r.n_anios > 0)) out.push(ehpHTML(dt, anual, esUK, cita));
+      else { // sin periodos en los datos: la tabla del bloque, sin la columna de diferencias
+        const [cab, cuerpo] = b.filas || [[], []];
+        const keep = cab.map((h, j) => (/diferencia|difference/i.test(h) ? -1 : j)).filter((j) => j >= 0);
+        out.push(`<div class="tabla-desliza"><table class="che"><thead><tr>${keep.map((j) => `<th>${esc(cab[j])}</th>`).join('')}</tr></thead><tbody>${cuerpo.map((r) => `<tr>${keep.map((j) => `<td${j > 1 ? ' class="n"' : ''}>${esc(r[j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       }
-      pend = null;
     }
   });
-  const titulo = esc((bl.find((b) => b.tipo === 'h') || {})[clave] || t('Revisión detallada', 'Detailed review'));
+  const tituloBl = (bl.find((b) => b.tipo === 'h') || {})[clave] || t('Revisión detallada', 'Detailed review');
+  const etiqueta = bl.some((b) => b.tipo === 'h3') ? t('Revisión detallada', 'Detailed review') : tituloBl;
   return {
-    html: `<section class="detalle">${secH('rev', 0, titulo)}${out.join('\n')}</section>`,
+    etiqueta,
+    html: `<section class="detalle">${secH('rev', 0, esc(tituloBl))}${out.join('\n')}</section>`,
     pinta(cont) {
-      const el = cont.querySelector('#g-ehp'), ley = cont.querySelector('#ley-ehp');
-      if (!el || !ley || !anual) return;
-      const combs = ['coal', 'oil', 'gas'].filter((k) => filasAnual.some((r) => r.combustible === k && r.razon_che_ehp != null));
-      if (combs.length) grafRazonEhp(el, ley, filasAnual, combs); else el.innerHTML = `<p class="nota">${t('Sin razones que dibujar.', 'No ratios to draw.')}</p>`;
+      const el = cont.querySelector('#g-ehp');
+      if (!el || !esUK) return;
+      const F = ce.figura;
+      const combs = ORD_EHP.filter((k) => F.series.some((s) => s.combustible === k));
+      const filasAnual = anual?.filas || [];
+      const porClave = new Map(filasAnual.map((r) => [`${r.combustible}|${r.anio}`, r]));
+      const ley = cont.querySelector('#ley-ehp'), tit = cont.querySelector('#ehp-tit'), sub = cont.querySelector('#ehp-sub'), pie = cont.querySelector('#ehp-pie');
+      const notas = cont.querySelector('#ehp-notas')?.dataset || {};
+      const terr = t(ce.territorio_es, ce.territorio_en);
+      const nCHE = t(F.nombre_che_es, F.nombre_che_en), nEHP = t(F.nombre_ehp_es, F.nombre_ehp_en);
+      const grupoV = cont.querySelector('[data-grupo="vista"]'), grupoC = cont.querySelector('[data-grupo="comb-dos"]');
+      let vista = 'dos', comb = combs[0], dibujo = null;
+      const render = () => {
+        grupoV.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === vista));
+        grupoC.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === comb));
+        grupoC.style.display = vista === 'dos' ? '' : 'none';
+        ley.onclick = null;
+        if (vista === 'dos') {
+          const s = F.series.find((q) => q.combustible === comb);
+          tit.textContent = t(`${ETQ_EHP[comb]}: consumo aparente de esta base y del Energy History Project`, `${ETQ_EHP[comb]}: apparent consumption of this database and of the Energy History Project`);
+          sub.textContent = t(`Petajulios. Línea continua: ${nCHE}. Línea a trazos: ${nEHP}, serie de Warde (2007). Los años sin cifra quedan en blanco: no se interpola. Pulse un combustible para cambiar de serie.`, `Petajoules. Solid line: ${nCHE}. Dashed line: ${nEHP}, series of Warde (2007). Years with no figure are left blank: nothing is interpolated. Click a fuel to change series.`);
+          ley.innerHTML = leyendaLinea([{ label: esc(nCHE), color: COL.tinta, ancho: 2.4 }, { label: esc(nEHP), color: COL.naranja, ancho: 2, dash: '6 3' }]).replace(/^<div class="leyenda">|<\/div>$/g, '');
+          pie.innerHTML = `${t('Línea a trazos: Energy History Project', 'Dashed line: Energy History Project')}, ${esc(terr)}. ${esc(cita)} ${t('Se muestra con el permiso de los autores del proyecto: se cita y no se redistribuye, y no hay fichero de descarga con sus cifras.', 'It is shown with the permission of the project authors: it is cited and not redistributed, and there is no download file with its figures.')} ${t('CHE mide el Reino Unido dentro de sus fronteras de hoy; el proyecto, Inglaterra y Gales.', 'CHE measures the United Kingdom within its present-day borders; the project measures England and Wales.')}`;
+          dibujo = grafDosLineas(el, s, F, porClave, comb);
+        } else {
+          tit.textContent = t('Razón anual: consumo aparente de CHE ÷ Energy History Project', 'Annual ratio: CHE apparent consumption ÷ Energy History Project');
+          sub.textContent = t(`Reino Unido de hoy (CHE) frente a ${terr} (Warde). Escala logarítmica de 0,5 a 2: una razón de 2 y una de 0,5 quedan a la misma distancia de 1. Pulse un combustible para ocultarlo o volver a verlo. Los años sin razón quedan en blanco: no se interpola.`, `Present-day United Kingdom (CHE) against ${terr} (Warde). Logarithmic scale from 0.5 to 2: ratios of 2 and 0.5 sit at the same distance from 1. Click a fuel to hide it or show it again. Years with no ratio are left blank: nothing is interpolated.`);
+          const nSin = +notas.nsin || 0;
+          pie.innerHTML = `${notas.fuera ? t(`Fuera de la escala (triángulo en el borde; la cifra exacta, al pasar el ratón): ${esc(notas.fuera)}. `, `Off the scale (triangle on the edge; the exact figure on hover): ${esc(notas.fuera)}. `) : ''}${nSin ? t(`En ${fmt(nSin, 0)} años del tramo comparado CHE no tiene cifra de consumo aparente; la comparación los deja en blanco. `, `In ${fmt(nSin, 0)} years of the compared span CHE has no apparent-consumption figure; the comparison leaves them blank. `) : ''}${t('La razón compara el Reino Unido de hoy con Inglaterra y Gales y, en el carbón, un consumo aparente con otro que lleva dentro los búnkeres: no cabe esperar una razón de 1.', 'The ratio compares today\'s United Kingdom with England and Wales and, for coal, an apparent consumption with another that includes bunkers: a ratio of 1 is not to be expected.')}`;
+          dibujo = grafRazonEhp(el, ley, filasAnual, combs.filter((k) => filasAnual.some((r) => r.combustible === k && r.razon_che_ehp != null)));
+        }
+      };
+      grupoV.addEventListener('click', (e) => { const b = e.target.closest('button:not([disabled])'); if (b && b.dataset.v !== vista) { vista = b.dataset.v; render(); } });
+      grupoC.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.v !== comb) { comb = b.dataset.v; render(); } });
+      let w = el.clientWidth;
+      new ResizeObserver(() => { if (el.isConnected && Math.abs(el.clientWidth - w) > 24) { w = el.clientWidth; dibujo?.(); } }).observe(el);
+      render();
     },
   };
 }
@@ -758,7 +878,7 @@ async function parteEnergia(cont) {
   }
   const bloques = tab.bloques || [];
   const clave = (c, f) => `${c}_${f}`;
-  const [wp, dt] = await Promise.all([cargar(`wiki/paises/${iso}.json`).catch(() => null), cargarDetalle(iso)]);
+  const [wp, dt] = await Promise.all([cargar(`wiki/paises/${iso}.json`).catch(() => null), cargarDetalle(iso, tab)]);
   const rev = dt ? seccionDetalle(dt, tab, iso) : null;
   const flujosTot = wp?.total_fosil?.flujos || [];
   const disponibles = [...COMB.flatMap(([c, ce]) => FLUJO.map(([f, fe]) => [clave(c, f), bloques.find((b) => b.combustible === ce && b.flujo === fe)])).filter(([, b]) => b),
@@ -796,7 +916,7 @@ async function parteEnergia(cont) {
   const colorF = (id) => (elegidas.includes(id) ? PAL_F[elegidas.indexOf(id) % PAL_F.length] : '#b5b0a5');
   const recortadas = (cand._recorte || {})[`${ce}|${fe}`] || [];
   const recorteTxt = recortadas.length ? ` ${t(`De ${esc(recortadas.map(etiquetaFuente).join('; '))} solo se dibujan los años que usa CHE: su licencia no permite reproducir la serie completa.`, `For ${esc(recortadas.map(etiquetaFuente).join('; '))} only the years CHE uses are drawn: their licence does not allow reproducing the full series.`)}` : '';
-  cont.innerHTML =`${cabParte(t('energía fósil', 'fossil energy'), resumen ? esc(t(resumen.resumen_es, resumen.resumen_en)) : '', rev ? [['rev', t('Revisión detallada', 'Detailed review'), true], ...secs] : secs)}
+  cont.innerHTML =`${cabParte(t('energía fósil', 'fossil energy'), resumen ? esc(t(resumen.resumen_es, resumen.resumen_en)) : '', rev ? [['rev', rev.etiqueta, true], ...secs] : secs)}
     ${rev ? rev.html : ''}
     ${selectorHTML(c, fl, disponibles)}
     <div class="serie-cab"><h3>${nomSerie}</h3><span class="nota">${b.anio_desde}-${b.anio_hasta} · ${fmt(b.n_anios_serie, 0)} ${t('años', 'years')}</span></div>

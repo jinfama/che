@@ -57,13 +57,30 @@ export async function globo(canvas, { valor, alSeleccionar, alPasar, rotar = tru
     t0 = ts;
     requestAnimationFrame(bucle);
   })(t0);
+  // Tacto (teléfono o tableta, 2-dic-2026): d3.drag no recibe los toques (bloquearía el desplazamiento de la página);
+  // arrastrar en horizontal gira el globo y en vertical se desplaza la página (touch-action: pan-y).
+  const tactil = window.matchMedia('(pointer: coarse)').matches;
   d3.select(canvas).call(d3.drag()
+    .filter((ev) => (tactil ? ev.type === 'mousedown' : !ev.ctrlKey) && !ev.button)
     .on('start', () => { girando = false; })
     .on('drag', (ev) => {
       const k = 75 / proj.scale();
       rot = [rot[0] + ev.dx * k, Math.max(-80, Math.min(80, rot[1] - ev.dy * k)), 0];
       pintar();
     }));
+  if (tactil) {
+    canvas.style.touchAction = 'pan-y';
+    let p0 = null;
+    canvas.addEventListener('pointerdown', (ev) => { if (ev.pointerType !== 'mouse') { p0 = { x: ev.clientX, r: rot[0] }; girando = false; } });
+    canvas.addEventListener('pointermove', (ev) => {
+      if (!p0 || ev.pointerType === 'mouse') return;
+      rot = [p0.r + (ev.clientX - p0.x) * (75 / proj.scale()), rot[1], 0];
+      pintar();
+    });
+    const soltar = () => { p0 = null; };
+    canvas.addEventListener('pointerup', soltar);
+    canvas.addEventListener('pointercancel', soltar);
+  }
   canvas.addEventListener('mousemove', (ev) => {
     const f = enPunto(ev);
     const iso = f?.iso3 || null;

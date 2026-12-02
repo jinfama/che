@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Energía fósil en Canadá: cómo se reconstruye
 
 Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
@@ -508,3 +508,32 @@ Esta serie no tiene años rellenados.
 - United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
 - U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
 - U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.
+
+## Comparación con el Energy History Project
+
+Comparamos nuestro consumo aparente de Canadá, con las fronteras de hoy, con el consumo de energía que reconstruyen los historiadores del Energy History Project para el mismo país. La serie del proyecto es su consumo total en PJ por la cuota de cada combustible, tal como las publica. Razón = nuestra serie dividida por la del proyecto (1,00 = iguales).
+
+Carbón: 1850-1899: razón mediana 0,91 (difiere menos del 15 %); 1900-1949: razón mediana 0,92 (difiere menos del 15 %); 1950-2008: razón mediana 0,84 (no cuadra).
+
+Petróleo: 1880-1899: razón mediana 1,19 (no cuadra); 1900-1949: razón mediana 1,14 (difiere menos del 15 %); 1950-2008: razón mediana 0,93 (difiere menos del 15 %).
+
+Gas: 1911-1949: razón mediana 0,90 (difiere menos del 15 %); 1950-2008: razón mediana 0,92 (difiere menos del 15 %).
+
+| Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
+|---|---|---|---|---|---|
+| Carbón | 1850-1899 | 40 | 0,91 | 0,38 | 1,15 |
+| Carbón | 1900-1949 | 50 | 0,92 | 0,86 | 1,01 |
+| Carbón | 1950-2008 | 59 | 0,84 | 0,61 | 1,20 |
+| Gas | 1911-1949 | 39 | 0,90 | 0,90 | 1,00 |
+| Gas | 1950-2008 | 59 | 0,92 | 0,72 | 1,19 |
+| Petróleo | 1880-1899 | 20 | 1,19 | 0,50 | 1,39 |
+| Petróleo | 1900-1949 | 50 | 1,14 | 0,87 | 2,31 |
+| Petróleo | 1950-2008 | 59 | 0,93 | 0,82 | 1,25 |
+
+Causa probable de las diferencias: sin explicar con los datos de la base.
+
+Ojo: en 164 cifras (combustible y año) esta serie del proyecto es la fuente de nuestro consumo publicado, así que en esas cifras las dos series no son independientes.
+
+Las cifras del proyecto se citan pero no se redistribuyen: aquí van solo los resúmenes por periodo.
+
+Fuente del proyecto: Richard W. Unger, John Thistle, Energy Consumption in Canada in the 19th and 20th Centuries. A Statistical Outline, (Naples: CNR, 2013)

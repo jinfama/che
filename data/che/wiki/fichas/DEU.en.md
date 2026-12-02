@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in Germany: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -537,3 +537,30 @@ This series has no gap-filled years.
 - United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
 - U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
 - U.S. Geological Survey (to be completed). Mineral Resources of the United States, Part 2: Nonmetals.
+
+## Comparison with the Energy History Project
+
+We compare our apparent consumption of Germany, with today's borders, with the energy consumption reconstructed by the historians of the Energy History Project for the same country. The project's series is its total consumption in PJ times the share of each fuel, as it publishes them. Ratio = our series divided by the project's (1.00 = equal).
+
+Coal: 1815-1849: median ratio 1.00 (matches); 1850-1899: median ratio 0.94 (differs by less than 15 %); 1900-1949: median ratio 0.87 (differs by less than 15 %); 1950-2008: median ratio 1.01 (matches).
+
+Oil: 1850-1899: median ratio 0.98 (matches); 1900-1949: median ratio 0.99 (matches); 1950-2008: median ratio 1.13 (differs by less than 15 %).
+
+Gas: 1950-2008: median ratio 1.02 (matches).
+
+| Fuel | Period | Years compared | Median ratio | Minimum | Maximum |
+|---|---|---|---|---|---|
+| Coal | 1815-1849 | 34 | 1.00 | 1.00 | 1.00 |
+| Coal | 1850-1899 | 50 | 0.94 | 0.90 | 1.00 |
+| Coal | 1900-1949 | 48 | 0.87 | 0.71 | 1.00 |
+| Coal | 1950-2008 | 59 | 1.01 | 0.89 | 1.11 |
+| Gas | 1950-2008 | 57 | 1.02 | 0.41 | 1.88 |
+| Oil | 1850-1899 | 33 | 0.98 | 0.86 | 1.13 |
+| Oil | 1900-1949 | 45 | 0.99 | 0.44 | 10.02 |
+| Oil | 1950-2008 | 59 | 1.13 | 0.88 | 1.25 |
+
+Likely cause of the differences: unexplained with the data of the database.
+
+The project's figures are cited but not redistributed: only the summaries by period are given here.
+
+Source of the project: Elaborated by Ben Gales and Paul Warde for Kander et al, Power to the People (Princeton, 2013).

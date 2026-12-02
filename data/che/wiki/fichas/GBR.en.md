@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in United Kingdom: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -508,18 +508,32 @@ Fouquet (2020): it agrees in the twentieth century (median ratio 1.029 in 1900-1
 
 Energy History Project (Warde): it covers England and Wales, without Scotland or Ireland. Even so, its coal follows year by year the United Kingdom production minus exports of this database (ratio of its series to that quantity between 1.010 and 1.030 in 1895-1938) and not our apparent consumption (between 0.906 and 1.167): its series includes bunkers.
 
-Apparent consumption of this database (today's borders) against the Energy History Project (England and Wales), by fuel and period. The figures of the project are cited but not redistributed: only the ratio between the two series is given here.
+### Comparison with the Energy History Project
+
+We compare our apparent consumption of United Kingdom, with today's borders, with the energy consumption reconstructed by the historians of the Energy History Project for England and Wales. The project's series is the one it publishes in PJ for each fuel. Ratio = our series divided by the project's (1.00 = equal).
+
+Coal: 1800-1849: median ratio 1.00 (matches); 1850-1899: median ratio 0.95 (matches); 1900-1949: median ratio 0.89 (differs by less than 15 %); 1950-2001: median ratio 0.95 (differs by less than 15 %).
+
+Oil: 1857-1899: median ratio 1.07 (differs by less than 15 %); 1900-1949: median ratio 1.00 (matches); 1950-2001: median ratio 0.96 (matches).
+
+Gas: 1958-2001: median ratio 1.01 (matches).
 
 | Fuel | Period | Years compared | Median ratio | Minimum | Maximum |
 |---|---|---|---|---|---|
-| Coal | 1800-1849 | 34 | 1.004 | 0.689 | 1.366 |
-| Coal | 1850-1899 | 50 | 0.954 | 0.905 | 1.036 |
-| Coal | 1900-1949 | 50 | 0.885 | 0.775 | 1.104 |
-| Coal | 1950-2001 | 52 | 0.947 | 0.661 | 1.353 |
-| Oil | 1850-1899 | 21 | 1.069 | 1.051 | 1.115 |
-| Oil | 1900-1949 | 50 | 1.004 | 0.911 | 1.414 |
-| Oil | 1950-2001 | 52 | 0.961 | 0.629 | 1.186 |
-| Gas | 1950-2001 | 43 | 1.015 | 0.560 | 25.128 |
+| Coal | 1800-1849 | 34 | 1.00 | 0.69 | 1.37 |
+| Coal | 1850-1899 | 50 | 0.95 | 0.91 | 1.04 |
+| Coal | 1900-1949 | 50 | 0.89 | 0.78 | 1.10 |
+| Coal | 1950-2001 | 52 | 0.95 | 0.66 | 1.35 |
+| Gas | 1958-2001 | 43 | 1.01 | 0.56 | 25.13 |
+| Oil | 1857-1899 | 21 | 1.07 | 1.05 | 1.11 |
+| Oil | 1900-1949 | 50 | 1.00 | 0.91 | 1.41 |
+| Oil | 1950-2001 | 52 | 0.96 | 0.63 | 1.19 |
+
+Likely cause of the differences: the territory (the project covers England and Wales and our series the country with today's borders) and the definition for coal: the project is closer to our production plus imports minus exports, without deducting bunkers or stock changes (median ratio 0.99 against 0.94).
+
+For the United Kingdom both series are drawn, citing the project; there is no download file with its figures.
+
+Source of the project: Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Naples: Consiglio Nazionale delle Ricerche.
 
 Oil and gas against the official series: our oil is in line in 1950-1999 (median ratio 0.996) and below in 2000-2024 (0.851); gas stands at 0.937 in 1950-1999 and 0.905 in 2000-2024. Both differences are still unexplained.
 

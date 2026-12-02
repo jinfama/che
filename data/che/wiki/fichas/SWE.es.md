@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Energía fósil en Suecia: cómo se reconstruye
 
 Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
@@ -385,3 +385,30 @@ Esta serie no tiene años rellenados.
 - United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
 - United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
 - U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+
+## Comparación con el Energy History Project
+
+Comparamos nuestro consumo aparente de Suecia, con las fronteras de hoy, con el consumo de energía que reconstruyen los historiadores del Energy History Project para el mismo país. La serie del proyecto es su consumo total en PJ por la cuota de cada combustible, tal como las publica. Razón = nuestra serie dividida por la del proyecto (1,00 = iguales).
+
+Carbón: 1800-1849: razón mediana 0,98 (cuadra); 1850-1899: razón mediana 0,99 (cuadra); 1900-1949: razón mediana 0,84 (no cuadra); 1950-2008: razón mediana 0,95 (difiere menos del 15 %).
+
+Petróleo: 1850-1899: razón mediana 1,02 (cuadra); 1900-1949: razón mediana 1,02 (cuadra); 1950-2008: razón mediana 1,18 (no cuadra).
+
+Gas: 1950-2008: razón mediana 1,00 (cuadra).
+
+| Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
+|---|---|---|---|---|---|
+| Carbón | 1800-1849 | 30 | 0,98 | 0,85 | 1,16 |
+| Carbón | 1850-1899 | 50 | 0,99 | 0,90 | 1,14 |
+| Carbón | 1900-1949 | 50 | 0,84 | 0,66 | 0,94 |
+| Carbón | 1950-2008 | 59 | 0,95 | 0,76 | 1,33 |
+| Gas | 1950-2008 | 24 | 1,00 | 0,88 | 1,18 |
+| Petróleo | 1850-1899 | 32 | 1,02 | 0,84 | 1,45 |
+| Petróleo | 1900-1949 | 45 | 1,02 | 0,50 | 1,23 |
+| Petróleo | 1950-2008 | 59 | 1,18 | 0,97 | 1,30 |
+
+Causa probable de las diferencias: sin explicar con los datos de la base.
+
+Las cifras del proyecto se citan pero no se redistribuyen: aquí van solo los resúmenes por periodo.
+
+Fuente del proyecto: Kander, Astrid, Economic growth, energy consumption and CO2 emissions in Sweden, Lund Studies in Economic History, 2002, with further elaborations until 2008 from Swedish National Statistics.

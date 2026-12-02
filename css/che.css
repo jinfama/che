@@ -108,11 +108,43 @@ button, input, select { font: inherit; color: inherit; }
   .che-marca .m-lema { display: none; }
   .che-nav nav a, .che-nav nav button { padding: 0 11px; font-size: 16px; }
 }
-@media (max-width: 560px) {
-  .che-nav { height: auto; flex-wrap: wrap; }
-  .che-marca { height: 50px; }
-  .che-nav nav { width: 100%; border-top: 1px solid var(--linea); overflow-x: auto; }
-  .che-nav nav a, .che-nav nav button { padding: 12px 12px; flex: 0 0 auto; }
+/* con seis secciones (flujos), el lema de la marca no cabe hasta los 960 px */
+@media (max-width: 960px) { .che-marca .m-lema { display: none; } }
+/* móvil (2-dic-2026): la barra se queda en una fila con la marca, el idioma y un botón «menú» que despliega las
+   secciones a todo lo ancho, con filas de dedo (≥ 52 px). En escritorio el botón y el idioma de la barra no se ven. */
+@media (min-width: 761px) { .che-nav > .che-menu, .che-nav > .idioma-movil { display: none; } }
+@media (max-width: 760px) {
+  :root { --nav: 52px; }
+  .che-nav { height: var(--nav); }
+  .che-marca .m-che { font-size: 27px; padding: 0 10px 0 14px; }
+  .che-marca .m-data { font-size: 23px; padding-right: 14px; }
+  .che-nav > .idioma-movil {
+    display: flex; align-items: center; justify-content: center; margin-left: auto; min-width: 52px; padding: 0 12px;
+    border: 0; border-left: 1px solid var(--linea); background: none; cursor: pointer;
+  }
+  .che-menu {
+    display: flex; align-items: center; gap: 10px; padding: 0 16px 0 15px; border: 0; background: var(--tinta); color: #fff;
+    font: 600 18px/1 var(--slab); cursor: pointer;
+  }
+  .che-menu i, .che-menu i::before, .che-menu i::after { display: block; width: 18px; height: 2px; background: currentColor; }
+  .che-menu i { position: relative; }
+  .che-menu i::before, .che-menu i::after { content: ""; position: absolute; left: 0; transition: transform .15s ease; }
+  .che-menu i::before { top: -6px; }
+  .che-menu i::after { top: 6px; }
+  .menu-abierto .che-menu { background: var(--naranja); }
+  .menu-abierto .che-menu i { background: transparent; }
+  .menu-abierto .che-menu i::before { transform: translateY(6px) rotate(45deg); }
+  .menu-abierto .che-menu i::after { transform: translateY(-6px) rotate(-45deg); }
+  .che-nav nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; flex-direction: column;
+    background: var(--blanco); border-bottom: 2px solid var(--tinta); box-shadow: 0 10px 0 rgba(21,24,30,.14);
+    max-height: calc(100vh - var(--nav)); max-height: calc(100dvh - var(--nav)); overflow-y: auto;
+  }
+  .che-nav.menu-abierto nav { display: flex; }
+  .che-nav nav a { min-height: 54px; padding: 0 22px; font-size: 22px; border-left: 0; border-top: 1px solid var(--linea); }
+  .che-nav nav a[aria-current="page"] { box-shadow: inset 8px 0 0 var(--naranja); }
+  .che-nav nav .idioma { display: none; }
+  .che-nav nav a:hover { box-shadow: inset 8px 0 0 var(--naranja); }
 }
 
 /* ───────── bloques de cartel (la foto) ───────── */
@@ -253,6 +285,9 @@ svg .g-unidad { font: 500 var(--fs-eje) var(--mono); }
 .che-tip .t-proc { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.25); }
 .che-tip .t-obs { color: #fff; }
 .che-tip .t-est { color: #ffb48f; }
+/* fuente de la cifra en letra normal; clase y método, más pequeños (Juan, 2-dic-2026) */
+.che-tip .t-fu { font-weight: 500; }
+.che-tip .t-met { font-size: 11px; line-height: 1.35; opacity: .82; }
 
 /* tablas */
 table.che { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--blanco); }
@@ -279,6 +314,20 @@ table.che td.n { text-align: right; font-family: var(--mono); white-space: nowra
 .che-pie .m span { font-weight: 300; }
 .che-pie p { margin: 6px 0; font-size: 13px; opacity: .85; }
 @media (max-width: 760px) { .che-pie .envoltura { grid-template-columns: 1fr; } }
+/* móvil: pie más corto, aviso de provisional en una línea (la frase larga se abre al tocarlo) y tooltip que cabe */
+@media (max-width: 600px) {
+  .che-pie { margin-top: 48px; }
+  .che-pie .envoltura { gap: 8px; padding-top: 22px; padding-bottom: 26px; }
+  .che-pie p { font-size: 14px; margin: 5px 0; }
+  .che-pie a { display: inline-block; padding: 6px 0; }
+  .caja-aviso { padding: 9px 12px; font-size: 14px; line-height: 1.45; border-left-width: 7px; }
+  .aviso-prov { margin: 12px 0; cursor: pointer; }
+  .aviso-prov .sello-provisional { transform: none; font-size: 10px; padding: 4px 6px; }
+  .aviso-prov:not(.abierta) .aviso-largo { display: none; }
+  .aviso-prov:not(.abierta) .aviso-corto::after { content: " +"; font: 700 15px/1 var(--mono); color: var(--naranja); }
+  .che-tip { max-width: calc(100vw - 16px); font-size: 13.5px; padding: 9px 11px; }
+}
+@media (pointer: coarse) { .che-pie a { display: inline-block; padding: 8px 0; } }
 
 /* utilidades */
 .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }

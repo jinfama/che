@@ -33,7 +33,7 @@
 .sel-lista button:hover .cifra { color: #fff; }
 @media (max-width: 860px) {
   .selector { grid-template-columns: 1fr; height: auto; min-height: 0; }
-  .sel-globo canvas { width: 100%; }
+  .sel-globo canvas { width: min(100%, 560px); }
 }
 
 /* ficha */
@@ -67,3 +67,50 @@
 .lic.citar_sin_redistribuir { background: var(--naranja-claro); }
 .lic.sin_decidir, .lic.solo_interno, .lic.propia_sin_sello { background: #eee; }
 .vacio { padding: 18px; border: 2px dashed var(--gris); color: var(--gris); }
+
+/* tableta táctil: botones de orden y de gases de dedo */
+@media (pointer: coarse) {
+  .sel-orden button, .controles .pastillas button { min-height: 44px; }
+  .sel-lista button { min-height: 44px; }
+}
+/* móvil (2-dic-2026, «prepara versión móvil»): en el teléfono, primero el buscador y la lista (el globo, debajo, gira con
+   el dedo en horizontal y deja desplazar la página en vertical: js/che/globo.js); la ficha a todo lo ancho, mandos y
+   enlaces de dedo, y la tabla de fuentes como fichas apiladas (sin desplazar de lado). */
+@media (max-width: 600px) {
+  .selector { padding: 18px 16px 22px; gap: 18px; }
+  .sel-lado { order: -1; }
+  .sel-titulo { font-size: 42px; }
+  .sel-txt { font-size: 15.5px; margin: 8px 0 14px; }
+  .sel-lado .buscador { box-shadow: 4px 4px 0 var(--tinta); }
+  .buscador input { font-size: 18px; min-height: 48px; }
+  .sel-orden { margin: 14px 0 8px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  .sel-orden button { min-height: 44px; padding: 0 12px; font-size: 14.5px; white-space: nowrap; flex: 1 0 auto; }
+  .sel-lista { max-height: 48vh; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); -webkit-overflow-scrolling: touch; }
+  .sel-lista button { min-height: 48px; padding: 8px 10px 7px; font-size: 15px; }
+  .sel-globo canvas { width: min(100%, 420px); }
+  .sel-ley { justify-content: center; }
+  .f-cab .envoltura { padding-top: 22px; padding-bottom: 20px; }
+  .f-cab h2 { font-size: clamp(40px, 12vw, 56px); overflow-wrap: anywhere; }
+  .f-cab .f-reg { font-size: 19px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+  .kpi { padding: 10px 11px; min-width: 0; }
+  .kpi .k-n { font-size: 26px; }
+  .kpi .k-t { font-size: 10.5px; letter-spacing: .06em; }
+  .f-nav a { display: flex; align-items: center; min-height: 46px; padding: 0 13px; }
+  .f-nav .envoltura { padding: 0; scrollbar-width: none; }
+  .f-sec { scroll-margin-top: calc(var(--nav) + 56px); }
+  .f-sec h2.seccion { margin-top: 40px; }
+  .controles .pastillas button { min-height: 44px; padding: 0 12px; }
+  .grafica { padding: 10px 10px 6px; }
+  .tiras-caja { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tiras-lienzo { min-width: 540px; }
+  #f-fue table.che thead { display: none; }
+  #f-fue table.che, #f-fue table.che tbody, #f-fue table.che tr { display: block; }
+  #f-fue table.che tr { border-bottom: 1px solid var(--linea); padding: 8px 10px; }
+  #f-fue table.che td { display: inline-block; border: 0; padding: 2px 12px 2px 0; vertical-align: middle; }
+  #f-fue table.che td:first-child { display: block; padding-bottom: 4px; }
+  #f-fue table.che td:nth-child(4)::after { content: " años"; font-family: var(--txt); }
+  html[lang="en"] #f-fue table.che td:nth-child(4)::after { content: " years"; }
+  #f-fue .nota { overflow-wrap: anywhere; }
+  .boton.naranja { min-height: 46px; }
+}

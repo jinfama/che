@@ -28,6 +28,7 @@ function aplicarIdioma(raiz = document) {
 const PAGINAS = [
   ['pais.html', 'países', 'countries'],
   ['series.html', 'series', 'series'],
+  ['flujos.html', 'flujos', 'flows'],
   ['analisis.html', 'análisis', 'analysis'],
   ['metodologia.html', 'metodología', 'methods'],
   ['acerca.html', 'acerca de', 'about'],
@@ -40,16 +41,25 @@ export function montarCabecera(actual) {
       <span class="m-che">CHE</span><span class="m-data">data</span>
       <span class="m-lema"><span>comparative <b style="font-weight:800">historical</b> emissions</span></span>
     </a>
-    <nav>
+    <nav id="che-secciones">
       ${PAGINAS.map(([h, es, en]) => `<a href="${h}" ${h === actual ? 'aria-current="page"' : ''} data-en="${en}">${es}</a>`).join('')}
       <button class="idioma" type="button" title="Español / English">${IDIOMA.v === 'en' ? 'ES' : 'EN'}</button>
-    </nav>`;
+    </nav>
+    <button class="idioma idioma-movil" type="button" title="Español / English">${IDIOMA.v === 'en' ? 'ES' : 'EN'}</button>
+    <button class="che-menu" type="button" aria-expanded="false" aria-controls="che-secciones"><i aria-hidden="true"></i><span data-en="menu">menú</span></button>`;
   document.body.prepend(nav);
-  nav.querySelector('.idioma').addEventListener('click', () => {
+  nav.querySelectorAll('.idioma').forEach((b) => b.addEventListener('click', () => {
     IDIOMA.v = IDIOMA.v === 'en' ? 'es' : 'en';
     localStorage.setItem('che-idioma', IDIOMA.v);
     location.reload();
-  });
+  }));
+  // Móvil (2-dic-2026, «prepara versión móvil»): en pantallas estrechas las secciones se pliegan en un menú; el botón de
+  // idioma sigue en la barra. En escritorio el botón no se ve (css/che.css) y la barra es la de siempre.
+  const boton = nav.querySelector('.che-menu'), secciones = nav.querySelector('nav');
+  const abrir = (si) => { nav.classList.toggle('menu-abierto', si); boton.setAttribute('aria-expanded', String(si)); };
+  boton.addEventListener('click', () => abrir(!nav.classList.contains('menu-abierto')));
+  document.addEventListener('click', (e) => { if (nav.classList.contains('menu-abierto') && !secciones.contains(e.target) && !boton.contains(e.target)) abrir(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('menu-abierto')) { abrir(false); boton.focus(); } });
   aplicarIdioma();
 }
 
@@ -71,11 +81,14 @@ export async function avisoProvisional(donde) {
   const c = await cargar('codigos.json');
   if (c.construccion !== 'local') return;
   const div = document.createElement('div');
-  div.className = 'caja-aviso';
+  div.className = 'caja-aviso aviso-prov';
+  // mismo texto de siempre; en el móvil, la frase larga se pliega y se abre al tocar el aviso (css/che.css)
   div.innerHTML = `<span class="sello-provisional">${t('provisional', 'provisional')}</span>
     <b style="margin-left:10px">${t('Cifras de trabajo.', 'Working figures.')}</b>
-    ${t('Las emisiones, el PIB y el IDH son versiones todavía sin revisar ni publicar; la energía fósil es una versión cerrada de uso interno. No citar ni redistribuir.',
-        'Emissions, GDP and HDI are versions not yet reviewed or published; fossil energy is a closed version for internal use. Do not cite or redistribute.')}`;
+    <span class="aviso-largo">${t('Las emisiones, el PIB y el IDH son versiones todavía sin revisar ni publicar; la energía fósil es una versión cerrada de uso interno.',
+        'Emissions, GDP and HDI are versions not yet reviewed or published; fossil energy is a closed version for internal use.')}</span>
+    <span class="aviso-corto">${t('No citar ni redistribuir.', 'Do not cite or redistribute.')}</span>`;
+  div.addEventListener('click', () => div.classList.toggle('abierta'));
   (donde || document.querySelector('main') || document.body).prepend(div);
 }
 
@@ -89,7 +102,8 @@ export function desRLE(arr, n) {
 // expande una serie de la ficha: {y0, v, e, s, m, n} → filas por año
 export function filas(s) {
   const n = s.v.length;
-  const e = desRLE(s.e, n), so = desRLE(s.s, n), m = desRLE(s.m, n), no = desRLE(s.n, n);
+  // fuente por año: en inglés, la etiqueta inglesa si la serie la trae (s_en)
+  const e = desRLE(s.e, n), so = desRLE(IDIOMA.v === 'en' && s.s_en ? s.s_en : s.s, n), m = desRLE(s.m, n), no = desRLE(s.n, n);
   const imp = new Map((s.imp || []).map((r) => [r[0], r]));
   return s.v.map((v, i) => ({
     y: s.y0 + i, v, e: e[i], s: so[i], m: m[i], n: no[i],
@@ -157,7 +171,12 @@ export const nombre = (p) => (IDIOMA.v === 'en' ? p.en || p.es : p.es || p.en);
 export const sinTildes = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 // ───────── tooltip ─────────
-let tipEl;
+let tipEl, tactil = false;
+// Pantallas táctiles: el toque hace de paso del ratón (el navegador lo simula), así que el tooltip sale al tocar; se
+// cierra al tocar en otro sitio o al desplazar la página, y se pone encima del dedo para que no lo tape.
+window.addEventListener('pointerdown', (e) => { tactil = e.pointerType !== 'mouse'; if (tactil && tipEl) tipEl.style.display = 'none'; }, true);
+window.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') tactil = false; }, { passive: true });
+window.addEventListener('scroll', () => { if (tactil && tipEl) tipEl.style.display = 'none'; }, { passive: true, capture: true });
 export function tip(html, ev) {
   if (!tipEl) {
     tipEl = document.createElement('div');
@@ -169,10 +188,14 @@ export function tip(html, ev) {
   tipEl.style.display = 'block';
   const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
   let x = ev.clientX + 16, y = ev.clientY + 14;
-  if (x + w > innerWidth - 8) x = ev.clientX - w - 16;
+  if (tactil) {
+    x = ev.clientX - w / 2; y = ev.clientY - h - 28;
+    if (y < 8) y = ev.clientY + 28;
+  } else if (x + w > innerWidth - 8) x = ev.clientX - w - 16;
   if (y + h > innerHeight - 8) y = innerHeight - h - 8;
+  x = Math.max(8, Math.min(x, innerWidth - w - 8));
   tipEl.style.left = x + 'px';
-  tipEl.style.top = y + 'px';
+  tipEl.style.top = Math.max(8, y) + 'px';
 }
 
 // ───────── geometría: ISO numérico de Natural Earth → ISO3 ─────────

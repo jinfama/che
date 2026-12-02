@@ -1,0 +1,114 @@
+/* CHE · flujos: columna de vistas | columna de opciones | gráfica con sus mandos debajo, como análisis (css/analisis.css,
+   que esta página carga entero). Aquí solo lo propio: todo cabe en una pantalla de 1280×800 a 2560×1440 (la rejilla
+   mide el alto de la ventana y la gráfica se queda con lo que sobra), el diagrama del balance, la columna del CO2, el
+   mapa con su ranking y los rótulos de las gráficas. La letra sale de --fs-eje y --fs-ley, que crecen con la pantalla. */
+
+.fl3 { height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav)); min-height: 540px; grid-template-rows: minmax(0, 1fr); }
+.fl3 .an-modos { position: static; height: auto; }
+.fl3 .an-opc { min-height: 0; }
+.fl-lienzo { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 10px clamp(12px, 1.4vw, 36px) 10px; }
+.fl-lienzo > .caja-aviso { flex: none; margin: 0 0 8px; padding: .35em .9em; font-size: calc(var(--fs-ley) * .86); line-height: 1.35; }
+.fl-lienzo > .caja-aviso b { font-size: 1.1em; }
+.fl-lienzo > .caja-aviso .sello-provisional { font-size: calc(var(--fs-eje) * .8); }
+.fl-lienzo .an-pregunta { flex: none; font-size: clamp(20px, 1.85vw, 52px); margin: 0 0 .3em; }
+.fl3 .fl-graf { flex: 1 1 auto; height: auto; min-height: 0; padding: 8px 12px 6px; }
+.fl-lienzo .an-mandos { flex: none; margin-top: 8px; padding: .3em .7em; }
+.fl-lienzo .an-mandos .anio-grande { font-size: calc(var(--fs-ley) * 1.7); }
+.fl-acc { margin-left: auto; display: flex; gap: .5em; }
+.fl-acc .boton { font-size: calc(var(--fs-ley) * .88); padding: .3em .6em; }
+@media (max-width: 1180px) {
+  .fl3 { height: auto; grid-template-rows: auto; }
+  .fl-lienzo { grid-column: 2; grid-row: 1; }
+  .fl3 .fl-graf { flex: none; height: max(440px, 74vh); }
+}
+@media (max-width: 760px) {
+  .fl-lienzo { grid-column: 1; grid-row: auto; }
+  .fl-acc { margin-left: 0; }
+}
+
+/* columna de opciones: el país elegido, los atajos y los enlaces del final */
+.fl-pais { margin: .1em 0 .45em; }
+.fl-pais b { display: block; font: 800 calc(var(--fs-ley) * 1.45)/1.05 var(--slab); }
+.fl-pais small { display: block; color: var(--gris); font-size: calc(var(--fs-ley) * .86); line-height: 1.3; margin-top: .2em; }
+.fl-atajos { margin-top: .5em; }
+.fl-atajos button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+.fl-mas { display: flex; flex-direction: column; align-items: flex-start; gap: .45em; margin-top: 1.2em; padding-top: .8em; border-top: 1px dashed var(--linea); font-size: var(--fs-ley); }
+.fl-met { font-size: var(--fs-ley); padding: .4em .75em; margin-top: .2em; }
+
+/* debajo de cada gráfica: una línea de lectura y la leyenda con las notas cortas */
+.g-abajo .fl-leer { margin: 4px 0 0; font-size: var(--fs-ley); line-height: 1.35; }
+.an-graf .leyenda.fl-ley, .an-graf .leyenda.fl-notas { gap: .2em 1em; margin: 3px 0 0; font-size: calc(var(--fs-ley) * .92); line-height: 1.35; }
+.an-graf .leyenda.fl-notas .nota, .an-graf .leyenda.fl-ley .nota { white-space: normal; font-size: calc(var(--fs-ley) * .92); margin: 0; }
+.fl-ley .an-info-txt, .fl-notas .an-info-txt { white-space: nowrap; }
+/* las notas con botón fluyen como texto (el botón sigue a la frase, no se va al borde) */
+.an-graf .leyenda.fl-notas > span, .an-graf .leyenda.fl-ley > span.nota { display: block; }
+.leyenda i.cuad.hueco { background: #fff; border: 1.5px solid #c9c4b8; }
+.fl-clases small { color: var(--gris); font-family: var(--mono); font-size: .85em; }
+.fl-clases .fl-lado-l { font-weight: 600; color: var(--gris); }
+
+/* balance: el diagrama a la izquierda, el CO2 a la derecha */
+.fl-split { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 33%, 680px); gap: clamp(10px, 1.2vw, 30px); }
+.fl-sankey { position: relative; min-width: 0; min-height: 0; }
+.fl-sankey > svg { position: absolute; left: 0; top: 0; }
+.fl-graf svg .fl-col { font: 600 calc(var(--fs-eje) * .82) var(--mono); letter-spacing: .1em; fill: var(--gris); }
+.fl-graf svg .fl-cab { font: 700 calc(var(--fs-ley) * 1.05) var(--slab); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.fl-graf svg .fl-seg { font: 500 var(--fs-eje) var(--txt); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.fl-graf svg .fl-cab.gris, .fl-graf svg .fl-seg.gris { fill: var(--gris); }
+.fl-graf svg .fl-nodo { font: 700 var(--fs-ley) var(--slab); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.fl-graf svg .fl-lado { font: 800 calc(var(--fs-ley) * 1.05) var(--slab); fill: var(--gris); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.fl-graf svg .fl-fin { font: 600 var(--fs-eje) var(--txt); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.fl-graf svg .fl-fin.neto { font-weight: 700; }
+
+/* columna del CO2: nombre | qué es | barra | cifra */
+.fl-co2 { min-width: 0; min-height: 0; overflow: hidden auto; border-left: 1px solid var(--linea); padding-left: clamp(10px, 1vw, 24px); font-size: var(--fs-ley); display: flex; flex-direction: column; }
+.fl-co2-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .8em; margin: 0 0 .35em; }
+.fl-co2-cab h4 { margin: 0; font: 800 calc(var(--fs-ley) * 1.2)/1.1 var(--slab); }
+.fl-co2-cab h4 small { font: 400 calc(var(--fs-eje) * .92) var(--mono); color: var(--gris); margin-left: .25em; }
+.fl-co2-ley { display: flex; flex-wrap: wrap; gap: .1em .8em; font-size: calc(var(--fs-ley) * .86); color: var(--gris); }
+.fl-co2-ley span { display: inline-flex; align-items: center; gap: .35em; }
+.fl-co2-ley i.cuad, .fl-co2 i.cuad { display: inline-block; width: .75em; height: .75em; flex: none; }
+.fl-tabla { display: grid; grid-template-columns: max-content max-content minmax(2em, 1fr) max-content; column-gap: .5em; row-gap: .12em; align-items: center; }
+.fl-tabla .n { grid-column: 1; display: flex; align-items: center; gap: .35em; white-space: nowrap; font-weight: 600; }
+.fl-tabla .n.dos { grid-row: span 2; align-self: center; }
+.fl-tabla .n.ctx { font-weight: 400; color: var(--gris); }
+.fl-tabla .ti { grid-column: 2; font: 400 calc(var(--fs-eje) * .9) var(--mono); color: var(--gris); }
+.fl-tabla .b { grid-column: 3; height: .82em; position: relative; background: #f3f0e8; }
+.fl-tabla .b b { position: absolute; left: 0; top: 0; bottom: 0; }
+.fl-tabla .b b.est { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.85) 0 2px, transparent 2px 6px) !important; }
+.fl-tabla .v { grid-column: 4; font: 500 var(--fs-eje) var(--mono); text-align: right; }
+.fl-tabla .v.ctx { color: var(--gris); }
+.fl-tabla .v em { font: italic 400 calc(var(--fs-eje) * .92) var(--txt); color: var(--gris); }
+.fl-tabla .sep { grid-column: 1 / -1; border-top: 1px solid var(--tinta); margin: .3em 0 .15em; }
+.fl-tabla .sub { grid-column: 1 / -1; margin: .3em 0 0; font: 600 calc(var(--fs-eje) * .78)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.fl-co2-nota { margin: .55em 0 0; font-size: calc(var(--fs-ley) * .84); line-height: 1.38; color: var(--gris); }
+.fl-co2-nota.lim { color: var(--tinta); border-left: 3px solid var(--naranja); padding-left: .55em; }
+.fl-co2-nota .an-info-txt { white-space: nowrap; }
+
+/* lectura al pasar el ratón: filas de cada combustible sin raya entre ellas */
+.che-tip .t-fila { margin: 1px 0 0 .4em; }
+/* tabla de la descomposición en la ventana flotante */
+.an-ventana .fl-desc th, .an-ventana .fl-desc td { padding: .35em .5em; }
+.an-ventana .fl-desc th { letter-spacing: .06em; white-space: normal; }
+.an-ventana .fl-desc td:nth-child(2) { white-space: nowrap; }
+
+/* mapa con el ranking a la derecha */
+.fl-msplit { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(210px, 24%, 540px); gap: clamp(10px, 1vw, 26px); }
+.fl-mapa { position: relative; min-width: 0; min-height: 0; }
+.fl-mapa > svg { position: absolute; left: 0; top: 0; }
+.fl-rank { min-width: 0; min-height: 0; overflow: hidden; border-left: 1px solid var(--linea); padding-left: clamp(8px, .9vw, 20px); font-size: var(--fs-ley); }
+.fl-rank h4 { margin: .2em 0 .3em; font: 800 calc(var(--fs-ley) * 1.08)/1.15 var(--slab); }
+.fl-rank h4 + .fl-r { margin-top: 0; }
+.fl-rank h4:not(:first-child) { margin-top: .7em; }
+.fl-rank h4 small { display: block; font: 400 calc(var(--fs-ley) * .82)/1.25 var(--txt); color: var(--gris); }
+.fl-r { position: relative; display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto; gap: .4em; width: 100%; border: 0; background: none; padding: .16em 0 .3em; cursor: pointer; text-align: left; font: 400 var(--fs-ley)/1.2 var(--txt); }
+.fl-r .i { color: var(--gris); font: 400 calc(var(--fs-eje) * .9) var(--mono); }
+.fl-r .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-r .v { font: 500 var(--fs-eje) var(--mono); }
+.fl-r i { position: absolute; left: 1.9em; bottom: .08em; height: .2em; max-width: calc(100% - 1.9em); }
+.fl-r:hover { background: var(--naranja-claro); }
+.fl-r[aria-current="true"] .nm { font-weight: 700; }
+.fl-rank .nota { font-size: calc(var(--fs-ley) * .82); margin: .4em 0 0; }
+@media (max-width: 760px) {
+  .fl-split, .fl-msplit { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .fl-co2, .fl-rank { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); max-height: 45%; }
+}

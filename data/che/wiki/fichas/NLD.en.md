@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in Netherlands: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -431,3 +431,30 @@ This series has no gap-filled years.
 - Board of Trade (Statistical and Commercial Department), London: HMSO (to be completed). Statistical Abstract for the Principal and other Foreign Countries in each year. Board of Trade (Statistical and Commercial Department), London: HMSO.
 - United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
 - U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+
+## Comparison with the Energy History Project
+
+We compare our apparent consumption of Netherlands, with today's borders, with the energy consumption reconstructed by the historians of the Energy History Project for the same country. The project's series is its total consumption in PJ times the share of each fuel, as it publishes them. Ratio = our series divided by the project's (1.00 = equal).
+
+Coal: 1800-1849: median ratio 0.89 (differs by less than 15 %); 1850-1899: median ratio 1.00 (matches); 1900-1949: median ratio 0.89 (differs by less than 15 %); 1950-2008: median ratio 0.90 (differs by less than 15 %).
+
+Oil: 1850-1899: median ratio 0.12 (does not match); 1900-1949: median ratio 0.92 (differs by less than 15 %); 1950-2008: median ratio 1.81 (does not match).
+
+Gas: 1950-2008: median ratio 0.90 (differs by less than 15 %).
+
+| Fuel | Period | Years compared | Median ratio | Minimum | Maximum |
+|---|---|---|---|---|---|
+| Coal | 1800-1849 | 48 | 0.89 | 0.66 | 1.03 |
+| Coal | 1850-1899 | 50 | 1.00 | 0.94 | 1.13 |
+| Coal | 1900-1949 | 50 | 0.89 | 0.75 | 1.02 |
+| Coal | 1950-2008 | 59 | 0.90 | -0.38 | 1.18 |
+| Gas | 1950-2008 | 59 | 0.90 | 0.13 | 1.11 |
+| Oil | 1850-1899 | 8 | 0.12 | -1.25 | 0.91 |
+| Oil | 1900-1949 | 30 | 0.92 | 0.50 | 20.48 |
+| Oil | 1950-2008 | 59 | 1.81 | 1.21 | 2.63 |
+
+Likely cause of the differences: the definition for coal: the project is closer to our production plus imports minus exports, without deducting bunkers or stock changes (median ratio 0.99 against 0.92).
+
+The project's figures are cited but not redistributed: only the summaries by period are given here.
+
+Source of the project: Elaborated by Ben Gales for Kander, Astrid; Gales, Ben; Rubio, Mar; Paolo Malanima, "North versus South: Energy transition and energy intensity in Europe over 200 years", European Review of Economic History 11/2, (2007)

@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T16:01:37+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in France: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -448,3 +448,30 @@ This series has no gap-filled years.
 - Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
 - United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
 - United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
+
+## Comparison with the Energy History Project
+
+We compare our apparent consumption of France, with today's borders, with the energy consumption reconstructed by the historians of the Energy History Project for the same country. The project's series is its total consumption in PJ times the share of each fuel, as it publishes them. Ratio = our series divided by the project's (1.00 = equal).
+
+Coal: 1800-1849: median ratio 0.99 (matches); 1850-1899: median ratio 0.89 (differs by less than 15 %); 1900-1949: median ratio 0.88 (differs by less than 15 %); 1950-2008: median ratio 0.99 (matches).
+
+Oil: 1850-1899: median ratio 0.93 (differs by less than 15 %); 1900-1949: median ratio 0.96 (matches); 1950-2008: median ratio 1.11 (differs by less than 15 %).
+
+Gas: 1950-2008: median ratio 1.05 (differs by less than 15 %).
+
+| Fuel | Period | Years compared | Median ratio | Minimum | Maximum |
+|---|---|---|---|---|---|
+| Coal | 1800-1849 | 50 | 0.99 | 0.90 | 1.01 |
+| Coal | 1850-1899 | 50 | 0.89 | 0.88 | 0.96 |
+| Coal | 1900-1949 | 50 | 0.88 | 0.83 | 1.02 |
+| Coal | 1950-2008 | 59 | 0.99 | 0.90 | 1.04 |
+| Gas | 1950-2008 | 59 | 1.05 | 0.64 | 1.15 |
+| Oil | 1850-1899 | 37 | 0.93 | 0.69 | 1.96 |
+| Oil | 1900-1949 | 44 | 0.96 | 0.74 | 4.26 |
+| Oil | 1950-2008 | 59 | 1.11 | 0.94 | 1.22 |
+
+Likely cause of the differences: unexplained with the data of the database.
+
+The project's figures are cited but not redistributed: only the summaries by period are given here.
+
+Source of the project: Elaborated by Ben Gales, Paolo Malanima and Paul Warde for Kander et al, Power to the People (Princeton, 2013).

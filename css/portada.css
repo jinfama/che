@@ -1,8 +1,11 @@
-/* CHE · portada «progreso y emisiones» en una sola pantalla: maqueta inclinada del mundo sobre el azul de la foto. */
+/* CHE · portada «abundancia y humo» en una sola pantalla: el mundo de la luz arriba y su reflejo de humo abajo. */
 body.portada { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
 body.portada .che-pie { display: none; }
 .pantalla { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .maqueta { position: relative; flex: 1; min-height: 0; background: var(--naranja); overflow: hidden; }
+/* El grano es negro puro con transparencia: en «normal» da los mismos píxeles que en «multiply», pero no obliga a
+   recomponer la mezcla en cada fotograma de la animación (34 → 60 fps en la captura sin pantalla, 2-dic). */
+.maqueta.grano::after { mix-blend-mode: normal; }
 #lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #lienzo:active { cursor: grabbing; }
 .cabeza { position: absolute; left: var(--hueco); top: clamp(12px, 3vh, 36px); z-index: 5; pointer-events: none; max-width: 40vw; }
@@ -17,16 +20,22 @@ body.portada .che-pie { display: none; }
 .contador b { font: 800 clamp(20px, 3vh, 30px)/1 var(--slab); display: block; }
 .che-sello { position: absolute; left: var(--hueco); bottom: 64px; z-index: 5; color: #fff; pointer-events: none; font: 900 clamp(40px, min(8vh, 6vw), 110px)/.8 var(--slab); }
 .che-sello span { font-weight: 300; }
-.leyendas { position: absolute; right: var(--hueco); bottom: 64px; text-align: right; z-index: 5; color: #fff; font: 500 12px/1.3 var(--txt); display: grid; gap: 8px; pointer-events: none; }
-.leyendas .grad { margin-left: auto; width: 180px; height: 11px; border: 1px solid #fff; margin: 3px 0; }
-.leyendas .fila { display: flex; gap: 8px; align-items: flex-end; }
-.leyendas .chim { width: 8px; background: #fff; border: 1px solid var(--tinta); }
+/* Leyendas pegadas a la franja blanca, en el extremo del «paralelo 38» y en espejo: la de la luz encima (la escala junto
+   a la franja) y la del humo debajo. --hor lo pone portada.js: altura de la mitad de arriba. */
+.ley { position: absolute; right: var(--hueco); z-index: 5; color: #fff; font: 500 12px/1.3 var(--txt); text-align: right; pointer-events: none; text-shadow: 0 0 6px rgba(21,24,30,.25); }
+.ley-arriba { bottom: calc(100% - var(--hor, 50%) + 9px); }
+.ley-abajo { top: calc(var(--hor, 50%) + 7px + 9px); display: flex; gap: 16px; justify-content: flex-end; align-items: center; }
+.ley .escala { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 4px; font: 500 10px/1 var(--mono); }
+.ley .grad { display: block; width: 180px; height: 9px; border: 1px solid #fff; background: linear-gradient(90deg, #1d4a84, #ffd66e, #fffbe8); }
+.ley-abajo span { display: inline-flex; align-items: center; gap: 5px; }
+.ley-abajo img { width: 32px; height: 22px; display: block; }
 .mandos { position: absolute; left: var(--hueco); right: var(--hueco); bottom: 12px; z-index: 6; display: flex; align-items: center; gap: 10px; }
 .mandos .boton { padding: 4px 11px; font-size: 15px; }
 .mandos input[type=range] { flex: 1; accent-color: var(--tinta); min-width: 80px; }
 .mandos .pastillas button { padding: 6px 10px; font-size: 13px; }
 .mandos .sello-provisional { transform: none; font-size: 10px; }
-.puertas-tira { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--tinta); border-top: 2px solid var(--tinta); flex: 0 0 auto; }
+/* una columna por sección, sean cinco o seis (flujos) */
+.puertas-tira { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--tinta); border-top: 2px solid var(--tinta); flex: 0 0 auto; }
 .puertas-tira a { color: #fff; text-decoration: none; padding: clamp(8px, 1.4vh, 14px) 16px; border-right: 1px solid rgba(255,255,255,.22); display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
 .puertas-tira a:hover { background: var(--naranja); }
 .puertas-tira b { font: 900 clamp(20px, 2.6vh, 30px)/1 var(--slab); color: var(--naranja); grid-row: span 2; }
@@ -34,13 +43,72 @@ body.portada .che-pie { display: none; }
 .puertas-tira span { font: 700 clamp(17px, 2.2vh, 24px)/1 var(--slab); }
 .puertas-tira i { font: 400 12px/1.25 var(--txt); font-style: normal; opacity: .75; }
 @media (max-width: 1100px) { .puertas-tira i { display: none; } .lema { display: none; } .che-sello { display: none; } }
-@media (max-width: 760px) {
-  .cabeza { max-width: none; right: var(--hueco); }
-  .contador, .leyendas, .mandos .pastillas, .mandos .sello-provisional { display: none; }
-  .marcador { top: auto; bottom: 56px; }
-  .puertas-tira a { grid-template-columns: 1fr; padding: 8px 6px; text-align: center; }
-  .puertas-tira b { grid-row: auto; font-size: 15px; }
-  .puertas-tira span { font-size: 13px; }
+@media (min-width: 761px) { .sello-movil { display: none; } }
+/* tableta táctil: mandos de dedo */
+@media (pointer: coarse) and (min-width: 761px) {
+  .mandos .boton { min-width: 46px; min-height: 42px; justify-content: center; }
+  .mandos .pastillas button { min-height: 42px; padding: 0 12px; font-size: 14px; }
+  .mandos input[type=range] { height: 42px; }
 }
+/* tableta (761-1100 px) con seis secciones: el número encima del nombre, para que quepan */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .puertas-tira a { grid-template-columns: 1fr; padding: 10px 12px; row-gap: 2px; }
+  .puertas-tira b { grid-row: auto; font-size: 17px; }
+  .puertas-tira span { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Móvil en vertical (2-dic-2026, «prepara versión móvil»): una sola pantalla sin desplazar. Arriba, título y año (con el
+   sello de provisional); junto a la franja, las dos leyendas en espejo; abajo, al alcance del pulgar, los mandos en dos
+   filas (IDH/PIB y CO2 por habitante/total; reproducir y año); debajo, las secciones en dos filas de tres. El mapa deja
+   libres esas bandas (portada.js, medir). Tocar una mitad la enfoca; tocar un país abre su historia; tocarla la cierra. */
+@media (max-width: 760px) {
+  .cabeza { left: 14px; top: 12px; max-width: 62%; right: auto; }
+  .titulo-cartel { font-size: clamp(26px, 8.4vw, 36px); }
+  .marcador { top: 10px; right: 14px; bottom: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .anio-cartel { font-size: clamp(38px, 12vw, 52px); }
+  .contador { display: none; }
+  .marcador .sello-movil { transform: none; font-size: 10px; padding: 4px 6px; }
+  .ley { display: block; right: 12px; font-size: 11.5px; line-height: 1.25; }
+  .ley .escala { gap: 5px; margin-top: 3px; }
+  .ley .grad { width: 84px; height: 8px; }
+  .ley-abajo { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .ley-abajo img { width: 26px; height: 18px; }
+  .mandos {
+    left: 12px; right: 12px; bottom: 10px; display: grid; gap: 8px 10px;
+    grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "color color altura" "play regla regla";
+  }
+  .mandos #color { grid-area: color; justify-self: start; }
+  .mandos #altura { grid-area: altura; justify-self: end; }
+  .mandos #play { grid-area: play; }
+  .mandos #regla { grid-area: regla; }
+  .mandos .pastillas { flex-wrap: nowrap; box-shadow: 3px 3px 0 rgba(21,24,30,.35); }
+  .mandos .pastillas button { min-height: 44px; min-width: 46px; padding: 0 10px; font-size: 13.5px; white-space: nowrap; }
+  .mandos .boton { width: 48px; height: 44px; justify-content: center; padding: 0; font-size: 17px; box-shadow: 3px 3px 0 rgba(21,24,30,.35); }
+  .mandos .sello-provisional { display: none; }
+  /* regla de año para el dedo: pista blanca con borde de tinta y un tirador cuadrado de 26 px */
+  .mandos input[type=range] { -webkit-appearance: none; appearance: none; height: 44px; margin: 0; background: transparent; min-width: 0; }
+  .mandos input[type=range]::-webkit-slider-runnable-track { height: 8px; background: #fff; border: 2px solid var(--tinta); }
+  .mandos input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; background: var(--tinta); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tinta); }
+  .mandos input[type=range]::-moz-range-track { height: 6px; background: #fff; border: 2px solid var(--tinta); }
+  .mandos input[type=range]::-moz-range-thumb { width: 22px; height: 22px; background: var(--tinta); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tinta); }
+  .puertas-tira { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .puertas-tira a { min-height: 46px; padding: 4px 8px; align-items: center; column-gap: 6px; border-bottom: 1px solid rgba(255,255,255,.22); }
+  .puertas-tira b { grid-row: auto; font-size: 14px; }
+  .puertas-tira span { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* con la historia abierta: arriba tapa el año; abajo, las leyendas y la fila de IDH/PIB y CO2 */
+  [data-historia="arriba"] .marcador { display: none; }
+  [data-historia="abajo"] .mandos .pastillas { visibility: hidden; }
+}
+/* teléfono apaisado (poca altura): sin el contador, título y año más pequeños y la tira de secciones en una línea baja */
+@media (max-height: 520px) and (min-width: 761px) and (pointer: coarse) {
+  .contador { display: none; }
+  .titulo-cartel { font-size: 26px; }
+  .anio-cartel { font-size: 40px; }
+  .puertas-tira a { grid-template-columns: 1fr; padding: 4px 10px; min-height: 40px; align-items: center; }
+  .puertas-tira b { display: none; }
+  .puertas-tira span { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mandos { bottom: 8px; }
+}
+@media (max-width: 380px) { .mandos .pastillas button { padding: 0 8px; font-size: 13px; } .puertas-tira b { display: none; } }
 
-.con-historia .che-sello, .con-historia .leyendas, .con-historia .cabeza { display: none; }
+.con-historia .che-sello, .con-historia .cabeza { display: none; }
+@media (max-width: 1100px) { .con-historia .ley { display: none; } }   /* en pantallas estrechas la historia ocupa la derecha */
