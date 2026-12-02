@@ -433,6 +433,8 @@ function filasPanel(sid, iso, y0, y1) {
     const q = P[sid], k = q && !(q instanceof Promise) ? q.idx.get(iso) : null;
     return d3.range(y0, y1 + 1).map((y) => { const [v, e] = valor(sid, iso, y); return { y, v, e: v == null ? 'sin' : ESTADO_BLQ[e] || 'pub', pe: k != null ? q.p.pe?.[k]?.[y - q.p.y0] : null, blq: true }; });
   }
+  // total del CO2 de lo extraído: 2 = cota mínima (falta algún combustible), 1 = producción estimada
+  if (sid === 'co2_extraccion_total') return d3.range(y0, y1 + 1).map((y) => { const [v, e] = valor(sid, iso, y); return { y, v, e: v == null ? 'sin' : e === 2 ? 'parcial' : e ? 'est' : 'fuente', tot: e === 2 }; });
   const tot = esTotal(sid);
   return d3.range(y0, y1 + 1).map((y) => { const [v, e] = valor(sid, iso, y); return { y, v, e: v == null ? 'sin' : e ? (tot ? 'parcial' : 'est') : 'fuente', tot }; });
 }

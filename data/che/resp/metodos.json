@@ -10,8 +10,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "total",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1750_cota_minima_hab",
@@ -24,8 +23,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "hab",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1750_desde_primera_cifra_total",
@@ -38,8 +36,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "total",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1750_desde_primera_cifra_hab",
@@ -52,8 +49,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "hab",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1750_huecos_estimados_total",
@@ -66,8 +62,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "total",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1750_huecos_estimados_hab",
@@ -80,8 +75,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "hab",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1851_cota_minima_total",
@@ -94,8 +88,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "total",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1851_cota_minima_hab",
@@ -108,8 +101,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "hab",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1851_desde_primera_cifra_total",
@@ -122,8 +114,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "total",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1851_desde_primera_cifra_hab",
@@ -136,8 +127,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "hab",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1851_huecos_estimados_total",
@@ -150,8 +140,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "total",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_1851_huecos_estimados_hab",
@@ -164,8 +153,7 @@
 "alcance": "co2_fosil",
 "por_habitante": "hab",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1750_cota_minima_total",
@@ -178,8 +166,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "total",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1750_cota_minima_hab",
@@ -192,8 +179,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "hab",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1750_desde_primera_cifra_total",
@@ -206,8 +192,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "total",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1750_desde_primera_cifra_hab",
@@ -220,8 +205,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "hab",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1750_huecos_estimados_total",
@@ -234,8 +218,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "total",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1750_huecos_estimados_hab",
@@ -248,8 +231,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "hab",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1851_cota_minima_total",
@@ -262,8 +244,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "total",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1851_cota_minima_hab",
@@ -276,8 +257,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "hab",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1851_desde_primera_cifra_total",
@@ -290,8 +270,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "total",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1851_desde_primera_cifra_hab",
@@ -304,8 +283,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "hab",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1851_huecos_estimados_total",
@@ -318,8 +296,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "total",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "co2_fosil_suelo_1851_huecos_estimados_hab",
@@ -332,8 +309,7 @@
 "alcance": "co2_fosil_suelo",
 "por_habitante": "hab",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1750_cota_minima_total",
@@ -346,8 +322,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "total",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1750_cota_minima_hab",
@@ -360,8 +335,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "hab",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1750_desde_primera_cifra_total",
@@ -374,8 +348,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "total",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1750_desde_primera_cifra_hab",
@@ -388,8 +361,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "hab",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1750_huecos_estimados_total",
@@ -402,8 +374,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "total",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1750_huecos_estimados_hab",
@@ -416,8 +387,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "hab",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1851_cota_minima_total",
@@ -430,8 +400,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "total",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1851_cota_minima_hab",
@@ -444,8 +413,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "hab",
 "huecos": "cota_minima",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1851_desde_primera_cifra_total",
@@ -458,8 +426,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "total",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1851_desde_primera_cifra_hab",
@@ -472,8 +439,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "hab",
 "huecos": "desde_primera_cifra",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1851_huecos_estimados_total",
@@ -486,8 +452,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "total",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "gei_co2e_1851_huecos_estimados_hab",
@@ -500,8 +465,7 @@
 "alcance": "gei_co2e",
 "por_habitante": "hab",
 "huecos": "huecos_estimados",
-"familia": "acumulado",
-"referencia": null
+"familia": "acumulado"
 },
 {
 "metodo_id": "calentamiento_co2_fosil_ref1850_cota_minima_total",
@@ -586,5 +550,379 @@
 "huecos": "cota_minima",
 "familia": "calentamiento",
 "referencia": 1850.0
+},
+{
+"metodo_id": "tecnologia_central_co2_fosil_1750",
+"label_es": "CO2 fósil desde 1750 · tecnología media del mundo (intensidad media del periodo)",
+"label_en": "Fossil CO2 from 1750 · world-average technology (average intensity of the period)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1750 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad media del periodo»: una sola intensidad para todo el periodo, el pastel acumulado entre el PIB mundial acumulado, que se multiplica por el PIB acumulado de cada país. No hay cambio técnico, ni entre países ni a lo largo del tiempo. Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: aísla lo que se debe solo al tamaño de la economía y es el cálculo más simple de explicar. Pega: aplica la misma intensidad a siglos de historia, aunque la intensidad de carbono del mundo ha cambiado mucho con el tiempo.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil CO2) from 1750 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “average intensity of the period”: one single intensity for the whole period, the accumulated pie divided by accumulated world GDP, multiplied by each country’s accumulated GDP. There is no technical change, neither between countries nor over time. It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: it isolates what is due only to the size of the economy and it is the simplest calculation to explain. Drawback: it applies the same intensity to centuries of history, although the world’s carbon intensity has changed a lot over time.",
+"unidad": "Mt CO2",
+"inicio": 1750,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "central"
+},
+{
+"metodo_id": "tecnologia_anual_co2_fosil_1750",
+"label_es": "CO2 fósil desde 1750 · tecnología media del mundo (intensidad de cada año)",
+"label_en": "Fossil CO2 from 1750 · world-average technology (intensity of each year)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1750 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad de cada año»: cada año se reparte lo emitido por el mundo ese año según la parte del PIB mundial que tuvo cada país ese año, y se suman los años. La intensidad cambia con el tiempo, pero es la misma para todos los países dentro de cada año. Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: cada año usa la intensidad media de ese año, que sí cambia con el tiempo. Pega: sigue suponiendo la misma tecnología para todos los países en cada año, y los años antiguos pesan según un PIB muy estimado.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil CO2) from 1750 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “intensity of each year”: each year what the world emitted that year is split according to each country’s share of world GDP that year, and the years are added up. The intensity changes over time, but it is the same for all countries within each year. It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: each year uses that year’s average intensity, which does change over time. Drawback: it still assumes the same technology for all countries in each year, and the early years weigh according to a heavily estimated GDP.",
+"unidad": "Mt CO2",
+"inicio": 1750,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "anual"
+},
+{
+"metodo_id": "tecnologia_central_co2_fosil_1851",
+"label_es": "CO2 fósil desde 1851 · tecnología media del mundo (intensidad media del periodo)",
+"label_en": "Fossil CO2 from 1851 · world-average technology (average intensity of the period)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad media del periodo»: una sola intensidad para todo el periodo, el pastel acumulado entre el PIB mundial acumulado, que se multiplica por el PIB acumulado de cada país. No hay cambio técnico, ni entre países ni a lo largo del tiempo. Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: aísla lo que se debe solo al tamaño de la economía y es el cálculo más simple de explicar. Pega: aplica la misma intensidad a siglos de historia, aunque la intensidad de carbono del mundo ha cambiado mucho con el tiempo.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “average intensity of the period”: one single intensity for the whole period, the accumulated pie divided by accumulated world GDP, multiplied by each country’s accumulated GDP. There is no technical change, neither between countries nor over time. It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: it isolates what is due only to the size of the economy and it is the simplest calculation to explain. Drawback: it applies the same intensity to centuries of history, although the world’s carbon intensity has changed a lot over time.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "central"
+},
+{
+"metodo_id": "tecnologia_anual_co2_fosil_1851",
+"label_es": "CO2 fósil desde 1851 · tecnología media del mundo (intensidad de cada año)",
+"label_en": "Fossil CO2 from 1851 · world-average technology (intensity of each year)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad de cada año»: cada año se reparte lo emitido por el mundo ese año según la parte del PIB mundial que tuvo cada país ese año, y se suman los años. La intensidad cambia con el tiempo, pero es la misma para todos los países dentro de cada año. Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: cada año usa la intensidad media de ese año, que sí cambia con el tiempo. Pega: sigue suponiendo la misma tecnología para todos los países en cada año, y los años antiguos pesan según un PIB muy estimado.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “intensity of each year”: each year what the world emitted that year is split according to each country’s share of world GDP that year, and the years are added up. The intensity changes over time, but it is the same for all countries within each year. It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: each year uses that year’s average intensity, which does change over time. Drawback: it still assumes the same technology for all countries in each year, and the early years weigh according to a heavily estimated GDP.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "anual"
+},
+{
+"metodo_id": "tecnologia_central_co2_fosil_suelo_1750",
+"label_es": "CO2 fósil y del suelo desde 1750 · tecnología media del mundo (intensidad media del periodo)",
+"label_en": "Fossil and land-use CO2 from 1750 · world-average technology (average intensity of the period)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1750 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad media del periodo»: una sola intensidad para todo el periodo, el pastel acumulado entre el PIB mundial acumulado, que se multiplica por el PIB acumulado de cada país. No hay cambio técnico, ni entre países ni a lo largo del tiempo. Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: aísla lo que se debe solo al tamaño de la economía y es el cálculo más simple de explicar. Pega: aplica la misma intensidad a siglos de historia, aunque la intensidad de carbono del mundo ha cambiado mucho con el tiempo.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1750 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “average intensity of the period”: one single intensity for the whole period, the accumulated pie divided by accumulated world GDP, multiplied by each country’s accumulated GDP. There is no technical change, neither between countries nor over time. It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: it isolates what is due only to the size of the economy and it is the simplest calculation to explain. Drawback: it applies the same intensity to centuries of history, although the world’s carbon intensity has changed a lot over time.",
+"unidad": "Mt CO2",
+"inicio": 1750,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "central"
+},
+{
+"metodo_id": "tecnologia_anual_co2_fosil_suelo_1750",
+"label_es": "CO2 fósil y del suelo desde 1750 · tecnología media del mundo (intensidad de cada año)",
+"label_en": "Fossil and land-use CO2 from 1750 · world-average technology (intensity of each year)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1750 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad de cada año»: cada año se reparte lo emitido por el mundo ese año según la parte del PIB mundial que tuvo cada país ese año, y se suman los años. La intensidad cambia con el tiempo, pero es la misma para todos los países dentro de cada año. Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: cada año usa la intensidad media de ese año, que sí cambia con el tiempo. Pega: sigue suponiendo la misma tecnología para todos los países en cada año, y los años antiguos pesan según un PIB muy estimado.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1750 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “intensity of each year”: each year what the world emitted that year is split according to each country’s share of world GDP that year, and the years are added up. The intensity changes over time, but it is the same for all countries within each year. It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: each year uses that year’s average intensity, which does change over time. Drawback: it still assumes the same technology for all countries in each year, and the early years weigh according to a heavily estimated GDP.",
+"unidad": "Mt CO2",
+"inicio": 1750,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "anual"
+},
+{
+"metodo_id": "tecnologia_central_co2_fosil_suelo_1851",
+"label_es": "CO2 fósil y del suelo desde 1851 · tecnología media del mundo (intensidad media del periodo)",
+"label_en": "Fossil and land-use CO2 from 1851 · world-average technology (average intensity of the period)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad media del periodo»: una sola intensidad para todo el periodo, el pastel acumulado entre el PIB mundial acumulado, que se multiplica por el PIB acumulado de cada país. No hay cambio técnico, ni entre países ni a lo largo del tiempo. Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: aísla lo que se debe solo al tamaño de la economía y es el cálculo más simple de explicar. Pega: aplica la misma intensidad a siglos de historia, aunque la intensidad de carbono del mundo ha cambiado mucho con el tiempo.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “average intensity of the period”: one single intensity for the whole period, the accumulated pie divided by accumulated world GDP, multiplied by each country’s accumulated GDP. There is no technical change, neither between countries nor over time. It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: it isolates what is due only to the size of the economy and it is the simplest calculation to explain. Drawback: it applies the same intensity to centuries of history, although the world’s carbon intensity has changed a lot over time.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "central"
+},
+{
+"metodo_id": "tecnologia_anual_co2_fosil_suelo_1851",
+"label_es": "CO2 fósil y del suelo desde 1851 · tecnología media del mundo (intensidad de cada año)",
+"label_en": "Fossil and land-use CO2 from 1851 · world-average technology (intensity of each year)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. El pastel se reparte entre los países según su PIB. Variante «intensidad de cada año»: cada año se reparte lo emitido por el mundo ese año según la parte del PIB mundial que tuvo cada país ese año, y se suman los años. La intensidad cambia con el tiempo, pero es la misma para todos los países dentro de cada año. Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año. Ventaja: cada año usa la intensidad media de ese año, que sí cambia con el tiempo. Pega: sigue suponiendo la misma tecnología para todos los países en cada año, y los años antiguos pesan según un PIB muy estimado.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. The pie is split among countries according to their GDP. Variant “intensity of each year”: each year what the world emitted that year is split according to each country’s share of world GDP that year, and the years are added up. The intensity changes over time, but it is the same for all countries within each year. It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year. Advantage: each year uses that year’s average intensity, which does change over time. Drawback: it still assumes the same technology for all countries in each year, and the early years weigh according to a heavily estimated GDP.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "anual"
+},
+{
+"metodo_id": "tecnologia_central_gei_co2e_1750",
+"label_es": "Todos los gases (CO2e) desde 1750 · tecnología media del mundo (intensidad media del periodo)",
+"label_en": "All gases (CO2e) from 1750 · world-average technology (average intensity of the period)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1750 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. El pastel se reparte entre los países según su PIB. Variante «intensidad media del periodo»: una sola intensidad para todo el periodo, el pastel acumulado entre el PIB mundial acumulado, que se multiplica por el PIB acumulado de cada país. No hay cambio técnico, ni entre países ni a lo largo del tiempo. Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año, dado como rango (cuota baja y alta). Ventaja: aísla lo que se debe solo al tamaño de la economía y es el cálculo más simple de explicar. Pega: aplica la misma intensidad a siglos de historia, aunque la intensidad de carbono del mundo ha cambiado mucho con el tiempo.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1750 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. The pie is split among countries according to their GDP. Variant “average intensity of the period”: one single intensity for the whole period, the accumulated pie divided by accumulated world GDP, multiplied by each country’s accumulated GDP. There is no technical change, neither between countries nor over time. It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year, given as a range (low and high share). Advantage: it isolates what is due only to the size of the economy and it is the simplest calculation to explain. Drawback: it applies the same intensity to centuries of history, although the world’s carbon intensity has changed a lot over time.",
+"unidad": "Mt CO2e",
+"inicio": 1750,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "central"
+},
+{
+"metodo_id": "tecnologia_anual_gei_co2e_1750",
+"label_es": "Todos los gases (CO2e) desde 1750 · tecnología media del mundo (intensidad de cada año)",
+"label_en": "All gases (CO2e) from 1750 · world-average technology (intensity of each year)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1750 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. El pastel se reparte entre los países según su PIB. Variante «intensidad de cada año»: cada año se reparte lo emitido por el mundo ese año según la parte del PIB mundial que tuvo cada país ese año, y se suman los años. La intensidad cambia con el tiempo, pero es la misma para todos los países dentro de cada año. Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año, dado como rango (cuota baja y alta). Ventaja: cada año usa la intensidad media de ese año, que sí cambia con el tiempo. Pega: sigue suponiendo la misma tecnología para todos los países en cada año, y los años antiguos pesan según un PIB muy estimado.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1750 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. The pie is split among countries according to their GDP. Variant “intensity of each year”: each year what the world emitted that year is split according to each country’s share of world GDP that year, and the years are added up. The intensity changes over time, but it is the same for all countries within each year. It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year, given as a range (low and high share). Advantage: each year uses that year’s average intensity, which does change over time. Drawback: it still assumes the same technology for all countries in each year, and the early years weigh according to a heavily estimated GDP.",
+"unidad": "Mt CO2e",
+"inicio": 1750,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "anual"
+},
+{
+"metodo_id": "tecnologia_central_gei_co2e_1851",
+"label_es": "Todos los gases (CO2e) desde 1851 · tecnología media del mundo (intensidad media del periodo)",
+"label_en": "All gases (CO2e) from 1851 · world-average technology (average intensity of the period)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. El pastel se reparte entre los países según su PIB. Variante «intensidad media del periodo»: una sola intensidad para todo el periodo, el pastel acumulado entre el PIB mundial acumulado, que se multiplica por el PIB acumulado de cada país. No hay cambio técnico, ni entre países ni a lo largo del tiempo. Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año, dado como rango (cuota baja y alta). Ventaja: aísla lo que se debe solo al tamaño de la economía y es el cálculo más simple de explicar. Pega: aplica la misma intensidad a siglos de historia, aunque la intensidad de carbono del mundo ha cambiado mucho con el tiempo.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. The pie is split among countries according to their GDP. Variant “average intensity of the period”: one single intensity for the whole period, the accumulated pie divided by accumulated world GDP, multiplied by each country’s accumulated GDP. There is no technical change, neither between countries nor over time. It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year, given as a range (low and high share). Advantage: it isolates what is due only to the size of the economy and it is the simplest calculation to explain. Drawback: it applies the same intensity to centuries of history, although the world’s carbon intensity has changed a lot over time.",
+"unidad": "Mt CO2e",
+"inicio": 1851,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "central"
+},
+{
+"metodo_id": "tecnologia_anual_gei_co2e_1851",
+"label_es": "Todos los gases (CO2e) desde 1851 · tecnología media del mundo (intensidad de cada año)",
+"label_en": "All gases (CO2e) from 1851 · world-average technology (intensity of each year)",
+"texto_es": "Emisiones virtuales con la tecnología media del mundo: lo que emitiría cada país si produjera su PIB con la intensidad de carbono media del mundo, igual para todos. Es un método de la base, propuesto por Juan Infante-Amate; no procede de la literatura. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. El pastel se reparte entre los países según su PIB. Variante «intensidad de cada año»: cada año se reparte lo emitido por el mundo ese año según la parte del PIB mundial que tuvo cada país ese año, y se suman los años. La intensidad cambia con el tiempo, pero es la misma para todos los países dentro de cada año. Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. El PIB es el PIB total en dólares internacionales de 2011 en paridad de poder adquisitivo (serie de Maddison), muy rellenado antes de 1870: el 92 % de las cifras de PIB por habitante de los países y años anteriores a 1870 son estimaciones de la base, y el 50 % desde entonces; la columna de años estimados cuenta, por país, los años de la ventana con PIB por habitante rellenado. Un país sin PIB en algún año de la ventana queda sin valor (NA) desde ese año, y los territorios que no están en el panel de PIB no aparecen. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La cuota sobre el mundo es el porcentaje de la cifra del país frente al pastel acumulado del mismo año, dado como rango (cuota baja y alta). Ventaja: cada año usa la intensidad media de ese año, que sí cambia con el tiempo. Pega: sigue suponiendo la misma tecnología para todos los países en cada año, y los años antiguos pesan según un PIB muy estimado.",
+"texto_en": "Virtual emissions with the world-average technology: what each country would emit if it produced its GDP with the world-average carbon intensity, the same for all. It is a method of the database, proposed by Juan Infante-Amate; it does not come from the literature. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. The pie is split among countries according to their GDP. Variant “intensity of each year”: each year what the world emitted that year is split according to each country’s share of world GDP that year, and the years are added up. The intensity changes over time, but it is the same for all countries within each year. It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. GDP is total GDP in 2011 international dollars at purchasing power parity (Maddison series), heavily filled in before 1870: 92 % of the per-capita GDP figures for countries and years before 1870 are estimates by the database, and 50 % from then on; the estimated-years column counts, per country, the years of the window with filled per-capita GDP. A country with no GDP in some year of the window has no value (NA) from that year on, and territories outside the GDP panel do not appear. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The share of the world is the country’s figure as a percentage of the accumulated pie of the same year, given as a range (low and high share). Advantage: each year uses that year’s average intensity, which does change over time. Drawback: it still assumes the same technology for all countries in each year, and the early years weigh according to a heavily estimated GDP.",
+"unidad": "Mt CO2e",
+"inicio": 1851,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "tecnologia",
+"variante": "anual"
+},
+{
+"metodo_id": "parte_justa_personas_anio_co2_fosil_1851",
+"label_es": "CO2 fósil desde 1851 · parte justa por población (por personas-año)",
+"label_en": "Fossil CO2 from 1851 · fair share by population (per person-year)",
+"texto_es": "Parte justa de las emisiones: la parte del pastel que correspondería a cada país si se repartiera a partes iguales por habitante. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «por personas-año» (la central): el pastel se reparte en proporción a la población acumulada de cada país, es decir, la suma de su población de cada año desde 1851, frente a la del mundo. Con este criterio de reparto igual por habitante trabajan Hickel (2020, Lancet Planetary Health), que reparte según la población promediada desde 1850, Fanning y Hickel (2023, Nature Sustainability) y BASIC (2011), que reparte por igual el acumulado por habitante. Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La fila del mundo (WLD) es el pastel. La cuota sobre el mundo es el porcentaje de la parte justa del país frente al pastel acumulado. Ventaja: da lo mismo a cada persona-año, así que compara con claridad lo emitido con lo que «tocaría». Pega: no tiene en cuenta que las personas de épocas distintas disponían de tecnologías muy distintas, y da más peso a los países ya muy poblados al empezar.",
+"texto_en": "Fair share of emissions: the part of the pie that would correspond to each country if it were split equally per inhabitant. The “pie” is what the whole world emitted (fossil CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “per person-year” (the central one): the pie is split in proportion to each country’s accumulated population, that is, the sum of its population in every year since 1851, against the world’s. This equal per-inhabitant split is the criterion of Hickel (2020, Lancet Planetary Health), who splits by population averaged from 1850, Fanning and Hickel (2023, Nature Sustainability) and BASIC (2011), who split the accumulated total equally per inhabitant. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The world row (WLD) is the pie. The share of the world is the country’s fair share as a percentage of the accumulated pie. Advantage: it gives the same to every person-year, so it compares clearly what was emitted with what would be “due”. Drawback: it ignores that people in different eras had very different technologies, and it gives more weight to countries that were already very populous at the start.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "parte_justa",
+"reparto": "personas_anio"
+},
+{
+"metodo_id": "parte_justa_anual_co2_fosil_1851",
+"label_es": "CO2 fósil desde 1851 · parte justa por población (anual)",
+"label_en": "Fossil CO2 from 1851 · fair share by population (annual)",
+"texto_es": "Parte justa de las emisiones: la parte del pastel que correspondería a cada país si se repartiera a partes iguales por habitante. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «anual»: cada año se reparte lo emitido por el mundo ese año según la parte de la población mundial que tuvo cada país ese año, y se suman los años. Sigue a Matthews (2016, Nature Climate Change), que mide la cantidad en que las contribuciones nacionales al clima han superado, a lo largo del tiempo, un reparto hipotético igual por habitante (traducción nuestra de «the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time»). Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La fila del mundo (WLD) es el pastel. La cuota sobre el mundo es el porcentaje de la parte justa del país frente al pastel acumulado. Ventaja: cada año usa la población de ese año, de modo que un país que crece pesa más cuando crece. Pega: da más peso a los años recientes, en los que se emitió más, y también ignora las diferencias de tecnología entre épocas.",
+"texto_en": "Fair share of emissions: the part of the pie that would correspond to each country if it were split equally per inhabitant. The “pie” is what the whole world emitted (fossil CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “annual”: each year what the world emitted that year is split according to each country’s share of world population that year, and the years are added up. It follows Matthews (2016, Nature Climate Change), who measures “the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time”. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The world row (WLD) is the pie. The share of the world is the country’s fair share as a percentage of the accumulated pie. Advantage: each year uses that year’s population, so a growing country weighs more when it grows. Drawback: it gives more weight to recent years, when more was emitted, and it also ignores differences in technology between eras.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "parte_justa",
+"reparto": "anual"
+},
+{
+"metodo_id": "parte_justa_personas_anio_co2_fosil_suelo_1851",
+"label_es": "CO2 fósil y del suelo desde 1851 · parte justa por población (por personas-año)",
+"label_en": "Fossil and land-use CO2 from 1851 · fair share by population (per person-year)",
+"texto_es": "Parte justa de las emisiones: la parte del pastel que correspondería a cada país si se repartiera a partes iguales por habitante. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «por personas-año» (la central): el pastel se reparte en proporción a la población acumulada de cada país, es decir, la suma de su población de cada año desde 1851, frente a la del mundo. Con este criterio de reparto igual por habitante trabajan Hickel (2020, Lancet Planetary Health), que reparte según la población promediada desde 1850, Fanning y Hickel (2023, Nature Sustainability) y BASIC (2011), que reparte por igual el acumulado por habitante. Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La fila del mundo (WLD) es el pastel. La cuota sobre el mundo es el porcentaje de la parte justa del país frente al pastel acumulado. Ventaja: da lo mismo a cada persona-año, así que compara con claridad lo emitido con lo que «tocaría». Pega: no tiene en cuenta que las personas de épocas distintas disponían de tecnologías muy distintas, y da más peso a los países ya muy poblados al empezar.",
+"texto_en": "Fair share of emissions: the part of the pie that would correspond to each country if it were split equally per inhabitant. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “per person-year” (the central one): the pie is split in proportion to each country’s accumulated population, that is, the sum of its population in every year since 1851, against the world’s. This equal per-inhabitant split is the criterion of Hickel (2020, Lancet Planetary Health), who splits by population averaged from 1850, Fanning and Hickel (2023, Nature Sustainability) and BASIC (2011), who split the accumulated total equally per inhabitant. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The world row (WLD) is the pie. The share of the world is the country’s fair share as a percentage of the accumulated pie. Advantage: it gives the same to every person-year, so it compares clearly what was emitted with what would be “due”. Drawback: it ignores that people in different eras had very different technologies, and it gives more weight to countries that were already very populous at the start.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "parte_justa",
+"reparto": "personas_anio"
+},
+{
+"metodo_id": "parte_justa_anual_co2_fosil_suelo_1851",
+"label_es": "CO2 fósil y del suelo desde 1851 · parte justa por población (anual)",
+"label_en": "Fossil and land-use CO2 from 1851 · fair share by population (annual)",
+"texto_es": "Parte justa de las emisiones: la parte del pastel que correspondería a cada país si se repartiera a partes iguales por habitante. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «anual»: cada año se reparte lo emitido por el mundo ese año según la parte de la población mundial que tuvo cada país ese año, y se suman los años. Sigue a Matthews (2016, Nature Climate Change), que mide la cantidad en que las contribuciones nacionales al clima han superado, a lo largo del tiempo, un reparto hipotético igual por habitante (traducción nuestra de «the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time»). Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La fila del mundo (WLD) es el pastel. La cuota sobre el mundo es el porcentaje de la parte justa del país frente al pastel acumulado. Ventaja: cada año usa la población de ese año, de modo que un país que crece pesa más cuando crece. Pega: da más peso a los años recientes, en los que se emitió más, y también ignora las diferencias de tecnología entre épocas.",
+"texto_en": "Fair share of emissions: the part of the pie that would correspond to each country if it were split equally per inhabitant. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “annual”: each year what the world emitted that year is split according to each country’s share of world population that year, and the years are added up. It follows Matthews (2016, Nature Climate Change), who measures “the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time”. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The world row (WLD) is the pie. The share of the world is the country’s fair share as a percentage of the accumulated pie. Advantage: each year uses that year’s population, so a growing country weighs more when it grows. Drawback: it gives more weight to recent years, when more was emitted, and it also ignores differences in technology between eras.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "parte_justa",
+"reparto": "anual"
+},
+{
+"metodo_id": "parte_justa_personas_anio_gei_co2e_1851",
+"label_es": "Todos los gases (CO2e) desde 1851 · parte justa por población (por personas-año)",
+"label_en": "All gases (CO2e) from 1851 · fair share by population (per person-year)",
+"texto_es": "Parte justa de las emisiones: la parte del pastel que correspondería a cada país si se repartiera a partes iguales por habitante. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. Variante «por personas-año» (la central): el pastel se reparte en proporción a la población acumulada de cada país, es decir, la suma de su población de cada año desde 1851, frente a la del mundo. Con este criterio de reparto igual por habitante trabajan Hickel (2020, Lancet Planetary Health), que reparte según la población promediada desde 1850, Fanning y Hickel (2023, Nature Sustainability) y BASIC (2011), que reparte por igual el acumulado por habitante. Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La fila del mundo (WLD) es el pastel. La cuota sobre el mundo es el porcentaje de la parte justa del país frente al pastel acumulado, dado como rango (cuota baja y alta). Ventaja: da lo mismo a cada persona-año, así que compara con claridad lo emitido con lo que «tocaría». Pega: no tiene en cuenta que las personas de épocas distintas disponían de tecnologías muy distintas, y da más peso a los países ya muy poblados al empezar.",
+"texto_en": "Fair share of emissions: the part of the pie that would correspond to each country if it were split equally per inhabitant. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. Variant “per person-year” (the central one): the pie is split in proportion to each country’s accumulated population, that is, the sum of its population in every year since 1851, against the world’s. This equal per-inhabitant split is the criterion of Hickel (2020, Lancet Planetary Health), who splits by population averaged from 1850, Fanning and Hickel (2023, Nature Sustainability) and BASIC (2011), who split the accumulated total equally per inhabitant. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The world row (WLD) is the pie. The share of the world is the country’s fair share as a percentage of the accumulated pie, given as a range (low and high share). Advantage: it gives the same to every person-year, so it compares clearly what was emitted with what would be “due”. Drawback: it ignores that people in different eras had very different technologies, and it gives more weight to countries that were already very populous at the start.",
+"unidad": "Mt CO2e",
+"inicio": 1851,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "parte_justa",
+"reparto": "personas_anio"
+},
+{
+"metodo_id": "parte_justa_anual_gei_co2e_1851",
+"label_es": "Todos los gases (CO2e) desde 1851 · parte justa por población (anual)",
+"label_en": "All gases (CO2e) from 1851 · fair share by population (annual)",
+"texto_es": "Parte justa de las emisiones: la parte del pastel que correspondería a cada país si se repartiera a partes iguales por habitante. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. Variante «anual»: cada año se reparte lo emitido por el mundo ese año según la parte de la población mundial que tuvo cada país ese año, y se suman los años. Sigue a Matthews (2016, Nature Climate Change), que mide la cantidad en que las contribuciones nacionales al clima han superado, a lo largo del tiempo, un reparto hipotético igual por habitante (traducción nuestra de «the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time»). Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. La regla de huecos es «con huecos estimados»; en esta familia solo afecta a los búnkeres, porque el reparto no usa las emisiones de cada país. La fila del mundo (WLD) es el pastel. La cuota sobre el mundo es el porcentaje de la parte justa del país frente al pastel acumulado, dado como rango (cuota baja y alta). Ventaja: cada año usa la población de ese año, de modo que un país que crece pesa más cuando crece. Pega: da más peso a los años recientes, en los que se emitió más, y también ignora las diferencias de tecnología entre épocas.",
+"texto_en": "Fair share of emissions: the part of the pie that would correspond to each country if it were split equally per inhabitant. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. Variant “annual”: each year what the world emitted that year is split according to each country’s share of world population that year, and the years are added up. It follows Matthews (2016, Nature Climate Change), who measures “the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time”. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. The gap rule is “with estimated gaps”; in this family it only affects bunkers, because the split does not use each country’s emissions. The world row (WLD) is the pie. The share of the world is the country’s fair share as a percentage of the accumulated pie, given as a range (low and high share). Advantage: each year uses that year’s population, so a growing country weighs more when it grows. Drawback: it gives more weight to recent years, when more was emitted, and it also ignores differences in technology between eras.",
+"unidad": "Mt CO2e",
+"inicio": 1851,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "parte_justa",
+"reparto": "anual"
+},
+{
+"metodo_id": "exceso_personas_anio_co2_fosil_1851",
+"label_es": "CO2 fósil desde 1851 · exceso frente a la parte justa (por personas-año)",
+"label_en": "Fossil CO2 from 1851 · excess over the fair share (per person-year)",
+"texto_es": "Exceso frente a la parte justa: lo que cada país ha emitido de verdad, acumulado desde 1851, menos su parte justa por población. Va con signo: positivo es que ha emitido más que su parte; negativo es un crédito, que ha emitido menos. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «por personas-año» (la central): el pastel se reparte en proporción a la población acumulada de cada país, es decir, la suma de su población de cada año desde 1851, frente a la del mundo. Con este criterio de reparto igual por habitante trabajan Hickel (2020, Lancet Planetary Health), que reparte según la población promediada desde 1850, Fanning y Hickel (2023, Nature Sustainability) y BASIC (2011), que reparte por igual el acumulado por habitante. Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. Con huecos estimados: los años sin cifra de CO2 fósil se rellenan con las estimaciones que la propia base ya usa para el total mundial (la tendencia del CO2 fósil de la región, confianza baja), marcadas como estimadas; si el hueco está dentro de la serie de otro territorio cuenta cero porque ya está contado allí. Así la suma de las entidades coincide con el total mundial. Solo existen estimaciones para el CO2 fósil: el CO2 del suelo y los demás gases no se rellenan, salvo seis pequeñas islas con CO2 del suelo en el siglo XVIII y la primera mitad del XIX que cuentan cero como en el total mundial. Lo emitido por cada país es el acumulado «con huecos estimados». La fila del mundo (WLD) queda sin cifra: el exceso del conjunto del mundo es cero por definición, y la suma de los excesos de las entidades no cubre el mundo entero (faltan las entidades sin población o sin cifra). La cuota sobre el mundo, aquí, se calcula frente a la suma de los excesos del mismo signo ese año, entre países y territorios históricos: si el exceso es positivo, es su porcentaje de la suma de los excesos positivos; si es negativo, es el porcentaje de su valor absoluto sobre la suma de los créditos, dado en positivo. Ventaja: es una cifra de deuda o crédito fácil de leer, que compara lo emitido con un reparto de referencia. Pega: depende por completo de la regla de reparto elegida (el signo puede cambiar), mide solo lo ya emitido y deja sin cifra a los países sin población.",
+"texto_en": "Excess over the fair share: what each country has actually emitted, accumulated since 1851, minus its fair share by population. It carries a sign: positive means it has emitted more than its share; negative is a credit, it has emitted less. The “pie” is what the whole world emitted (fossil CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “per person-year” (the central one): the pie is split in proportion to each country’s accumulated population, that is, the sum of its population in every year since 1851, against the world’s. This equal per-inhabitant split is the criterion of Hickel (2020, Lancet Planetary Health), who splits by population averaged from 1850, Fanning and Hickel (2023, Nature Sustainability) and BASIC (2011), who split the accumulated total equally per inhabitant. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. With estimated gaps: years without a fossil CO2 figure are filled with the estimates the database already uses for the world total (the regional fossil CO2 trend, low confidence), flagged as estimated; if the gap lies inside another territory's series it counts zero because it is already counted there. The sum of entities then matches the world total. Estimates exist only for fossil CO2: land-use CO2 and the other gases are not filled, except six small islands with land-use CO2 in the eighteenth and early nineteenth centuries that count zero as in the world total. What each country emitted is the accumulated total “with estimated gaps”. The world row (WLD) has no figure: the excess of the world as a whole is zero by definition, and the sum of the entities’ excesses does not cover the whole world (entities without population or without a figure are missing). The share of the world, here, is computed against the sum of the excesses of the same sign that year, among countries and historical territories: if the excess is positive, it is its percentage of the sum of positive excesses; if it is negative, it is the percentage of its absolute value over the sum of credits, given as a positive number. Advantage: it is an easy-to-read figure of debt or credit, comparing what was emitted with a reference split. Drawback: it depends entirely on the chosen split rule (the sign can change), it measures only what has already been emitted, and it leaves countries without population with no figure.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "exceso",
+"reparto": "personas_anio"
+},
+{
+"metodo_id": "exceso_anual_co2_fosil_1851",
+"label_es": "CO2 fósil desde 1851 · exceso frente a la parte justa (anual)",
+"label_en": "Fossil CO2 from 1851 · excess over the fair share (annual)",
+"texto_es": "Exceso frente a la parte justa: lo que cada país ha emitido de verdad, acumulado desde 1851, menos su parte justa por población. Va con signo: positivo es que ha emitido más que su parte; negativo es un crédito, que ha emitido menos. El «pastel» es lo que emitió el mundo entero (el CO2 fósil) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «anual»: cada año se reparte lo emitido por el mundo ese año según la parte de la población mundial que tuvo cada país ese año, y se suman los años. Sigue a Matthews (2016, Nature Climate Change), que mide la cantidad en que las contribuciones nacionales al clima han superado, a lo largo del tiempo, un reparto hipotético igual por habitante (traducción nuestra de «the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time»). Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. Con huecos estimados: los años sin cifra de CO2 fósil se rellenan con las estimaciones que la propia base ya usa para el total mundial (la tendencia del CO2 fósil de la región, confianza baja), marcadas como estimadas; si el hueco está dentro de la serie de otro territorio cuenta cero porque ya está contado allí. Así la suma de las entidades coincide con el total mundial. Solo existen estimaciones para el CO2 fósil: el CO2 del suelo y los demás gases no se rellenan, salvo seis pequeñas islas con CO2 del suelo en el siglo XVIII y la primera mitad del XIX que cuentan cero como en el total mundial. Lo emitido por cada país es el acumulado «con huecos estimados». La fila del mundo (WLD) queda sin cifra: el exceso del conjunto del mundo es cero por definición, y la suma de los excesos de las entidades no cubre el mundo entero (faltan las entidades sin población o sin cifra). La cuota sobre el mundo, aquí, se calcula frente a la suma de los excesos del mismo signo ese año, entre países y territorios históricos: si el exceso es positivo, es su porcentaje de la suma de los excesos positivos; si es negativo, es el porcentaje de su valor absoluto sobre la suma de los créditos, dado en positivo. Ventaja: es una cifra de deuda o crédito fácil de leer, que compara lo emitido con un reparto de referencia. Pega: depende por completo de la regla de reparto elegida (el signo puede cambiar), mide solo lo ya emitido y deja sin cifra a los países sin población.",
+"texto_en": "Excess over the fair share: what each country has actually emitted, accumulated since 1851, minus its fair share by population. It carries a sign: positive means it has emitted more than its share; negative is a credit, it has emitted less. The “pie” is what the whole world emitted (fossil CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “annual”: each year what the world emitted that year is split according to each country’s share of world population that year, and the years are added up. It follows Matthews (2016, Nature Climate Change), who measures “the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time”. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. With estimated gaps: years without a fossil CO2 figure are filled with the estimates the database already uses for the world total (the regional fossil CO2 trend, low confidence), flagged as estimated; if the gap lies inside another territory's series it counts zero because it is already counted there. The sum of entities then matches the world total. Estimates exist only for fossil CO2: land-use CO2 and the other gases are not filled, except six small islands with land-use CO2 in the eighteenth and early nineteenth centuries that count zero as in the world total. What each country emitted is the accumulated total “with estimated gaps”. The world row (WLD) has no figure: the excess of the world as a whole is zero by definition, and the sum of the entities’ excesses does not cover the whole world (entities without population or without a figure are missing). The share of the world, here, is computed against the sum of the excesses of the same sign that year, among countries and historical territories: if the excess is positive, it is its percentage of the sum of positive excesses; if it is negative, it is the percentage of its absolute value over the sum of credits, given as a positive number. Advantage: it is an easy-to-read figure of debt or credit, comparing what was emitted with a reference split. Drawback: it depends entirely on the chosen split rule (the sign can change), it measures only what has already been emitted, and it leaves countries without population with no figure.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "exceso",
+"reparto": "anual"
+},
+{
+"metodo_id": "exceso_personas_anio_co2_fosil_suelo_1851",
+"label_es": "CO2 fósil y del suelo desde 1851 · exceso frente a la parte justa (por personas-año)",
+"label_en": "Fossil and land-use CO2 from 1851 · excess over the fair share (per person-year)",
+"texto_es": "Exceso frente a la parte justa: lo que cada país ha emitido de verdad, acumulado desde 1851, menos su parte justa por población. Va con signo: positivo es que ha emitido más que su parte; negativo es un crédito, que ha emitido menos. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «por personas-año» (la central): el pastel se reparte en proporción a la población acumulada de cada país, es decir, la suma de su población de cada año desde 1851, frente a la del mundo. Con este criterio de reparto igual por habitante trabajan Hickel (2020, Lancet Planetary Health), que reparte según la población promediada desde 1850, Fanning y Hickel (2023, Nature Sustainability) y BASIC (2011), que reparte por igual el acumulado por habitante. Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. Con huecos estimados: los años sin cifra de CO2 fósil se rellenan con las estimaciones que la propia base ya usa para el total mundial (la tendencia del CO2 fósil de la región, confianza baja), marcadas como estimadas; si el hueco está dentro de la serie de otro territorio cuenta cero porque ya está contado allí. Así la suma de las entidades coincide con el total mundial. Solo existen estimaciones para el CO2 fósil: el CO2 del suelo y los demás gases no se rellenan, salvo seis pequeñas islas con CO2 del suelo en el siglo XVIII y la primera mitad del XIX que cuentan cero como en el total mundial. Lo emitido por cada país es el acumulado «con huecos estimados». La fila del mundo (WLD) queda sin cifra: el exceso del conjunto del mundo es cero por definición, y la suma de los excesos de las entidades no cubre el mundo entero (faltan las entidades sin población o sin cifra). La cuota sobre el mundo, aquí, se calcula frente a la suma de los excesos del mismo signo ese año, entre países y territorios históricos: si el exceso es positivo, es su porcentaje de la suma de los excesos positivos; si es negativo, es el porcentaje de su valor absoluto sobre la suma de los créditos, dado en positivo. Ventaja: es una cifra de deuda o crédito fácil de leer, que compara lo emitido con un reparto de referencia. Pega: depende por completo de la regla de reparto elegida (el signo puede cambiar), mide solo lo ya emitido y deja sin cifra a los países sin población.",
+"texto_en": "Excess over the fair share: what each country has actually emitted, accumulated since 1851, minus its fair share by population. It carries a sign: positive means it has emitted more than its share; negative is a credit, it has emitted less. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “per person-year” (the central one): the pie is split in proportion to each country’s accumulated population, that is, the sum of its population in every year since 1851, against the world’s. This equal per-inhabitant split is the criterion of Hickel (2020, Lancet Planetary Health), who splits by population averaged from 1850, Fanning and Hickel (2023, Nature Sustainability) and BASIC (2011), who split the accumulated total equally per inhabitant. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. With estimated gaps: years without a fossil CO2 figure are filled with the estimates the database already uses for the world total (the regional fossil CO2 trend, low confidence), flagged as estimated; if the gap lies inside another territory's series it counts zero because it is already counted there. The sum of entities then matches the world total. Estimates exist only for fossil CO2: land-use CO2 and the other gases are not filled, except six small islands with land-use CO2 in the eighteenth and early nineteenth centuries that count zero as in the world total. What each country emitted is the accumulated total “with estimated gaps”. The world row (WLD) has no figure: the excess of the world as a whole is zero by definition, and the sum of the entities’ excesses does not cover the whole world (entities without population or without a figure are missing). The share of the world, here, is computed against the sum of the excesses of the same sign that year, among countries and historical territories: if the excess is positive, it is its percentage of the sum of positive excesses; if it is negative, it is the percentage of its absolute value over the sum of credits, given as a positive number. Advantage: it is an easy-to-read figure of debt or credit, comparing what was emitted with a reference split. Drawback: it depends entirely on the chosen split rule (the sign can change), it measures only what has already been emitted, and it leaves countries without population with no figure.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "exceso",
+"reparto": "personas_anio"
+},
+{
+"metodo_id": "exceso_anual_co2_fosil_suelo_1851",
+"label_es": "CO2 fósil y del suelo desde 1851 · exceso frente a la parte justa (anual)",
+"label_en": "Fossil and land-use CO2 from 1851 · excess over the fair share (annual)",
+"texto_es": "Exceso frente a la parte justa: lo que cada país ha emitido de verdad, acumulado desde 1851, menos su parte justa por población. Va con signo: positivo es que ha emitido más que su parte; negativo es un crédito, que ha emitido menos. El «pastel» es lo que emitió el mundo entero (el CO2 fósil y el del suelo) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. Variante «anual»: cada año se reparte lo emitido por el mundo ese año según la parte de la población mundial que tuvo cada país ese año, y se suman los años. Sigue a Matthews (2016, Nature Climate Change), que mide la cantidad en que las contribuciones nacionales al clima han superado, a lo largo del tiempo, un reparto hipotético igual por habitante (traducción nuestra de «the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time»). Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. Con huecos estimados: los años sin cifra de CO2 fósil se rellenan con las estimaciones que la propia base ya usa para el total mundial (la tendencia del CO2 fósil de la región, confianza baja), marcadas como estimadas; si el hueco está dentro de la serie de otro territorio cuenta cero porque ya está contado allí. Así la suma de las entidades coincide con el total mundial. Solo existen estimaciones para el CO2 fósil: el CO2 del suelo y los demás gases no se rellenan, salvo seis pequeñas islas con CO2 del suelo en el siglo XVIII y la primera mitad del XIX que cuentan cero como en el total mundial. Lo emitido por cada país es el acumulado «con huecos estimados». La fila del mundo (WLD) queda sin cifra: el exceso del conjunto del mundo es cero por definición, y la suma de los excesos de las entidades no cubre el mundo entero (faltan las entidades sin población o sin cifra). La cuota sobre el mundo, aquí, se calcula frente a la suma de los excesos del mismo signo ese año, entre países y territorios históricos: si el exceso es positivo, es su porcentaje de la suma de los excesos positivos; si es negativo, es el porcentaje de su valor absoluto sobre la suma de los créditos, dado en positivo. Ventaja: es una cifra de deuda o crédito fácil de leer, que compara lo emitido con un reparto de referencia. Pega: depende por completo de la regla de reparto elegida (el signo puede cambiar), mide solo lo ya emitido y deja sin cifra a los países sin población.",
+"texto_en": "Excess over the fair share: what each country has actually emitted, accumulated since 1851, minus its fair share by population. It carries a sign: positive means it has emitted more than its share; negative is a credit, it has emitted less. The “pie” is what the whole world emitted (fossil and land-use CO2) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. Variant “annual”: each year what the world emitted that year is split according to each country’s share of world population that year, and the years are added up. It follows Matthews (2016, Nature Climate Change), who measures “the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time”. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. With estimated gaps: years without a fossil CO2 figure are filled with the estimates the database already uses for the world total (the regional fossil CO2 trend, low confidence), flagged as estimated; if the gap lies inside another territory's series it counts zero because it is already counted there. The sum of entities then matches the world total. Estimates exist only for fossil CO2: land-use CO2 and the other gases are not filled, except six small islands with land-use CO2 in the eighteenth and early nineteenth centuries that count zero as in the world total. What each country emitted is the accumulated total “with estimated gaps”. The world row (WLD) has no figure: the excess of the world as a whole is zero by definition, and the sum of the entities’ excesses does not cover the whole world (entities without population or without a figure are missing). The share of the world, here, is computed against the sum of the excesses of the same sign that year, among countries and historical territories: if the excess is positive, it is its percentage of the sum of positive excesses; if it is negative, it is the percentage of its absolute value over the sum of credits, given as a positive number. Advantage: it is an easy-to-read figure of debt or credit, comparing what was emitted with a reference split. Drawback: it depends entirely on the chosen split rule (the sign can change), it measures only what has already been emitted, and it leaves countries without population with no figure.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_fosil_suelo",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "exceso",
+"reparto": "anual"
+},
+{
+"metodo_id": "exceso_personas_anio_gei_co2e_1851",
+"label_es": "Todos los gases (CO2e) desde 1851 · exceso frente a la parte justa (por personas-año)",
+"label_en": "All gases (CO2e) from 1851 · excess over the fair share (per person-year)",
+"texto_es": "Exceso frente a la parte justa: lo que cada país ha emitido de verdad, acumulado desde 1851, menos su parte justa por población. Va con signo: positivo es que ha emitido más que su parte; negativo es un crédito, que ha emitido menos. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. Variante «por personas-año» (la central): el pastel se reparte en proporción a la población acumulada de cada país, es decir, la suma de su población de cada año desde 1851, frente a la del mundo. Con este criterio de reparto igual por habitante trabajan Hickel (2020, Lancet Planetary Health), que reparte según la población promediada desde 1850, Fanning y Hickel (2023, Nature Sustainability) y BASIC (2011), que reparte por igual el acumulado por habitante. Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. Con huecos estimados: los años sin cifra de CO2 fósil se rellenan con las estimaciones que la propia base ya usa para el total mundial (la tendencia del CO2 fósil de la región, confianza baja), marcadas como estimadas; si el hueco está dentro de la serie de otro territorio cuenta cero porque ya está contado allí. Así la suma de las entidades coincide con el total mundial. Solo existen estimaciones para el CO2 fósil: el CO2 del suelo y los demás gases no se rellenan, salvo seis pequeñas islas con CO2 del suelo en el siglo XVIII y la primera mitad del XIX que cuentan cero como en el total mundial. Lo emitido por cada país es el acumulado «con huecos estimados». La fila del mundo (WLD) queda sin cifra: el exceso del conjunto del mundo es cero por definición, y la suma de los excesos de las entidades no cubre el mundo entero (faltan las entidades sin población o sin cifra). La cuota sobre el mundo, aquí, se calcula frente a la suma de los excesos del mismo signo ese año, entre países y territorios históricos: si el exceso es positivo, es su porcentaje de la suma de los excesos positivos; si es negativo, es el porcentaje de su valor absoluto sobre la suma de los créditos, dado en positivo; en todos los gases se calcula también con los extremos del rango (cuota baja y alta), y si el rango cruza el cero no se da cuota baja ni alta. Ventaja: es una cifra de deuda o crédito fácil de leer, que compara lo emitido con un reparto de referencia. Pega: depende por completo de la regla de reparto elegida (el signo puede cambiar), mide solo lo ya emitido y deja sin cifra a los países sin población.",
+"texto_en": "Excess over the fair share: what each country has actually emitted, accumulated since 1851, minus its fair share by population. It carries a sign: positive means it has emitted more than its share; negative is a credit, it has emitted less. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. Variant “per person-year” (the central one): the pie is split in proportion to each country’s accumulated population, that is, the sum of its population in every year since 1851, against the world’s. This equal per-inhabitant split is the criterion of Hickel (2020, Lancet Planetary Health), who splits by population averaged from 1850, Fanning and Hickel (2023, Nature Sustainability) and BASIC (2011), who split the accumulated total equally per inhabitant. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. With estimated gaps: years without a fossil CO2 figure are filled with the estimates the database already uses for the world total (the regional fossil CO2 trend, low confidence), flagged as estimated; if the gap lies inside another territory's series it counts zero because it is already counted there. The sum of entities then matches the world total. Estimates exist only for fossil CO2: land-use CO2 and the other gases are not filled, except six small islands with land-use CO2 in the eighteenth and early nineteenth centuries that count zero as in the world total. What each country emitted is the accumulated total “with estimated gaps”. The world row (WLD) has no figure: the excess of the world as a whole is zero by definition, and the sum of the entities’ excesses does not cover the whole world (entities without population or without a figure are missing). The share of the world, here, is computed against the sum of the excesses of the same sign that year, among countries and historical territories: if the excess is positive, it is its percentage of the sum of positive excesses; if it is negative, it is the percentage of its absolute value over the sum of credits, given as a positive number; for all gases it is also computed with the ends of the range (low and high share), and if the range crosses zero no low or high share is given. Advantage: it is an easy-to-read figure of debt or credit, comparing what was emitted with a reference split. Drawback: it depends entirely on the chosen split rule (the sign can change), it measures only what has already been emitted, and it leaves countries without population with no figure.",
+"unidad": "Mt CO2e",
+"inicio": 1851,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "exceso",
+"reparto": "personas_anio"
+},
+{
+"metodo_id": "exceso_anual_gei_co2e_1851",
+"label_es": "Todos los gases (CO2e) desde 1851 · exceso frente a la parte justa (anual)",
+"label_en": "All gases (CO2e) from 1851 · excess over the fair share (annual)",
+"texto_es": "Exceso frente a la parte justa: lo que cada país ha emitido de verdad, acumulado desde 1851, menos su parte justa por población. Va con signo: positivo es que ha emitido más que su parte; negativo es un crédito, que ha emitido menos. El «pastel» es lo que emitió el mundo entero (todos los gases, en CO2 equivalente) desde 1851 hasta ese año, sin contar los búnkeres internacionales (el combustible de la navegación y la aviación internacionales, que no pertenece a ningún país); el mundo es el total estricto de la base, sin rellenar huecos. En todos los gases el mundo solo se conoce como un rango (el metano que no es agrícola cuenta a 27 o a 29,8, porque la base no separa su parte fósil) y los búnkeres solo tienen CO2; por eso cada cifra lleva valor bajo y alto, y el valor central es el punto medio. Variante «anual»: cada año se reparte lo emitido por el mundo ese año según la parte de la población mundial que tuvo cada país ese año, y se suman los años. Sigue a Matthews (2016, Nature Climate Change), que mide la cantidad en que las contribuciones nacionales al clima han superado, a lo largo del tiempo, un reparto hipotético igual por habitante (traducción nuestra de «the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time»). Solo es histórica: no incluye ningún presupuesto futuro de carbono, y cuenta desde 1851. La población es la de la base de población sellada (que incluye celdas estimadas por la propia base); un país sin población en algún año de la ventana queda sin valor (NA), y los territorios sin población no tienen parte justa. Con huecos estimados: los años sin cifra de CO2 fósil se rellenan con las estimaciones que la propia base ya usa para el total mundial (la tendencia del CO2 fósil de la región, confianza baja), marcadas como estimadas; si el hueco está dentro de la serie de otro territorio cuenta cero porque ya está contado allí. Así la suma de las entidades coincide con el total mundial. Solo existen estimaciones para el CO2 fósil: el CO2 del suelo y los demás gases no se rellenan, salvo seis pequeñas islas con CO2 del suelo en el siglo XVIII y la primera mitad del XIX que cuentan cero como en el total mundial. Lo emitido por cada país es el acumulado «con huecos estimados». La fila del mundo (WLD) queda sin cifra: el exceso del conjunto del mundo es cero por definición, y la suma de los excesos de las entidades no cubre el mundo entero (faltan las entidades sin población o sin cifra). La cuota sobre el mundo, aquí, se calcula frente a la suma de los excesos del mismo signo ese año, entre países y territorios históricos: si el exceso es positivo, es su porcentaje de la suma de los excesos positivos; si es negativo, es el porcentaje de su valor absoluto sobre la suma de los créditos, dado en positivo; en todos los gases se calcula también con los extremos del rango (cuota baja y alta), y si el rango cruza el cero no se da cuota baja ni alta. Ventaja: es una cifra de deuda o crédito fácil de leer, que compara lo emitido con un reparto de referencia. Pega: depende por completo de la regla de reparto elegida (el signo puede cambiar), mide solo lo ya emitido y deja sin cifra a los países sin población.",
+"texto_en": "Excess over the fair share: what each country has actually emitted, accumulated since 1851, minus its fair share by population. It carries a sign: positive means it has emitted more than its share; negative is a credit, it has emitted less. The “pie” is what the whole world emitted (all gases, in CO2 equivalent) from 1851 up to that year, leaving out international bunkers (fuel for international shipping and aviation, which belongs to no country); the world is the strict total of the database, with no gaps filled. For all gases the world is only known as a range (non-agricultural methane counts at 27 or at 29.8, because the database does not separate its fossil part) and bunkers only have CO2; so every figure carries a low and a high value, and the central value is the midpoint. Variant “annual”: each year what the world emitted that year is split according to each country’s share of world population that year, and the years are added up. It follows Matthews (2016, Nature Climate Change), who measures “the amount by which national climate contributions have exceeded a hypothetical equal per-capita share over time”. It is purely historical: it includes no future carbon budget, and it counts from 1851. Population comes from the sealed population database (which includes cells estimated by the database itself); a country with no population in some year of the window has no value (NA), and territories without population get no fair share. With estimated gaps: years without a fossil CO2 figure are filled with the estimates the database already uses for the world total (the regional fossil CO2 trend, low confidence), flagged as estimated; if the gap lies inside another territory's series it counts zero because it is already counted there. The sum of entities then matches the world total. Estimates exist only for fossil CO2: land-use CO2 and the other gases are not filled, except six small islands with land-use CO2 in the eighteenth and early nineteenth centuries that count zero as in the world total. What each country emitted is the accumulated total “with estimated gaps”. The world row (WLD) has no figure: the excess of the world as a whole is zero by definition, and the sum of the entities’ excesses does not cover the whole world (entities without population or without a figure are missing). The share of the world, here, is computed against the sum of the excesses of the same sign that year, among countries and historical territories: if the excess is positive, it is its percentage of the sum of positive excesses; if it is negative, it is the percentage of its absolute value over the sum of credits, given as a positive number; for all gases it is also computed with the ends of the range (low and high share), and if the range crosses zero no low or high share is given. Advantage: it is an easy-to-read figure of debt or credit, comparing what was emitted with a reference split. Drawback: it depends entirely on the chosen split rule (the sign can change), it measures only what has already been emitted, and it leaves countries without population with no figure.",
+"unidad": "Mt CO2e",
+"inicio": 1851,
+"alcance": "gei_co2e",
+"por_habitante": "total",
+"huecos": "huecos_estimados",
+"familia": "parte_justa",
+"magnitud": "exceso",
+"reparto": "anual"
+},
+{
+"metodo_id": "extraccion_1750",
+"label_es": "CO2 de lo extraído desde 1750 · cota mínima",
+"label_en": "Extraction-based CO2 from 1750 · lower bound",
+"texto_es": "CO2 de lo extraído, acumulado: suma, año tras año, el CO2 que emitiría quemar todo el carbón, el petróleo y el gas que el país produjo ese año, se queme donde se queme (producción de la energía sellada, en las fronteras de hoy, por los factores de la base). Cuenta desde 1750: incluye la primera industrialización, lo que da más peso a los países pioneros. Los combustibles sin cifra de producción en un año cuentan como cero (la serie empieza en 1800 y llega hasta 2024), y los años en que falta alguno se declaran en la columna de años contados como cero: es una cota mínima, no una estimación. La fila del mundo es la suma de todas las entidades del archivo. La cuota sobre el mundo es el porcentaje de la cifra del país frente a esa suma. Límites de la serie de lo extraído: (a) un solo factor para todo el carbón (el lignito iría a 101 t/TJ); (b) CO2 potencial: incluye lo que acaba en usos no energéticos; (c) sin el gas quemado en antorcha, que no entra en la producción comercializada; (d) desde 1950 el CO2 territorial es el del GCP, con sus propios factores: ver la descomposición. Ventaja: atribuye a cada país lo que saca del suelo, no lo que se quema dentro de sus fronteras. Pega: carga al país exportador con las emisiones de quien compra el combustible, y deja fuera las emisiones que no vienen de quemar carbón, petróleo o gas.",
+"texto_en": "Extraction-based CO2, accumulated: it adds up, year after year, the CO2 that burning all the coal, oil and gas the country produced that year would emit, wherever it is burnt (production from the sealed energy dataset, in today’s borders, times the dataset’s factors). It counts from 1750: it includes early industrialisation, which gives more weight to the pioneer countries. Fuels without a production figure in a year count as zero (the series starts in 1800 and runs to 2024), and the years in which any is missing are declared in the years-counted-as-zero column: it is a lower bound, not an estimate. The world row is the sum of all the entities in the file. The share of the world is the country’s figure as a percentage of that sum. Limits of the extraction series: (a) a single factor for all coal (lignite would go to 101 t/TJ); (b) potential CO2: it includes what ends up in non-energy uses; (c) without gas flared, which is not part of marketed production; (d) since 1950 the territorial CO2 is that of the Global Carbon Project, with its own factors: see the decomposition. Advantage: it attributes to each country what it takes out of the ground, not what is burnt inside its borders. Drawback: it charges the exporting country with the emissions of whoever buys the fuel, and it leaves out emissions that do not come from burning coal, oil or gas.",
+"unidad": "Mt CO2",
+"inicio": 1750,
+"alcance": "co2_extraccion",
+"por_habitante": "total",
+"huecos": "cota_minima",
+"familia": "extraccion"
+},
+{
+"metodo_id": "extraccion_1851",
+"label_es": "CO2 de lo extraído desde 1851 · cota mínima",
+"label_en": "Extraction-based CO2 from 1851 · lower bound",
+"texto_es": "CO2 de lo extraído, acumulado: suma, año tras año, el CO2 que emitiría quemar todo el carbón, el petróleo y el gas que el país produjo ese año, se queme donde se queme (producción de la energía sellada, en las fronteras de hoy, por los factores de la base). Cuenta desde 1851: deja fuera lo emitido antes, lo que resta peso a los países pioneros de la industrialización. Los combustibles sin cifra de producción en un año cuentan como cero (la serie empieza en 1800 y llega hasta 2024), y los años en que falta alguno se declaran en la columna de años contados como cero: es una cota mínima, no una estimación. La fila del mundo es la suma de todas las entidades del archivo. La cuota sobre el mundo es el porcentaje de la cifra del país frente a esa suma. Límites de la serie de lo extraído: (a) un solo factor para todo el carbón (el lignito iría a 101 t/TJ); (b) CO2 potencial: incluye lo que acaba en usos no energéticos; (c) sin el gas quemado en antorcha, que no entra en la producción comercializada; (d) desde 1950 el CO2 territorial es el del GCP, con sus propios factores: ver la descomposición. Ventaja: atribuye a cada país lo que saca del suelo, no lo que se quema dentro de sus fronteras. Pega: carga al país exportador con las emisiones de quien compra el combustible, y deja fuera las emisiones que no vienen de quemar carbón, petróleo o gas.",
+"texto_en": "Extraction-based CO2, accumulated: it adds up, year after year, the CO2 that burning all the coal, oil and gas the country produced that year would emit, wherever it is burnt (production from the sealed energy dataset, in today’s borders, times the dataset’s factors). It counts from 1851: it leaves out earlier emissions, which takes weight away from the pioneer industrial countries. Fuels without a production figure in a year count as zero (the series starts in 1800 and runs to 2024), and the years in which any is missing are declared in the years-counted-as-zero column: it is a lower bound, not an estimate. The world row is the sum of all the entities in the file. The share of the world is the country’s figure as a percentage of that sum. Limits of the extraction series: (a) a single factor for all coal (lignite would go to 101 t/TJ); (b) potential CO2: it includes what ends up in non-energy uses; (c) without gas flared, which is not part of marketed production; (d) since 1950 the territorial CO2 is that of the Global Carbon Project, with its own factors: see the decomposition. Advantage: it attributes to each country what it takes out of the ground, not what is burnt inside its borders. Drawback: it charges the exporting country with the emissions of whoever buys the fuel, and it leaves out emissions that do not come from burning coal, oil or gas.",
+"unidad": "Mt CO2",
+"inicio": 1851,
+"alcance": "co2_extraccion",
+"por_habitante": "total",
+"huecos": "cota_minima",
+"familia": "extraccion"
 }
 ]

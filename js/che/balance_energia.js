@@ -73,6 +73,8 @@ function val(sid, iso, y) {
   const v = q.p.v[k][j]; if (v == null) return NADA;
   const f = q.fl[k][j];
   if (q.tot) return { v, e: f === 1 ? PARC : 0 };
+  // total del CO2 de lo extraído: 2 = cota mínima (suma de los combustibles con cifra, falta alguno), 1 = estimado
+  if (sid === 'co2_extraccion_total') return { v, e: f === 2 ? PARC : f > 0 ? EST : 0 };
   return { v, e: f > 0 ? EST : 0 };
 }
 
