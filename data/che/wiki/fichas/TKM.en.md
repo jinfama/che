@@ -1,0 +1,425 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Turkmenistan: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Turkmenistan: 12 series (fuel by flow) between 1881 and 2024; 27.6 % of the values are observed in the source, 13.6 % derived, 6.2 % estimated, 8.9 % zero (published or by rule) and 41.5 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1940 to 1944, apparent coal consumption in Turkmenistan is 0.1 % of that of USSR (1940-1945), with the 1992 share applied to all years. The share lies up to 52 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1945 to 1991, apparent coal consumption in Turkmenistan is 0.1 % of that of USSR (1945-1991), with the 1991 share applied to all years. The share lies up to 46 years from the year being apportioned. Source of the share: own data of 1 of 15 successors.
+- From 1992 to 1997, apparent coal consumption in Turkmenistan is the figure of Turkmenistan, the territory of that stretch.
+- From 1999 to 2024, apparent coal consumption in Turkmenistan is the figure of Turkmenistan, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1994 to 2024, coal exports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1992 to 1997, coal imports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+- From 1999 to 2024, coal imports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1881 to 1904, coal production in Turkmenistan is the sum of its parts; here only Russian Empire (1856-1905) enters. Some part enters only as a fraction of its historical territory (up to 32 years from the nearest known fraction).
+- From 1905 to 1913, coal production in Turkmenistan is the sum of its parts; here only Russian Empire (1905-1914) enters. Some part enters only as a fraction of its historical territory (up to 8 years from the nearest known fraction).
+- From 1921 to 1939, coal production in Turkmenistan is between 0.0 % and 0.3 % of that of RSFSR/USSR (1921-1940), with the share interpolated between 1913-1940. Source of the share: Narodnoe khozyaistvo SSSR, coal by republic in 1913 (1961, p. 206); Narodnoe khozyaistvo SSSR, coal by republic in 1940 (1961, p. 206).
+
+**Gas · Apparent consumption**
+
+- From 1945 to 1991, apparent gas consumption in Turkmenistan is between 1.0 % and 1.0 % of that of USSR (1945-1991), with the shares of 1991. The share lies up to 46 years from the year being apportioned. Source of the share: own data of 1 of 15 successors.
+- From 1992 to 2024, apparent gas consumption in Turkmenistan is the figure of Turkmenistan, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1992 to 2024, gas exports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1992 to 1995, gas imports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+- From 1998 to 1999, gas imports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+- From 2001 to 2022, gas imports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1940 to 1944, gas production in Turkmenistan is 7.0 % of that of USSR (1940-1945), with the 1992 share applied to all years. The share lies up to 52 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1945 to 1985, gas production in Turkmenistan is 13.2 % of that of USSR (1945-1991), with the 1985 share applied to all years. The share lies up to 40 years from the year being apportioned. Source of the share: Energy Institute for 6 of 15 successors.
+- In 1986, gas production in Turkmenistan is between 12.6 % and 12.6 % of that of USSR (1945-1991), with the share interpolated between 1985-1986. Source of the share: Energy Institute for 6 of 15 successors.
+- In 1987, gas production in Turkmenistan is between 12.4 % and 12.4 % of that of USSR (1945-1991), with the share interpolated between 1986-1987. Source of the share: Energy Institute for 6 of 15 successors.
+- In 1988, gas production in Turkmenistan is between 11.7 % and 11.7 % of that of USSR (1945-1991), with the share interpolated between 1987-1988. Source of the share: Energy Institute for 6 of 15 successors.
+- In 1989, gas production in Turkmenistan is between 11.6 % and 11.6 % of that of USSR (1945-1991), with the share interpolated between 1988-1989. Source of the share: Energy Institute for 6 of 15 successors.
+- In 1990, gas production in Turkmenistan is between 10.5 % and 10.5 % of that of USSR (1945-1991), with the share interpolated between 1989-1990. Source of the share: Energy Institute for 6 of 15 successors.
+- In 1991, gas production in Turkmenistan is between 10.6 % and 10.6 % of that of USSR (1945-1991), with the share interpolated between 1990-1991. Source of the share: Energy Institute for 6 of 15 successors; own data of 1 of 15 successors.
+- From 1992 to 2024, gas production in Turkmenistan is the figure of Turkmenistan, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1940 to 1944, apparent oil consumption in Turkmenistan is 1.6 % of that of USSR (1940-1945), with the 1992 share applied to all years. The share lies up to 52 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1945 to 1991, apparent oil consumption in Turkmenistan is between 1.6 % and 1.7 % of that of USSR (1945-1991), with the shares of 1991. The share lies up to 46 years from the year being apportioned. Source of the share: own data of 1 of 15 successors.
+- From 1992 to 2022, apparent oil consumption in Turkmenistan is the figure of Turkmenistan, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1992 to 2022, oil exports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1992 to 2022, oil imports in Turkmenistan are the figure of Turkmenistan, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1901 to 1904, oil production in Turkmenistan is the sum of its parts; here only Russian Empire (1856-1905) enters. Some part enters only as a fraction of its historical territory (up to 3 years from the nearest known fraction).
+- From 1905 to 1913, oil production in Turkmenistan is the sum of its parts; here only Russian Empire (1905-1914) enters. Some part enters only as a fraction of its historical territory (up to 4 years from the nearest known fraction).
+- From 1914 to 1916, oil production in Turkmenistan is the sum of its parts; here only Russian Empire (1914-1917) enters. Some part enters only as a fraction of its historical territory (up to 1 years from the nearest known fraction).
+- In 1917, oil production in Turkmenistan is the sum of its parts; here only Russia (1917-1918) enters. Some part enters only as a fraction of its historical territory (up to 0 years from the nearest known fraction).
+- From 1921 to 1939, oil production in Turkmenistan is between 1.5 % and 1.9 % of that of RSFSR/USSR (1921-1940), with the share interpolated between 1913-1940. Source of the share: Narodnoe khozyaistvo SSSR, oil by republic in 1913 (1961, p. 209); Narodnoe khozyaistvo SSSR, oil by republic in 1940 (1961, p. 209).
+- From 1940 to 1944, oil production in Turkmenistan is 1.1 % of that of USSR (1940-1945), with the 1992 share applied to all years. The share lies up to 52 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1945 to 1985, oil production in Turkmenistan is 1.1 % of that of USSR (1945-1991), with the 1985 share applied to all years. The share lies up to 40 years from the year being apportioned. Source of the share: OWID for 5 of 15 successors.
+- In 1986, oil production in Turkmenistan is between 1.1 % and 1.1 % of that of USSR (1945-1991), with the share interpolated between 1985-1986. Source of the share: OWID for 5 of 15 successors.
+- In 1987, oil production in Turkmenistan is between 1.0 % and 1.0 % of that of USSR (1945-1991), with the share interpolated between 1986-1987. Source of the share: OWID for 5 of 15 successors.
+- In 1988, oil production in Turkmenistan is between 0.9 % and 0.9 % of that of USSR (1945-1991), with the share interpolated between 1987-1988. Source of the share: OWID for 5 of 15 successors.
+- In 1989, oil production in Turkmenistan is between 0.9 % and 0.9 % of that of USSR (1945-1991), with the share interpolated between 1988-1989. Source of the share: OWID for 5 of 15 successors.
+- In 1990, oil production in Turkmenistan is between 1.0 % and 1.0 % of that of USSR (1945-1991), with the share interpolated between 1989-1990. Source of the share: OWID for 5 of 15 successors.
+- In 1991, oil production in Turkmenistan is between 1.0 % and 1.0 % of that of USSR (1945-1991), with the share interpolated between 1990-1991. Source of the share: OWID for 5 of 15 successors; own data of 1 of 15 successors.
+- From 1992 to 2024, oil production in Turkmenistan is the figure of Turkmenistan, the territory of that stretch.
+
+## Coal · Production
+
+In Turkmenistan, coal production comes from Mitchell, International Historical Statistics in 1881-1909, 1927, 1929-1934, and 1937, from Mitchell, International Historical Statistics (earlier reading) in 1910-1912, from Etemad and Luciani, World Energy Production in 1913, and from BGS, World Mineral Statistics in 1921-1926, 1928, and 1935-1936 and from 1938. All 52 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1881 | 1937 | 37 | 11.6 | The source is cited; its data are not redistributed. |
+| Mitchell, International Historical Statistics (earlier reading) | 1910 | 1912 | 3 | 1.6 | The source is cited; its data are not redistributed. |
+| Etemad and Luciani, World Energy Production | 1913 | 1913 | 1 | 0.6 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1921 | 1939 | 11 | 4.5 | Licence not yet decided. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1935: printed figure 107,748,000 Long tons, page 83 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 124,710,000 Long tons, page 88 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 130,300,000 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1913: printed figure 36,376 (thousand metric tons), page 102 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 33 years (55.9 % of the years in the series).
+- Apportioned among today's countries with a share: 19 years (32.2 % of the years in the series).
+- No data: 7 years (11.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Turkmenistan, coal imports come from UN Energy Statistics (from 1950) in 1992-1997, from UN Comtrade in 2000, and from EIA, International Energy Statistics from 2022. Of the 32 years in the series, 10 have a source figure; the rest are 21 years estimated and 1 year with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1992 | 1997 | 6 | 21.5 | The figures may be published citing the source. |
+| UN Comtrade | 2000 | 2000 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2022 | 2024 | 3 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 3 years (9.1 % of the years in the series).
+- Observed, no overlap year to splice: 4 years (12.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 21 years (63.6 % of the years in the series).
+- Zero printed in the source: 3 years (9.1 % of the years in the series).
+- Zero set by a rule, not printed: 1 year (3.0 % of the years in the series).
+- No data: 1 year (3.0 % of the years in the series).
+
+### Gap filling
+
+- 2001-2003: Extension after the last figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2000. Guide series: the index of Asia (source figures, matched sample).
+- 2004: Extension after the last figure with the rate of the regional index. Anchor year: 2000. Guide series: the index of Asia (source figures, matched sample).
+- 2005-2006: Extension after the last figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2000. Guide series: the index of Asia (source figures, matched sample).
+- 2007: Extension after the last figure with the rate of the regional index. Anchor year: 2000. Guide series: the index of Asia (source figures, matched sample).
+- 2008-2009: Extension after the last figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2000. Guide series: the index of Asia (source figures, matched sample).
+- 2010-2011: Extension after the last figure with the rate of the regional index. Anchor year: 2000. Guide series: the index of Asia (source figures, matched sample).
+- 2012: Backcast before the first figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2022. Guide series: the index of Asia (source figures, matched sample).
+- 2013-2014: Backcast before the first figure with the rate of the regional index. Anchor year: 2022. Guide series: the index of Asia (source figures, matched sample).
+- 2015-2016: Backcast before the first figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2022. Guide series: the index of Asia (source figures, matched sample).
+- 2017-2018: Backcast before the first figure with the rate of the regional index. Anchor year: 2022. Guide series: the index of Asia (source figures, matched sample).
+- 2019-2021: Backcast before the first figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2022. Guide series: the index of Asia (source figures, matched sample).
+
+## Coal · Exports
+
+In Turkmenistan, coal exports come from EIA, International Energy Statistics from 1994. All 31 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1994 | 2024 | 31 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero printed in the source: 31 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Apparent consumption
+
+In Turkmenistan, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 32 years (37.6 % of the years in the series).
+- Apportioned among today's countries with a share: 52 years (61.2 % of the years in the series).
+- No data: 1 year (1.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Turkmenistan, oil production comes from Etemad and Luciani, World Energy Production in 1901-1912, from BGS, World Mineral Statistics in 1913-1917, 1921-1930, and 1935-1949, from Mitchell, International Historical Statistics in 1931-1934, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 121 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1901 | 1912 | 12 | 32.7 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 30 | 336.9 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1931 | 1934 | 4 | 65.9 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 19,478.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 410.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1939: printed figure 29,404,000 Long tons, page 230 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 29,092,000 Long tons, page 230 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 27,380,000 Long tons, page 280 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1912: printed figure 9,165 (thousand metric tons), page 162 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1911: printed figure 9,055 (thousand metric tons), page 162 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1910: printed figure 9,541 (thousand metric tons), page 162 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 48 years (38.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Zero set by a rule, not printed: 1 year (0.8 % of the years in the series).
+- Apportioned among today's countries with a share: 71 years (57.3 % of the years in the series).
+- No data: 3 years (2.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Turkmenistan, oil imports come from UN Energy Statistics (from 1950) in 1992-2000. Of the 31 years in the series, 9 have a source figure; the rest are 19 years estimated and 3 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1992 | 2000 | 9 | 194.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 9 years (29.0 % of the years in the series).
+- Estimated from the partner's report: 3 years (9.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 19 years (61.3 % of the years in the series).
+
+### Gap filling
+
+- 2001-2004: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 2000. Guide series: the territory's published consumption.
+- 2005-2007: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 2008. Guide series: the territory's published consumption.
+- 2008-2010: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1998-2000. Guide series: what the trading partners declare.
+- 2011-2015: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 2010. Guide series: the territory's published consumption.
+- 2016: Extension after the last figure with the rate of a related flow of the same territory. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2010. Guide series: the territory's published consumption.
+- 2017-2018: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 2010. Guide series: the territory's published consumption.
+- 2019: Extension after the last figure with the rate of a related flow of the same territory. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2010. Guide series: the territory's published consumption.
+- 2020-2022: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 2010. Guide series: the territory's published consumption.
+
+## Oil · Exports
+
+In Turkmenistan, oil exports come from UN Energy Statistics (from 1950) from 1992. All 31 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1992 | 2022 | 31 | 5,379.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 31 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Apparent consumption
+
+In Turkmenistan, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 31 years (37.3 % of the years in the series).
+- Apportioned among today's countries with a share: 52 years (62.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Turkmenistan, gas production comes from Mitchell, International Historical Statistics in 1940-1941 and 1943-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 85 years in the series, 84 have a source figure; the rest is 1 year apportioned.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1940 | 1949 | 9 | 119.4 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 113,494.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2,833.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 32 years (37.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.2 % of the years in the series).
+- Apportioned among today's countries with a share: 52 years (61.2 % of the years in the series).
+
+### Gap filling
+
+- 1942: Trend of the same variable in another source, anchored on two figures. Anchor years: 1941-1943. Guide series: Our World in Data, Energy. The figure is within a sum of parts or an apportioning.
+
+## Gas · Imports
+
+In Turkmenistan, gas imports come from UN Energy Statistics (from 1950) in 1998. Of the 28 years in the series, 1 have a source figure; the rest are 27 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1998 | 1998 | 1 | 13.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 1 year (3.2 % of the years in the series).
+- Zero set by a rule, not printed: 27 years (87.1 % of the years in the series).
+- No data: 3 years (9.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Turkmenistan, gas exports come from UN Energy Statistics (from 1950) in 1992-2023. Of the 33 years in the series, 32 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1992 | 2023 | 32 | 45,955.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 32 years (97.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (3.0 % of the years in the series).
+
+### Gap filling
+
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Apparent consumption
+
+In Turkmenistan, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 33 years (41.2 % of the years in the series).
+- Apportioned among today's countries with a share: 47 years (58.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- B. R. Mitchell (to be completed). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú (to be completed). Narodnoe khozyaistvo SSSR (Народное хозяйство СССР), anuario estadístico de la URSS. Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

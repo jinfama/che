@@ -1,0 +1,477 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Hungría: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Hungría: 12 series (combustible por flujo) entre 1841 y 2024; el 59,9 % de los valores es observado en la fuente, el 22,1 % derivado, el 4,0 % estimado, el 4,6 % cero (publicado o por regla) y el 9,4 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1920 a 1937, el consumo aparente de carbón de Hungría es la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, el consumo aparente de carbón de Hungría es la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, el consumo aparente de carbón de Hungría es la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, el consumo aparente de carbón de Hungría es la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, el consumo aparente de carbón de Hungría es la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1920 a 1937, las exportaciones de carbón de Hungría son la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, las exportaciones de carbón de Hungría son la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, las exportaciones de carbón de Hungría son la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, las exportaciones de carbón de Hungría son la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, las exportaciones de carbón de Hungría son la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1920 a 1937, las importaciones de carbón de Hungría son la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, las importaciones de carbón de Hungría son la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, las importaciones de carbón de Hungría son la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, las importaciones de carbón de Hungría son la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, las importaciones de carbón de Hungría son la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1841 a 1917, la producción de carbón de Hungría es el 76,3 % del de Kingdom of Hungary (Transleithania), con la cuota de 1993 aplicada a todos los años. La cuota queda a una distancia de hasta 152 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1918 a 1919, la producción de carbón de Hungría es la cifra de Hungary (1918-1920), el territorio de ese tramo.
+- De 1920 a 1937, la producción de carbón de Hungría es la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, la producción de carbón de Hungría es la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, la producción de carbón de Hungría es la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, la producción de carbón de Hungría es la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, la producción de carbón de Hungría es la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Hungría es la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de gas de Hungría son la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 2024, las importaciones de gas de Hungría son la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1932 a 1937, la producción de gas de Hungría es la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, la producción de gas de Hungría es la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, la producción de gas de Hungría es la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, la producción de gas de Hungría es la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, la producción de gas de Hungría es la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1925 a 1937, el consumo aparente de petróleo de Hungría es la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, el consumo aparente de petróleo de Hungría es la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, el consumo aparente de petróleo de Hungría es la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, el consumo aparente de petróleo de Hungría es la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2023, el consumo aparente de petróleo de Hungría es la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1925 a 1937, las exportaciones de petróleo de Hungría son la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, las exportaciones de petróleo de Hungría son la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, las exportaciones de petróleo de Hungría son la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, las exportaciones de petróleo de Hungría son la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2023, las exportaciones de petróleo de Hungría son la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1925 a 1937, las importaciones de petróleo de Hungría son la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, las importaciones de petróleo de Hungría son la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, las importaciones de petróleo de Hungría son la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, las importaciones de petróleo de Hungría son la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, las importaciones de petróleo de Hungría son la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1876 a 1917, la producción de petróleo de Hungría es el 96,7 % del de Kingdom of Hungary (Transleithania), con la cuota de 1993 aplicada a todos los años. La cuota queda a una distancia de hasta 117 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1918 a 1919, la producción de petróleo de Hungría es la cifra de Hungary (1918-1920), el territorio de ese tramo.
+- De 1920 a 1937, la producción de petróleo de Hungría es la cifra de Hungary (1920-1938), el territorio de ese tramo.
+- De 1938 a 1939, la producción de petróleo de Hungría es la cifra de Hungary (1938-1940), el territorio de ese tramo.
+- De 1940 a 1943, la producción de petróleo de Hungría es la cifra de Hungary (1940-1944), el territorio de ese tramo.
+- De 1944 a 1946, la producción de petróleo de Hungría es la cifra de Hungary (1944-1947), el territorio de ese tramo.
+- De 1947 a 2024, la producción de petróleo de Hungría es la cifra de Hungary (1947-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Hungría, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1841-1847, 1850, 1858, 1915 y 1918-1919, de Mohr y colaboradores, proyección de combustibles fósiles en 1848, de Mitchell, International Historical Statistics en 1851-1857, 1859-1914 y 1916-1917, de BGS, World Mineral Statistics en 1920-1932, 1934-1936 y 1939-1948, de USBM, Minerals Yearbook en 1933, 1937-1938 y 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 184 años de la serie, 183 tienen cifra de fuente; el resto es 1 año repartido.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1841 | 1919 | 12 | 277,1 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1848 | 1848 | 1 | 1,1 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1851 | 1917 | 65 | 2.557,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1948 | 26 | 2.990,9 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1933 | 1949 | 4 | 520,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 16.132,7 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 26,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 12.286.900 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 12.062.500 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 11.969.300 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1918: cifra impresa 8.147 (thousand metric tons), página 119 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1915: cifra impresa 8.932 (thousand metric tons), página 119 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1919: cifra impresa 3.902 (thousand metric tons), página 119 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1949: cifra impresa 11.818 thousands of metric tons, página 413 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1938: cifra impresa 9.359 thousands of metric tons, página 956 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1937: cifra impresa 8.972 thousands of metric tons, página 927 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 107 años (58,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 77 años (41,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1849: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1848. Serie guía: Mohr y colaboradores, proyección de combustibles fósiles. La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En Hungría, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1921-1922, 1927 y 1929-1937, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1926 y 1928, de BGS, World Mineral Statistics en 1938-1939 y 1946-1948, de ONU, Estadísticas de energía (desde 1950) en 1950-1979 y 1985-2023, de AIE, World Energy Balances Highlights en 1980-1982 y de EIA, International Energy Statistics en 1983-1984 y 2024. De los 105 años de la serie, 97 tienen cifra de fuente; el resto son 8 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1921 | 1937 | 12 | 256,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1928 | 5 | 132,4 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1938 | 1948 | 5 | 41,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 69 | 3.283,3 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1980 | 1982 | 3 | 265,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1983 | 2024 | 3 | 83,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1928: cifra impresa 1.188.538 Long ton, página 95 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa 1.028.931 Long ton, página 85 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 966.297 Long ton, página 85 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1948: cifra impresa 773.000 Long tons, página 90 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1939: cifra impresa 290.766 , página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 192.641 Long tons, página 114 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 93 años (88,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (3,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (7,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1921. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1940-1943: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1939. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944-1945: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1949: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1948. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Hungría, las exportaciones de carbón salen de Mitchell, International Historical Statistics en 1921-1922, 1927, 1929-1937 y 1949, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1926 y 1928, de BGS, World Mineral Statistics en 1938-1939 y 1946-1947, de ONU, Estadísticas de energía (desde 1950) en 1950-1979 y 1985-2023, de AIE, World Energy Balances Highlights en 1980-1982 y de EIA, International Energy Statistics en 1983-1984. De los 105 años de la serie, 96 tienen cifra de fuente; el resto son 8 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1921 | 1949 | 13 | 61,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1928 | 5 | 28,1 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1938 | 1947 | 4 | 11,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 69 | 123,0 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1980 | 1982 | 3 | 2,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1983 | 1984 | 2 | 0,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1926: cifra impresa 649.925 Long ton, página 81 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa 286.502 Long ton, página 73 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 263.149 Long ton, página 73 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1938: cifra impresa 273.449 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 234.523 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 130.093 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 89 años (84,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (1,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (7,6 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (3,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1921. Serie guía: la producción del territorio.
+- 1940: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1939. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1941-1943: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1939. Serie guía: la producción del territorio.
+- 1944-1945: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1946. Serie guía: la producción del territorio.
+- 1948: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1947. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Hungría, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Hungría, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1876-1877, 1880-1882, 1890-1891 y 1896-1917, de BGS, World Mineral Statistics en 1937-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 149 años de la serie, 117 tienen cifra de fuente; el resto son 19 años estimados y 13 años repartidos.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1876 | 1917 | 29 | 4,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1937 | 1949 | 13 | 251,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.240,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 53,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1943: cifra impresa 824.480 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 797.177 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1942: cifra impresa 654.695 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1876: cifra impresa 15 (thousand metric tons), página 160 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1917: cifra impresa 9 (thousand metric tons), página 161 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1877: cifra impresa 8 (thousand metric tons), página 160 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 84 años (56,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 19 años (12,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 42 años (28,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1878-1879: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1877-1880. La cifra está dentro de una suma de partes o de un reparto.
+- 1883-1889: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1882-1890. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1892-1895: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1891-1896. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1918-1919: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1917. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1920-1936: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Hungría, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1940 y 1946-1947 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 100 años de la serie, 92 tienen cifra de fuente; el resto son 7 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1947 | 18 | 118,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 20.733,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1937: cifra impresa 275.623 Long tons, página 315 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 253.794 Long tons, página 315 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 243.548 Long ton, página 259 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (92,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (7,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1941-1943: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1948: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Hungría, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1940 y 1946-1947 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 99 años de la serie, 92 tienen cifra de fuente; el resto son 7 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1947 | 18 | 19,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.171,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 236.700 Long tons, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 200.639 Long tons, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1926: cifra impresa 4.059 Long ton, página 235 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 85 años (85,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (7,1 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1941-1943: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1940. Serie guía: la producción del territorio.
+- 1944-1945: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1946. Serie guía: la producción del territorio.
+- 1948: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1947. Serie guía: la producción del territorio.
+- 1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: la producción del territorio.
+
+## Petróleo · Consumo aparente
+
+En Hungría, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 99 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Hungría, la producción de gas sale de Mohr y colaboradores, proyección de combustibles fósiles en 1932, de Etemad y Luciani, World Energy Production en 1933, 1935 y 1940-1944, de BGS, World Mineral Statistics en 1934, 1936-1939 y 1947-1948, de Mitchell, International Historical Statistics en 1945-1946 y 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 93 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1932 | 1932 | 1 | 0,1 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1933 | 1944 | 7 | 9,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1934 | 1948 | 7 | 8,4 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1945 | 1949 | 3 | 18,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 7.767,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 55,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 4.136 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 3.560 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 459 Million cubic feet, página 232 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1944: cifra impresa 78 (millions cubic meters), página 138 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1943: cifra impresa 71 (millions cubic meters), página 138 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1942: cifra impresa 47 (millions cubic meters), página 138 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 88 años (94,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 5 años (5,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Hungría, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1959-2023 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, 66 tienen cifra de fuente; el resto son 9 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1959 | 2023 | 65 | 11.981,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 192,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 65 años (86,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 9 años (12,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Hungría, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1970-2015, de AIE, World Energy Balances Highlights en 2016-2023 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, 55 tienen cifra de fuente; el resto son 20 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2015 | 46 | 168,5 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2016 | 2023 | 8 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 36 años (48,0 % de los años de la serie).
+- Cero impreso en la fuente: 19 años (25,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 20 años (26,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Hungría, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

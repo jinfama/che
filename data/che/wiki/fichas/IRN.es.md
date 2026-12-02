@@ -1,0 +1,438 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Irán: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Irán: 12 series (combustible por flujo) entre 1867 y 2024; el 49,7 % de los valores es observado en la fuente, el 26,1 % derivado, el 12,1 % estimado, el 9,4 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1867 a 2024, el consumo aparente de carbón de Irán es la cifra de Iran, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1923 a 1933, las exportaciones de carbón de Irán son la cifra de Iran, el territorio de ese tramo.
+- De 1937 a 1938, las exportaciones de carbón de Irán son la cifra de Iran, el territorio de ese tramo.
+- De 1950 a 2024, las exportaciones de carbón de Irán son la cifra de Iran, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1867 a 1961, las importaciones de carbón de Irán son la cifra de Iran, el territorio de ese tramo.
+- De 1970 a 2024, las importaciones de carbón de Irán son la cifra de Iran, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1867 a 2024, la producción de carbón de Irán es la cifra de Iran, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1953 a 2024, el consumo aparente de gas de Irán es la cifra de Iran, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1953 a 2024, las exportaciones de gas de Irán son la cifra de Iran, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1953 a 1969, las importaciones de gas de Irán son la cifra de Iran, el territorio de ese tramo.
+- De 1978 a 1992, las importaciones de gas de Irán son la cifra de Iran, el territorio de ese tramo.
+- De 1996 a 2024, las importaciones de gas de Irán son la cifra de Iran, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1953 a 2024, la producción de gas de Irán es la cifra de Iran, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1906 a 2022, el consumo aparente de petróleo de Irán es la cifra de Iran, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1906 a 2022, las exportaciones de petróleo de Irán son la cifra de Iran, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1912 a 1916, las importaciones de petróleo de Irán son la cifra de Iran, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Irán son la cifra de Iran, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1906 a 2024, la producción de petróleo de Irán es la cifra de Iran, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Irán, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1939-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 158 años de la serie, 86 tienen cifra de fuente; el resto son 69 años estimados y 3 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1939 | 1949 | 11 | 32,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.850,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 52,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1947: cifra impresa 188 (thousand metric tons), página 81 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1949: cifra impresa 170 (thousand metric tons), página 81 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1945: cifra impresa 150 (thousand metric tons), página 92 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 75 años (47,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 14 años (8,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 69 años (43,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867-1897: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1933. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1898-1932: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1936-1937: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1935. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1938: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1939. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En Irán, las importaciones de carbón salen de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1925-1933, 1935-1943 y 1946-1947, de Darmstadter y otros, Energy in the World Economy en 1950, 1953, 1955, 1957 y 1960-1961 y de ONU, Estadísticas de energía (desde 1950) en 1970-2023. De los 150 años de la serie, 82 tienen cifra de fuente; el resto son 55 años estimados, 7 años de cota mínima y 6 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 0,5 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1947 | 20 | 0,7 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1950 | 1961 | 6 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 54 | 498,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 16.144 Long ton, página 92 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 2.855 Long ton, página 92 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1925: cifra impresa 5.371 Long ton, página 102 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1926: cifra impresa 4.605 Long ton, página 102 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 4.596 Long ton, página 106 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1953: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1955: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 52 años (32,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 22 años (13,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 7 años (4,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 55 años (34,8 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (5,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (3,8 % de los años de la serie).
+- Sin dato: 8 años (5,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1869-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878-1900: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1923. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1922: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1934: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1933-1935. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1944-1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1943-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1948-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1947-1950.
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Carbón · Exportaciones
+
+En Irán, las exportaciones de carbón salen de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1925-1933, de Darmstadter y otros, Energy in the World Economy en 1937-1938, 1950 y 1953 y de ONU, Estadísticas de energía (desde 1950) en 1954-2023. De los 88 años de la serie, 85 tienen cifra de fuente; el resto son 2 años con cero por regla y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 0,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1933 | 9 | 0,0 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1937 | 1953 | 4 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1954 | 2023 | 70 | 98,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 12 Long ton, página 77 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 5 Long ton, página 77 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1927: cifra impresa 58 Long ton, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 18 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 15 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 36 años (35,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 8 años (7,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Cero impreso en la fuente: 41 años (40,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,0 % de los años de la serie).
+- Sin dato: 14 años (13,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Irán, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 158 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Irán, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1906 y 1910-1911, de Mitchell, International Historical Statistics en 1912 y 1934, de BGS, World Mineral Statistics en 1913-1933 y 1935-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 119 años de la serie, 116 tienen cifra de fuente; el resto son 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1906 | 1911 | 3 | 2,5 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1912 | 1934 | 2 | 331,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 11.854,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 471.775,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8.108,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 26.807.000 Long tons, página 218 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 24.871.058 Long tons, página 218 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 20.192.419 Long tons, página 218 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1911: cifra impresa 44 (thousand metric tons), página 159 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1910: cifra impresa 15 (thousand metric tons), página 146 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1906: cifra impresa 1 (thousand metric tons), página 159 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 74 años (62,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 42 años (35,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1907-1909: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1906-1910. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Irán, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920, 1922-1933, 1935-1944, 1946-1948, 1950-1954, 1956-1958 y 1960-1968, de Darmstadter y otros, Energy in the World Economy en 1955 y de ONU, Estadísticas de energía (desde 1950) en 1978-2022. De los 110 años de la serie, 89 tienen cifra de fuente; el resto son 18 años estimados, 2 años de cota mínima y 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1968 | 43 | 45,8 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1955 | 1955 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1978 | 2022 | 45 | 8.130,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1932: cifra impresa 67.636 Long tons, página 308 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 55.800 Long tons (heredada de la tabla madre), página 252 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 54.109 Long tons, página 308 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1955: cifra impresa 5 10^3 m.t., página 359 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 45 años (39,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 44 años (38,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (15,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (0,9 % de los años de la serie).
+- Sin dato: 3 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1913-1916: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1912. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1921: Cota mínima de un total incompleto: suma de los productos que tienen PJ. Serie guía: BGS, World Mineral Statistics.
+- 1934: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1933-1935. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1948-1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1969-1973: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1968. Serie guía: el consumo publicado del territorio.
+- 1974-1977: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1978. Serie guía: el consumo publicado del territorio.
+- 2023-2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Años de anclaje: 2022-2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Petróleo · Exportaciones
+
+En Irán, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1911-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 117 años de la serie, 112 tienen cifra de fuente; el resto son 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1911 | 1949 | 39 | 10.173,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 338.504,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 73 años (62,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 39 años (33,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1906-1909: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1910: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1911. Serie guía: la producción del territorio.
+
+## Petróleo · Consumo aparente
+
+En Irán, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 117 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Irán, la producción de gas sale de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1953, de ONU, Estadísticas de energía (desde 1950) en 1955-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 72 años de la serie, 71 tienen cifra de fuente; el resto es 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1953 | 1953 | 1 | 1,9 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1955 | 2023 | 69 | 161.225,1 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 9.921,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1953: cifra impresa 54 10^6 c.m., página 221 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 69 años (95,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (1,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Irán, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1996-2023. De los 61 años de la serie, 28 tienen cifra de fuente; el resto son 32 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1996 | 2023 | 28 | 4.246,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 27 años (37,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,4 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 32 años (44,4 % de los años de la serie).
+- Sin dato: 11 años (15,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exportaciones
+
+En Irán, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1970-2023 y de EIA, International Energy Statistics en 2024. De los 72 años de la serie, 55 tienen cifra de fuente; el resto son 17 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 54 | 10.047,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 568,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 39 años (54,2 % de los años de la serie).
+- Cero impreso en la fuente: 16 años (22,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 17 años (23,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Irán, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 72 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

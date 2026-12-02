@@ -1,0 +1,427 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Noruega: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Noruega: 12 series (combustible por flujo) entre 1829 y 2024; el 55,4 % de los valores es observado en la fuente, el 28,4 % derivado, el 8,8 % estimado, el 4,0 % cero (publicado o por regla) y el 0,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y Energy Institute, Statistical Review of World Energy.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1829 a 2024, el consumo aparente de carbón de Noruega es la cifra de Norway, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1915 a 1924, las exportaciones de carbón de Noruega son la cifra de Norway, el territorio de ese tramo.
+- De 1925 a 1926, las exportaciones de carbón de Noruega son la suma de 2 territorios históricos: Norway + Svalbard.
+- En 1927, las exportaciones de carbón de Noruega son la cifra de Norway, el territorio de ese tramo.
+- De 1928 a 1929, las exportaciones de carbón de Noruega son la suma de 2 territorios históricos: Norway + Svalbard.
+- De 1930 a 2024, las exportaciones de carbón de Noruega son la cifra de Norway, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1829 a 2024, las importaciones de carbón de Noruega son la cifra de Norway, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1829 a 2024, la producción de carbón de Noruega es la cifra de Norway, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1974 a 2024, el consumo aparente de gas de Noruega es la cifra de Norway, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1970, las exportaciones de gas de Noruega son la cifra de Norway, el territorio de ese tramo.
+- De 1977 a 2024, las exportaciones de gas de Noruega son la cifra de Norway, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1969, las importaciones de gas de Noruega son la cifra de Norway, el territorio de ese tramo.
+- De 2010 a 2024, las importaciones de gas de Noruega son la cifra de Norway, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1974 a 2024, la producción de gas de Noruega es la cifra de Norway, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1863 a 2024, el consumo aparente de petróleo de Noruega es la cifra de Norway, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1911 a 2024, las exportaciones de petróleo de Noruega son la cifra de Norway, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1863 a 2024, las importaciones de petróleo de Noruega son la cifra de Norway, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1971 a 2024, la producción de petróleo de Noruega es la cifra de Norway, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Noruega, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1907-1908 y 1911, de Mohr y colaboradores, proyección de combustibles fósiles en 1910, de Mitchell, International Historical Statistics en 1918-1941 y 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 196 años de la serie, 107 tienen cifra de fuente; el resto son 81 años estimados y 8 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1907 | 1911 | 3 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1910 | 1910 | 1 | 0,1 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1918 | 1949 | 28 | 199,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.534,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1911: cifra impresa 22 (thousand metric tons), página 101 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1908: cifra impresa 6 (thousand metric tons), página 101 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1907: cifra impresa 2 (thousand metric tons), página 101 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 102 años (52,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 9 años (4,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 81 años (41,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1829-1906: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1907. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1909: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1908. Serie guía: Etemad y Luciani, World Energy Production.
+- 1944: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1943. Serie guía: Etemad y Luciani, World Energy Production.
+- 1945: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1946. Serie guía: Etemad y Luciani, World Energy Production.
+
+## Carbón · Importaciones
+
+En Noruega, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1829-1831 y 1835-1912, de BGS, World Mineral Statistics en 1913-1919 y 1928-1949, de Imperial Institute, Statistical Summary (lectura anterior) en 1926-1927, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 196 años de la serie, 187 tienen cifra de fuente; el resto son 9 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1829 | 1912 | 81 | 1.242,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 29 | 1.227,1 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1926 | 1927 | 2 | 102,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.336,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 20,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 2.199.983 Long ton, página 96 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1926: cifra impresa 1.580.971 Long ton, página 96 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1915: cifra impresa 2.714.174 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 2.692.974 Long tons (heredada de la tabla madre), página 93 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 2.606.617 Long tons, página 115 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (37,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 30 años (15,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 83 años (42,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (4,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1832-1834: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1831-1835.
+- 1920-1922: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1919. Serie guía: Mitchell, International Historical Statistics.
+- 1923-1925: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1926. Serie guía: Mitchell, International Historical Statistics.
+
+## Carbón · Exportaciones
+
+En Noruega, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1925-1926, 1928-1929, 1934-1937 y 1939-1949, de Darmstadter y otros, Energy in the World Economy en 1933 y 1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 110 años de la serie, 96 tienen cifra de fuente; el resto son 14 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 19 | 31,7 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1933 | 1938 | 2 | 2,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.149,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1925: cifra impresa 406.363 Long ton, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1926: cifra impresa 286.531 Long ton, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 274.444 Long ton, página 87 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 55 10^3 m.t. coal equiv., página 328 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 13 10^3 m.t. coal equiv., página 328 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (67,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 10 años (9,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (12,7 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (6,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 4 años (3,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1915-1917: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1918-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1933. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1921: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1933. Serie guía: la producción del territorio.
+- 1922: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1923: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1933. Serie guía: la producción del territorio.
+- 1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1925-1926: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1928: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1929: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1933. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1930: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1931: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1933. Serie guía: la producción del territorio.
+- 1932: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Consumo aparente
+
+En Noruega, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 196 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Noruega, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1971-2023 y de EIA, International Energy Statistics en 2024. De los 54 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1971 | 2023 | 53 | 189.714,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 4.139,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 53 años (98,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Noruega, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1863-1874 y 1876-1919, de BGS, World Mineral Statistics en 1920-1949 y 1960 y de ONU, Estadísticas de energía (desde 1950) en 1950-1959 y 1961-2023. De los 162 años de la serie, 160 tienen cifra de fuente; el resto son 1 año estimado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1863 | 1919 | 56 | 73,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1960 | 31 | 646,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 18.938,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1960: cifra impresa 3.689.858 Long tons, página 290 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.318.099 , página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 1.301.475 , página 245 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 130 años (80,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 30 años (18,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1875: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1874-1876.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Noruega, las exportaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1925, de BGS, World Mineral Statistics en 1928-1941, 1945-1948 y 1960 y de ONU, Estadísticas de energía (desde 1950) en 1950-1959 y 1961-2023. De los 114 años de la serie, 93 tienen cifra de fuente; el resto son 18 años estimados, 2 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1928 | 1960 | 19 | 3,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 183.004,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 26.852 Long tons, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1960: cifra impresa 17.080 Long tons, página 272 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 4.831 Long tons, página 280 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t., página 328 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 71 años (62,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (15,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (15,8 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (3,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1912: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1913-1914: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1915-1924: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1914-1925.
+- 1926-1927: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1925-1928.
+- 1942-1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1941-1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1941-1945. Serie guía: BGS, World Mineral Statistics.
+- 1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1948-1950.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Noruega, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 162 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Noruega, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1974-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 51 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1974 | 2023 | 50 | 114.310,5 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 4.219,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 50 años (98,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (2,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Noruega, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2010-2023 y de EIA, International Energy Statistics en 2024. De los 35 años de la serie, 15 tienen cifra de fuente; el resto son 20 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2010 | 2023 | 14 | 14,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 9 años (12,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (6,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 20 años (26,7 % de los años de la serie).
+- Sin dato: 40 años (53,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Noruega, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1977-2023 y de EIA, International Energy Statistics en 2024. De los 69 años de la serie, 48 tienen cifra de fuente; el resto son 21 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1977 | 2023 | 47 | 106.201,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 4.452,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 48 años (64,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 21 años (28,0 % de los años de la serie).
+- Sin dato: 6 años (8,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Noruega, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 51 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

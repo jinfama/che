@@ -1,0 +1,461 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Chile: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Chile: 12 series (fuel by flow) between 1844 and 2024; 58.0 % of the values are observed in the source, 25.3 % derived, 4.7 % estimated, 8.7 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Yáñez and others, coal in Latin America.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1844 to 1883, apparent coal consumption in Chile is the figure of Chile (to 1884), the territory of that stretch.
+- From 1884 to 1898, apparent coal consumption in Chile is the figure of Chile (1884-1899), the territory of that stretch.
+- From 1899 to 1901, apparent coal consumption in Chile is the figure of Chile (1899-1902), the territory of that stretch.
+- From 1902 to 2024, apparent coal consumption in Chile is the figure of Chile, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1844 to 1883, coal exports in Chile are the figure of Chile (to 1884), the territory of that stretch.
+- From 1884 to 1898, coal exports in Chile are the figure of Chile (1884-1899), the territory of that stretch.
+- From 1899 to 1901, coal exports in Chile are the figure of Chile (1899-1902), the territory of that stretch.
+- From 1902 to 2024, coal exports in Chile are the figure of Chile, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1844 to 1883, coal imports in Chile are the figure of Chile (to 1884), the territory of that stretch.
+- From 1884 to 1898, coal imports in Chile are the figure of Chile (1884-1899), the territory of that stretch.
+- From 1899 to 1901, coal imports in Chile are the figure of Chile (1899-1902), the territory of that stretch.
+- From 1902 to 2024, coal imports in Chile are the figure of Chile, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1844 to 1883, coal production in Chile is the figure of Chile (to 1884), the territory of that stretch.
+- From 1884 to 1898, coal production in Chile is the figure of Chile (1884-1899), the territory of that stretch.
+- From 1899 to 1901, coal production in Chile is the figure of Chile (1899-1902), the territory of that stretch.
+- From 1902 to 2024, coal production in Chile is the figure of Chile, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 2024, apparent gas consumption in Chile is the figure of Chile, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1966, gas exports in Chile are the figure of Chile, the territory of that stretch.
+- From 1976 to 2024, gas exports in Chile are the figure of Chile, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1966, gas imports in Chile are the figure of Chile, the territory of that stretch.
+- From 1997 to 2024, gas imports in Chile are the figure of Chile, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1949 to 2024, gas production in Chile is the figure of Chile, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1884 to 1898, apparent oil consumption in Chile is the figure of Chile (1884-1899), the territory of that stretch.
+- From 1899 to 1901, apparent oil consumption in Chile is the figure of Chile (1899-1902), the territory of that stretch.
+- From 1913 to 1918, apparent oil consumption in Chile is the figure of Chile, the territory of that stretch.
+- From 1920 to 2023, apparent oil consumption in Chile is the figure of Chile, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1920 to 2024, oil exports in Chile are the figure of Chile, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1884 to 1898, oil imports in Chile are the figure of Chile (1884-1899), the territory of that stretch.
+- From 1899 to 1901, oil imports in Chile are the figure of Chile (1899-1902), the territory of that stretch.
+- From 1902 to 1918, oil imports in Chile are the figure of Chile, the territory of that stretch.
+- From 1920 to 2024, oil imports in Chile are the figure of Chile, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1915 to 2023, oil production in Chile is the figure of Chile, the territory of that stretch.
+
+## Coal · Production
+
+In Chile, coal production comes from Yáñez and others, coal in Latin America in 1844-1890, from Mohr and colleagues, projection of fossil fuels in 1891-1894, from Mitchell, International Historical Statistics in 1895-1913, 1915-1919, and 1924, from Etemad and Luciani, World Energy Production in 1914, from BGS, World Mineral Statistics in 1920-1923 and 1925-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 181 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Yáñez and others, coal in Latin America | 1844 | 1890 | 47 | 392.6 | The figures may be published citing the source. |
+| Mohr and colleagues, projection of fossil fuels | 1891 | 1894 | 4 | 0.0 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1895 | 1924 | 25 | 546.7 | The source is cited; its data are not redistributed. |
+| Etemad and Luciani, World Energy Production | 1914 | 1914 | 1 | 26.2 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 1,184.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 2,674.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 2,243,437 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1943: printed figure 2,229,353 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 2,198,774 Long tons, page 71 (two independent automatic readers that agree).
+- Yáñez and others, coal in Latin America, 1890: printed figure 625,970 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1889: printed figure 620,512 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1888: printed figure 615,055 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1914: printed figure 1,087 (thousand metric tons), page 90 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 121 years (66.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 49 years (27.1 % of the years in the series).
+- Observed, no overlap year to splice: 7 years (3.9 % of the years in the series).
+- Zero printed in the source: 4 years (2.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Chile, coal imports come from Yáñez and others, coal in Latin America in 1844-1912 and 1918-1919, from BGS, World Mineral Statistics in 1913-1917, 1920-1923, 1925-1942, 1944-1949, 1952-1953, and 1961, from Imperial Institute, Statistical Summary (earlier reading) in 1924, from UN Energy Statistics (from 1950) in 1950-1951, 1954-1960, 1962-2021, and 2023, and from EIA, International Energy Statistics in 2022 and 2024. Of the 181 years in the series, 180 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Yáñez and others, coal in Latin America | 1844 | 1919 | 71 | 717.3 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1961 | 36 | 194.9 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1924 | 1924 | 1 | 6.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 70 | 5,705.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2022 | 2024 | 2 | 324.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 229,595 Long ton, page 90 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1913: printed figure 1,561,577 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1914: printed figure 1,283,505 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1916: printed figure 511,529 long tons)., page 21 (two independent automatic readers that agree).
+- Yáñez and others, coal in Latin America, 1908: printed figure 1,641,471 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1912: printed figure 1,577,221 toneladas métricas, page 36 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1907: printed figure 1,521,653 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 132 years (72.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 47 years (26.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (0.6 % of the years in the series).
+- Zero printed in the source: 1 year (0.6 % of the years in the series).
+
+### Gap filling
+
+- 1943: Trend of the world index, anchored on two figures. Anchor years: 1942-1944. Guide series: the world index (source figures, matched sample).
+
+## Coal · Exports
+
+In Chile, coal exports come from Yáñez and others, coal in Latin America in 1844-1910, from BGS, World Mineral Statistics in 1921-1923, 1925-1949, 1952-1953, 1961, and 1964, from UN Energy Statistics (from 1950) in 1950-1951, 1954-1960, 1962-1963, 1965-1989, and 2010-2018, from UN Comtrade in 1991 and 2005-2009, from EIA, International Energy Statistics in 1992-2002, 2019-2022, and 2024, and from IEA, World Energy Balances Highlights in 2023. Of the 181 years in the series, 167 have a source figure; the rest are 12 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Yáñez and others, coal in Latin America | 1844 | 1910 | 67 | 260.6 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1921 | 1964 | 32 | 40.2 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2018 | 45 | 151.3 | The figures may be published citing the source. |
+| UN Comtrade | 1991 | 2009 | 6 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 1992 | 2024 | 16 | 0.1 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2023 | 2023 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1934: printed figure 159,552 Long tons, page 100 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 149,616 Long tons, page 100 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 130,078 Long tons, page 105 (two independent automatic readers that agree).
+- Yáñez and others, coal in Latin America, 1908: printed figure 621,133 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1910: printed figure 585,046 toneladas métricas, page 36 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1905: printed figure 481,116 toneladas métricas, page 35 (automatic reading of the PDF table). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 97 years (53.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 28 years (15.5 % of the years in the series).
+- Observed, no overlap year to splice: 21 years (11.6 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (6.6 % of the years in the series).
+- Zero printed in the source: 21 years (11.6 % of the years in the series).
+
+### Gap filling
+
+- 1911-1915: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1910. Guide series: Yáñez and others, coal in Latin America.
+- 1916-1920: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1921. Guide series: Yáñez and others, coal in Latin America.
+- 1924: Trend of the same variable in another source, anchored on two figures. Anchor years: 1923-1925. Guide series: Yáñez and others, coal in Latin America.
+- 1990: Straight line between two known figures, one of which is zero. Anchor years: 1989-1991.
+- 2003-2004: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2013-2014. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Chile, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 181 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Chile, oil production comes from Mitchell, International Historical Statistics in 1915-1948, from UN, World Energy Supplies 1929-1950 in 1949, and from UN Energy Statistics (from 1950) from 1950. All 109 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1915 | 1948 | 34 | 0.0 | The source is cited; its data are not redistributed. |
+| UN, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0.3 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 3,324.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- UN, World Energy Supplies 1929-1950, 1949: printed figure 7 Thousand metric tons; En milliers de tonnes métriques, page 84 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 74 years (67.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.9 % of the years in the series).
+- Zero printed in the source: 34 years (31.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Chile, oil imports come from BGS, World Mineral Statistics in 1922-1923, 1925-1927, 1931-1932, and 1934-1949, from Imperial Institute, Statistical Summary (earlier reading) in 1924, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 140 years in the series, 98 have a source figure; the rest are 23 years estimated, 14 years lower bound, 3 years mirror, and 2 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 23 | 912.5 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1924 | 1924 | 1 | 38.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 24,031.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 830,458 Long ton, page 234 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1948: printed figure 2,057,610 , page 251 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 1,843,963 , page 251 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 1,814,515 , page 251 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (52.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 26 years (18.4 % of the years in the series).
+- Estimated from the partner's report: 3 years (2.1 % of the years in the series).
+- Lower bound: sum of what is known: 14 years (9.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 23 years (16.3 % of the years in the series).
+- No data: 1 year (0.7 % of the years in the series).
+
+### Gap filling
+
+- 1884-1893: Lower bound: what the trading partners declare. Guide series: United States.
+- 1894-1898: Extension after the last figure with the rate of the world index. Anchor year: 1893. Guide series: the world index (source figures, matched sample).
+- 1899-1900: Backcast before the first figure with the rate of the world index. Anchor year: 1901. Guide series: the world index (source figures, matched sample).
+- 1901: Lower bound: what the trading partners declare. Guide series: United States.
+- 1902-1910: Backcast before the first figure with the rate of the world index. Anchor year: 1911. Guide series: the world index (source figures, matched sample).
+- 1911-1913: Lower bound: what the trading partners declare. Guide series: United States.
+- 1914-1915: Mirror figure: what the partners declare, spliced with the series. Anchor year: 1924. Guide series: United States.
+- 1916-1918: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample).
+- 1920: Backcast before the first figure with the rate of the regional index. Anchor year: 1922. Guide series: the index of South America (source figures, matched sample).
+- 1921: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1928: Extension after the last figure with the rate of the world index. Anchor year: 1927. Guide series: the world index (source figures, matched sample).
+- 1930: Extension after the last figure with the rate of the world index. Anchor year: 1929. Guide series: the world index (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Chile, oil exports come from BGS, World Mineral Statistics in 1925-1926 and 1928-1942 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 105 years in the series, 91 have a source figure; the rest are 13 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1942 | 17 | 3.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,144.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1942: printed figure 22,772 Long tons, page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 10,412 Long ton, page 239 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 10,039 Long tons, page 248 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 71 years (67.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 17 years (16.2 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (12.4 % of the years in the series).
+- Zero printed in the source: 3 years (2.9 % of the years in the series).
+
+### Gap filling
+
+- 1920-1924: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1927: Trend of the world index, anchored on two figures. Anchor years: 1926-1928. Guide series: the world index (source figures, matched sample).
+- 1943-1946: Extension after the last figure with the rate of the world index. Anchor year: 1942. Guide series: the world index (source figures, matched sample).
+- 1947-1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Chile, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 128 years (91.4 % of the years in the series).
+- No data: 12 years (8.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Chile, gas production comes from Etemad and Luciani, World Energy Production in 1950-1951, from Mitchell, International Historical Statistics in 1953, from UN Energy Statistics (from 1950) in 1954-1968 and 1970-2023, from BGS, World Mineral Statistics in 1969, and from EIA, International Energy Statistics in 2024. Of the 76 years in the series, 74 have a source figure; the rest are 2 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1950 | 1951 | 2 | 11.5 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1953 | 1953 | 1 | 2.3 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1954 | 2023 | 69 | 2,656.2 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1969 | 1969 | 1 | 76.0 | Licence not yet decided. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 36.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1969: printed figure 80,000 Million cubic feet, page 248 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1950: printed figure 199 (millions cubic meters), page 125 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1951: printed figure 143 (millions cubic meters), page 125 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 70 years (92.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Observed, no overlap year to splice: 3 years (3.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (2.6 % of the years in the series).
+
+### Gap filling
+
+- 1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample).
+- 1952: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1951. Guide series: Etemad and Luciani, World Energy Production.
+
+## Gas · Imports
+
+In Chile, gas imports come from UN Energy Statistics (from 1950) in 1997-2023 and from EIA, International Energy Statistics in 2024. Of the 45 years in the series, 28 have a source figure; the rest are 17 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1997 | 2023 | 27 | 3,921.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 189.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 27 years (36.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 17 years (22.7 % of the years in the series).
+- No data: 30 years (40.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Chile, gas exports come from UN Energy Statistics (from 1950) in 1976-1989, 1994-1998, and 2016-2018, from IEA, World Energy Balances Highlights in 1990-1993, 1999-2015, and 2019-2023, and from EIA, International Energy Statistics in 2024. Of the 66 years in the series, 49 have a source figure; the rest are 17 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1976 | 2018 | 22 | 95.0 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1990 | 2023 | 26 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 4.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 13 years (17.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 35 years (46.7 % of the years in the series).
+- Zero set by a rule, not printed: 17 years (22.7 % of the years in the series).
+- No data: 9 years (12.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Chile, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- César Yáñez; Mar Rubio; José Jofré; Albert Carreras (2013). El consumo aparente de carbón mineral en América Latina, 1841–2000.
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

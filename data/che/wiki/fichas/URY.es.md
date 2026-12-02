@@ -1,0 +1,383 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Uruguay: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Uruguay: 12 series (combustible por flujo) entre 1856 y 2024; el 24,3 % de los valores es observado en la fuente, el 32,9 % derivado, el 13,2 % estimado, el 26,4 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1856 a 2024, el consumo aparente de carbón de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1903 a 1970, las exportaciones de carbón de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- En 1972, las exportaciones de carbón de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- De 1974 a 1978, las exportaciones de carbón de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- De 1980 a 2024, las exportaciones de carbón de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1856 a 2024, las importaciones de carbón de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1970 a 1979, la producción de carbón de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 1974, el consumo aparente de gas de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+- De 1980 a 1982, el consumo aparente de gas de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+- En 1985, el consumo aparente de gas de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+- De 1988 a 2024, el consumo aparente de gas de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1989, las exportaciones de gas de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1974, las importaciones de gas de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- De 1980 a 1982, las importaciones de gas de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- En 1985, las importaciones de gas de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- De 1988 a 1989, las importaciones de gas de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+- De 1998 a 2024, las importaciones de gas de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1944 a 2024, la producción de gas de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1882 a 2024, el consumo aparente de petróleo de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1948 a 2023, las exportaciones de petróleo de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1882 a 2024, las importaciones de petróleo de Uruguay son la cifra de Uruguay, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1985, la producción de petróleo de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+- En 1994, la producción de petróleo de Uruguay es la cifra de Uruguay, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Uruguay, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 10 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Uruguay, las importaciones de carbón salen de BGS, World Mineral Statistics en 1925-1929 y 1931-1944 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 169 años de la serie, 93 tienen cifra de fuente; el resto son 59 años estimados, 12 años de cota mínima, 4 años de espejo y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1944 | 19 | 143,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 41,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 466.224 Long ton, página 104 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 446.757 Long tons (heredada de la tabla madre), página 97 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 419.764 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (43,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 4 años (2,4 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 12 años (7,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 59 años (34,9 % de los años de la serie).
+- Cero impreso en la fuente: 19 años (11,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1856-1859: Importación derivada del consumo publicado. Año de anclaje: 1860. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Importación derivada del consumo publicado. Años de anclaje: 1861-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868-1869: Importación derivada del consumo publicado. Años de anclaje: 1867-1870. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1870: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1871: Importación derivada del consumo publicado. Años de anclaje: 1870-1872. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1872-1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Importación derivada del consumo publicado. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Importación derivada del consumo publicado. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1900: Importación derivada del consumo publicado. Años de anclaje: 1879-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901-1902: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1903-1920: Importación derivada del consumo publicado. Años de anclaje: 1902-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1921: Importación derivada del consumo publicado. Años de anclaje: 1902-1924. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1922-1923: Importación derivada del consumo publicado. Años de anclaje: 1902-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1930: Importación derivada del consumo publicado. Años de anclaje: 1929-1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945: Importación derivada del consumo publicado. Año de anclaje: 1944. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1946-1949: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1950-1951. Serie guía: EE. UU..
+
+## Carbón · Exportaciones
+
+En Uruguay, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1926-1929 y 1931-1942 y de EIA, International Energy Statistics desde 1980. De los 119 años de la serie, 61 tienen cifra de fuente; el resto son 31 años estimados y 27 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1926 | 1942 | 16 | 32,6 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1928: cifra impresa 135.169 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 130.317 Long ton, página 84 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 120.594 Long tons, página 105 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 16 años (13,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 31 años (25,4 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (36,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 27 años (22,1 % de los años de la serie).
+- Sin dato: 3 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1903-1925: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1926. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1942-1950.
+
+## Carbón · Consumo aparente
+
+En Uruguay, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 169 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Uruguay, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 37 años (82,2 % de los años de la serie).
+- Sin dato: 8 años (17,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Uruguay, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1929 y 1931-1941 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 143 años de la serie, 90 tienen cifra de fuente; el resto son 38 años estimados, 8 años observados y reescalados, 6 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1941 | 16 | 212,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 6.032,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 572.866 Long tons, página 268 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 459.992 Long tons, página 268 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 393.885 Long tons, página 327 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (51,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 8 años (5,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 16 años (11,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 6 años (4,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 38 años (26,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1882-1910: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1911. Serie guía: el consumo publicado del territorio.
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1923: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1915-1924. Serie guía: el consumo publicado del territorio.
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1930: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el consumo publicado del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Uruguay, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1948-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 76 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1948 | 1949 | 2 | 3,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 140,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 35.300 Long tons, página 235 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1948: cifra impresa 34.600 Long tons, página 235 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 51 años (67,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (2,6 % de los años de la serie).
+- Cero impreso en la fuente: 23 años (30,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Consumo aparente
+
+En Uruguay, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 143 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Uruguay, la producción de gas sale de BGS, World Mineral Statistics en 1944-1948, 1950-1951 y 1970-1971, de Etemad y Luciani, World Energy Production en 1949 y de EIA, International Energy Statistics desde 1980. De los 81 años de la serie, 55 tienen cifra de fuente; el resto son 26 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1971 | 9 | 2,4 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1949 | 1949 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1946: cifra impresa 150 Million cubic feet, página 219 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1944: cifra impresa 132 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 111 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1949: cifra impresa 1 (millions cubic meters), página 126 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 10 años (12,3 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (55,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 26 años (32,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Uruguay, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1998-2023 y de EIA, International Energy Statistics en 2024. De los 58 años de la serie, 27 tienen cifra de fuente; el resto son 31 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1998 | 2023 | 26 | 57,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 26 años (34,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 31 años (41,3 % de los años de la serie).
+- Sin dato: 17 años (22,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Uruguay, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 40 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Uruguay, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 66 años (88,0 % de los años de la serie).
+- Sin dato: 9 años (12,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

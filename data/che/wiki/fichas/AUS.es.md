@@ -1,0 +1,458 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Australia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Australia: 12 series (combustible por flujo) entre 1805 y 2024; el 55,4 % de los valores es observado en la fuente, el 24,4 % derivado, el 13,9 % estimado, el 2,3 % cero (publicado o por regla) y el 0,1 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Energy Institute, Statistical Review of World Energy y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 4.628 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1837 a 1839, el consumo aparente de carbón de Australia es la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1840, el consumo aparente de carbón de Australia es el 100,0 % del de Australian Colonies (to 1901), con la cuota de 1856 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 1841 a 1900, el consumo aparente de carbón de Australia es la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1901 a 2024, el consumo aparente de carbón de Australia es la cifra de Australia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1824 a 1900, las exportaciones de carbón de Australia son la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1901 a 2024, las exportaciones de carbón de Australia son la cifra de Australia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1843 a 1900, las importaciones de carbón de Australia son la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1901 a 2024, las importaciones de carbón de Australia son la cifra de Australia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1805 a 1839, la producción de carbón de Australia es la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1840, la producción de carbón de Australia es el 100,0 % del de Australian Colonies (to 1901), con la cuota de 1856 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 1841 a 1900, la producción de carbón de Australia es la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1901 a 2024, la producción de carbón de Australia es la cifra de Australia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1961 a 2024, el consumo aparente de gas de Australia es la cifra de Australia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1961 a 1966, las exportaciones de gas de Australia son la cifra de Australia, el territorio de ese tramo.
+- De 1990 a 2024, las exportaciones de gas de Australia son la cifra de Australia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1961 a 1965, las importaciones de gas de Australia son la cifra de Australia, el territorio de ese tramo.
+- De 2003 a 2024, las importaciones de gas de Australia son la cifra de Australia, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1961 a 2024, la producción de gas de Australia es la cifra de Australia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1899 a 1900, el consumo aparente de petróleo de Australia es la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1901 a 2024, el consumo aparente de petróleo de Australia es la cifra de Australia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1901 a 2024, las exportaciones de petróleo de Australia son la cifra de Australia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1899 a 1900, las importaciones de petróleo de Australia son la cifra de Australian Colonies (to 1901): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1901 a 2024, las importaciones de petróleo de Australia son la cifra de Australia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1901 a 2024, la producción de petróleo de Australia es la cifra de Australia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Australia, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1805-1859, 1861-1870 y 1877-1880, de Etemad y Luciani, World Energy Production en 1860 y 1871-1876, de Mitchell, International Historical Statistics (lectura anterior) en 1881-1912, de BGS, World Mineral Statistics en 1913-1937 y 1939-1949, de Mitchell, International Historical Statistics en 1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 220 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1805 | 1880 | 69 | 350,8 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1860 | 1876 | 7 | 175,3 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1881 | 1912 | 32 | 4.345,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 11.279,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1938 | 1938 | 1 | 315,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 366.653,1 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 11.407,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 21.611.796 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 21.135.108 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 21.603.957 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1875: cifra impresa 1.330 (thousand metric tons), página 103 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1876: cifra impresa 1.320 (thousand metric tons), página 103 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1874: cifra impresa 1.305 (thousand metric tons), página 103 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 150 años (68,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 68 años (30,9 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 1 año (0,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Australia, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1899-1901 y 1903-1906, de BGS, World Mineral Statistics en 1920-1949, 1994, 1996 y 1998-2002, de ONU, Estadísticas de energía (desde 1950) en 1950-1985 y 2010-2023, de EIA, International Energy Statistics en 1988, 1990-1992, 1995 y 1997 y de UN Comtrade en 1989 y 1993. De los 182 años de la serie, 102 tienen cifra de fuente; el resto son 68 años estimados, 7 años observados y reescalados, 3 años de espejo y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1899 | 1906 | 7 | 1,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 2002 | 37 | 54,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 50 | 87,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1988 | 1997 | 6 | 4,2 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1989 | 1993 | 2 | 10,9 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 519.818 Long ton, página 94 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 442.226 Long tons, página 88 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 330.450 Long ton, página 94 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 15.566 Tons., página 86 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1901: cifra impresa 9.981 Tons., página 85 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 7.742 Tons., página 86 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 47 años (25,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 37 años (20,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 20 años (11,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 68 años (37,4 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1843-1876: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1884: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1885-1889: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1879. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada).
+- 1890-1897: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1899. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada).
+- 1898: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1899. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1902: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1901-1903. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1907-1913: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1906. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1914-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1986-1987: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1976-1982. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Australia, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1899-1901 y 1903-1906, de BGS, World Mineral Statistics en 1913-1939 y 1942-1943, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 201 años de la serie, 111 tienen cifra de fuente; el resto son 80 años estimados, 8 años observados y reescalados y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1899 | 1906 | 7 | 302,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1943 | 29 | 501,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 262.814,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 9.536,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1921: cifra impresa 2.161.344 Long ton, página 161 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1913: cifra impresa 2.098.505 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1915: cifra impresa 1.371.745 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 2.061.304 Tons, página 94 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 2.025.778 Tons, página 94 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1903: cifra impresa 2.020.686 Tons, página 93 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 76 años (37,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 9 años (4,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 34 años (16,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 80 años (39,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1824-1830: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1899. Serie guía: la producción del territorio.
+- 1831: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1899. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1832-1898: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1899. Serie guía: la producción del territorio.
+- 1902: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1901-1903. Serie guía: la producción del territorio.
+- 1907-1908: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1906. Serie guía: la producción del territorio.
+- 1909-1910: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1911. Serie guía: la producción del territorio.
+- 1911-1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+
+## Carbón · Consumo aparente
+
+En Australia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 187 años (99,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 1 año (0,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Australia, la producción de petróleo sale de BGS, World Mineral Statistics en 1913-1922, 1944-1955 y 1960-1963, de USBM, Minerals Yearbook en 1933-1937, de ONU, Estadísticas de energía (desde 1950) en 1964-2023 y de EIA, International Energy Statistics en 2024. De los 124 años de la serie, 92 tienen cifra de fuente; el resto son 28 años estimados y 4 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1913 | 1963 | 26 | 3,8 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1933 | 1937 | 5 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2023 | 60 | 54.009,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 656,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1914: cifra impresa 16.016 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 10.500 Long tons, página 272 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1918: cifra impresa 10.366 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1933: cifra impresa 9 thousands of barrels, página 905 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1934: cifra impresa 6 thousands of barrels, página 905 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1935: cifra impresa 6 thousands of barrels, página 905 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 60 años (48,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 15 años (12,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 5 años (4,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 28 años (22,6 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (9,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 4 años (3,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1912: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1923-1927: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928-1932: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1933. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1938-1943: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1937-1944.
+
+## Petróleo · Importaciones
+
+En Australia, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1899-1908, 1910-1913 y 1915-1919, de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 126 años de la serie, 123 tienen cifra de fuente; el resto son 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1899 | 1919 | 19 | 92,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 2.348,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 68.451,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 4.325.552 , página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 3.625.757 , página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 3.192.960 , página 242 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 76 años (60,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 47 años (37,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1909: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1908-1910. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1914: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1911-1924. Serie guía: EE. UU..
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Australia, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1941 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 124 años de la serie, 96 tienen cifra de fuente; el resto son 27 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1941 | 22 | 2,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 27.766,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 2.685.463 Gallon, página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1926: cifra impresa 1.947.205 Gallon, página 233 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 1.626.744 Gallon, página 233 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (59,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 22 años (17,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (21,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1912: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1913-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1942: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1941. Serie guía: BGS, World Mineral Statistics.
+- 1943-1945: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1941. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1946-1949: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1950. Serie guía: BGS, World Mineral Statistics.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Australia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 126 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Australia, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1961-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 64 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1961 | 2023 | 63 | 79.819,1 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 5.327,4 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 63 años (98,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Australia, las importaciones de gas salen de AIE, World Energy Balances Highlights en 2003-2004 y de ONU, Estadísticas de energía (desde 1950) en 2005-2023. De los 27 años de la serie, 21 tienen cifra de fuente; el resto son 5 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2003 | 2004 | 2 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 2005 | 2023 | 19 | 3.081,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 18 años (28,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,6 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (4,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (7,8 % de los años de la serie).
+- Sin dato: 37 años (57,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exportaciones
+
+En Australia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1990-2023 y de EIA, International Energy Statistics en 2024. De los 41 años de la serie, 35 tienen cifra de fuente; el resto son 6 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1990 | 2023 | 34 | 41.387,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 4.010,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 34 años (53,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (9,4 % de los años de la serie).
+- Sin dato: 23 años (35,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Australia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 64 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

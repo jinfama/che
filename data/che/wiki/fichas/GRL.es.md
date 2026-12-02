@@ -1,0 +1,266 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Groenlandia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Groenlandia: 8 series (combustible por flujo) entre 1912 y 2024; el 29,3 % de los valores es observado en la fuente, el 27,1 % derivado, el 12,0 % estimado, el 31,3 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mohr y colaboradores, proyección de combustibles fósiles.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1912 a 2022, el consumo aparente de carbón de Groenlandia es la cifra de Greenland, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de carbón de Groenlandia son la cifra de Greenland, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1912 a 2023, las importaciones de carbón de Groenlandia son la cifra de Greenland, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1912 a 2022, la producción de carbón de Groenlandia es la cifra de Greenland, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de petróleo de Groenlandia es la cifra de Greenland, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 1974, las exportaciones de petróleo de Groenlandia son la cifra de Greenland, el territorio de ese tramo.
+- De 1976 a 1980, las exportaciones de petróleo de Groenlandia son la cifra de Greenland, el territorio de ese tramo.
+- De 1982 a 2022, las exportaciones de petróleo de Groenlandia son la cifra de Greenland, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1950 a 2024, las importaciones de petróleo de Groenlandia son la cifra de Greenland, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 2003, la producción de petróleo de Groenlandia es la cifra de Greenland, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Groenlandia, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1916-1919, 1923-1924 y 1929-1930, de BGS, World Mineral Statistics en 1920-1922, 1925-1928, 1931 y 1934-1949, de USBM, Minerals Yearbook en 1932-1933 y de ONU, Estadísticas de energía (desde 1950) en 1950-1988. De los 111 años de la serie, 73 tienen cifra de fuente; el resto son 34 años con cero por regla y 4 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1916 | 1930 | 8 | 0,5 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 24 | 3,3 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1932 | 1933 | 2 | 0,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1988 | 39 | 13,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 8.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 8.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 8.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1932: cifra impresa 5 thousand metric tons, página 592 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1933: cifra impresa 5 thousands of metric tons, página 734 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 23 años (20,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 34 años (30,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,6 % de los años de la serie).
+- Cero impreso en la fuente: 16 años (14,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 34 años (30,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1912-1915: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1916. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En Groenlandia, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1950-1988, de UN Comtrade en 1995-2008 y de EIA, International Energy Statistics en 2023. De los 112 años de la serie, 54 tienen cifra de fuente; el resto son 55 años estimados y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1988 | 39 | 8,1 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1995 | 2008 | 14 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2023 | 2023 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 33 años (29,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 15 años (13,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 55 años (49,1 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (5,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1912-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1945: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1946-1947: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1951. Serie guía: EE. UU..
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1989-1994: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1988-1995.
+- 2009: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2008. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2010: Prolongación después de la última cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2008. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2011: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2008. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2012: Retropolación antes de la primera cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2015. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2013-2014: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2015. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2015: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2016-2017: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2015. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2018-2019: Prolongación después de la última cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2015. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2020: Retropolación antes de la primera cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2023. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2021: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2023. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2022: Retropolación antes de la primera cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2023. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Groenlandia, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 75 años de la serie, 45 tienen cifra de fuente; el resto son 29 años con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cota mínima: suma de lo que se conoce: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (60,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 29 años (38,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1977: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Groenlandia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 111 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Groenlandia, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Groenlandia, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 75 años de la serie, 74 tienen cifra de fuente; el resto es 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 473,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 74 años (98,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Groenlandia, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1982-2006. De los 71 años de la serie, 25 tienen cifra de fuente; el resto son 28 años con cero por regla, 17 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1982 | 2006 | 25 | 4,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 22 años (30,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 17 años (23,3 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (4,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 28 años (38,4 % de los años de la serie).
+- Sin dato: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1978: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1985-1988. Serie guía: lo que declaran los socios comerciales.
+- 1979: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1978-1980.
+- 2007-2019: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2006. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2020-2021: Prolongación después de la última cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2006. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2006. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+
+## Petróleo · Consumo aparente
+
+En Groenlandia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

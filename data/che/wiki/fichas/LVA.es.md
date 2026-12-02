@@ -1,0 +1,385 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Letonia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Letonia: 11 series (combustible por flujo) entre 1901 y 2024; el 27,7 % de los valores es observado en la fuente, el 15,6 % derivado, el 2,7 % estimado, el 2,1 % cero (publicado o por regla) y el 23,6 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 557 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1922 a 1939, el consumo aparente de carbón de Letonia es la cifra de Latvia (interwar republic): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1940 a 1944, el consumo aparente de carbón de Letonia es el 0,2 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, el consumo aparente de carbón de Letonia es el 0,2 % del de USSR (1945-1991), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2023, el consumo aparente de carbón de Letonia es la cifra de Latvia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1922 a 1939, las exportaciones de carbón de Letonia son la cifra de Latvia (interwar republic): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1992 a 2024, las exportaciones de carbón de Letonia son la cifra de Latvia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1922 a 1939, las importaciones de carbón de Letonia son la cifra de Latvia (interwar republic): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1992 a 2024, las importaciones de carbón de Letonia son la cifra de Latvia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- En 1913, la producción de carbón de Letonia es el 0,0 % del de Russian Empire (1905-1914), con la cuota de 1913 aplicada a todos los años. Fuente de la cuota: Narodnoe khozyaistvo SSSR, carbón por república de 1913 (1961, p. 206).
+- De 1940 a 1944, la producción de carbón de Letonia es el 0,0 % del de USSR (1940-1945), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 51 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, la producción de carbón de Letonia es el 0,0 % del de USSR (1945-1991), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 47 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1992 a 2023, la producción de carbón de Letonia es la cifra de Latvia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1945 a 1991, el consumo aparente de gas de Letonia es entre el 0,3 % y el 0,3 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2024, el consumo aparente de gas de Letonia es la cifra de Latvia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- En 2024, las exportaciones de gas de Letonia son la cifra de Latvia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1992 a 2024, las importaciones de gas de Letonia son la cifra de Latvia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1922 a 1939, el consumo aparente de petróleo de Letonia es la cifra de Latvia (interwar republic): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1940 a 1944, el consumo aparente de petróleo de Letonia es el 0,7 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, el consumo aparente de petróleo de Letonia es entre el 0,7 % y el 0,8 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2024, el consumo aparente de petróleo de Letonia es la cifra de Latvia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1922 a 1938, las exportaciones de petróleo de Letonia son la cifra de Latvia (interwar republic): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1992 a 2024, las exportaciones de petróleo de Letonia son la cifra de Latvia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1922 a 1939, las importaciones de petróleo de Letonia son la cifra de Latvia (interwar republic): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1992 a 2024, las importaciones de petróleo de Letonia son la cifra de Latvia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- En 1901, la producción de petróleo de Letonia es el 0,0 % del de Russian Empire (1856-1905), con la cuota de 1901 aplicada a todos los años. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901.
+- En 1909, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1901-1909. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909.
+- En 1910, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1909-1910. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1910.
+- En 1911, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1910-1911. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1910; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1911.
+- En 1912, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1911-1912. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1911; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1912.
+- En 1913, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1912-1913. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1912; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1913.
+- En 1914, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1913-1914. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1913; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1914.
+- En 1915, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1914-1915. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1914; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915.
+- En 1917, la producción de petróleo de Letonia es entre el 0,0 % y el 0,0 % del de Russia (1917-1918), con la cuota interpolada entre los años 1915-1917. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915; The Statesman's Year-Book, ediciones 1921, campos de petróleo de 1917.
+
+## Carbón · Producción
+
+En Letonia, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1913 y 1942, de BGS, World Mineral Statistics en 1940-1941, de USBM, Minerals Yearbook en 1943-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 85 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1913 | 1942 | 2 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1940 | 1941 | 2 | 2,6 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1943 | 1949 | 7 | 8,9 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 205,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1941: cifra impresa 168.000.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 162.000.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1942: cifra impresa 90.000 (thousand metric tons), página 102 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1913: cifra impresa 36.376 (thousand metric tons), página 102 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1949: cifra impresa 236.000 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1948: cifra impresa 205.000 thousands of metric tons, página 413 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1947: cifra impresa 184.000 thousands of metric tons, página 413 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 30 años (27,0 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (1,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (0,9 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (46,8 % de los años de la serie).
+- Sin dato: 26 años (23,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Letonia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1922-1938 y de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 51 años de la serie, 49 tienen cifra de fuente; el resto son 1 año estimado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1938 | 17 | 221,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 136,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 633.997 Long tons, página 114 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 598.926 Long ton, página 98 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 597.144 Long tons, página 114 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 49 años (47,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,0 % de los años de la serie).
+- Sin dato: 52 años (50,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1939: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Letonia, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1925-1938, de AIE, World Energy Balances Highlights en 1992, de ONU, Estadísticas de energía (desde 1950) en 1993-2023 y de EIA, International Energy Statistics en 2024. De los 51 años de la serie, 47 tienen cifra de fuente; el resto son 4 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1938 | 14 | 0,6 | Licencia sin decidir. |
+| AIE, World Energy Balances Highlights | 1992 | 1992 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1993 | 2023 | 31 | 6,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1925: cifra impresa 6.661 Long ton, página 81 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1926: cifra impresa 4.047 Long ton, página 81 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 2.127 Long ton, página 86 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 41 años (39,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,9 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (4,9 % de los años de la serie).
+- Sin dato: 52 años (50,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1922-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1939: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Consumo aparente
+
+En Letonia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 50 años (49,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (51,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Letonia, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1901 y 1909-1912 y de BGS, World Mineral Statistics en 1913-1915 y 1917. De los 9 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1901 | 1912 | 5 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1917 | 4 | 0,0 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 8.976.337 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 9.574.360 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1915: cifra impresa 9.792.580 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1901: cifra impresa 11.564 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1909: cifra impresa 9.176 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1910: cifra impresa 9.541 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 9 años (52,9 % de los años de la serie).
+- Sin dato: 8 años (47,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Letonia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1930 y de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 51 años de la serie, 41 tienen cifra de fuente; el resto son 9 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1930 | 9 | 11,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 2.876,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 52.864 Long ton, página 259 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1929: cifra impresa 40.529 Long ton, página 259 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 37.268 Long ton, página 259 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 41 años (39,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (8,7 % de los años de la serie).
+- Sin dato: 52 años (50,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1931-1939: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1930. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Letonia, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1928-1938 y de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 50 años de la serie, 43 tienen cifra de fuente; el resto son 6 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1938 | 11 | 0,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 472,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 6.393 Long ton, página 244 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 4.687 Long ton, página 244 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 2.854 Long ton, página 244 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 42 años (40,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (5,8 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,0 % de los años de la serie).
+- Sin dato: 53 años (51,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1922-1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Letonia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 51 años (49,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (50,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Letonia, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023 y de EIA, International Energy Statistics en 2024. De los 33 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 1.524,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 29,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 33 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Letonia, las exportaciones de gas salen de EIA, International Energy Statistics en 2024. De los 1 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 1 año (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Letonia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (41,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 47 años (58,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú (por completar). Narodnoe khozyaistvo SSSR (Народное хозяйство СССР), anuario estadístico de la URSS. Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú.
+- Macmillan and Co., Londres (portadas de 1873 y 1875: editor Frederick Martin) (1867-1869). The Statesman's Year-Book: Statistical and Historical Annual of the States of the Civilised World (Macmillan, Londres). Macmillan and Co., Londres (portadas de 1873 y 1875: editor Frederick Martin).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Análisis · CHE data</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/analisis.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<!-- Juan, 2-dic: análisis en una columna, variables en otra; mandos de tiempo siempre debajo de la gráfica.
+     La gráfica y sus mandos caben en la pantalla (el alto lo calcula js/che/analisis.js); mapas en desacoplamiento y responsabilidad. -->
+<main class="an3">
+  <nav class="an-modos" id="modos" aria-label="Análisis"></nav>
+  <aside class="an-opc" id="opc" aria-label="Variables y países"></aside>
+  <section class="an-lienzo">
+    <h1 class="an-pregunta" id="pregunta"></h1>
+    <div class="grafica an-graf"><div id="grafico" class="lienzo"></div></div>
+    <div class="an-mandos" id="mandos"></div>
+    <div class="an-leer" id="leer"></div>
+    <div class="caja-aviso azul an-honradez" id="honradez"></div>
+    <div class="an-acciones"><button class="boton" id="csv" type="button" data-en="Download data (CSV)">Descargar datos (CSV)</button><button class="boton" id="enlace" type="button" data-en="Copy link">Copiar enlace</button></div>
+  </section>
+</main>
+<script type="module" src="js/che/analisis.js"></script>
+</body>
+</html>

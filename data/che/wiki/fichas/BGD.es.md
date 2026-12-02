@@ -1,0 +1,390 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Bangladés: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Bangladés: 12 series (combustible por flujo) entre 1860 y 2024; el 30,5 % de los valores es observado en la fuente, el 17,3 % derivado, el 0,6 % estimado, el 11,0 % cero (publicado o por regla) y el 34,4 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Energy Institute, Statistical Review of World Energy y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1885, el consumo aparente de carbón de Bangladés es el 0,3 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 111 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1886 a 1892, el consumo aparente de carbón de Bangladés es el 0,3 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, el consumo aparente de carbón de Bangladés es el 0,2 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de carbón de Bangladés es el 0,2 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de carbón de Bangladés es el 0,2 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1949 a 1970, el consumo aparente de carbón de Bangladés es el 10,9 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 22 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, el consumo aparente de carbón de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1972 a 1977, las exportaciones de carbón de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+- De 1979 a 2024, las exportaciones de carbón de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1971 a 2024, las importaciones de carbón de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1972 a 1979, la producción de carbón de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+- De 2003 a 2024, la producción de carbón de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1955 a 1970, el consumo aparente de gas de Bangladés es el 11,6 % del de Pakistan (1949-1971), con la cuota de 1972 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1972 a 2024, el consumo aparente de gas de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1972 a 1989, las exportaciones de gas de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1972 a 1989, las importaciones de gas de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+- De 2018 a 2024, las importaciones de gas de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1955 a 1970, la producción de gas de Bangladés es el 14,3 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, la producción de gas de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1879 a 1885, el consumo aparente de petróleo de Bangladés es el 3,9 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 92 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1886 a 1892, el consumo aparente de petróleo de Bangladés es el 3,9 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, el consumo aparente de petróleo de Bangladés es el 3,1 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de petróleo de Bangladés es el 3,1 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de petróleo de Bangladés es el 3,3 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, el consumo aparente de petróleo de Bangladés es el 18,5 % del de Pakistan (1947-1949), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 23 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1950 a 1970, el consumo aparente de petróleo de Bangladés es el 18,5 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 21 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2023, el consumo aparente de petróleo de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1971 a 2022, las exportaciones de petróleo de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1971 a 2024, las importaciones de petróleo de Bangladés son la cifra de Bangladesh, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1886 a 1892, la producción de petróleo de Bangladés es el 0,1 % del de British India (1886-1893), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 87 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, la producción de petróleo de Bangladés es el 0,1 % del de India (1893-1914), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 80 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de petróleo de Bangladés es entre el 0,1 % y el 0,1 % del de India (1914-1937), con las cuotas de 1973. La cuota queda a una distancia de hasta 59 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, la producción de petróleo de Bangladés es el 0,1 % del de India (1937-1947), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 36 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, la producción de petróleo de Bangladés es el 1,2 % del de Pakistan (1947-1949), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 25 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1949 a 1970, la producción de petróleo de Bangladés es el 1,2 % del de Pakistan (1949-1971), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 24 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1973 a 2023, la producción de petróleo de Bangladés es la cifra de Bangladesh, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Bangladés, la producción de carbón sale de ONU, Estadísticas de energía (desde 1950) en 2003-2022 y de BGS, World Mineral Statistics desde 2023. De los 30 años de la serie, 22 tienen cifra de fuente; el resto son 8 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2003 | 2022 | 20 | 274,4 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 2023 | 2024 | 2 | 29,8 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (37,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (15,1 % de los años de la serie).
+- Sin dato: 23 años (43,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Bangladés, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1972-2022 y de EIA, International Energy Statistics desde 2023. De los 54 años de la serie, 53 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1972 | 2022 | 51 | 1.123,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 486,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 51 años (94,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1971: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1972. Serie guía: el consumo publicado del territorio.
+
+## Carbón · Exportaciones
+
+En Bangladés, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 52 años de la serie, 45 tienen cifra de fuente; el resto son 7 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (1,9 % de los años de la serie).
+- Cero impreso en la fuente: 44 años (83,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 7 años (13,2 % de los años de la serie).
+- Sin dato: 1 año (1,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Bangladés, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 54 años (32,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 110 años (66,7 % de los años de la serie).
+- Sin dato: 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Bangladés, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1889-1892, de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919 y 1921-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1970 y 1973-2022 y de World Mining Data en 2023. De los 136 años de la serie, 133 tienen cifra de fuente; el resto son 3 años repartidos.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1889 | 1892 | 4 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 0,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 0,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 71 | 302,6 | Las cifras pueden publicarse citando la fuente. |
+| World Mining Data | 2023 | 2023 | 1 | 11,9 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 127.190 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 65.721 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 1.247.687 Long tons, página 272 (dos lectores automáticos independientes que coinciden).
+- USGS, Mineral Resources of the United States, 1892: cifra impresa 242 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1891: cifra impresa 190 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1890: cifra impresa 118 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- World Mining Data, 2023: cifra impresa 313.310 metr. t, página 152 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 50 años (36,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 85 años (61,6 % de los años de la serie).
+- Sin dato: 2 años (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1886-1888: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1889. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Petróleo · Importaciones
+
+En Bangladés, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1972-2022. De los 54 años de la serie, 51 tienen cifra de fuente; el resto son 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1972 | 2022 | 51 | 7.628,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 51 años (94,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (3,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1971: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1972. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Bangladés, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1972-2021. De los 52 años de la serie, 50 tienen cifra de fuente; el resto son 1 año estimado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1972 | 2021 | 50 | 172,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 43 años (82,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,9 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (13,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1971: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1972. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2022: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2016-2021. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Bangladés, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 53 años (36,6 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 91 años (62,8 % de los años de la serie).
+- Sin dato: 1 año (0,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Bangladés, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1955-1970 y 1972-2022 y de Energy Institute, Statistical Review of World Energy en 1971 y desde 2023. De los 70 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1955 | 2022 | 67 | 18.999,0 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 1971 | 2024 | 3 | 1.536,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 51 años (72,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (4,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 16 años (22,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Bangladés, las importaciones de gas salen de EIA, International Energy Statistics en 2018 y desde 2023 y de ONU, Estadísticas de energía (desde 1950) en 2019-2022. De los 25 años de la serie, 7 tienen cifra de fuente; el resto son 18 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2018 | 2024 | 3 | 513,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 2019 | 2022 | 4 | 795,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 7 años (13,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 18 años (34,0 % de los años de la serie).
+- Sin dato: 28 años (52,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Bangladés, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 18 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Bangladés, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 53 años (75,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 16 años (22,9 % de los años de la serie).
+- Sin dato: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.
+- Reichl, Christian; Schatz, Michael (2025). World Mining Data 2025, Volume 40 / World Mining Data 2026, Volume 41: Minerals Production (Iron and Ferro-Alloy Metals, Non-Ferrous Metals, Precious Metals, Industrial Minerals, Mineral Fuels). https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html

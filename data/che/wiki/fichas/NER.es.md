@@ -1,0 +1,365 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Níger: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Níger: 10 series (combustible por flujo) entre 1922 y 2024; el 25,9 % de los valores es observado en la fuente, el 21,2 % derivado, el 7,4 % estimado, el 29,6 % cero (publicado o por regla) y el 6,7 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1922 a 1924, el consumo aparente de carbón de Níger es el 18,2 % del de French West Africa (AOF), con la cuota de 1928 aplicada a todos los años. Fuente de la cuota: datos propios de 2 de 8 sucesores.
+- En 1928, el consumo aparente de carbón de Níger es el 12,6 % del de French West Africa (AOF), con la cuota de 1928 aplicada a todos los años. Fuente de la cuota: datos propios de 2 de 8 sucesores.
+- En 1929, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1928-1929. Fuente de la cuota: datos propios de 2 de 8 sucesores.
+- En 1930, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1929-1930. Fuente de la cuota: datos propios de 2 de 8 sucesores.
+- En 1931, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1930-1931. Fuente de la cuota: datos propios de 2 de 8 sucesores; datos propios de 1 de 8 sucesores.
+- En 1932, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1931-1932. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1933, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1932-1933. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1934, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1933-1934. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1935, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1934-1935. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1937, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1935-1937. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1938, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1937-1938. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1939, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1938-1939. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1941, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1939-1941. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1942, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1941-1942. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1943, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1942-1943. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1944, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1943-1944. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1945, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1944-1945. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1946, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1945-1946. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1947, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1946-1947. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1948, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1947-1948. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1949, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1948-1949. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1950, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1949-1950. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1951, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1950-1951. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1952, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1951-1952. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1953, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1952-1953. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1954, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1953-1954. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1955, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1954-1955. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1956, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1955-1956. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- En 1957, el consumo aparente de carbón de Níger es entre el 12,6 % y el 12,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1956-1957. Fuente de la cuota: datos propios de 1 de 8 sucesores.
+- De 1968 a 2024, el consumo aparente de carbón de Níger es la cifra de Niger, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1963 a 1966, las exportaciones de carbón de Níger son la cifra de Niger, el territorio de ese tramo.
+- De 1968 a 2024, las exportaciones de carbón de Níger son la cifra de Niger, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1968 a 2024, las importaciones de carbón de Níger son la cifra de Niger, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1957, la producción de carbón de Níger es el 100,0 % del de French West Africa (AOF), con la cuota de 1980 aplicada a todos los años. La cuota queda a una distancia de hasta 30 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1980 a 2024, la producción de carbón de Níger es la cifra de Niger, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 2018 a 2022, el consumo aparente de gas de Níger es la cifra de Niger, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 2018 a 2022, la producción de gas de Níger es la cifra de Niger, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- En 1931, el consumo aparente de petróleo de Níger es el 3,6 % del de French West Africa (AOF), con la cuota de 1931 aplicada a todos los años. Fuente de la cuota: datos propios de 2 de 8 sucesores.
+- En 1945, el consumo aparente de petróleo de Níger es entre el 3,6 % y el 3,6 % del de French West Africa (AOF), con la cuota interpolada entre los años 1931-1945. Fuente de la cuota: datos propios de 2 de 8 sucesores.
+- En 1950, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1945-1950. Fuente de la cuota: datos propios de 2 de 8 sucesores; datos propios de 3 de 8 sucesores.
+- En 1951, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1950-1951. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- En 1952, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1951-1952. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- En 1953, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1952-1953. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- En 1954, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1953-1954. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- En 1955, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1954-1955. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- En 1956, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1955-1956. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- En 1957, el consumo aparente de petróleo de Níger es entre el 4,2 % y el 4,2 % del de French West Africa (AOF), con la cuota interpolada entre los años 1956-1957. Fuente de la cuota: datos propios de 3 de 8 sucesores.
+- De 1958 a 1959, el consumo aparente de petróleo de Níger es la cifra de Niger (1947-1960), el territorio de ese tramo.
+- De 1960 a 2024, el consumo aparente de petróleo de Níger es la cifra de Niger, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1958 a 1959, las exportaciones de petróleo de Níger son la cifra de Niger (1947-1960), el territorio de ese tramo.
+- De 1960 a 2023, las exportaciones de petróleo de Níger son la cifra de Niger, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1958 a 1959, las importaciones de petróleo de Níger son la cifra de Niger (1947-1960), el territorio de ese tramo.
+- De 1960 a 2024, las importaciones de petróleo de Níger son la cifra de Niger, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1951, la producción de petróleo de Níger es el 0,0 % del de French West Africa (AOF), con la cuota de 1960 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1953 a 1957, la producción de petróleo de Níger es el 0,0 % del de French West Africa (AOF), con la cuota de 1960 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1958 a 1959, la producción de petróleo de Níger es la cifra de Niger (1947-1960), el territorio de ese tramo.
+- De 1960 a 2024, la producción de petróleo de Níger es la cifra de Niger, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Níger, la producción de carbón sale de ONU, Estadísticas de energía (desde 1950) en 1980-2023 y de BGS, World Mineral Statistics en 2024. De los 53 años de la serie, 45 tienen cifra de fuente; el resto son 8 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1980 | 2023 | 44 | 124,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 2024 | 2024 | 1 | 3,3 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 45 años (60,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (10,7 % de los años de la serie).
+- Sin dato: 22 años (29,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Níger, las importaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 57 años de la serie, 45 tienen cifra de fuente; el resto son 10 años estimados, 1 año con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 4 años (7,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (17,5 % de los años de la serie).
+- Cero impreso en la fuente: 41 años (71,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1969-1972: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1968-1973.
+- 1973: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1974-1979: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1973-1980.
+
+## Carbón · Exportaciones
+
+En Níger, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 61 años de la serie, 45 tienen cifra de fuente; el resto son 15 años con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cota mínima: suma de lo que se conoce: 1 año (1,6 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (72,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 15 años (24,2 % de los años de la serie).
+- Sin dato: 1 año (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1978: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Níger, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 57 años (55,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 31 años (30,1 % de los años de la serie).
+- Sin dato: 15 años (14,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Níger, la producción de petróleo sale de BGS, World Mineral Statistics en 2008-2010, de EIA, International Energy Statistics en 2011 y desde 2023 y de ONU, Estadísticas de energía (desde 1950) en 2012-2022. De los 74 años de la serie, 17 tienen cifra de fuente; el resto son 57 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 2008 | 2010 | 3 | 0,0 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 2011 | 2024 | 3 | 126,5 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 2012 | 2022 | 11 | 386,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 12 años (16,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (4,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 57 años (76,0 % de los años de la serie).
+- Sin dato: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Níger, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1958-2023. De los 67 años de la serie, 66 tienen cifra de fuente; el resto es 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1958 | 2023 | 66 | 344,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 66 años (98,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Níger, las exportaciones de petróleo salen de EIA, International Energy Statistics en 1995-2005 y 2008 y de ONU, Estadísticas de energía (desde 1950) desde 2010. De los 66 años de la serie, 26 tienen cifra de fuente; el resto son 22 años estimados, 8 años con cero por regla, 8 años de cota mínima y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1995 | 2008 | 12 | 215,4 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 2010 | 2023 | 14 | 113,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 12 años (18,2 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 12 años (18,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (3,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 8 años (12,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 22 años (33,3 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (3,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (12,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962-1972: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1961-1973.
+- 1973: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1974-1979: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1973-1980. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1980-1981: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1985: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1984-1986.
+- 1986-1987: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1988: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1987-1989. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1989: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1990: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1989-1991. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1991: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1993: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1994: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1993. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2006: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2012-2016. Serie guía: lo que declaran los socios comerciales.
+- 2007: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2006. Serie guía: EIA, International Energy Statistics.
+- 2009: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2012-2016. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Níger, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 67 años (71,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 10 años (10,6 % de los años de la serie).
+- Sin dato: 17 años (18,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Níger, la producción de gas sale de EIA, International Energy Statistics en 2018 y de ONU, Estadísticas de energía (desde 1950) desde 2019. De los 5 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2018 | 2018 | 1 | 1,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 2019 | 2022 | 4 | 6,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 4 años (80,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (20,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Níger, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 5 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

@@ -1,0 +1,510 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Canada: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Canada: 12 series (fuel by flow) between 1800 and 2024; 66.7 % of the values are observed in the source, 25.0 % derived, 2.4 % estimated, 0.9 % zero (published or by rule) and 4.9 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 342 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1860 to 1865, apparent coal consumption in Canada is the figure of Canada (pre-Confederation): the historical territory does not match today's country and has not been apportioned.
+- From 1866 to 1869, apparent coal consumption in Canada is the sum of its parts; here only Canada (original four provinces, 1866–1870) enters.
+- From 1870 to 1883, apparent coal consumption in Canada is the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1884 to 1885, apparent coal consumption in Canada is the sum of 2 historical territories: Canada (post-Rupert's Land 1870-1886) + Colony of Newfoundland.
+- From 1886 to 1906, apparent coal consumption in Canada is the sum of 2 historical territories: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- From 1907 to 1948, apparent coal consumption in Canada is the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- From 1949 to 2024, apparent coal consumption in Canada is the figure of Canada, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1866 to 1869, coal exports in Canada are the sum of its parts; here only Canada (original four provinces, 1866–1870) enters.
+- From 1870 to 1883, coal exports in Canada are the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1884 to 1885, coal exports in Canada are the sum of 2 historical territories: Canada (post-Rupert's Land 1870-1886) + Colony of Newfoundland.
+- From 1886 to 1906, coal exports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- From 1907 to 1948, coal exports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- From 1949 to 2024, coal exports in Canada are the figure of Canada, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1860 to 1865, coal imports in Canada are the figure of Canada (pre-Confederation): the historical territory does not match today's country and has not been apportioned.
+- From 1866 to 1869, coal imports in Canada are the sum of its parts; here only Canada (original four provinces, 1866–1870) enters.
+- From 1870 to 1883, coal imports in Canada are the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1884 to 1885, coal imports in Canada are the sum of 2 historical territories: Canada (post-Rupert's Land 1870-1886) + Colony of Newfoundland.
+- From 1886 to 1906, coal imports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- From 1907 to 1948, coal imports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- From 1949 to 2024, coal imports in Canada are the figure of Canada, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1800 to 1865, coal production in Canada is the figure of Canada (pre-Confederation): the historical territory does not match today's country and has not been apportioned.
+- From 1866 to 1869, coal production in Canada is the sum of its parts; here only Canada (original four provinces, 1866–1870) enters.
+- From 1870 to 1885, coal production in Canada is the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1886 to 1948, coal production in Canada is the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1949 to 2024, coal production in Canada is the figure of Canada, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1911 to 1948, apparent gas consumption in Canada is the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1949 to 2024, apparent gas consumption in Canada is the figure of Canada, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 2024, gas exports in Canada are the figure of Canada, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 2024, gas imports in Canada are the figure of Canada, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1892 to 1948, gas production in Canada is the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1949 to 2024, gas production in Canada is the figure of Canada, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- In 1873, apparent oil consumption in Canada is the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1876 to 1885, apparent oil consumption in Canada is the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1886 to 1892, apparent oil consumption in Canada is the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1893 to 1906, apparent oil consumption in Canada is the sum of 2 historical territories: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- From 1907 to 1918, apparent oil consumption in Canada is the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- In 1919, apparent oil consumption in Canada is the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1920 to 1948, apparent oil consumption in Canada is the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- From 1949 to 2024, apparent oil consumption in Canada is the figure of Canada, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1883 to 1885, oil exports in Canada are the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1886 to 1948, oil exports in Canada are the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1949 to 2024, oil exports in Canada are the figure of Canada, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1876 to 1885, oil imports in Canada are the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1886 to 1892, oil imports in Canada are the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1893 to 1906, oil imports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- From 1907 to 1918, oil imports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- In 1919, oil imports in Canada are the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1920 to 1948, oil imports in Canada are the sum of 2 historical territories: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- From 1949 to 2024, oil imports in Canada are the figure of Canada, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1862 to 1865, oil production in Canada is the figure of Canada (pre-Confederation): the historical territory does not match today's country and has not been apportioned.
+- From 1866 to 1869, oil production in Canada is the sum of its parts; here only Canada (original four provinces, 1866–1870) enters.
+- From 1870 to 1885, oil production in Canada is the sum of its parts; here only Canada (post-Rupert's Land 1870-1886) enters.
+- From 1886 to 1948, oil production in Canada is the sum of its parts; here only Canada (to the Newfoundland accession) enters.
+- From 1949 to 2024, oil production in Canada is the figure of Canada, the territory of that stretch.
+
+## Coal · Production
+
+In Canada, coal production comes from Mohr and colleagues, projection of fossil fuels in 1800-1857, 1861, 1866, and 1871-1873, from Mitchell, International Historical Statistics in 1858-1860, 1862-1865, 1867-1870, and 1874-1885, from Mitchell, International Historical Statistics (earlier reading) in 1886-1919, from BGS, World Mineral Statistics in 1920-1937 and 1939-1949, from USBM, Minerals Yearbook in 1938, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. All 225 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mohr and colleagues, projection of fossil fuels | 1800 | 1873 | 63 | 231.3 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1858 | 1885 | 23 | 604.9 | The source is cited; its data are not redistributed. |
+| Mitchell, International Historical Statistics (earlier reading) | 1886 | 1919 | 34 | 7,228.1 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 11,443.1 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1938 | 1938 | 1 | 344.4 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 72,034.6 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1,026.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1942: printed figure 16,843,777 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 16,472,937 Long tons, page 69 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1941: printed figure 16,274,037 Long tons, page 71 (two independent automatic readers that agree).
+- USBM, Minerals Yearbook, 1938: printed figure 12,968 in thousands of metric tons 1, page 921 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 164 years (72.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 61 years (27.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Canada, coal imports come from Mitchell, International Historical Statistics in 1880-1912, 1920, 1931-1934, and 1939-1949, from BGS, World Mineral Statistics in 1913-1919, 1921-1930, and 1935-1938, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 165 years in the series, 145 have a source figure; the rest are 11 years estimated and 9 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1880 | 1949 | 49 | 11,575.4 | The source is cited; its data are not redistributed. |
+| UK Statistical Abstract, colonies | 1884 | 1907 | 22 | 61.1 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1948 | 36 | 8,216.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 28,403.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 140.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1918: printed figure 19,355,881 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1917: printed figure 18,622,732 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1923: printed figure 18,299,429 Long ton, page 78 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1907: printed figure 179,542 Tons, page 148 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1906: printed figure 173,429 Tons, page 148 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1904: printed figure 168,823 Tons, page 148 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 130 years (78.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.6 % of the years in the series).
+- Lower bound: sum of what is known: 9 years (5.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 11 years (6.7 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 14 years (8.5 % of the years in the series).
+
+### Gap filling
+
+- 1860-1861: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1862-1865: Extension after the last figure with the rate of the world index. Anchor year: 1861. Guide series: the world index (source figures, matched sample).
+- 1866: Backcast before the first figure with the rate of the world index. Anchor year: 1867. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom. The figure is within a sum of parts or an apportioning.
+- 1868-1869: Extension after the last figure with the rate of the world index. Anchor year: 1867. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1870-1872: Lower bound: what the trading partners declare. Guide series: United Kingdom. The figure is within a sum of parts or an apportioning.
+- 1873: Trend of the world index, anchored on two figures. Anchor years: 1872-1874. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1874: Lower bound: what the trading partners declare. Guide series: United Kingdom. The figure is within a sum of parts or an apportioning.
+- 1875-1876: Trend of the world index, anchored on two figures. Anchor years: 1874-1877. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom. The figure is within a sum of parts or an apportioning.
+- 1878: Trend of the world index, anchored on two figures. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom. The figure is within a sum of parts or an apportioning.
+- 1892: Trend of the world index, anchored on two figures. Anchor years: 1891-1893. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1900: Straight line between two figures of the same source, over a short gap. Anchor years: 1899-1901. The figure is within a sum of parts or an apportioning.
+- 1908-1910: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1911-1912: Backcast before the first figure with the rate of the world index. Anchor year: 1913. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1913-1914: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1915-1917: Extension after the last figure with the rate of the world index. Anchor year: 1914. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1918-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Exports
+
+In Canada, coal exports come from Mitchell, International Historical Statistics in 1868-1875, 1877-1912, 1920, 1931-1934, and 1939-1949, from UK Statistical Abstract, colonies in 1876, from BGS, World Mineral Statistics in 1913-1919, 1921-1930, and 1935-1938, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 159 years in the series, 157 have a source figure; the rest are 2 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1868 | 1949 | 60 | 1,450.7 | The source is cited; its data are not redistributed. |
+| UK Statistical Abstract, colonies | 1876 | 1907 | 13 | 7.5 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1938 | 21 | 670.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 38,085.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 952.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1916: printed figure 1,906,571 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1922: printed figure 1,865,570 Long ton, page 68 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1919: printed figure 1,848,259 long tons)., page 21 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1876: printed figure 284,279 Tons, page 86 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1898: printed figure 185 Tons, page 149 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1907: printed figure 160 Tons, page 150 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 103 years (64.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (1.3 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 53 years (33.3 % of the years in the series).
+
+### Gap filling
+
+- 1866-1867: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1868. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1885-1889: Trend of the world index, anchored on two figures. Anchor years: 1884-1890. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1892-1895: Trend of the world index, anchored on two figures. Anchor years: 1891-1896. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1899: Straight line between two figures of the same source, over a short gap. Anchor years: 1898-1900. The figure is within a sum of parts or an apportioning.
+- 1901: Straight line between two figures of the same source, over a short gap. Anchor years: 1900-1902. The figure is within a sum of parts or an apportioning.
+- 1905: Straight line between two figures of the same source, over a short gap. Anchor years: 1904-1906. The figure is within a sum of parts or an apportioning.
+- 1908-1936: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1937: Extension after the last figure with the rate of the regional index. Anchor year: 1907. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1938-1948: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Apparent consumption
+
+In Canada, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 165 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Canada, oil production comes from USGS, Mineral Resources of the United States in 1862-1912, from BGS, World Mineral Statistics in 1913-1944, 1947, and 1949, from USBM, Minerals Yearbook in 1945-1946 and 1948, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 163 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1862 | 1912 | 51 | 141.1 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 34 | 619.5 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1945 | 1948 | 3 | 156.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 288,968.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 9,724.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 2,696,879 Long tons, page 217 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1942: printed figure 1,311,999 Long tons, page 230 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1941: printed figure 1,282,764 Long tons, page 230 (two independent automatic readers that agree).
+- USBM, Minerals Yearbook, 1948: printed figure 12,287 thousands of barrels, page 1062 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1945: printed figure 8,483 thousands of barrels, page 1001 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1946: printed figure 7,586 thousands of barrels, page 1001 (automatic reading of the PDF table).
+- USGS, Mineral Resources of the United States, 1900: printed figure 913 Thousands of barrels of 42 U.S. gallons, page 350 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1894: printed figure 829 Thousands of barrels of 42 U.S. gallons, page 350 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1899: printed figure 808 Thousands of barrels of 42 U.S. gallons, page 350 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 161 years (98.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (1.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Canada, oil imports come from Mitchell, International Historical Statistics in 1880-1898, 1900, 1903-1908, 1910-1924, and 1949, from UK Statistical Abstract, colonies in 1899 and 1901-1902, from Darmstadter and others, Energy in the World Economy in 1925, from BGS, World Mineral Statistics in 1926-1948, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 149 years in the series, 143 have a source figure; the rest are 5 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1880 | 1949 | 45 | 1,146.7 | The source is cited; its data are not redistributed. |
+| UK Statistical Abstract, colonies | 1893 | 1907 | 13 | 1.5 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1922 | 1948 | 27 | 5,572.1 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1925 | 1 | 108.7 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 119,669.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 12,899,736 Long tons, page 238 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 10,468,095 Long tons, page 238 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 9,007,414 Long tons, page 238 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 2,733 10^3 m.t., page 319 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1907: printed figure 945,014 Gallons, page 148 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1906: printed figure 907,356 Gallons, page 148 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1905: printed figure 844,400 Gallons, page 148 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 125 years (83.9 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (0.7 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (3.4 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 17 years (11.4 % of the years in the series).
+
+### Gap filling
+
+- 1876-1879: Backcast before the first figure with the rate of the world index. Anchor year: 1880. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1895: Straight line between two figures of the same source, over a short gap. Anchor years: 1894-1896. The figure is within a sum of parts or an apportioning.
+- 1900: Straight line between two figures of the same source, over a short gap. Anchor years: 1899-1901. The figure is within a sum of parts or an apportioning.
+- 1908-1909: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1909: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1908-1910. Guide series: the territory's published consumption. The figure is within a sum of parts or an apportioning.
+- 1910: Backcast before the first figure with the rate of the world index. Anchor year: 1911. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1911-1915: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1916-1918: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1920-1921: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1926: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1925. Guide series: Mitchell, International Historical Statistics. The figure is within a sum of parts or an apportioning.
+- 1927: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1928. Guide series: Mitchell, International Historical Statistics. The figure is within a sum of parts or an apportioning.
+- 1948: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1943-1947. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Canada, oil exports come from Mitchell, International Historical Statistics in 1883-1900, 1906-1910, 1912, 1915-1917, and 1920-1922, from Darmstadter and others, Energy in the World Economy in 1925, from BGS, World Mineral Statistics in 1928-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 142 years in the series, 127 have a source figure; the rest are 6 years lower bound, 6 years estimated, 2 years observed, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1883 | 1922 | 30 | 3.2 | The source is cited; its data are not redistributed. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1925 | 1 | 1.9 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 22 | 136.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 204,894.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1945: printed figure 369,888 Long tons, page 228 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1943: printed figure 344,414 Long tons, page 241 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 327,753 Long tons, page 228 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 43 10^3 m.t., page 320 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 115 years (81.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.7 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.7 % of the years in the series).
+- Lower bound: sum of what is known: 6 years (4.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (4.2 % of the years in the series).
+- Zero printed in the source: 13 years (9.2 % of the years in the series).
+
+### Gap filling
+
+- 1901-1904: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1905: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1904-1906. The figure is within a sum of parts or an apportioning.
+- 1911: Straight line between two known figures, one of which is zero. Anchor years: 1910-1912. The figure is within a sum of parts or an apportioning.
+- 1913-1914: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1918-1919: Straight line between two known figures, one of which is zero. Anchor years: 1917-1920. The figure is within a sum of parts or an apportioning.
+- 1926: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1925. Guide series: Mitchell, International Historical Statistics. The figure is within a sum of parts or an apportioning.
+- 1927: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1928. Guide series: Mitchell, International Historical Statistics. The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Canada, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 150 years (98.7 % of the years in the series).
+- No data: 2 years (1.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Canada, gas production comes from Mohr and colleagues, projection of fossil fuels in 1892-1910, from Mitchell, International Historical Statistics in 1911-1919, from BGS, World Mineral Statistics in 1920-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 133 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mohr and colleagues, projection of fossil fuels | 1892 | 1910 | 19 | 55.2 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1911 | 1919 | 9 | 175.9 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 915.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 269,615.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 7,620.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 58,603 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 60,457 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 52,657 Million cubic feet, page 219 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 131 years (98.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (1.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Canada, gas imports come from UN Energy Statistics (from 1950) in 1950-2023 and from EIA, International Energy Statistics in 2024. All 75 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 16,573.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 913.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 74 years (98.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Canada, gas exports come from UN Energy Statistics (from 1950) in 1952-2023 and from EIA, International Energy Statistics in 2024. Of the 75 years in the series, 73 have a source figure; the rest are 2 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1952 | 2023 | 72 | 122,440.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3,128.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 73 years (97.3 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Canada, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 114 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (to be completed). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (to be completed). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U.S. Geological Survey (to be completed). Mineral Resources of the United States, Part 2: Nonmetals.

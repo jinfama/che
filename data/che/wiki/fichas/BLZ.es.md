@@ -1,0 +1,323 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Belice: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Belice: 10 series (combustible por flujo) entre 1901 y 2024; el 29,2 % de los valores es observado en la fuente, el 34,9 % derivado, el 5,6 % estimado, el 23,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 103 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1901 a 1957, el consumo aparente de carbón de Belice es la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1959 a 1969, el consumo aparente de carbón de Belice es la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1980, el consumo aparente de carbón de Belice es la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1981 a 2024, el consumo aparente de carbón de Belice es la cifra de Belize, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1961 a 1969, las exportaciones de carbón de Belice son la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1980, las exportaciones de carbón de Belice son la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1999 a 2024, las exportaciones de carbón de Belice son la cifra de Belize, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1901 a 1969, las importaciones de carbón de Belice son la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1980, las importaciones de carbón de Belice son la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1981 a 2024, las importaciones de carbón de Belice son la cifra de Belize, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1961 a 1969, la producción de carbón de Belice es la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1979, la producción de carbón de Belice es la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+
+**Gas · Consumo aparente**
+
+- De 2010 a 2022, el consumo aparente de gas de Belice es la cifra de Belize, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 2010 a 2022, la producción de gas de Belice es la cifra de Belize, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1911 a 1918, el consumo aparente de petróleo de Belice es la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1920 a 1969, el consumo aparente de petróleo de Belice es la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1980, el consumo aparente de petróleo de Belice es la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1981 a 2023, el consumo aparente de petróleo de Belice es la cifra de Belize, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1961 a 1969, las exportaciones de petróleo de Belice son la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1980, las exportaciones de petróleo de Belice son la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1981 a 2023, las exportaciones de petróleo de Belice son la cifra de Belize, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1911 a 1918, las importaciones de petróleo de Belice son la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1920 a 1969, las importaciones de petróleo de Belice son la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1980, las importaciones de petróleo de Belice son la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1981 a 2024, las importaciones de petróleo de Belice son la cifra de Belize, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1961 a 1969, la producción de petróleo de Belice es la cifra de British Honduras: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1970 a 1979, la producción de petróleo de Belice es la cifra de Belize (pre-independence): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 2006 a 2023, la producción de petróleo de Belice es la cifra de Belize, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Belice, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 19 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Belice, las importaciones de carbón salen de BGS, World Mineral Statistics en 1922-1929 y 1931-1969 y de EIA, International Energy Statistics desde 1981. De los 124 años de la serie, 91 tienen cifra de fuente; el resto son 14 años estimados, 12 años de cota mínima, 5 años con cero por regla y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1969 | 47 | 0,3 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1981 | 2024 | 44 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1923: cifra impresa 1.781 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 1.205 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 998 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 49 años (39,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 12 años (9,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (11,3 % de los años de la serie).
+- Cero impreso en la fuente: 42 años (33,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (4,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1905-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1914-1915: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1924. Serie guía: EE. UU..
+- 1916-1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1922. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1975-1978: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1979-1980: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1978-1981.
+
+## Carbón · Exportaciones
+
+En Belice, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1999. De los 46 años de la serie, 26 tienen cifra de fuente; el resto son 20 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1999 | 2024 | 26 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 26 años (40,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 20 años (31,2 % de los años de la serie).
+- Sin dato: 18 años (28,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Belice, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 123 años (99,2 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Belice, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) desde 2006. De los 37 años de la serie, 18 tienen cifra de fuente; el resto son 19 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2006 | 2023 | 18 | 77,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 18 años (28,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 19 años (30,2 % de los años de la serie).
+- Sin dato: 26 años (41,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Belice, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1960 y de ONU, Estadísticas de energía (desde 1950) en 1961-2023. De los 113 años de la serie, 102 tienen cifra de fuente; el resto son 5 años estimados, 3 años de cota mínima y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1960 | 39 | 9,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1961 | 2023 | 63 | 328,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1959: cifra impresa 13.627 Long tons, página 264 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1960: cifra impresa 13.486 Long tons, página 281 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1958: cifra impresa 12.646 Long tons, página 264 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 102 años (89,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (2,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,4 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1914-1915: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1924. Serie guía: EE. UU..
+- 1916-1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Belice, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1970-1998 y desde 2006 y de EIA, International Energy Statistics en 1999-2005. De los 63 años de la serie, 54 tienen cifra de fuente; el resto son 8 años con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 47 | 65,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1999 | 2005 | 7 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 27 años (42,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,6 % de los años de la serie).
+- Cero impreso en la fuente: 27 años (42,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (12,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Belice, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 112 años (99,1 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Belice, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 2010-2020. De los 13 años de la serie, 11 tienen cifra de fuente; el resto son 2 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2010 | 2020 | 11 | 1,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 11 años (84,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (15,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Belice, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 13 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

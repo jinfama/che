@@ -1,0 +1,422 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Irlanda: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Irlanda: 12 series (combustible por flujo) entre 1801 y 2024; el 43,3 % de los valores es observado en la fuente, el 20,9 % derivado, el 3,7 % estimado, el 3,7 % cero (publicado o por regla) y el 21,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1816 a 1920, el consumo aparente de carbón de Irlanda es el 1,3 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 105 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1921 a 2023, el consumo aparente de carbón de Irlanda es la cifra de Ireland, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1921 a 2023, las exportaciones de carbón de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1921 a 2024, las importaciones de carbón de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1801 a 1803, la producción de carbón de Irlanda es el 0,1 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 120 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1815 a 1920, la producción de carbón de Irlanda es el 0,1 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. La cuota queda a una distancia de hasta 106 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1921 a 2023, la producción de carbón de Irlanda es la cifra de Ireland, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1978 a 2024, el consumo aparente de gas de Irlanda es la cifra de Ireland, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 2019 a 2023, las exportaciones de gas de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1993 a 2024, las importaciones de gas de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1913 a 1919, la producción de gas de Irlanda es el 0,0 % del de United Kingdom (to 1921), con la cuota de 1921 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1978 a 2024, la producción de gas de Irlanda es la cifra de Ireland, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1879 a 1920, el consumo aparente de petróleo de Irlanda es el 0,8 % del de United Kingdom (to 1921), con la cuota de 1924 aplicada a todos los años. La cuota queda a una distancia de hasta 45 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1924 a 2024, el consumo aparente de petróleo de Irlanda es la cifra de Ireland, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- En 1925, las exportaciones de petróleo de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+- De 1929 a 1938, las exportaciones de petróleo de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+- De 1950 a 2024, las exportaciones de petróleo de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1924 a 2024, las importaciones de petróleo de Irlanda son la cifra de Ireland, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1970, la producción de petróleo de Irlanda es la cifra de Ireland, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Irlanda, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1803, 1921-1922, 1926, 1928, 1930, 1932 y 1939-1949, de Mitchell, International Historical Statistics (lectura anterior) en 1815 y 1830-1859, de Mitchell, International Historical Statistics en 1860-1912, de BGS, World Mineral Statistics en 1913-1920, 1931 y 1934-1936, de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1929 y 1937-1938, de USBM, Minerals Yearbook en 1933 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 212 años de la serie, 192 tienen cifra de fuente; el resto son 16 años repartidos y 4 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1803 | 1949 | 18 | 563,7 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1815 | 1859 | 31 | 26,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics | 1860 | 1912 | 53 | 149,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1936 | 12 | 46,3 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1929 | 1938 | 3 | 9,9 | Las cifras pueden publicarse citando la fuente. |
+| USBM, Minerals Yearbook | 1933 | 1933 | 1 | 3,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 3.122,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 287.431 in thousands of long tons)., página 20 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 265.665 in thousands of long tons)., página 20 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1916: cifra impresa 256.376 in thousands of long tons)., página 20 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1937: cifra impresa 128 10^3 m.t., página 208 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1938: cifra impresa 120 10^3 m.t., página 208 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1929: cifra impresa 87 10^3 m.t., página 208 (transcripción cotejada con el original).
+- Etemad y Luciani, World Energy Production, 1947: cifra impresa 5.031 (thousand metric tons), página 250 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1946: cifra impresa 5.040 (thousand metric tons), página 250 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1944: cifra impresa 4.638 (thousand metric tons), página 255 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1933: cifra impresa 107 thousands of metric tons, página 735 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 82 años (36,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 17 años (7,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (1,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 109 años (48,9 % de los años de la serie).
+- Sin dato: 11 años (4,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1801-1802: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1800-1803. La cifra está dentro de una suma de partes o de un reparto.
+- 1816: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1815. Serie guía: Etemad y Luciani, World Energy Production. La cifra está dentro de una suma de partes o de un reparto.
+- 1817-1819: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1815. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1820: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1815. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1821-1824: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1826. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1825: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1826. Serie guía: Etemad y Luciani, World Energy Production. La cifra está dentro de una suma de partes o de un reparto.
+- 1827-1828: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1826-1829. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1923-1925: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1922-1926. Serie guía: Mohr y colaboradores, proyección de combustibles fósiles.
+- 1927: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: Mohr y colaboradores, proyección de combustibles fósiles.
+
+## Carbón · Importaciones
+
+En Irlanda, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1924 y 1937-1943, de BGS, World Mineral Statistics en 1925-1936, 1944-1949 y 1953, de ONU, Estadísticas de energía (desde 1950) en 1950-1952 y 1954-2023 y de EIA, International Energy Statistics en 2024. De los 104 años de la serie, 101 tienen cifra de fuente; el resto son 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1924 | 1943 | 8 | 447,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1925 | 1953 | 19 | 997,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 3.701,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 2.499.531 Long ton, página 90 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 2.497.141 Long ton, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 2.474.246 Long tons, página 102 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 100 años (96,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1921-1923: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Irlanda, las exportaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933 y 1937-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-1952 y 1954-2017 y de BGS, World Mineral Statistics en 1953. De los 103 años de la serie, 73 tienen cifra de fuente; el resto son 24 años estimados y 6 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 5 | 1,4 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2017 | 67 | 40,7 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1953 | 1953 | 1 | 0,4 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1953: cifra impresa 13.219 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 22 10^3 m.t. coal equiv., página 333 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 21 10^3 m.t. coal equiv., página 333 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 3 10^3 m.t. coal equiv., página 333 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 68 años (66,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 6 años (5,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 5 años (4,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 24 años (23,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1921-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1930-1931: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1932: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1929-1933. Serie guía: la producción del territorio.
+- 1934-1936: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1933-1937. Serie guía: la producción del territorio.
+- 1939: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1940-1944: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1938. Serie guía: la producción del territorio.
+- 1945-1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Irlanda, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 103 años (49,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 105 años (50,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Irlanda, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 21 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Irlanda, las importaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1925 y 1937-1938, de BGS, World Mineral Statistics en 1928-1936 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 101 años de la serie, 92 tienen cifra de fuente; el resto son 7 años estimados, 1 año de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 3 | 26,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 15 | 158,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 18.284,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 499.295 Long tons (heredada de la tabla madre), página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 462.811 Long tons (heredada de la tabla madre), página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 388.955 Long tons (heredada de la tabla madre), página 242 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 251 10^3 m.t., página 333 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 243 10^3 m.t., página 333 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 119 10^3 m.t., página 333 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (73,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (17,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (6,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1939-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1942-1943: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1944. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Irlanda, las exportaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929 y 1937-1938, de BGS, World Mineral Statistics en 1931-1933 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 86 años de la serie, 81 tienen cifra de fuente; el resto son 4 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 4 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1931 | 1933 | 3 | 0,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 2.355,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1931: cifra impresa 38 Long tons, página 275 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1933: cifra impresa 33 Long tons, página 275 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1932: cifra impresa 29 Long tons, página 275 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t., página 333 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t., página 333 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 0 10^3 m.t., página 333 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 67 años (67,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (3,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (4,0 % de los años de la serie).
+- Cero impreso en la fuente: 11 años (11,0 % de los años de la serie).
+- Sin dato: 14 años (14,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1930: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1929-1931.
+- 1934-1936: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1933-1937.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Irlanda, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 101 años (69,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 42 años (28,8 % de los años de la serie).
+- Sin dato: 3 años (2,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Irlanda, la producción de gas sale de Mitchell, International Historical Statistics en 1913-1919, de ONU, Estadísticas de energía (desde 1950) en 1978-2023 y de EIA, International Energy Statistics en 2024. De los 54 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1913 | 1919 | 7 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1978 | 2023 | 46 | 2.356,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 36,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 46 años (41,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (6,2 % de los años de la serie).
+- Sin dato: 58 años (51,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Irlanda, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1993-2023 y de EIA, International Energy Statistics en 2024. De los 32 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1993 | 2023 | 31 | 3.387,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 143,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Irlanda, las exportaciones de gas salen de AIE, World Energy Balances Highlights desde 2019. De los 5 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2019 | 2023 | 5 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 5 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Irlanda, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 47 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

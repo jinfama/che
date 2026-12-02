@@ -1,0 +1,452 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Japón: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Japón: 12 series (combustible por flujo) entre 1867 y 2024; el 60,6 % de los valores es observado en la fuente, el 25,6 % derivado, el 4,5 % estimado, el 1,9 % cero (publicado o por regla) y el 3,4 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 80.446 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1867 a 1894, el consumo aparente de carbón de Japón es la cifra de Japan (to 1895), el territorio de ese tramo.
+- De 1895 a 1944, el consumo aparente de carbón de Japón es la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, el consumo aparente de carbón de Japón es la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1956, el consumo aparente de carbón de Japón es la suma de sus partes; aquí solo entra Japan.
+- De 1957 a 1971, el consumo aparente de carbón de Japón es la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, el consumo aparente de carbón de Japón es la cifra de Japan, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1895 a 1944, las exportaciones de carbón de Japón son la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, las exportaciones de carbón de Japón son la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1956, las exportaciones de carbón de Japón son la suma de sus partes; aquí solo entra Japan.
+- De 1957 a 1971, las exportaciones de carbón de Japón son la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, las exportaciones de carbón de Japón son la cifra de Japan, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1867 a 1894, las importaciones de carbón de Japón son la cifra de Japan (to 1895), el territorio de ese tramo.
+- De 1895 a 1944, las importaciones de carbón de Japón son la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, las importaciones de carbón de Japón son la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1956, las importaciones de carbón de Japón son la suma de sus partes; aquí solo entra Japan.
+- De 1957 a 1971, las importaciones de carbón de Japón son la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, las importaciones de carbón de Japón son la cifra de Japan, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1867 a 1894, la producción de carbón de Japón es la cifra de Japan (to 1895), el territorio de ese tramo.
+- De 1895 a 1944, la producción de carbón de Japón es la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, la producción de carbón de Japón es la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1956, la producción de carbón de Japón es la suma de sus partes; aquí solo entra Japan.
+- De 1957 a 1971, la producción de carbón de Japón es la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, la producción de carbón de Japón es la cifra de Japan, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 1951, el consumo aparente de gas de Japón es la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1971, el consumo aparente de gas de Japón es la suma de sus partes; aquí solo entra Japan.
+- De 1972 a 2024, el consumo aparente de gas de Japón es la cifra de Japan, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1951, las exportaciones de gas de Japón son la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1961, las exportaciones de gas de Japón son la suma de sus partes; aquí solo entra Japan.
+- De 2017 a 2023, las exportaciones de gas de Japón son la cifra de Japan, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1969 a 1971, las importaciones de gas de Japón son la suma de sus partes; aquí solo entra Japan.
+- De 1972 a 2024, las importaciones de gas de Japón son la cifra de Japan, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1916 a 1944, la producción de gas de Japón es la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, la producción de gas de Japón es la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1971, la producción de gas de Japón es la suma de sus partes; aquí solo entra Japan.
+- De 1972 a 2024, la producción de gas de Japón es la cifra de Japan, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1872 a 1894, el consumo aparente de petróleo de Japón es la cifra de Japan (to 1895), el territorio de ese tramo.
+- De 1895 a 1944, el consumo aparente de petróleo de Japón es la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, el consumo aparente de petróleo de Japón es la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1971, el consumo aparente de petróleo de Japón es la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, el consumo aparente de petróleo de Japón es la cifra de Japan, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1895 a 1944, las exportaciones de petróleo de Japón son la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1950 a 1951, las exportaciones de petróleo de Japón son la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1971, las exportaciones de petróleo de Japón son la suma de sus partes; aquí solo entra Japan.
+- De 1972 a 2024, las exportaciones de petróleo de Japón son la cifra de Japan, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1870 a 1894, las importaciones de petróleo de Japón son la cifra de Japan (to 1895), el territorio de ese tramo.
+- De 1895 a 1944, las importaciones de petróleo de Japón son la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1951, las importaciones de petróleo de Japón son la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1952 a 1971, las importaciones de petróleo de Japón son la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, las importaciones de petróleo de Japón son la cifra de Japan, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1872 a 1894, la producción de petróleo de Japón es la cifra de Japan (to 1895), el territorio de ese tramo.
+- De 1895 a 1944, la producción de petróleo de Japón es la cifra de Japanese Empire: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1949, la producción de petróleo de Japón es la suma de sus partes; aquí solo entra Japan (occupied).
+- De 1950 a 1951, la producción de petróleo de Japón es la suma de 2 territorios históricos: Japan (occupied) + Ryukyu Islands (US Administration).
+- De 1952 a 1971, la producción de petróleo de Japón es la suma de 2 territorios históricos: Japan + Ryukyu Islands (US Administration).
+- De 1972 a 2024, la producción de petróleo de Japón es la cifra de Japan, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Japón, la producción de carbón sale de Mitchell, International Historical Statistics en 1874-1919, 1927, 1929-1930, 1937 y 1944-1945, de BGS, World Mineral Statistics en 1920-1926, 1928, 1931-1936, 1938-1943 y 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 158 años de la serie, 151 tienen cifra de fuente; el resto son 7 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1874 | 1945 | 52 | 16.762,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 24 | 23.838,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 38.179,8 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 12,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 56.404.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 54.724.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 54.662.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 133 años (84,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (4,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 15 años (9,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867-1873: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En Japón, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1868-1872, 1874-1919 y 1923, de BGS, World Mineral Statistics en 1920-1922 y 1924-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1999 y 2001-2023 y de EIA, International Energy Statistics en 2000 y 2024. De los 158 años de la serie, 156 tienen cifra de fuente; el resto son 1 año de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1868 | 1923 | 52 | 286,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 3.129,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 190.079,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2000 | 2024 | 2 | 8.073,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 9.963.000 Long tons (heredada de la tabla madre), página 97 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1941: cifra impresa 9.652.000 Long tons (heredada de la tabla madre), página 97 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1942: cifra impresa 8.704.000 Long tons (heredada de la tabla madre), página 97 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 128 años (81,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 27 años (17,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,6 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1870-1877. Serie guía: Reino Unido.
+- 1873: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1872-1874.
+
+## Carbón · Exportaciones
+
+En Japón, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1913-1919, 1921-1944 y 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1999 y 2001-2023 y de EIA, International Energy Statistics en 2000 y 2024. De los 130 años de la serie, 110 tienen cifra de fuente; el resto son 20 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1913 | 1949 | 35 | 1.714,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 114,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2000 | 2024 | 2 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 3.808.394 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 3.529.161 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1916: cifra impresa 2.968.460 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 91 años (70,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 20 años (15,4 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (2,3 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 15 años (11,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1895-1912: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1913. Serie guía: la producción del territorio.
+- 1920: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1919-1921.
+- 1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Consumo aparente
+
+En Japón, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 158 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Japón, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1875-1878, de Mitchell, International Historical Statistics en 1879-1919, de BGS, World Mineral Statistics en 1920-1949 y 2024 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 153 años de la serie, 150 tienen cifra de fuente; el resto son 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1875 | 1878 | 4 | 0,3 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1879 | 1919 | 41 | 251,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 2024 | 31 | 348,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.830,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 350.000 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 340.000 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 339.500 Long tons, página 281 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1878: cifra impresa 3 (thousand metric tons), página 157 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1875: cifra impresa 1 (thousand metric tons), página 157 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1876: cifra impresa 1 (thousand metric tons), página 157 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 98 años (64,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 26 años (17,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (2,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 22 años (14,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1872-1874: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1875. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Japón, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1870-1908 y 1910-1919, de BGS, World Mineral Statistics en 1920-1936 y 1938-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 155 años de la serie, 152 tienen cifra de fuente; el resto son 2 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1870 | 1919 | 49 | 269,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 1.763,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 581.986,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 4.051.461 Long tons, página 328 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 3.662.056 Long tons, página 323 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 3.020.062 , página 317 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 128 años (82,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 24 años (15,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1909: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1908-1910. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1937: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1936-1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Japón, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1924 y 1927-1938, de Imperial Institute, Statistical Summary (lectura anterior) en 1925 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 125 años de la serie, 92 tienen cifra de fuente; el resto son 32 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1938 | 17 | 8,3 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1925 | 1925 | 1 | 0,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 17.220,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa - Gallon + Long ton, página 217 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1938: cifra impresa 58.940 Long tons, página 303 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 33.215 Long tons, página 303 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 33.038 Long tons, página 303 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 87 años (66,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 32 años (24,6 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (3,8 % de los años de la serie).
+- Sin dato: 5 años (3,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1895-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1926: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1939-1942: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1938. Serie guía: la producción del territorio.
+- 1943: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1938. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1944: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1938. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Japón, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 153 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Japón, la producción de gas sale de Mitchell, International Historical Statistics en 1916-1919, 1921, 1924, 1929-1930 y 1936-1949, de BGS, World Mineral Statistics en 1920, 1922-1923, 1925-1928 y 1931-1935, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 109 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1916 | 1949 | 22 | 32,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1935 | 12 | 15,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.985,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 67,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1931: cifra impresa 2.705.675 Thousand cubic feet, página 268 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1932: cifra impresa 1.810.449 Thousand cubic feet, página 268 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 1.664.083 Thousand cubic feet, página 274 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 101 años (92,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (3,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (3,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Japón, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1969-2023 y de EIA, International Energy Statistics en 2024. De los 56 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1969 | 2023 | 55 | 119.791,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3.181,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 55 años (98,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Japón, las exportaciones de gas salen de AIE, World Energy Balances Highlights desde 2017. De los 19 años de la serie, 7 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2017 | 2023 | 7 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 7 años (9,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,2 % de los años de la serie).
+- Sin dato: 55 años (74,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Japón, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

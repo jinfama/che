@@ -1,0 +1,426 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Tunisia: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Tunisia: 12 series (fuel by flow) between 1860 and 2024; 41.2 % of the values are observed in the source, 26.9 % derived, 9.9 % estimated, 16.4 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 3 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1860 to 1880, apparent coal consumption in Tunisia is the figure of Beylik of Tunis: the historical territory does not match today's country and has not been apportioned.
+- From 1916 to 2024, apparent coal consumption in Tunisia is the figure of Tunisia, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1950 to 1961, coal exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+- From 1963 to 2024, coal exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1860 to 1880, coal imports in Tunisia are the figure of Beylik of Tunis: the historical territory does not match today's country and has not been apportioned.
+- From 1881 to 2024, coal imports in Tunisia are the figure of Tunisia, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1916 to 2024, coal production in Tunisia is the figure of Tunisia, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 2024, apparent gas consumption in Tunisia is the figure of Tunisia, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1966, gas exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+- From 1970 to 1977, gas exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+- In 1980, gas exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+- From 1982 to 1986, gas exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+- From 1988 to 2017, gas exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1961, gas imports in Tunisia are the figure of Tunisia, the territory of that stretch.
+- From 1984 to 2024, gas imports in Tunisia are the figure of Tunisia, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1950 to 2024, gas production in Tunisia is the figure of Tunisia, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1922 to 2024, apparent oil consumption in Tunisia is the figure of Tunisia, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1950 to 2024, oil exports in Tunisia are the figure of Tunisia, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1922 to 2024, oil imports in Tunisia are the figure of Tunisia, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1966 to 2024, oil production in Tunisia is the figure of Tunisia, the territory of that stretch.
+
+## Coal · Production
+
+In Tunisia, coal production comes from Etemad and Luciani, World Energy Production in 1916-1918 and 1922, from Mohr and colleagues, projection of fossil fuels in 1919 and 1924, from BGS, World Mineral Statistics in 1920-1921, 1923, 1940, and 1942-1951, from USBM, Minerals Yearbook in 1939 and 1941, and from EIA, International Energy Statistics from 1980. Of the 109 years in the series, 67 have a source figure; the rest are 24 years with a zero by rule and 18 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1916 | 1922 | 4 | 1.4 | The figures may be published citing the source. |
+| Mohr and colleagues, projection of fossil fuels | 1919 | 1924 | 2 | 0.7 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1920 | 1951 | 14 | 10.9 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1939 | 1941 | 2 | 1.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1942: printed figure 138,655 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 93,465 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 75,166 Long tons, page 71 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1918: printed figure 45 (thousand metric tons), page 113 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1917: printed figure 33 (thousand metric tons), page 113 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1916: printed figure 11 (thousand metric tons), page 113 (transcription checked against the original). The original image is for internal use.
+- USBM, Minerals Yearbook, 1941: printed figure 102 thousands of metric tons, page 356 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1939: printed figure 2 thousands of metric tons, page 356 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed, no overlap year to splice: 22 years (20.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 18 years (16.5 % of the years in the series).
+- Zero printed in the source: 45 years (41.3 % of the years in the series).
+- Zero set by a rule, not printed: 24 years (22.0 % of the years in the series).
+
+### Gap filling
+
+- 1925-1931: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Africa (source figures, matched sample).
+- 1932-1938: Backcast before the first figure with the rate of the regional index. Anchor year: 1939. Guide series: the index of Africa (source figures, matched sample).
+- 1952-1955: Straight line between two known figures, one of which is zero. Anchor years: 1951-1956.
+
+## Coal · Imports
+
+In Tunisia, coal imports come from BGS, World Mineral Statistics in 1920-1926 and 1928-1949, from UN Energy Statistics (from 1950) in 1950-1998 and 2010-2012, and from UN Comtrade in 2013-2016 and from 2018. Of the 165 years in the series, 92 have a source figure; the rest are 62 years estimated, 5 years mirror, 4 years lower bound, and 2 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 133.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2012 | 52 | 45.7 | The figures may be published citing the source. |
+| UN Comtrade | 2013 | 2024 | 11 | 2.5 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 282,299 Long tons (heredada de la tabla madre), page 92 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 273,700 Long tons (heredada de la tabla madre), page 92 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 232,367 Long tons, page 118 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 53 years (32.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 40 years (24.2 % of the years in the series).
+- Estimated from the partner's report: 5 years (3.0 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (2.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 62 years (37.6 % of the years in the series).
+- Zero printed in the source: 1 year (0.6 % of the years in the series).
+
+### Gap filling
+
+- 1860: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1861-1866: Trend of the world index, anchored on two figures. Anchor years: 1860-1867. Guide series: the world index (source figures, matched sample).
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868: Trend of the world index, anchored on two figures. Anchor years: 1867-1869. Guide series: the world index (source figures, matched sample).
+- 1869-1870: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1871-1880: Extension after the last figure with the rate of the world index. Anchor year: 1870. Guide series: the world index (source figures, matched sample).
+- 1881-1885: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1886-1888: Backcast before the first figure with the rate of the regional index. Anchor year: 1920. Guide series: the index of Africa (source figures, matched sample).
+- 1889-1892: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1893: Backcast before the first figure with the rate of the regional index. Anchor year: 1920. Guide series: the index of Africa (source figures, matched sample).
+- 1894-1895: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1896: Backcast before the first figure with the rate of the regional index. Anchor year: 1920. Guide series: the index of Africa (source figures, matched sample).
+- 1897-1905: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1906: Backcast before the first figure with the rate of the regional index. Anchor year: 1920. Guide series: the index of Africa (source figures, matched sample).
+- 1907-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Africa (source figures, matched sample).
+- 1999: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1998. Guide series: EIA, International Energy Statistics.
+- 2002-2003: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1994-2010. Guide series: what the trading partners declare.
+- 2004-2005: Trend of the same variable in another source, anchored on two figures. Anchor years: 2003-2006. Guide series: EIA, International Energy Statistics.
+- 2006: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1998-2014. Guide series: what the trading partners declare.
+- 2007: Trend of the same variable in another source, anchored on two figures. Anchor years: 2006-2008. Guide series: UN Comtrade.
+- 2008: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2010-2015. Guide series: what the trading partners declare.
+- 2009: Extension after the last figure with the rate of the same variable in another source. Anchor year: 2008. Guide series: EIA, International Energy Statistics.
+- 2017: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2014-2019. Guide series: what the trading partners declare.
+
+## Coal · Exports
+
+In Tunisia, coal exports come from EIA, International Energy Statistics in 1980-2022 and from UN Comtrade from 2023. Of the 74 years in the series, 45 have a source figure; the rest are 25 years with a zero by rule, 3 years lower bound, and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2022 | 43 | 0.0 | The figures may be published citing the source. |
+| UN Comtrade | 2023 | 2024 | 2 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 2 years (2.7 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (4.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 43 years (57.3 % of the years in the series).
+- Zero set by a rule, not printed: 25 years (33.3 % of the years in the series).
+- No data: 1 year (1.3 % of the years in the series).
+
+### Gap filling
+
+- 1967-1968: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1970: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1971: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1970-1972.
+
+## Coal · Apparent consumption
+
+In Tunisia, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 130 years (78.8 % of the years in the series).
+- No data: 35 years (21.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Tunisia, oil production comes from UN Energy Statistics (from 1950) in 1966-2022 and from EIA, International Energy Statistics from 2023. All 59 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1966 | 2022 | 57 | 9,378.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 136.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 57 years (96.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (3.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Tunisia, oil imports come from BGS, World Mineral Statistics in 1922-1926 and 1928-1949 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 103 years in the series, 100 have a source figure; the rest are 2 years mirror and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 27 | 86.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 7,268.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 201,208 , page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 158,544 , page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 130,489 , page 248 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 100 years (97.1 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.0 % of the years in the series).
+
+### Gap filling
+
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Africa (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Tunisia, oil exports come from BGS, World Mineral Statistics in 1951, 1953-1955, and 1960-1962 and from UN Energy Statistics (from 1950) in 1964 and 1966-2022. Of the 75 years in the series, 65 have a source figure; the rest are 6 years estimated, 2 years with a zero by rule, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1951 | 1962 | 7 | 1.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1964 | 2022 | 58 | 8,400.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1951: printed figure 19,303 Long tons, page 245 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1953: printed figure 4,274 Long tons, page 245 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1954: printed figure 4,056 Long tons, page 245 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 60 years (80.0 % of the years in the series).
+- Observed, no overlap year to splice: 3 years (4.0 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (8.0 % of the years in the series).
+- Zero printed in the source: 2 years (2.7 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 1956-1959: Straight line between two known figures, one of which is zero. Anchor years: 1955-1960.
+- 1963: Extension after the last figure with the rate of the regional index. Anchor year: 1962. Guide series: the index of Africa (source figures, matched sample).
+- 1965: Straight line between two figures of the same source, over a short gap. Anchor years: 1964-1966.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Tunisia, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 103 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Tunisia, gas production comes from UN Energy Statistics (from 1950) in 1950-2022 and from BGS, World Mineral Statistics from 2023. All 75 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 2,583.0 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 2023 | 2024 | 2 | 140.4 | Licence not yet decided. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 73 years (97.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Tunisia, gas imports come from UN Energy Statistics (from 1950) in 1984-2022 and from EIA, International Energy Statistics from 2023. Of the 53 years in the series, 41 have a source figure; the rest are 12 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1984 | 2022 | 39 | 2,915.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 302.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 41 years (54.7 % of the years in the series).
+- Zero set by a rule, not printed: 12 years (16.0 % of the years in the series).
+- No data: 22 years (29.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Tunisia, gas exports come from UN Energy Statistics (from 1950) in 1990-2006. Of the 61 years in the series, 17 have a source figure; the rest are 34 years with a zero by rule and 10 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1990 | 2006 | 17 | 324.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 17 years (25.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 10 years (14.7 % of the years in the series).
+- Zero set by a rule, not printed: 34 years (50.0 % of the years in the series).
+- No data: 7 years (10.3 % of the years in the series).
+
+### Gap filling
+
+- 2007-2016: Straight line between two known figures, one of which is zero. Anchor years: 2006-2017.
+
+## Gas · Apparent consumption
+
+In Tunisia, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

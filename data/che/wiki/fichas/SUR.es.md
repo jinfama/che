@@ -1,0 +1,364 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Surinam: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Surinam: 10 series (combustible por flujo) entre 1901 y 2024; el 28,4 % de los valores es observado en la fuente, el 33,0 % derivado, el 13,5 % estimado, el 21,1 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 573 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1901 a 1953, el consumo aparente de carbón de Surinam es la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, el consumo aparente de carbón de Surinam es la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1975 a 1987, el consumo aparente de carbón de Surinam es la cifra de Suriname, el territorio de ese tramo.
+- En 1990, el consumo aparente de carbón de Surinam es la cifra de Suriname, el territorio de ese tramo.
+- De 1998 a 2024, el consumo aparente de carbón de Surinam es la cifra de Suriname, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1953, las exportaciones de carbón de Surinam son la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, las exportaciones de carbón de Surinam son la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1975 a 2024, las exportaciones de carbón de Surinam son la cifra de Suriname, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1901 a 1953, las importaciones de carbón de Surinam son la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, las importaciones de carbón de Surinam son la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1975 a 1987, las importaciones de carbón de Surinam son la cifra de Suriname, el territorio de ese tramo.
+- En 1990, las importaciones de carbón de Surinam son la cifra de Suriname, el territorio de ese tramo.
+- De 1998 a 2024, las importaciones de carbón de Surinam son la cifra de Suriname, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1953, la producción de carbón de Surinam es la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, la producción de carbón de Surinam es la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1975 a 1979, la producción de carbón de Surinam es la cifra de Suriname, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 2001 a 2024, el consumo aparente de gas de Surinam es la cifra de Suriname, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 2001 a 2024, la producción de gas de Surinam es la cifra de Suriname, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1901 a 1953, el consumo aparente de petróleo de Surinam es la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, el consumo aparente de petróleo de Surinam es la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1975 a 2024, el consumo aparente de petróleo de Surinam es la cifra de Suriname, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 1953, las exportaciones de petróleo de Surinam son la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, las exportaciones de petróleo de Surinam son la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1976 a 2024, las exportaciones de petróleo de Surinam son la cifra de Suriname, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1901 a 1953, las importaciones de petróleo de Surinam son la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1974, las importaciones de petróleo de Surinam son la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1975 a 2024, las importaciones de petróleo de Surinam son la cifra de Suriname, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1951 a 1953, la producción de petróleo de Surinam es la cifra de Dutch Guiana: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1954 a 1959, la producción de petróleo de Surinam es la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1961 a 1969, la producción de petróleo de Surinam es la cifra de Surinam (Autonomous): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1982 a 2024, la producción de petróleo de Surinam es la cifra de Suriname, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Surinam, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Surinam, las importaciones de carbón salen de BGS, World Mineral Statistics en 1931-1937 y 1939-1941, de ONU, Estadísticas de energía (desde 1950) en 1950-1970, 1972-1984 y 2002-2009, de UN Comtrade en 2019-2022 y 2024 y de EIA, International Energy Statistics en 2023. De los 115 años de la serie, 58 tienen cifra de fuente; el resto son 44 años estimados, 5 años con cero por regla, 4 años de cota mínima y 4 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1941 | 10 | 1,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2009 | 42 | 0,7 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2019 | 2024 | 5 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2023 | 2023 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1931: cifra impresa 4.616 Long tons, página 115 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1940: cifra impresa 4.509 Long tons (heredada de la tabla madre), página 97 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 4.334 Long tons, página 120 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 22 años (17,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (3,2 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 16 años (12,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 4 años (3,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 44 años (35,5 % de los años de la serie).
+- Cero impreso en la fuente: 20 años (16,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (4,0 % de los años de la serie).
+- Sin dato: 9 años (7,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1902: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1903-1920: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1902-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1921: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1902-1924. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1922-1923: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1902-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1925: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1926-1927: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1928: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1931. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1929-1930: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1938: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1937-1939. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1947-1948: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1971: Importación subida hasta la exportación (reexportación) en un territorio sin producción.
+- 1999-2001: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1998-2002.
+- 2010-2018: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2009-2019.
+
+## Carbón · Exportaciones
+
+En Surinam, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 75 años de la serie, 45 tienen cifra de fuente; el resto son 29 años con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cota mínima: suma de lo que se conoce: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (60,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 29 años (38,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1971: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Surinam, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 115 años (92,7 % de los años de la serie).
+- Sin dato: 9 años (7,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Surinam, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1982-2023 y de EIA, International Energy Statistics en 2024. De los 61 años de la serie, 43 tienen cifra de fuente; el resto son 18 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1982 | 2023 | 42 | 990,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 32,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 42 años (56,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 18 años (24,3 % de los años de la serie).
+- Sin dato: 13 años (17,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Surinam, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1931-1937 y 1939-1940 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 124 años de la serie, 82 tienen cifra de fuente; el resto son 30 años estimados, 10 años de cota mínima y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1940 | 9 | 3,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 1.190,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 16.196 Long tons, página 267 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 13.305 Long tons, página 267 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 10.401 Long tons, página 326 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (58,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 9 años (7,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (8,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 30 años (24,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1911: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1905-1912. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1912-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1919: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1915-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1915-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada) (paso sin proxy: ajuste geométrico).
+- 1921: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1915-1924. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1922-1923: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1915-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1925: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1927: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928-1930: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1938: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1937-1939. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1941-1943: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1944: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1940. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1946-1947: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1948-1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Surinam, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1982-2022. De los 74 años de la serie, 41 tienen cifra de fuente; el resto son 16 años con cero por regla, 9 años de cota mínima, 5 años estimados y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1982 | 2022 | 41 | 375,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 36 años (48,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (4,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 9 años (12,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (6,7 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (6,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 16 años (21,3 % de los años de la serie).
+- Sin dato: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962-1963: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1965: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1966: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1965-1967. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1967: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1968-1969: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1967-1970.
+- 1971-1974: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1977: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1978-1979: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1977-1980.
+- 1981: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1987-1991. Serie guía: lo que declaran los socios comerciales.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Surinam, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 124 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Surinam, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 2001-2023 y de EIA, International Energy Statistics en 2024. De los 24 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2001 | 2023 | 23 | 3,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 23 años (95,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (4,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Surinam, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 24 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

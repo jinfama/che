@@ -1,0 +1,318 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Singapur: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Singapur: 11 series (combustible por flujo) entre 1957 y 2024; el 48,1 % de los valores es observado en la fuente, el 30,7 % derivado, el 1,3 % estimado, el 19,1 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y UN Comtrade.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 3.817 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1957 a 1962, el consumo aparente de carbón de Singapur es la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 2024, el consumo aparente de carbón de Singapur es la cifra de Singapore, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1957 a 1962, las exportaciones de carbón de Singapur son la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1963 a 1964, las exportaciones de carbón de Singapur son la cifra de Singapore (State of Singapore in Malaysia): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 2023, las exportaciones de carbón de Singapur son la cifra de Singapore, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1957 a 1962, las importaciones de carbón de Singapur son la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1963 a 1964, las importaciones de carbón de Singapur son la cifra de Singapore (State of Singapore in Malaysia): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 2024, las importaciones de carbón de Singapur son la cifra de Singapore, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1957 a 1962, la producción de carbón de Singapur es la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1963 a 1964, la producción de carbón de Singapur es la cifra de Singapore (State of Singapore in Malaysia): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 1989, la producción de carbón de Singapur es la cifra de Singapore, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1992 a 2024, el consumo aparente de gas de Singapur es la cifra de Singapore, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 2016 a 2024, las exportaciones de gas de Singapur son la cifra de Singapore, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1992 a 2024, las importaciones de gas de Singapur son la cifra de Singapore, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1957 a 1962, el consumo aparente de petróleo de Singapur es la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 2024, el consumo aparente de petróleo de Singapur es la cifra de Singapore, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1957 a 1962, las exportaciones de petróleo de Singapur son la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1963 a 1964, las exportaciones de petróleo de Singapur son la cifra de Singapore (State of Singapore in Malaysia): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 2024, las exportaciones de petróleo de Singapur son la cifra de Singapore, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1957 a 1962, las importaciones de petróleo de Singapur son la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1963 a 1964, las importaciones de petróleo de Singapur son la cifra de Singapore (State of Singapore in Malaysia): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 2024, las importaciones de petróleo de Singapur son la cifra de Singapore, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1957 a 1962, la producción de petróleo de Singapur es la cifra de Singapore (Crown Colony): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1963 a 1964, la producción de petróleo de Singapur es la cifra de Singapore (State of Singapore in Malaysia): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1965 a 1979, la producción de petróleo de Singapur es la cifra de Singapore, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Singapur, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 33 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Singapur, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1957-1973, 1975-1979, 1981-1992 y 1994-2023 y de EIA, International Energy Statistics en 1993 y 2024. De los 68 años de la serie, 66 tienen cifra de fuente; el resto son 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2023 | 64 | 222,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1993 | 2024 | 2 | 26,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 58 años (85,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,5 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (2,9 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (10,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1974: Importación subida hasta la exportación (reexportación) en un territorio sin producción.
+- 1980: Importación subida hasta la exportación (reexportación) en un territorio sin producción.
+
+## Carbón · Exportaciones
+
+En Singapur, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1957-1999 y 2003-2021 y de UN Comtrade desde 2022. De los 67 años de la serie, 64 tienen cifra de fuente; el resto son 2 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2021 | 62 | 1,2 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2022 | 2023 | 2 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (47,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (3,0 % de los años de la serie).
+- Cero impreso en la fuente: 32 años (47,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2000: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1999-2001.
+- 2002: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2001-2003.
+
+## Carbón · Consumo aparente
+
+En Singapur, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 66 años (97,1 % de los años de la serie).
+- Sin dato: 2 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Singapur, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 23 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Singapur, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1957-2023. De los 68 años de la serie, 67 tienen cifra de fuente; el resto es 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2023 | 67 | 205.264,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 67 años (98,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Singapur, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1957-2023. De los 68 años de la serie, 67 tienen cifra de fuente; el resto es 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2023 | 67 | 116.741,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 67 años (98,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Singapur, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 66 años (97,1 % de los años de la serie).
+- Sin dato: 2 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Singapur, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 33 años de la serie, 32 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 7.218,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (97,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exportaciones
+
+En Singapur, las exportaciones de gas salen de AIE, World Energy Balances Highlights en 2016-2023 y de EIA, International Energy Statistics en 2024. De los 9 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2016 | 2023 | 8 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 5,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 1 año (11,1 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (88,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Singapur, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

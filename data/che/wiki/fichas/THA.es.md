@@ -1,0 +1,396 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Tailandia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Tailandia: 12 series (combustible por flujo) entre 1867 y 2024; el 43,9 % de los valores es observado en la fuente, el 26,9 % derivado, el 9,9 % estimado, el 7,1 % cero (publicado o por regla) y el 2,5 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Energy Institute, Statistical Review of World Energy y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1867 a 1892, el consumo aparente de carbón de Tailandia es el 100,0 % del de Thailand (to 1893), con la cuota de 1909 aplicada a todos los años. La cuota queda a una distancia de hasta 42 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1909 a 2024, el consumo aparente de carbón de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1962 a 2024, las exportaciones de carbón de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1867 a 1892, las importaciones de carbón de Tailandia son la cifra de Thailand (to 1893), el territorio de ese tramo.
+- De 1909 a 2024, las importaciones de carbón de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1952 a 2024, la producción de carbón de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1981 a 2024, el consumo aparente de gas de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de gas de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+- En 1988, las exportaciones de gas de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1961, las importaciones de gas de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+- De 1998 a 2024, las importaciones de gas de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1981 a 2024, la producción de gas de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1905 a 1906, el consumo aparente de petróleo de Tailandia es la cifra de Thailand (1904-1907), el territorio de ese tramo.
+- De 1909 a 1918, el consumo aparente de petróleo de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+- De 1920 a 2024, el consumo aparente de petróleo de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1954 a 2024, las exportaciones de petróleo de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1905 a 1906, las importaciones de petróleo de Tailandia son la cifra de Thailand (1904-1907), el territorio de ese tramo.
+- De 1909 a 1918, las importaciones de petróleo de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Tailandia son la cifra de Thailand, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1960 a 2024, la producción de petróleo de Tailandia es la cifra de Thailand, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Tailandia, la producción de carbón sale de ONU, Estadísticas de energía (desde 1950) en 1952-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 73 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1952 | 2023 | 72 | 6.860,0 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 130,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 72 años (98,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Tailandia, las importaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933 y 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 142 años de la serie, 79 tienen cifra de fuente; el resto son 56 años estimados, 6 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 5 | 6,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 9.840,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 56 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 52 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 50 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 65 años (41,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 5 años (3,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 6 años (3,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 56 años (35,4 % de los años de la serie).
+- Cero impreso en la fuente: 9 años (5,7 % de los años de la serie).
+- Sin dato: 16 años (10,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868-1869: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1870. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1870-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1892: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1909-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930-1932: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1933. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1934-1936: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1933-1937. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1939-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Tailandia, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1962-2000 y 2008-2023, de AIE, World Energy Balances Highlights en 2001-2007 y de EIA, International Energy Statistics en 2024. De los 63 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1962 | 2023 | 55 | 22,3 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2001 | 2007 | 7 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 23 años (36,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,6 % de los años de la serie).
+- Cero impreso en la fuente: 39 años (61,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Tailandia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 116 años (73,4 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 26 años (16,5 % de los años de la serie).
+- Sin dato: 16 años (10,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Tailandia, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1960-1980 y 1982-2023, de EIA, International Energy Statistics en 1981 y de BGS, World Mineral Statistics en 2024. De los 65 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1960 | 2023 | 63 | 17.804,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1981 | 1981 | 1 | 0,7 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 2024 | 2024 | 1 | 591,9 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 64 años (98,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Tailandia, las importaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933 y 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 117 años de la serie, 79 tienen cifra de fuente; el resto son 35 años estimados, 2 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 5 | 18,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 68.915,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 117 10^3 m.t., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 112 10^3 m.t., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 96 10^3 m.t., página 377 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (61,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 5 años (4,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 35 años (29,2 % de los años de la serie).
+- Sin dato: 3 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1909-1911: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1912. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1913-1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1912. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930-1932: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1933. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1934-1936: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1933-1937. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1939-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1938. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Tailandia, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1954-2023. De los 71 años de la serie, 70 tienen cifra de fuente; el resto es 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1954 | 2023 | 70 | 12.650,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 70 años (98,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Tailandia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 117 años (97,5 % de los años de la serie).
+- Sin dato: 3 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Tailandia, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1981-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 44 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1981 | 2023 | 43 | 27.022,6 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1.058,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 43 años (97,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (2,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Tailandia, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1998-2023 y de EIA, International Energy Statistics en 2024. De los 39 años de la serie, 27 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1998 | 2023 | 26 | 9.792,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 703,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 26 años (34,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,0 % de los años de la serie).
+- Sin dato: 36 años (48,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Tailandia, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 13 años (33,3 % de los años de la serie).
+- Sin dato: 26 años (66,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Tailandia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 44 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

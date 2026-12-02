@@ -1,0 +1,438 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Iran: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Iran: 12 series (fuel by flow) between 1867 and 2024; 49.7 % of the values are observed in the source, 26.1 % derived, 12.1 % estimated, 9.4 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Mitchell, International Historical Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1867 to 2024, apparent coal consumption in Iran is the figure of Iran, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1923 to 1933, coal exports in Iran are the figure of Iran, the territory of that stretch.
+- From 1937 to 1938, coal exports in Iran are the figure of Iran, the territory of that stretch.
+- From 1950 to 2024, coal exports in Iran are the figure of Iran, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1867 to 1961, coal imports in Iran are the figure of Iran, the territory of that stretch.
+- From 1970 to 2024, coal imports in Iran are the figure of Iran, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1867 to 2024, coal production in Iran is the figure of Iran, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1953 to 2024, apparent gas consumption in Iran is the figure of Iran, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1953 to 2024, gas exports in Iran are the figure of Iran, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1953 to 1969, gas imports in Iran are the figure of Iran, the territory of that stretch.
+- From 1978 to 1992, gas imports in Iran are the figure of Iran, the territory of that stretch.
+- From 1996 to 2024, gas imports in Iran are the figure of Iran, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1953 to 2024, gas production in Iran is the figure of Iran, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1906 to 2022, apparent oil consumption in Iran is the figure of Iran, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1906 to 2022, oil exports in Iran are the figure of Iran, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1912 to 1916, oil imports in Iran are the figure of Iran, the territory of that stretch.
+- From 1920 to 2024, oil imports in Iran are the figure of Iran, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1906 to 2024, oil production in Iran is the figure of Iran, the territory of that stretch.
+
+## Coal · Production
+
+In Iran, coal production comes from Etemad and Luciani, World Energy Production in 1939-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 158 years in the series, 86 have a source figure; the rest are 69 years estimated and 3 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1939 | 1949 | 11 | 32.8 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,850.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 52.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1947: printed figure 188 (thousand metric tons), page 81 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1949: printed figure 170 (thousand metric tons), page 81 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1945: printed figure 150 (thousand metric tons), page 92 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 75 years (47.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 14 years (8.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 69 years (43.7 % of the years in the series).
+
+### Gap filling
+
+- 1867-1897: Backcast before the first figure with the rate of the world index. Anchor year: 1933. Guide series: the world index (source figures, matched sample).
+- 1898-1932: Backcast before the first figure with the rate of the regional index. Anchor year: 1933. Guide series: the index of Asia (source figures, matched sample).
+- 1936-1937: Extension after the last figure with the rate of the regional index. Anchor year: 1935. Guide series: the index of Asia (source figures, matched sample).
+- 1938: Backcast before the first figure with the rate of the regional index. Anchor year: 1939. Guide series: the index of Asia (source figures, matched sample).
+
+## Coal · Imports
+
+In Iran, coal imports come from Imperial Institute, Statistical Summary (earlier reading) in 1923-1924, from BGS, World Mineral Statistics in 1925-1933, 1935-1943, and 1946-1947, from Darmstadter and others, Energy in the World Economy in 1950, 1953, 1955, 1957, and 1960-1961, and from UN Energy Statistics (from 1950) in 1970-2023. Of the 150 years in the series, 82 have a source figure; the rest are 55 years estimated, 7 years lower bound, and 6 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1924 | 2 | 0.5 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1925 | 1947 | 20 | 0.7 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1950 | 1961 | 6 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1970 | 2023 | 54 | 498.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 16,144 Long ton, page 92 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 2,855 Long ton, page 92 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1925: printed figure 5,371 Long ton, page 102 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1926: printed figure 4,605 Long ton, page 102 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1928: printed figure 4,596 Long ton, page 106 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t. coal equiv., page 359 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1953: printed figure 0 10^3 m.t. coal equiv., page 359 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 0 10^3 m.t. coal equiv., page 359 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 52 years (32.9 % of the years in the series).
+- Observed, no overlap year to splice: 22 years (13.9 % of the years in the series).
+- Lower bound: sum of what is known: 7 years (4.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 55 years (34.8 % of the years in the series).
+- Zero printed in the source: 8 years (5.1 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (3.8 % of the years in the series).
+- No data: 8 years (5.1 % of the years in the series).
+
+### Gap filling
+
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868: Trend of the world index, anchored on two figures. Anchor years: 1867-1869. Guide series: the world index (source figures, matched sample).
+- 1869-1872: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1873: Trend of the world index, anchored on two figures. Anchor years: 1872-1874. Guide series: the world index (source figures, matched sample).
+- 1874: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1875-1876: Trend of the world index, anchored on two figures. Anchor years: 1874-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878-1900: Extension after the last figure with the rate of the world index. Anchor year: 1877. Guide series: the world index (source figures, matched sample).
+- 1901-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1923. Guide series: the world index (source figures, matched sample).
+- 1920-1922: Backcast before the first figure with the rate of the regional index. Anchor year: 1923. Guide series: the index of Asia (source figures, matched sample).
+- 1934: Trend of the regional index, anchored on two figures. Anchor years: 1933-1935. Guide series: the index of Asia (source figures, matched sample).
+- 1944-1945: Trend of the regional index, anchored on two figures. Anchor years: 1943-1946. Guide series: the index of Asia (source figures, matched sample).
+- 1948-1949: Straight line between two known figures, one of which is zero. Anchor years: 1947-1950.
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Coal · Exports
+
+In Iran, coal exports come from Imperial Institute, Statistical Summary (earlier reading) in 1923-1924, from BGS, World Mineral Statistics in 1925-1933, from Darmstadter and others, Energy in the World Economy in 1937-1938, 1950, and 1953, and from UN Energy Statistics (from 1950) in 1954-2023. Of the 88 years in the series, 85 have a source figure; the rest are 2 years with a zero by rule and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1924 | 2 | 0.0 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1925 | 1933 | 9 | 0.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1937 | 1953 | 4 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1954 | 2023 | 70 | 98.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 12 Long ton, page 77 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 5 Long ton, page 77 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1927: printed figure 58 Long ton, page 85 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 18 Long ton, page 89 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1928: printed figure 15 Long ton, page 89 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 0 10^3 m.t. coal equiv., page 359 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 0 10^3 m.t. coal equiv., page 359 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t. coal equiv., page 359 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 36 years (35.3 % of the years in the series).
+- Observed, no overlap year to splice: 8 years (7.8 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Zero printed in the source: 41 years (40.2 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (2.0 % of the years in the series).
+- No data: 14 years (13.7 % of the years in the series).
+
+### Gap filling
+
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Iran, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 158 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Iran, oil production comes from Etemad and Luciani, World Energy Production in 1906 and 1910-1911, from Mitchell, International Historical Statistics in 1912 and 1934, from BGS, World Mineral Statistics in 1913-1933 and 1935-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 119 years in the series, 116 have a source figure; the rest are 3 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1906 | 1911 | 3 | 2.5 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1912 | 1934 | 2 | 331.6 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 11,854.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 471,775.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8,108.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 26,807,000 Long tons, page 218 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 24,871,058 Long tons, page 218 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 20,192,419 Long tons, page 218 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1911: printed figure 44 (thousand metric tons), page 159 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1910: printed figure 15 (thousand metric tons), page 146 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1906: printed figure 1 (thousand metric tons), page 159 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 74 years (62.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 42 years (35.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1907-1909: Trend of the world index, anchored on two figures. Anchor years: 1906-1910. Guide series: the world index (source figures, matched sample).
+
+## Oil · Imports
+
+In Iran, oil imports come from BGS, World Mineral Statistics in 1920, 1922-1933, 1935-1944, 1946-1948, 1950-1954, 1956-1958, and 1960-1968, from Darmstadter and others, Energy in the World Economy in 1955, and from UN Energy Statistics (from 1950) in 1978-2022. Of the 110 years in the series, 89 have a source figure; the rest are 18 years estimated, 2 years lower bound, and 1 year with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1968 | 43 | 45.8 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1955 | 1955 | 1 | 0.2 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1978 | 2022 | 45 | 8,130.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1932: printed figure 67,636 Long tons, page 308 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 55,800 Long tons (heredada de la tabla madre), page 252 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1931: printed figure 54,109 Long tons, page 308 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 5 10^3 m.t., page 359 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 45 years (39.8 % of the years in the series).
+- Observed, no overlap year to splice: 44 years (38.9 % of the years in the series).
+- Lower bound: sum of what is known: 2 years (1.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 18 years (15.9 % of the years in the series).
+- Zero set by a rule, not printed: 1 year (0.9 % of the years in the series).
+- No data: 3 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 1912: Lower bound: what the trading partners declare. Guide series: United States.
+- 1913-1916: Extension after the last figure with the rate of the world index. Anchor year: 1912. Guide series: the world index (source figures, matched sample).
+- 1921: Lower bound of an incomplete total: sum of the products that have PJ. Guide series: BGS, World Mineral Statistics.
+- 1934: Trend of the regional index, anchored on two figures. Anchor years: 1933-1935. Guide series: the index of Asia (source figures, matched sample).
+- 1945: Trend of the regional index, anchored on two figures. Anchor years: 1944-1946. Guide series: the index of Asia (source figures, matched sample).
+- 1949: Trend of the regional index, anchored on two figures. Anchor years: 1948-1950. Guide series: the index of Asia (source figures, matched sample).
+- 1969-1973: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1968. Guide series: the territory's published consumption.
+- 1974-1977: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1978. Guide series: the territory's published consumption.
+- 2023-2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor years: 2022-2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Oil · Exports
+
+In Iran, oil exports come from Mitchell, International Historical Statistics in 1911-1949 and from UN Energy Statistics (from 1950) from 1950. Of the 117 years in the series, 112 have a source figure; the rest are 5 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1911 | 1949 | 39 | 10,173.5 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 338,504.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 73 years (62.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 39 years (33.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (4.3 % of the years in the series).
+
+### Gap filling
+
+- 1906-1909: Backcast before the first figure with the rate of the world index. Anchor year: 1911. Guide series: the world index (source figures, matched sample).
+- 1910: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1911. Guide series: the territory's production.
+
+## Oil · Apparent consumption
+
+In Iran, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 117 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Iran, gas production comes from Darmstadter and others, Energy in the World Economy (earlier reading) in 1953, from UN Energy Statistics (from 1950) in 1955-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 72 years in the series, 71 have a source figure; the rest is 1 year with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy (earlier reading) | 1953 | 1953 | 1 | 1.9 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1955 | 2023 | 69 | 161,225.1 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 9,921.1 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1953: printed figure 54 10^6 c.m., page 221 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 69 years (95.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.4 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (1.4 % of the years in the series).
+- Zero set by a rule, not printed: 1 year (1.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Iran, gas imports come from UN Energy Statistics (from 1950) in 1996-2023. Of the 61 years in the series, 28 have a source figure; the rest are 32 years with a zero by rule and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1996 | 2023 | 28 | 4,246.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 27 years (37.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.4 % of the years in the series).
+- Zero printed in the source: 1 year (1.4 % of the years in the series).
+- Zero set by a rule, not printed: 32 years (44.4 % of the years in the series).
+- No data: 11 years (15.3 % of the years in the series).
+
+### Gap filling
+
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exports
+
+In Iran, gas exports come from UN Energy Statistics (from 1950) in 1970-2023 and from EIA, International Energy Statistics in 2024. Of the 72 years in the series, 55 have a source figure; the rest are 17 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1970 | 2023 | 54 | 10,047.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 568.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 39 years (54.2 % of the years in the series).
+- Zero printed in the source: 16 years (22.2 % of the years in the series).
+- Zero set by a rule, not printed: 17 years (23.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Iran, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 72 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

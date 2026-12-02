@@ -1,0 +1,372 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Cuba: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Cuba: 12 series (combustible por flujo) entre 1841 y 2024; el 38,1 % de los valores es observado en la fuente, el 31,8 % derivado, el 14,4 % estimado, el 15,3 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1841 a 2024, el consumo aparente de carbón de Cuba es la cifra de Cuba, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1904 a 1972, las exportaciones de carbón de Cuba son la cifra de Cuba, el territorio de ese tramo.
+- De 1974 a 2024, las exportaciones de carbón de Cuba son la cifra de Cuba, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1841 a 2024, las importaciones de carbón de Cuba son la cifra de Cuba, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Cuba es la cifra de Cuba, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1971 a 2024, el consumo aparente de gas de Cuba es la cifra de Cuba, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1971 a 1989, las exportaciones de gas de Cuba son la cifra de Cuba, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1971 a 1989, las importaciones de gas de Cuba son la cifra de Cuba, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1971 a 2024, la producción de gas de Cuba es la cifra de Cuba, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 2022, el consumo aparente de petróleo de Cuba es la cifra de Cuba, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1938 a 1945, las exportaciones de petróleo de Cuba son la cifra de Cuba, el territorio de ese tramo.
+- De 1950 a 2024, las exportaciones de petróleo de Cuba son la cifra de Cuba, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 2022, las importaciones de petróleo de Cuba son la cifra de Cuba, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1911 a 2024, la producción de petróleo de Cuba es la cifra de Cuba, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Cuba, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Cuba, las importaciones de carbón salen de Yáñez y otros, carbón en América Latina en 1841-1857, de BGS, World Mineral Statistics en 1920-1923, 1925-1929, 1931-1932, 1934-1939, 1941-1946 y 1948-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 184 años de la serie, 115 tienen cifra de fuente; el resto son 60 años estimados, 6 años de cota mínima y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Yáñez y otros, carbón en América Latina | 1841 | 1857 | 17 | 18,9 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 25 | 239,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 103,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1920: cifra impresa 1.019.815 Long ton, página 176 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 736.000 Long ton, página 176 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1923: cifra impresa 627.297 Long ton, página 87 (lectura automática de la tabla del PDF).
+- Yáñez y otros, carbón en América Latina, 1857: cifra impresa 108.380 toneladas métricas, página 33 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1856: cifra impresa 100.350 toneladas métricas, página 33 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1855: cifra impresa 78.270 toneladas métricas, página 33 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 72 años (39,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 42 años (22,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 6 años (3,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 60 años (32,6 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1858-1900: Importación derivada del consumo publicado. Años de anclaje: 1857-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1919: Importación derivada del consumo publicado. Años de anclaje: 1905-1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1930: Importación derivada del consumo publicado. Años de anclaje: 1929-1931. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1933: Importación derivada del consumo publicado. Años de anclaje: 1932-1934. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1940: Importación derivada del consumo publicado. Años de anclaje: 1939-1941. Serie guía: BGS, World Mineral Statistics.
+- 1947: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1950-1951. Serie guía: EE. UU..
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2017-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Cuba, las exportaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1955, 1957 y 1960-1965 y de EIA, International Energy Statistics desde 1980. De los 120 años de la serie, 53 tienen cifra de fuente; el resto son 45 años estimados, 21 años con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1955 | 1965 | 8 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1955: cifra impresa 0 10^3 m.t. coal equiv., página 350 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1957: cifra impresa 0 10^3 m.t. coal equiv., página 350 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1960: cifra impresa 0 10^3 m.t. coal equiv., página 350 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 1 año (0,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 45 años (37,2 % de los años de la serie).
+- Cero impreso en la fuente: 52 años (43,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 21 años (17,4 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1904: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1905-1949: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1904-1950.
+
+## Carbón · Consumo aparente
+
+En Cuba, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 184 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Cuba, la producción de petróleo sale de BGS, World Mineral Statistics en 1923-1926, 1931 y 1938-1947, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 114 años de la serie, 90 tienen cifra de fuente; el resto son 22 años estimados y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1923 | 1947 | 15 | 5,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 3.700,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 154,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 25.334 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 21.832 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 19.727 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (64,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 19 años (16,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 22 años (19,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1922: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1923. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927-1930: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1926-1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1932-1937: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1931-1938. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Cuba, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923, 1925-1926, 1928-1929, 1931-1932, 1934-1946 y 1948-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 103 años de la serie, 98 tienen cifra de fuente; el resto son 4 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 25 | 983,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 20.642,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.622.902 , página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 1.580.350 , página 248 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1948: cifra impresa 1.507.492 , página 248 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 98 años (95,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1923-1925. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1947: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1946-1948.
+
+## Petróleo · Exportaciones
+
+En Cuba, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1938-1945, de Darmstadter y otros, Energy in the World Economy en 1955, 1957, 1960-1961 y 1963-1965 y de ONU, Estadísticas de energía (desde 1950) en 1978-1998 y 2000-2022. De los 83 años de la serie, 59 tienen cifra de fuente; el resto son 11 años con cero por regla, 10 años estimados y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1938 | 1945 | 8 | 0,0 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1955 | 1965 | 7 | 33,9 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1978 | 2022 | 44 | 1.895,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 533 Long tons, página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 371 Long tons, página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 69 Long tons, página 247 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1957: cifra impresa 603 10^3 m.t., página 350 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1960: cifra impresa 169 10^3 m.t., página 350 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1964: cifra impresa 22 10^3 m.t., página 350 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 40 años (46,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 8 años (9,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (3,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (11,5 % de los años de la serie).
+- Cero impreso en la fuente: 11 años (12,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 11 años (12,6 % de los años de la serie).
+- Sin dato: 4 años (4,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1961-1963.
+- 1966-1969: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1965-1970.
+- 1973-1977: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1972-1978.
+- 1999: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1994-2003. Serie guía: lo que declaran los socios comerciales.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Cuba, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 103 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Cuba, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1971-2022 y de EIA, International Energy Statistics desde 2023. De los 54 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1971 | 2022 | 52 | 805,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 67,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 52 años (96,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Cuba, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 19 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Cuba, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 19 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Cuba, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- César Yáñez; Mar Rubio; José Jofré; Albert Carreras (2013). El consumo aparente de carbón mineral en América Latina, 1841–2000.
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

@@ -1,0 +1,372 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Cuba: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Cuba: 12 series (fuel by flow) between 1841 and 2024; 38.1 % of the values are observed in the source, 31.8 % derived, 14.4 % estimated, 15.3 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1841 to 2024, apparent coal consumption in Cuba is the figure of Cuba, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1904 to 1972, coal exports in Cuba are the figure of Cuba, the territory of that stretch.
+- From 1974 to 2024, coal exports in Cuba are the figure of Cuba, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1841 to 2024, coal imports in Cuba are the figure of Cuba, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1979, coal production in Cuba is the figure of Cuba, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1971 to 2024, apparent gas consumption in Cuba is the figure of Cuba, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1971 to 1989, gas exports in Cuba are the figure of Cuba, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1971 to 1989, gas imports in Cuba are the figure of Cuba, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1971 to 2024, gas production in Cuba is the figure of Cuba, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1920 to 2022, apparent oil consumption in Cuba is the figure of Cuba, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1938 to 1945, oil exports in Cuba are the figure of Cuba, the territory of that stretch.
+- From 1950 to 2024, oil exports in Cuba are the figure of Cuba, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1920 to 2022, oil imports in Cuba are the figure of Cuba, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1911 to 2024, oil production in Cuba is the figure of Cuba, the territory of that stretch.
+
+## Coal · Production
+
+In Cuba, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 30 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Cuba, coal imports come from Yáñez and others, coal in Latin America in 1841-1857, from BGS, World Mineral Statistics in 1920-1923, 1925-1929, 1931-1932, 1934-1939, 1941-1946, and 1948-1949, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 184 years in the series, 115 have a source figure; the rest are 60 years estimated, 6 years lower bound, and 3 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Yáñez and others, coal in Latin America | 1841 | 1857 | 17 | 18.9 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 25 | 239.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 103.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1920: printed figure 1,019,815 Long ton, page 176 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1921: printed figure 736,000 Long ton, page 176 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1923: printed figure 627,297 Long ton, page 87 (automatic reading of the PDF table).
+- Yáñez and others, coal in Latin America, 1857: printed figure 108,380 toneladas métricas, page 33 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1856: printed figure 100,350 toneladas métricas, page 33 (automatic reading of the PDF table). The original image is for internal use.
+- Yáñez and others, coal in Latin America, 1855: printed figure 78,270 toneladas métricas, page 33 (automatic reading of the PDF table). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 72 years (39.1 % of the years in the series).
+- Observed, no overlap year to splice: 42 years (22.8 % of the years in the series).
+- Estimated from the partner's report: 3 years (1.6 % of the years in the series).
+- Lower bound: sum of what is known: 6 years (3.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 60 years (32.6 % of the years in the series).
+- Zero printed in the source: 1 year (0.5 % of the years in the series).
+
+### Gap filling
+
+- 1858-1900: Imports derived from published consumption. Anchor years: 1857-1901. Guide series: the world index (source figures, matched sample).
+- 1901-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1919: Imports derived from published consumption. Anchor years: 1905-1920. Guide series: the world index (source figures, matched sample).
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1930: Imports derived from published consumption. Anchor years: 1929-1931. Guide series: the index of North America (source figures, matched sample).
+- 1933: Imports derived from published consumption. Anchor years: 1932-1934. Guide series: the index of North America (source figures, matched sample).
+- 1940: Imports derived from published consumption. Anchor years: 1939-1941. Guide series: BGS, World Mineral Statistics.
+- 1947: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1950-1951. Guide series: United States.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2017-2022. Guide series: what the trading partners declare.
+
+## Coal · Exports
+
+In Cuba, coal exports come from Darmstadter and others, Energy in the World Economy in 1955, 1957, and 1960-1965 and from EIA, International Energy Statistics from 1980. Of the 120 years in the series, 53 have a source figure; the rest are 45 years estimated, 21 years with a zero by rule, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1955 | 1965 | 8 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 0 10^3 m.t. coal equiv., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1957: printed figure 0 10^3 m.t. coal equiv., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1960: printed figure 0 10^3 m.t. coal equiv., page 350 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 1 year (0.8 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 45 years (37.2 % of the years in the series).
+- Zero printed in the source: 52 years (43.0 % of the years in the series).
+- Zero set by a rule, not printed: 21 years (17.4 % of the years in the series).
+- No data: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+- 1904: Lower bound: what the trading partners declare. Guide series: United States.
+- 1905-1949: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1904-1950.
+
+## Coal · Apparent consumption
+
+In Cuba, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 184 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Cuba, oil production comes from BGS, World Mineral Statistics in 1923-1926, 1931, and 1938-1947, from UN Energy Statistics (from 1950) in 1950-2022, and from EIA, International Energy Statistics from 2023. Of the 114 years in the series, 90 have a source figure; the rest are 22 years estimated and 2 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1923 | 1947 | 15 | 5.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 3,700.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 154.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 25,334 Long tons, page 217 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 21,832 Long tons, page 217 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 19,727 Long tons, page 217 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 73 years (64.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 19 years (16.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 22 years (19.3 % of the years in the series).
+
+### Gap filling
+
+- 1911-1922: Backcast before the first figure with the rate of the world index. Anchor year: 1923. Guide series: the world index (source figures, matched sample).
+- 1927-1930: Trend of the world index, anchored on two figures. Anchor years: 1926-1931. Guide series: the world index (source figures, matched sample).
+- 1932-1937: Trend of the world index, anchored on two figures. Anchor years: 1931-1938. Guide series: the world index (source figures, matched sample).
+
+## Oil · Imports
+
+In Cuba, oil imports come from BGS, World Mineral Statistics in 1920-1923, 1925-1926, 1928-1929, 1931-1932, 1934-1946, and 1948-1949 and from UN Energy Statistics (from 1950) from 1950. Of the 103 years in the series, 98 have a source figure; the rest are 4 years estimated and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 25 | 983.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 20,642.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 1,622,902 , page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 1,580,350 , page 248 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1948: printed figure 1,507,492 , page 248 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 98 years (95.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 4 years (3.9 % of the years in the series).
+
+### Gap filling
+
+- 1924: Trend of the regional index, anchored on two figures. Anchor years: 1923-1925. Guide series: the index of North America (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of North America (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of North America (source figures, matched sample).
+- 1947: Straight line between two figures of the same source, over a short gap. Anchor years: 1946-1948.
+
+## Oil · Exports
+
+In Cuba, oil exports come from BGS, World Mineral Statistics in 1938-1945, from Darmstadter and others, Energy in the World Economy in 1955, 1957, 1960-1961, and 1963-1965, and from UN Energy Statistics (from 1950) in 1978-1998 and 2000-2022. Of the 83 years in the series, 59 have a source figure; the rest are 11 years with a zero by rule, 10 years estimated, and 3 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1938 | 1945 | 8 | 0.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1955 | 1965 | 7 | 33.9 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1978 | 2022 | 44 | 1,895.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1942: printed figure 533 Long tons, page 247 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1941: printed figure 371 Long tons, page 247 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 69 Long tons, page 247 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1957: printed figure 603 10^3 m.t., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1960: printed figure 169 10^3 m.t., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1964: printed figure 22 10^3 m.t., page 350 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 40 years (46.0 % of the years in the series).
+- Observed, no overlap year to splice: 8 years (9.2 % of the years in the series).
+- Estimated from the partner's report: 3 years (3.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 10 years (11.5 % of the years in the series).
+- Zero printed in the source: 11 years (12.6 % of the years in the series).
+- Zero set by a rule, not printed: 11 years (12.6 % of the years in the series).
+- No data: 4 years (4.6 % of the years in the series).
+
+### Gap filling
+
+- 1962: Straight line between two known figures, one of which is zero. Anchor years: 1961-1963.
+- 1966-1969: Straight line between two known figures, one of which is zero. Anchor years: 1965-1970.
+- 1973-1977: Straight line between two known figures, one of which is zero. Anchor years: 1972-1978.
+- 1999: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1994-2003. Guide series: what the trading partners declare.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Cuba, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 103 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Cuba, gas production comes from UN Energy Statistics (from 1950) in 1971-2022 and from EIA, International Energy Statistics from 2023. All 54 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1971 | 2022 | 52 | 805.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 67.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 52 years (96.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (3.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Cuba, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 19 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Cuba, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 19 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Cuba, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 54 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- César Yáñez; Mar Rubio; José Jofré; Albert Carreras (2013). El consumo aparente de carbón mineral en América Latina, 1841–2000.
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

@@ -1,0 +1,441 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Bulgaria: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Bulgaria: 12 series (combustible por flujo) entre 1879 y 2024; el 57,5 % de los valores es observado en la fuente, el 27,9 % derivado, el 5,5 % estimado, el 7,3 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1879 a 1912, el consumo aparente de carbón de Bulgaria es la cifra de Bulgaria (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, el consumo aparente de carbón de Bulgaria es la cifra de Bulgaria (1913-1918), el territorio de ese tramo.
+- En 1918, el consumo aparente de carbón de Bulgaria es la cifra de Bulgaria (1918-1919), el territorio de ese tramo.
+- De 1919 a 1939, el consumo aparente de carbón de Bulgaria es la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1940 a 2024, el consumo aparente de carbón de Bulgaria es la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1919 a 1939, las exportaciones de carbón de Bulgaria son la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1940 a 2024, las exportaciones de carbón de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1879 a 1912, las importaciones de carbón de Bulgaria son la cifra de Bulgaria (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, las importaciones de carbón de Bulgaria son la cifra de Bulgaria (1913-1918), el territorio de ese tramo.
+- En 1918, las importaciones de carbón de Bulgaria son la cifra de Bulgaria (1918-1919), el territorio de ese tramo.
+- De 1919 a 1938, las importaciones de carbón de Bulgaria son la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1940 a 2024, las importaciones de carbón de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1879 a 1912, la producción de carbón de Bulgaria es la cifra de Bulgaria (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, la producción de carbón de Bulgaria es la cifra de Bulgaria (1913-1918), el territorio de ese tramo.
+- En 1918, la producción de carbón de Bulgaria es la cifra de Bulgaria (1918-1919), el territorio de ese tramo.
+- De 1919 a 1939, la producción de carbón de Bulgaria es la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1940 a 2024, la producción de carbón de Bulgaria es la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1965 a 2024, el consumo aparente de gas de Bulgaria es la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1965 a 1995, las exportaciones de gas de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+- De 1998 a 2004, las exportaciones de gas de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+- De 2014 a 2022, las exportaciones de gas de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1965 a 2024, las importaciones de gas de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1965 a 2024, la producción de gas de Bulgaria es la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1887 a 1912, el consumo aparente de petróleo de Bulgaria es la cifra de Bulgaria (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, el consumo aparente de petróleo de Bulgaria es la cifra de Bulgaria (1913-1918), el territorio de ese tramo.
+- En 1918, el consumo aparente de petróleo de Bulgaria es la cifra de Bulgaria (1918-1919), el territorio de ese tramo.
+- De 1919 a 1939, el consumo aparente de petróleo de Bulgaria es la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1940 a 2024, el consumo aparente de petróleo de Bulgaria es la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1938, las exportaciones de petróleo de Bulgaria son la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1950 a 2024, las exportaciones de petróleo de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1887 a 1912, las importaciones de petróleo de Bulgaria son la cifra de Bulgaria (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, las importaciones de petróleo de Bulgaria son la cifra de Bulgaria (1913-1918), el territorio de ese tramo.
+- En 1918, las importaciones de petróleo de Bulgaria son la cifra de Bulgaria (1918-1919), el territorio de ese tramo.
+- De 1919 a 1939, las importaciones de petróleo de Bulgaria son la cifra de Bulgaria (1919-1940), el territorio de ese tramo.
+- De 1940 a 2024, las importaciones de petróleo de Bulgaria son la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1954 a 2024, la producción de petróleo de Bulgaria es la cifra de Bulgaria (1940-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Bulgaria, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1879-1893, de Mitchell, International Historical Statistics en 1894-1919, 1926-1927, 1930 y 1948-1949, de BGS, World Mineral Statistics en 1920-1925, 1928-1929, 1931-1932 y 1934-1947, de USBM, Minerals Yearbook en 1933, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 146 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1879 | 1893 | 15 | 2,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1894 | 1949 | 31 | 162,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1947 | 24 | 418,7 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1933 | 1933 | 1 | 13,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 13.890,4 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 105,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 4.205.713 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 3.729.231 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 3.692.843 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1933: cifra impresa 1.573 thousands of metric tons, página 735 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 116 años (79,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 30 años (20,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Bulgaria, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1900-1914, 1916-1918, 1921 y 1940-1941, de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de BGS, World Mineral Statistics en 1925-1929, 1931-1938 y 1944-1946, de ONU, Estadísticas de energía (desde 1950) en 1950-2006 y 2008-2023 y de EIA, International Energy Statistics en 2007 y 2024. De los 145 años de la serie, 113 tienen cifra de fuente; el resto son 32 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1900 | 1941 | 21 | 38,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 0,6 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1946 | 16 | 0,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 6.231,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2007 | 2024 | 2 | 77,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 22.749 Long ton, página 83 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1944: cifra impresa 14.480 Long tons, página 89 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 1.965 Long tons, página 112 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 1.603 Long tons, página 107 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (63,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 7 años (4,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 32 años (21,9 % de los años de la serie).
+- Cero impreso en la fuente: 13 años (8,9 % de los años de la serie).
+- Sin dato: 1 año (0,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1879-1899: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1900. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1915: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1914-1916. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1919: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1918-1921. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1920: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1918-1921. Serie guía: Mitchell, International Historical Statistics.
+- 1922: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1921. Serie guía: Mitchell, International Historical Statistics.
+- 1923: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1924. Serie guía: Imperial Institute, Statistical Summary (lectura anterior).
+- 1930: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: Mitchell, International Historical Statistics.
+- 1942: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1941. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1943: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1944. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1947-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1946-1950.
+
+## Carbón · Exportaciones
+
+En Bulgaria, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1925-1929, 1931-1938, 1941-1946 y 1990-1991, de ONU, Estadísticas de energía (desde 1950) en 1950-1989, 2002-2006 y 2008-2023 y de EIA, International Energy Statistics en 2007. De los 106 años de la serie, 83 tienen cifra de fuente; el resto son 18 años estimados, 2 años observados y reescalados, 2 años de espejo y 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1991 | 21 | 15,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 61 | 66,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2007 | 2007 | 1 | 0,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1943: cifra impresa 166.400 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1942: cifra impresa 67.507 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 67.433 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 52 años (49,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 8 años (7,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (17,0 % de los años de la serie).
+- Cero impreso en la fuente: 23 años (21,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1919-1924: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1930: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: la producción del territorio.
+- 1939: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1938. Serie guía: la producción del territorio.
+- 1940: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1941. Serie guía: la producción del territorio.
+- 1947-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1946-1950.
+- 1992: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1991-1993.
+- 1994: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1993-1997.
+- 1995: Recta entre dos cifras conocidas, una de las cuales es cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1993-1997.
+- 1996: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1993-1997.
+- 1999: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1998. Serie guía: la producción del territorio.
+- 2000-2001: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2002-2007. Serie guía: lo que declaran los socios comerciales.
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Carbón · Consumo aparente
+
+En Bulgaria, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 146 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Bulgaria, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1954-2018 y de BGS, World Mineral Statistics desde 2019. De los 71 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1954 | 2018 | 65 | 370,8 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 2019 | 2024 | 6 | 5,5 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 65 años (91,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 6 años (8,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Bulgaria, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1887-1922, 1930 y 1939, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1925-1929, 1931-1938 y 1940-1946 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 138 años de la serie, 134 tienen cifra de fuente; el resto son 3 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1887 | 1939 | 38 | 30,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 2,9 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1946 | 20 | 62,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 23.247,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 32.945 Long ton, página 226 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 28.019 Long ton, página 226 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1946: cifra impresa 119.182 Long tons (heredada de la tabla madre), página 243 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 90.500 Long tons, página 258 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 87.283 Long tons (heredada de la tabla madre), página 243 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 120 años (87,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 7 años (5,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 7 años (5,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1947: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1948: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Bulgaria, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1928-1929 y 1931-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 94 años de la serie, 84 tienen cifra de fuente; el resto son 9 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1938 | 10 | 0,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.089,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 747 Long tons, página 296 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 733 Long tons, página 296 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 27 Long ton, página 243 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 78 años (74,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (8,6 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (5,7 % de los años de la serie).
+- Sin dato: 11 años (10,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Bulgaria, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 138 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Bulgaria, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1965-2023 y de EIA, International Energy Statistics en 2024. De los 60 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1965 | 2023 | 59 | 258,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 59 años (98,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Bulgaria, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1974-2023 y de EIA, International Energy Statistics en 2024. De los 60 años de la serie, 51 tienen cifra de fuente; el resto son 9 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1974 | 2023 | 50 | 6.184,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 94,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 50 años (83,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 9 años (15,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Bulgaria, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2014-2020. De los 47 años de la serie, 7 tienen cifra de fuente; el resto son 38 años con cero por regla y 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2014 | 2020 | 7 | 2,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 7 años (12,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (3,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 38 años (65,5 % de los años de la serie).
+- Sin dato: 11 años (19,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2021-2022: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2020. Serie guía: la producción del territorio.
+
+## Gas · Consumo aparente
+
+En Bulgaria, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 60 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

@@ -1,0 +1,296 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Bahamas: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Bahamas: 10 series (fuel by flow) between 1860 and 2024; 29.8 % of the values are observed in the source, 27.9 % derived, 4.3 % estimated, 23.8 % zero (published or by rule) and 2.2 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1860 to 1866, apparent coal consumption in Bahamas is 0.1 % of that of British West Indies (colonial aggregate), with the 1962 share applied to all years. The share lies up to 102 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1928 to 1975, apparent coal consumption in Bahamas is the figure of Bahamas, the territory of that stretch.
+- From 1977 to 2024, apparent coal consumption in Bahamas is the figure of Bahamas, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1950 to 1969, coal exports in Bahamas are the figure of Bahamas, the territory of that stretch.
+- From 1976 to 2024, coal exports in Bahamas are the figure of Bahamas, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1928 to 2024, coal imports in Bahamas are the figure of Bahamas, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1969, coal production in Bahamas is the figure of Bahamas, the territory of that stretch.
+- From 1977 to 1979, coal production in Bahamas is the figure of Bahamas, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 2017 to 2024, apparent gas consumption in Bahamas is the figure of Bahamas, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 2017 to 2024, gas imports in Bahamas are the figure of Bahamas, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1928 to 1943, apparent oil consumption in Bahamas is the figure of Bahamas, the territory of that stretch.
+- From 1944 to 1950, apparent oil consumption in Bahamas is 7.3 % of that of British West Indies (colonial aggregate), with the 1950 share applied to all years. Source of the share: own data of 1 of 15 successors.
+- In 1951, apparent oil consumption in Bahamas is between 7.3 % and 7.3 % of that of British West Indies (colonial aggregate), with the share interpolated between 1950-1951. Source of the share: own data of 1 of 15 successors.
+- From 1952 to 2024, apparent oil consumption in Bahamas is the figure of Bahamas, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1962 to 2022, oil exports in Bahamas are the figure of Bahamas, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1928 to 1943, oil imports in Bahamas are the figure of Bahamas, the territory of that stretch.
+- From 1952 to 2024, oil imports in Bahamas are the figure of Bahamas, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 2003, oil production in Bahamas is the figure of Bahamas, the territory of that stretch.
+
+## Coal · Production
+
+In Bahamas, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 23 years (76.7 % of the years in the series).
+- No data: 7 years (23.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Bahamas, coal imports come from BGS, World Mineral Statistics in 1928-1941 and 1944-1973, from UN Energy Statistics (from 1950) in 1977-1989, from UN Comtrade in 1997-2022 and 2024, and from EIA, International Energy Statistics in 2023. Of the 97 years in the series, 85 have a source figure; the rest are 11 years estimated and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1973 | 44 | 0.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1977 | 1989 | 13 | 1.1 | The figures may be published citing the source. |
+| UN Comtrade | 1997 | 2024 | 27 | 1.6 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2023 | 2023 | 1 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1928: printed figure 1,234 Long ton, page 92 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1931: printed figure 613 Long tons, page 104 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 609 Long ton, page 92 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 2 years (2.1 % of the years in the series).
+- Observed, no overlap year to splice: 70 years (72.2 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 11 years (11.3 % of the years in the series).
+- Zero printed in the source: 13 years (13.4 % of the years in the series).
+
+### Gap filling
+
+- 1942-1943: Trend of the regional index, anchored on two figures. Anchor years: 1941-1944. Guide series: the index of North America (source figures, matched sample).
+- 1974-1975: Straight line between two known figures, one of which is zero. Anchor years: 1973-1977.
+- 1976: Imports raised to the level of exports (re-export) in a territory without production. Anchor years: 1973-1977.
+- 1990-1996: Straight line between two known figures, one of which is zero. Anchor years: 1989-1997.
+
+## Coal · Exports
+
+In Bahamas, coal exports come from EIA, International Energy Statistics from 1980. Of the 69 years in the series, 45 have a source figure; the rest are 23 years with a zero by rule and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Lower bound: sum of what is known: 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 45 years (60.0 % of the years in the series).
+- Zero set by a rule, not printed: 23 years (30.7 % of the years in the series).
+- No data: 6 years (8.0 % of the years in the series).
+
+### Gap filling
+
+- 1976: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Bahamas, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 96 years (58.2 % of the years in the series).
+- Apportioned among today's countries with a share: 7 years (4.2 % of the years in the series).
+- No data: 62 years (37.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Bahamas, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 54 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Bahamas, oil imports come from BGS, World Mineral Statistics in 1928-1941 and from UN Energy Statistics (from 1950) in 1952-2023. Of the 89 years in the series, 86 have a source figure; the rest are 2 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1941 | 14 | 3.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1952 | 2023 | 72 | 10,027.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1941: printed figure 9,311 Long tons, page 253 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 9,068 Long tons, page 253 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 8,369 Long tons, page 253 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 72 years (74.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 14 years (14.4 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (2.1 % of the years in the series).
+- No data: 8 years (8.2 % of the years in the series).
+
+### Gap filling
+
+- 1942-1943: Trend of the regional index, anchored on two figures. Anchor years: 1941-1944. Guide series: the index of North America (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Bahamas, oil exports come from UN Energy Statistics (from 1950) in 1962-2008. Of the 61 years in the series, 47 have a source figure; the rest are 14 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1962 | 2008 | 47 | 6,208.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 40 years (65.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 14 years (23.0 % of the years in the series).
+- Zero printed in the source: 7 years (11.5 % of the years in the series).
+
+### Gap filling
+
+- 2009-2011: Extension after the last figure with the rate of the regional index. Anchor year: 2008. Guide series: the index of North America (source figures, matched sample).
+- 2012-2015: Extension after the last figure with the rate of the same variable in another source. Anchor year: 2008. Guide series: EIA, International Energy Statistics.
+- 2016-2022: Extension after the last figure with the rate of the regional index. Anchor year: 2008. Guide series: the index of North America (source figures, matched sample).
+
+## Oil · Apparent consumption
+
+In Bahamas, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 89 years (91.8 % of the years in the series).
+- Apportioned among today's countries with a share: 8 years (8.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Bahamas, gas imports come from EIA, International Energy Statistics from 2017. All 8 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2017 | 2024 | 8 | 2.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 8 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Bahamas, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 8 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

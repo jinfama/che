@@ -1,0 +1,375 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Portugal: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Portugal: 11 series (combustible por flujo) entre 1856 y 2024; el 51,3 % de los valores es observado en la fuente, el 29,2 % derivado, el 7,9 % estimado, el 7,6 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1856 a 2023, el consumo aparente de carbón de Portugal es la cifra de Portugal, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1925 a 2024, las exportaciones de carbón de Portugal son la cifra de Portugal, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1856 a 2024, las importaciones de carbón de Portugal son la cifra de Portugal, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1856 a 2023, la producción de carbón de Portugal es la cifra de Portugal, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1997 a 2023, el consumo aparente de gas de Portugal es la cifra de Portugal, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1997 a 2024, las importaciones de gas de Portugal son la cifra de Portugal, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 2012 a 2023, la producción de gas de Portugal es la cifra de Portugal, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1881 a 1882, el consumo aparente de petróleo de Portugal es la cifra de Portugal, el territorio de ese tramo.
+- De 1884 a 2023, el consumo aparente de petróleo de Portugal es la cifra de Portugal, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 2024, las exportaciones de petróleo de Portugal son la cifra de Portugal, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1864 a 2024, las importaciones de petróleo de Portugal son la cifra de Portugal, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1970, la producción de petróleo de Portugal es la cifra de Portugal, el territorio de ese tramo.
+- De 2016 a 2023, la producción de petróleo de Portugal es la cifra de Portugal, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Portugal, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1871, 1882-1899, 1901-1919 y 1927, de BGS, World Mineral Statistics en 1920-1926, 1928-1930 y 1932-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1994 y de AIE, World Energy Balances Highlights desde 1995. De los 168 años de la serie, 141 tienen cifra de fuente; el resto son 26 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1871 | 1927 | 39 | 25,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 156,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1994 | 45 | 281,0 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1995 | 2023 | 29 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 596.701 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 589.507 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 549.464 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1927: cifra impresa 205 (thousand metric tons), página 101 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1917: cifra impresa 189 (thousand metric tons), página 101 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1918: cifra impresa 185 (thousand metric tons), página 101 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 73 años (43,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 40 años (23,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 26 años (15,5 % de los años de la serie).
+- Cero impreso en la fuente: 29 años (17,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1856-1870: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1871. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1872-1881: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1871-1882. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1900: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1899-1901. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En Portugal, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1872-1912, 1918-1919, 1921 y 1927, de BGS, World Mineral Statistics en 1913-1917, 1920, 1922-1926 y 1928-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1970, 1972-2019 y 2022-2023, de AIE, World Energy Balances Highlights en 1971 y de EIA, International Energy Statistics en 2020-2021. De los 169 años de la serie, 152 tienen cifra de fuente; el resto son 16 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1872 | 1927 | 45 | 774,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 33 | 778,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 71 | 4.512,9 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1971 | 1971 | 1 | 12,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2020 | 2021 | 2 | 6,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 1.330.094 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 1.158.479 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 1.216.267 Long ton, página 99 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 77 años (45,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 76 años (45,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 16 años (9,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1856-1871: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1872. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Portugal, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1925-1926, 1928-1942, 1944, 1947-1948, 2006-2008 y 2011-2014, de Imperial Institute, Statistical Summary (lectura anterior) en 1927, de ONU, Estadísticas de energía (desde 1950) en 1950-1977, 2020 y 2023, de UN Comtrade en 1988-2005, 2009-2010, 2019, 2021 y 2024 y de EIA, International Energy Statistics en 2022. De los 100 años de la serie, 82 tienen cifra de fuente; el resto son 16 años estimados, 1 año observado y reescalado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 2014 | 27 | 1,3 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1927 | 1927 | 1 | 0,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 30 | 3,3 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1988 | 2024 | 23 | 1,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2022 | 2022 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 65 Long ton, página 83 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1925: cifra impresa 2.954 Long ton, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 1.183 Long ton, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 1.083 Long tons, página 103 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 9 años (9,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 54 años (54,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 16 años (16,0 % de los años de la serie).
+- Cero impreso en la fuente: 19 años (19,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1943: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1942-1944. Serie guía: la producción del territorio.
+- 1946: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1945-1947. Serie guía: la producción del territorio.
+- 1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1948-1950.
+- 1978-1982: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1977. Serie guía: la producción del territorio.
+- 1983-1987: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1988. Serie guía: la producción del territorio.
+- 2015: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2014. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2016: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2017. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2017: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2018: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2017. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Consumo aparente
+
+En Portugal, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 168 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Portugal, la producción de petróleo sale de AIE, World Energy Balances Highlights desde 2016. De los 29 años de la serie, 8 tienen cifra de fuente; el resto son 21 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2016 | 2023 | 8 | 0,3 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (1,4 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (9,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 21 años (28,4 % de los años de la serie).
+- Sin dato: 45 años (60,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Portugal, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1882-1922, 1924, 1927 y 1942-1943, de BGS, World Mineral Statistics en 1923, 1925-1926, 1928-1938, 1940-1941 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 161 años de la serie, 141 tienen cifra de fuente; el resto son 11 años de espejo, 7 años estimados, 1 año de cota mínima y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1882 | 1943 | 45 | 42,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1923 | 1949 | 22 | 196,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 32.483,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 579.927 , página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 559.243 , página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 520.401 , página 245 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 76 años (47,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 66 años (41,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 11 años (6,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (4,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1864-1870: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1871. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1871: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1872-1881: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1882-1886. Serie guía: EE. UU..
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Portugal, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1926 y 1934-1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 105 años de la serie, 91 tienen cifra de fuente; el resto son 12 años estimados, 1 año observado y reescalado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1948 | 17 | 0,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.599,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 8.439 Long tons, página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 1.828 Long tons, página 298 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 1.597 Long tons, página 298 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (70,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 18 años (17,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (11,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1927-1929: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1926. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1930-1932: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1949: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1948. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Portugal, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 142 años (99,3 % de los años de la serie).
+- Sin dato: 1 año (0,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Portugal, la producción de gas sale de AIE, World Energy Balances Highlights desde 2012. De los 12 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2012 | 2023 | 12 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 12 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Portugal, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1997-2023 y de EIA, International Energy Statistics en 2024. De los 28 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1997 | 2023 | 27 | 4.128,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 130,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 27 años (96,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (3,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Portugal, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 27 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

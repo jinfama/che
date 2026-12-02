@@ -1,0 +1,379 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Panama: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Panama: 11 series (fuel by flow) between 1856 and 2024; 20.1 % of the values are observed in the source, 28.7 % derived, 18.2 % estimated, 15.7 % zero (published or by rule) and 11.3 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), Darmstadter and others, Energy in the World Economy, and BGS, World Mineral Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1856 to 1902, apparent coal consumption in Panama is 3.1 % of that of Colombia (to 1903), with the 1904 share applied to all years. The share lies up to 48 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1904 to 1913, apparent coal consumption in Panama is the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1915 to 1924, apparent coal consumption in Panama is the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1925 to 1976, apparent coal consumption in Panama is the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- In 1978, apparent coal consumption in Panama is the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- From 1979 to 2024, apparent coal consumption in Panama is the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1914 to 1976, coal exports in Panama are the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- In 1978, coal exports in Panama are the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1980 to 2024, coal exports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1904 to 1924, coal imports in Panama are the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1925 to 1978, coal imports in Panama are the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- From 1979 to 2024, coal imports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1978, coal production in Panama is the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+
+**Gas · Apparent consumption**
+
+- From 1986 to 2023, apparent gas consumption in Panama is the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1986 to 1995, gas exports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+- In 2011, gas exports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+- In 2013, gas exports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+- From 2022 to 2023, gas exports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1986 to 2023, gas imports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1911 to 1914, apparent oil consumption in Panama is the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1919 to 1924, apparent oil consumption in Panama is the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1925 to 1978, apparent oil consumption in Panama is the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- From 1979 to 2024, apparent oil consumption in Panama is the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1920 to 1952, oil exports in Panama are the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1953 to 1978, oil exports in Panama are the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- From 1979 to 2023, oil exports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1911 to 1924, oil imports in Panama are the sum of its parts; here only Panama (1903-1979, before Canal Zone return) enters.
+- From 1925 to 1978, oil imports in Panama are the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- From 1979 to 2024, oil imports in Panama are the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1978, oil production in Panama is the sum of 2 historical territories: Panama Canal Zone (US-administered) + Panama (1903-1979, before Canal Zone return).
+- In 1985, oil production in Panama is the figure of Panama (post-Canal Zone), the territory of that stretch.
+- In 2003, oil production in Panama is the figure of Panama (post-Canal Zone), the territory of that stretch.
+
+## Coal · Production
+
+In Panama, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 29 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Panama, coal imports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, and 1937-1938, from UN Energy Statistics (from 1950) in 1950-1978, 1980-2002, and 2010-2021, and from EIA, International Energy Statistics from 2022. Of the 121 years in the series, 72 have a source figure; the rest are 43 years estimated, 3 years mirror, 2 years observed and rescaled, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1925 | 1 | 0.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1938 | 5 | 22.7 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2021 | 64 | 155.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2022 | 2024 | 3 | 59.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1925: printed figure 78 Long ton, page 99 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 331 10^3 m.t. coal equiv., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 272 10^3 m.t. coal equiv., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 113 10^3 m.t. coal equiv., page 350 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 37 years (30.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 3 years (2.5 % of the years in the series).
+- Estimated from the partner's report: 3 years (2.5 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 43 years (35.5 % of the years in the series).
+- Zero printed in the source: 1 year (0.8 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 33 years (27.3 % of the years in the series).
+
+### Gap filling
+
+- 1904-1913: Imports derived from published consumption. Anchor year: 1925. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1914: Imports raised to the level of exports (re-export) in a territory without production. Anchor year: 1925. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1915-1919: Imports derived from published consumption. Anchor year: 1925. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1920-1924: Imports derived from published consumption. Anchor year: 1925. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1926-1949: Imports derived from published consumption. Anchor years: 1925-1950. The figure is within a sum of parts or an apportioning.
+- 1926-1928: Straight line between two figures of the same source, over a short gap. Anchor years: 1925-1929. The figure is within a sum of parts or an apportioning.
+- 1930-1932: Trend of the regional index, anchored on two figures. Anchor years: 1929-1933. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1934-1936: Straight line between two figures of the same source, over a short gap. Anchor years: 1933-1937. The figure is within a sum of parts or an apportioning.
+- 1939-1948: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1949: Imports derived from published consumption. Anchor year: 1938. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1950-1978: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1979: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1980-1984. Guide series: what the trading partners declare.
+- 2003-2004: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1998-2002. Guide series: what the trading partners declare.
+- 2006-2007: Extension after the last figure with the rate of the same variable in another source. Anchor year: 2005. Guide series: EIA, International Energy Statistics.
+- 2008: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 2009. Guide series: EIA, International Energy Statistics.
+
+## Coal · Exports
+
+In Panama, coal exports come from EIA, International Energy Statistics from 1980. Of the 109 years in the series, 45 have a source figure; the rest are 39 years estimated, 22 years with a zero by rule, and 3 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 2 years (1.8 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (2.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 39 years (35.1 % of the years in the series).
+- Zero printed in the source: 43 years (38.7 % of the years in the series).
+- Zero set by a rule, not printed: 22 years (19.8 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+- 1914: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1915-1949: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1914-1950. The figure is within a sum of parts or an apportioning.
+- 1969: Lower bound: what the trading partners declare. Guide series: what the trading partners declare. The figure is within a sum of parts or an apportioning.
+- 1970-1973: Trend of the regional index, anchored on two figures. Anchor years: 1969-1974. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1974: Lower bound: what the trading partners declare. Guide series: what the trading partners declare. The figure is within a sum of parts or an apportioning.
+
+## Coal · Apparent consumption
+
+In Panama, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 119 years (70.4 % of the years in the series).
+- Apportioned among today's countries with a share: 47 years (27.8 % of the years in the series).
+- No data: 3 years (1.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Panama, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 31 years (57.4 % of the years in the series).
+- No data: 23 years (42.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Panama, oil imports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, and 1937-1938, from BGS, World Mineral Statistics in 1928, 1931, 1934-1935, 1939, 1941-1946, and 1979, and from UN Energy Statistics (from 1950) in 1950-1978 and 1980-2023. Of the 114 years in the series, 90 have a source figure; the rest are 19 years estimated, 3 years of a partly estimated sum, 1 year lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1979 | 15 | 131.5 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1938 | 5 | 187.3 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 73 | 13,036.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 142,720 Long tons (heredada de la tabla madre), page 249 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 139,580 Long tons (heredada de la tabla madre), page 249 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1942: printed figure 134,000 Long tons, page 265 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 1,089 10^3 m.t., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 922 10^3 m.t., page 350 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 865 10^3 m.t., page 350 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 76 years (66.7 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (0.9 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.9 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 19 years (16.7 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 16 years (14.0 % of the years in the series).
+
+### Gap filling
+
+- 1911-1913: Backcast before the first figure with the rate of the world index. Anchor year: 1914. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1914: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1915-1919: Extension after the last figure with the rate of the world index. Anchor year: 1914. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1920-1921: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1922-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1926-1928: Trend of the regional index, anchored on two figures. Anchor years: 1925-1929. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1930-1937: Trend of the regional index, anchored on two figures. Anchor years: 1929-1938. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1939-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1940: Trend of the regional index, anchored on two figures. Anchor years: 1939-1941. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1945-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of North America (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Panama, oil exports come from BGS, World Mineral Statistics in 1922 and from UN Energy Statistics (from 1950) in 1953-1978 and 1980-2003 and from 2010. Of the 104 years in the series, 65 have a source figure; the rest are 35 years estimated, 3 years with a zero by rule, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1922 | 1 | 0.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1953 | 2023 | 64 | 1,555.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1922: printed figure 6,351 Long ton, page 211 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 56 years (53.8 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 35 years (33.7 % of the years in the series).
+- Zero set by a rule, not printed: 3 years (2.9 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 9 years (8.7 % of the years in the series).
+
+### Gap filling
+
+- 1920-1921: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1923-1949: Straight line between two known figures, one of which is zero. Anchor years: 1922-1950. The figure is within a sum of parts or an apportioning.
+- 1979: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1980-1984. Guide series: what the trading partners declare.
+- 2004-2009: Trend of the regional index, anchored on two figures. Anchor years: 2003-2010. Guide series: the index of North America (source figures, matched sample).
+
+## Oil · Apparent consumption
+
+In Panama, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 110 years (96.5 % of the years in the series).
+- No data: 4 years (3.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Panama, gas imports come from UN Energy Statistics (from 1950) in 1986-1989 and from 2018. Of the 38 years in the series, 10 have a source figure; the rest are 23 years estimated and 5 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1986 | 2023 | 10 | 124.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 10 years (26.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 23 years (60.5 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (13.2 % of the years in the series).
+
+### Gap filling
+
+- 1995-2017: Straight line between two known figures, one of which is zero. Anchor years: 1994-2018.
+
+## Gas · Exports
+
+In Panama, gas exports come from UN Energy Statistics (from 1950) from 2022. Of the 14 years in the series, 2 have a source figure; the rest are 12 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2022 | 2023 | 2 | 0.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 2 years (5.3 % of the years in the series).
+- Zero set by a rule, not printed: 12 years (31.6 % of the years in the series).
+- No data: 24 years (63.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Panama, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 38 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

@@ -1,0 +1,250 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Islas Salomón: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Islas Salomón: 8 series (combustible por flujo) entre 1922 y 2024; el 18,0 % de los valores es observado en la fuente, el 30,9 % derivado, el 3,4 % estimado, el 41,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Imperial Institute, Statistical Summary (lectura anterior).
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1922 a 1970, el consumo aparente de carbón de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+- En 1973, el consumo aparente de carbón de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+- De 1975 a 1976, el consumo aparente de carbón de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+- En 1978, el consumo aparente de carbón de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+- De 1980 a 2022, el consumo aparente de carbón de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1979, las exportaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+- De 2008 a 2024, las exportaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1922 a 1970, las importaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+- En 1973, las importaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+- De 1975 a 1976, las importaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+- En 1978, las importaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+- De 1980 a 2024, las importaciones de carbón de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1922 a 2024, el consumo aparente de petróleo de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2023, las exportaciones de petróleo de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1922 a 2024, las importaciones de petróleo de Islas Salomón son la cifra de Solomon Islands, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 2003, la producción de petróleo de Islas Salomón es la cifra de Solomon Islands, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Islas Salomón, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Islas Salomón, las importaciones de carbón salen de BGS, World Mineral Statistics en 1922-1926, 1928-1932, 1934-1941 y 1948-1951, de Imperial Institute, Statistical Summary (lectura anterior) en 1927 y de EIA, International Energy Statistics desde 1980. De los 98 años de la serie, 68 tienen cifra de fuente; el resto son 23 años con cero por regla y 7 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1951 | 22 | 0,4 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1927 | 1927 | 1 | 0,0 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 668 Long ton, página 91 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1930: cifra impresa 1.979 Long ton, página 94 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1923: cifra impresa 1.506 Long ton, página 80 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 1.385 Long ton, página 90 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 23 años (22,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (6,8 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (43,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 23 años (22,3 % de los años de la serie).
+- Sin dato: 5 años (4,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1933: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1942-1947: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1941-1948. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Islas Salomón, las exportaciones de carbón salen de EIA, International Energy Statistics desde 2008. De los 47 años de la serie, 17 tienen cifra de fuente; el resto son 30 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2008 | 2024 | 17 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 17 años (22,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 30 años (40,0 % de los años de la serie).
+- Sin dato: 28 años (37,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Islas Salomón, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 96 años (95,0 % de los años de la serie).
+- Sin dato: 5 años (5,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Islas Salomón, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Islas Salomón, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1923, 1925-1926, 1928-1932, 1934-1941, 1945 y 1947-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 103 años de la serie, 95 tienen cifra de fuente; el resto son 7 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 21 | 0,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 177,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1934: cifra impresa 1.416 Long tons, página 302 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 1.364 Long tons, página 257 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 1.320 Long tons, página 307 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 72 años (69,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 21 años (20,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (6,8 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (1,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1923-1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1933: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1942-1944: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1941-1945. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1946: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1945-1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Islas Salomón, las exportaciones de petróleo salen de EIA, International Energy Statistics en 1980-2018. De los 74 años de la serie, 39 tienen cifra de fuente; el resto son 28 años con cero por regla, 5 años de cota mínima y 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2018 | 39 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cota mínima: suma de lo que se conoce: 5 años (6,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (2,7 % de los años de la serie).
+- Cero impreso en la fuente: 39 años (52,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 28 años (37,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1974-1975: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 2019: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 2018-2020.
+- 2020: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 2021: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2020-2022. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada).
+- 2022-2023: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Islas Salomón, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 103 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

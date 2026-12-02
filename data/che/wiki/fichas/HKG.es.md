@@ -1,0 +1,362 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en RAE de Hong Kong (China): cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+RAE de Hong Kong (China): 12 series (combustible por flujo) entre 1884 y 2024; el 38,2 % de los valores es observado en la fuente, el 25,2 % derivado, el 13,2 % estimado, el 20,3 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1920 a 2016, el consumo aparente de carbón de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1901 a 2016, las exportaciones de carbón de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1901 a 2024, las importaciones de carbón de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+- De 1997 a 2022, la producción de carbón de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1990 a 2022, el consumo aparente de gas de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+- En 2024, el consumo aparente de gas de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- En 2007, las exportaciones de gas de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+- En 2010, las exportaciones de gas de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+- De 2015 a 2018, las exportaciones de gas de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1990 a 2022, las importaciones de gas de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+- En 2024, las importaciones de gas de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1997 a 2022, la producción de gas de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1945, el consumo aparente de petróleo de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+- De 1947 a 2022, el consumo aparente de petróleo de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 2022, las exportaciones de petróleo de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1884 a 1917, las importaciones de petróleo de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+- De 1920 a 2023, las importaciones de petróleo de RAE de Hong Kong (China) son la cifra de Hong Kong, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 2009, la producción de petróleo de RAE de Hong Kong (China) es la cifra de Hong Kong, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En RAE de Hong Kong (China), la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 56 años (76,7 % de los años de la serie).
+- Sin dato: 17 años (23,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En RAE de Hong Kong (China), las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1924, 1931-1940 y 1946-1947, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 124 años de la serie, 92 tienen cifra de fuente; el resto son 32 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 17 | 273,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 9.355,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 119,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1921: cifra impresa 1.175.871 Long ton, página 170 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 1.048.175 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1923: cifra impresa 1.037.525 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (74,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 32 años (25,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1925-1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1924-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1941-1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En RAE de Hong Kong (China), las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1924, 1931-1940 y 1946-1947 y de ONU, Estadísticas de energía (desde 1950) en 1950-1966 y desde 1968. De los 116 años de la serie, 83 tienen cifra de fuente; el resto son 31 años estimados y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 17 | 57,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2016 | 66 | 11,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1921: cifra impresa 295.709 Long ton, página 161 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 276.631 Long ton, página 68 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1920: cifra impresa 260.322 Long ton, página 161 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 26 años (22,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 19 años (16,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 31 años (26,7 % de los años de la serie).
+- Cero impreso en la fuente: 40 años (34,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1941-1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1967: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1966-1968.
+
+## Carbón · Consumo aparente
+
+En RAE de Hong Kong (China), el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 97 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En RAE de Hong Kong (China), la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 60 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En RAE de Hong Kong (China), las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1924, 1931-1940 y 1947-1949, de Darmstadter y otros, Energy in the World Economy en 1925 y 1929 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 138 años de la serie, 94 tienen cifra de fuente; el resto son 31 años estimados y 13 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 18 | 280,7 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1929 | 2 | 26,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 29.655,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.281.142 , página 241 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1948: cifra impresa 809.725 , página 241 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1947: cifra impresa 355.451 , página 241 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 345 10^3 m.t., página 370 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 289 10^3 m.t., página 370 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 94 años (67,1 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 13 años (9,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 31 años (22,1 % de los años de la serie).
+- Sin dato: 2 años (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1884: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1885. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1885-1886: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1887-1888: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1886-1889. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1889-1893: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1894-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1893-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1941: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1946: Importación subida hasta la exportación (reexportación) en un territorio sin producción.
+
+## Petróleo · Exportaciones
+
+En RAE de Hong Kong (China), las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1924, 1931-1940 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 103 años de la serie, 92 tienen cifra de fuente; el resto son 10 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 19 | 124,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 3.497,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 243.204 Long tons, página 230 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1948: cifra impresa 225.337 Long tons, página 230 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1935: cifra impresa 214.720 Long tons, página 290 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (70,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 20 años (19,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (9,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926-1928: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1929-1930: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1941: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942-1945: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1940-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Consumo aparente
+
+En RAE de Hong Kong (China), el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 102 años (99,0 % de los años de la serie).
+- Sin dato: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En RAE de Hong Kong (China), la producción de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 26 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En RAE de Hong Kong (China), las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1995-2022 y de EIA, International Energy Statistics en 2024. De los 34 años de la serie, 29 tienen cifra de fuente; el resto son 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1995 | 2022 | 28 | 2.644,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 189,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 28 años (80,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (2,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (14,3 % de los años de la serie).
+- Sin dato: 1 año (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1990-1994: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1995. Serie guía: EIA, International Energy Statistics.
+
+## Gas · Exportaciones
+
+En RAE de Hong Kong (China), las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 6 años (50,0 % de los años de la serie).
+- Sin dato: 6 años (50,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En RAE de Hong Kong (China), el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 34 años (97,1 % de los años de la serie).
+- Sin dato: 1 año (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

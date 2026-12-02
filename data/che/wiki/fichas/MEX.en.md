@@ -1,0 +1,436 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Mexico: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Mexico: 12 series (fuel by flow) between 1856 and 2024; 57.0 % of the values are observed in the source, 26.1 % derived, 13.0 % estimated, 3.9 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1856 to 2024, apparent coal consumption in Mexico is the figure of Mexico, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1901 to 1962, coal exports in Mexico are the figure of Mexico, the territory of that stretch.
+- From 1964 to 2024, coal exports in Mexico are the figure of Mexico, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1856 to 2024, coal imports in Mexico are the figure of Mexico, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1856 to 2024, coal production in Mexico is the figure of Mexico, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1944 to 2024, apparent gas consumption in Mexico is the figure of Mexico, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 2024, gas exports in Mexico are the figure of Mexico, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1944 to 2024, gas imports in Mexico are the figure of Mexico, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1925 to 2024, gas production in Mexico is the figure of Mexico, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1884 to 2024, apparent oil consumption in Mexico is the figure of Mexico, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1901 to 2024, oil exports in Mexico are the figure of Mexico, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1884 to 2024, oil imports in Mexico are the figure of Mexico, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1900 to 2024, oil production in Mexico is the figure of Mexico, the territory of that stretch.
+
+## Coal · Production
+
+In Mexico, coal production comes from Mitchell, International Historical Statistics in 1891-1919 and 1924, from BGS, World Mineral Statistics in 1920-1923 and 1925-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 169 years in the series, 134 have a source figure; the rest are 35 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1891 | 1924 | 30 | 403.0 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 556.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 11,129.3 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 120.9 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1925: printed figure 1,421,684 Long tons, page 70 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 1,276,000 Long tons, page 88 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1923: printed figure 1,241 Thousands of long tons, page 60 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (43.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 60 years (35.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 35 years (20.7 % of the years in the series).
+
+### Gap filling
+
+- 1856-1890: Backcast before the first figure with the rate of the world index. Anchor year: 1891. Guide series: the world index (source figures, matched sample).
+
+## Coal · Imports
+
+In Mexico, coal imports come from BGS, World Mineral Statistics in 1925-1926 and 1928-1948, from UN Energy Statistics (from 1950) in 1950-1976 and 1978-2023, from IEA, World Energy Balances Highlights in 1977, and from EIA, International Energy Statistics in 2024. Of the 169 years in the series, 98 have a source figure; the rest are 67 years estimated, 3 years lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1948 | 23 | 12.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 73 | 4,736.7 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1977 | 1977 | 1 | 20.3 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 218.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1926: printed figure 87,580 Long ton, page 99 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1928: printed figure 82,668 Long ton, page 103 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 64,787 Long ton, page 99 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 73 years (43.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 24 years (14.2 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.6 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (1.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 67 years (39.6 % of the years in the series).
+- Zero printed in the source: 1 year (0.6 % of the years in the series).
+
+### Gap filling
+
+- 1856-1871: Backcast before the first figure with the rate of the world index. Anchor year: 1872. Guide series: the world index (source figures, matched sample).
+- 1872: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1873-1876: Trend of the world index, anchored on two figures. Anchor years: 1872-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Trend of the world index, anchored on two figures. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample).
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1902: Extension after the last figure with the rate of the world index. Anchor year: 1879. Guide series: the world index (source figures, matched sample).
+- 1903-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of North America (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of North America (source figures, matched sample).
+- 1949: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1944-1951. Guide series: United States.
+
+## Coal · Exports
+
+In Mexico, coal exports come from BGS, World Mineral Statistics in 1925-1926, 1935-1941, 1944-1948, 1950-1958, 1961-1962, 1964, and 1966, from Darmstadter and others, Energy in the World Economy in 1929 and 1933, and from UN Energy Statistics (from 1950) in 1968-2023. Of the 123 years in the series, 85 have a source figure; the rest are 32 years estimated, 5 years lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1966 | 27 | 0.2 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1929 | 1933 | 2 | 0.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1968 | 2023 | 56 | 32.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 3,864 Long tons, page 83 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 3,139 Long tons, page 83 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 370 Long ton, page 83 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 3 10^3 m.t. coal equiv., page 347 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 0 10^3 m.t. coal equiv., page 347 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 46 years (37.1 % of the years in the series).
+- Observed, no overlap year to splice: 24 years (19.4 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.8 % of the years in the series).
+- Lower bound: sum of what is known: 5 years (4.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 32 years (25.8 % of the years in the series).
+- Zero printed in the source: 15 years (12.1 % of the years in the series).
+- No data: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+- 1901-1902: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1903. Guide series: the territory's production.
+- 1903-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1912: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1905-1913. Guide series: the territory's production.
+- 1913: Lower bound: what the trading partners declare. Guide series: United States.
+- 1914-1923: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1913-1924. Guide series: the territory's production.
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1927: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1926. Guide series: the territory's production.
+- 1928: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1929. Guide series: the territory's production.
+- 1930-1932: Straight line between two known figures, one of which is zero. Anchor years: 1929-1933.
+- 1934: Straight line between two known figures, one of which is zero. Anchor years: 1933-1935.
+- 1942-1943: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1941-1944. Guide series: the territory's production.
+- 1949: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1948-1950. Guide series: the territory's production.
+- 1959-1960: Straight line between two known figures, one of which is zero. Anchor years: 1958-1961.
+- 1965: Straight line between two known figures, one of which is zero. Anchor years: 1964-1966.
+- 1967: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1966. Guide series: BGS, World Mineral Statistics.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Mexico, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 169 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Mexico, oil production comes from Mitchell, International Historical Statistics in 1900, 1904-1907, and 1920, from USGS, Mineral Resources of the United States in 1901-1903 and 1908-1912, from BGS, World Mineral Statistics in 1913-1919 and 1921-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 125 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1900 | 1920 | 6 | 1,015.5 | The source is cited; its data are not redistributed. |
+| USGS, Mineral Resources of the United States | 1901 | 1912 | 8 | 247.5 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 13,949.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 311,261.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 4,060.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1921: printed figure 29,655,339 Long tons, page 272 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1922: printed figure 26,039,780 Long tons, page 202 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1923: printed figure 21,369,265 Long tons, page 202 (two independent automatic readers that agree).
+- USGS, Mineral Resources of the United States, 1912: printed figure 16,558,215 barrels of 42 gallons, page 957 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1911: printed figure 14,051,643 barrels of 42 gallons, page 957 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1908: printed figure 3,481,610 barrels of 42 gallons, page 957 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 112 years (89.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 12 years (9.6 % of the years in the series).
+- Zero printed in the source: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Mexico, oil imports come from BGS, World Mineral Statistics in 1925-1926, 1928-1941, and 1944-1949 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 141 years in the series, 96 have a source figure; the rest are 38 years estimated, 6 years lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 22 | 229.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 39,503.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 449,103 Long tons (heredada de la tabla madre), page 249 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 377,385 Long ton, page 265 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 386,415 Long tons (heredada de la tabla madre), page 249 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (52.5 % of the years in the series).
+- Observed, no overlap year to splice: 22 years (15.6 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.7 % of the years in the series).
+- Lower bound: sum of what is known: 6 years (4.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 38 years (27.0 % of the years in the series).
+
+### Gap filling
+
+- 1884-1910: Backcast before the first figure with the rate of the world index. Anchor year: 1911. Guide series: the world index (source figures, matched sample).
+- 1911-1914: Lower bound: what the trading partners declare. Guide series: United States.
+- 1915-1919: Extension after the last figure with the rate of the world index. Anchor year: 1914. Guide series: the world index (source figures, matched sample).
+- 1920-1921: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1922-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of North America (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of North America (source figures, matched sample).
+- 1942-1943: Lower bound: what the trading partners declare. Guide series: United States.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Mexico, oil exports come from Mitchell, International Historical Statistics in 1901-1919, 1925-1926, and 1942-1943, from BGS, World Mineral Statistics in 1920-1924, 1927-1941, and 1944-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 124 years in the series, 123 have a source figure; the rest is 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1901 | 1943 | 23 | 2,591.8 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 26 | 6,477.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 159,018.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1922: printed figure 26,525,448 Long ton, page 211 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1921: printed figure 25,250,872 Long ton, page 280 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1920: printed figure 21,251,029 Long ton, page 280 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (59.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 39 years (31.5 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.8 % of the years in the series).
+- Zero printed in the source: 10 years (8.1 % of the years in the series).
+
+### Gap filling
+
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Mexico, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 141 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Mexico, gas production comes from UN Energy Statistics (from 1950) in 1950-1988 and 1990-2023, from EIA, International Energy Statistics in 1989, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 100 years in the series, 75 have a source figure; the rest are 22 years observed and rescaled and 3 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 73 | 63,781.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1989 | 1989 | 1 | 863.4 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1,300.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 74 years (74.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 23 years (23.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (3.0 % of the years in the series).
+
+### Gap filling
+
+- 1926-1928: Trend of the world index, anchored on two figures. Anchor years: 1925-1929. Guide series: the world index (source figures, matched sample).
+
+## Gas · Imports
+
+In Mexico, gas imports come from BGS, World Mineral Statistics in 1944-1947, 1949, and 1956-1957, from UN Energy Statistics (from 1950) in 1950-1955 and 1958-2023, and from EIA, International Energy Statistics in 2024. Of the 81 years in the series, 80 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1957 | 7 | 110.2 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 72 | 22,162.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,811.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1956: printed figure 18,710 million cu. ft., page 277 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 18,451,916 1,000 cu. ft., page 249 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 17,704,679 1,000 cu. ft., page 249 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 63 years (77.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (7.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.2 % of the years in the series).
+- Zero printed in the source: 11 years (13.6 % of the years in the series).
+
+### Gap filling
+
+- 1948: Straight line between two known figures, one of which is zero. Anchor years: 1947-1949.
+
+## Gas · Exports
+
+In Mexico, gas exports come from BGS, World Mineral Statistics in 1956-1957 and from UN Energy Statistics (from 1950) in 1958-2023. Of the 75 years in the series, 68 have a source figure; the rest are 6 years with a zero by rule and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1956 | 1957 | 2 | 17.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1958 | 2023 | 66 | 1,359.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1957: printed figure 16,970 million cu. ft., page 256 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1956: printed figure 6 million cu. ft., page 256 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 54 years (72.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 14 years (18.7 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (8.0 % of the years in the series).
+
+### Gap filling
+
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Apparent consumption
+
+In Mexico, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 81 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (to be completed). Mineral Resources of the United States, Part 2: Nonmetals.

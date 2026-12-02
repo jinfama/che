@@ -1,0 +1,408 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Saudi Arabia: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Saudi Arabia: 12 series (fuel by flow) between 1936 and 2024; 42.2 % of the values are observed in the source, 24.6 % derived, 6.3 % estimated, 21.6 % zero (published or by rule) and 0.5 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and Energy Institute, Statistical Review of World Energy.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1950 to 1961, apparent coal consumption in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- In 1963, apparent coal consumption in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1965 to 1966, apparent coal consumption in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 1973, apparent coal consumption in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+- From 1975 to 1979, apparent coal consumption in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+- In 1983, apparent coal consumption in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+- From 1986 to 2024, apparent coal consumption in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1950 to 1966, coal exports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 1970, coal exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1972 to 1977, coal exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1983 to 2022, coal exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1950 to 1961, coal imports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- In 1963, coal imports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- From 1965 to 1966, coal imports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 2024, coal imports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1966, coal production in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 1979, coal production in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 1966, apparent gas consumption in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 2024, apparent gas consumption in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1966, gas exports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- In 1967, gas exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1970 to 1973, gas exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- In 1979, gas exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1983 to 1984, gas exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1986 to 1989, gas exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1966, gas imports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- In 1967, gas imports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1970 to 1973, gas imports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- In 1976, gas imports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+- From 1987 to 1989, gas imports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1950 to 1966, gas production in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 2024, gas production in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1936 to 1966, apparent oil consumption in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 2024, apparent oil consumption in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1936 to 1966, oil exports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 2024, oil exports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1936 to 1966, oil imports in Saudi Arabia are the sum of its parts; here only Saudi Arabia enters.
+- From 1967 to 2024, oil imports in Saudi Arabia are the figure of Saudi Arabia, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1936 to 1954, oil production in Saudi Arabia is the sum of its parts; here only Saudi Arabia enters.
+- From 1955 to 1966, oil production in Saudi Arabia is the sum of 2 historical territories: Saudi Arabia + Saudi Arabian-Kuwaiti Neutral Zone.
+- From 1967 to 2024, oil production in Saudi Arabia is the figure of Saudi Arabia, the territory of that stretch.
+
+## Coal · Production
+
+In Saudi Arabia, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 30 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Saudi Arabia, coal imports come from Darmstadter and others, Energy in the World Economy in 1950, 1953, 1955, 1957, 1960-1961, 1963, and 1965, from EIA, International Energy Statistics in 1980-1983 and 1986-2015 and from 2022, and from UN Energy Statistics (from 1950) in 2016-2021. Of the 73 years in the series, 51 have a source figure; the rest are 7 years estimated, 6 years with a zero by rule, 5 years mirror, and 4 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1950 | 1965 | 8 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 37 | 34.4 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 2016 | 2021 | 6 | 16.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t. coal equiv., page 362 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1953: printed figure 0 10^3 m.t. coal equiv., page 362 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 0 10^3 m.t. coal equiv., page 362 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 7 years (9.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 27 years (36.0 % of the years in the series).
+- Estimated from the partner's report: 5 years (6.7 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (5.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 7 years (9.3 % of the years in the series).
+- Zero printed in the source: 17 years (22.7 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (8.0 % of the years in the series).
+- No data: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 1966: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1965-1968. The figure is within a sum of parts or an apportioning.
+- 1967: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1965-1968.
+- 1968-1969: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 1970-1973: Trend of the regional index, anchored on two figures. Anchor years: 1969-1974. Guide series: the index of Asia (source figures, matched sample).
+- 1974: Imports raised to the level of exports (re-export) in a territory without production. Guide series: what the trading partners declare.
+- 1975: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1976-1977: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 1978: Trend of the regional index, anchored on two figures. Anchor years: 1977-1979. Guide series: the index of Asia (source figures, matched sample).
+- 1979: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 1984-1985: Imports raised to the level of exports (re-export) in a territory without production.
+
+## Coal · Exports
+
+In Saudi Arabia, coal exports come from Darmstadter and others, Energy in the World Economy in 1950, 1953, 1955, 1957, and 1960-1965, from EIA, International Energy Statistics in 1991-2009 and 2022, and from UN Energy Statistics (from 1950) in 2016-2021. Of the 67 years in the series, 36 have a source figure; the rest are 16 years with a zero by rule, 6 years estimated, 6 years observed and rescaled, and 3 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1950 | 1965 | 10 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1991 | 2022 | 20 | 0.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 2016 | 2021 | 6 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t. coal equiv., page 362 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1953: printed figure 0 10^3 m.t. coal equiv., page 362 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 0 10^3 m.t. coal equiv., page 362 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 7 years (9.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (8.2 % of the years in the series).
+- Observed, no overlap year to splice: 19 years (26.0 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (4.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (8.2 % of the years in the series).
+- Zero printed in the source: 10 years (13.7 % of the years in the series).
+- Zero set by a rule, not printed: 16 years (21.9 % of the years in the series).
+- No data: 6 years (8.2 % of the years in the series).
+
+### Gap filling
+
+- 1974: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1975-1976: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1974-1977.
+- 1984-1985: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1986: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1985-1987.
+- 1988-1990: Straight line between two known figures, one of which is zero. Anchor years: 1987-1991.
+
+## Coal · Apparent consumption
+
+In Saudi Arabia, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 53 years (70.7 % of the years in the series).
+- Zero set by a rule, not printed: 14 years (18.7 % of the years in the series).
+- No data: 8 years (10.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Saudi Arabia, oil production comes from BGS, World Mineral Statistics in 1936-1949, from UN Energy Statistics (from 1950) in 1950-2022, and from EIA, International Energy Statistics from 2023. All 89 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1936 | 1949 | 14 | 2,946.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 1,038,619.2 | The figures may be published citing the source. |
+| Darmstadter and others, Energy in the World Economy (earlier reading) | 1955 | 1965 | 8 | 3,533.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 44,685.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 22,820,783 Long tons, page 218 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 18,751,270 Long tons, page 218 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1947: printed figure 11,980,260 Long tons, page 218 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1965: printed figure 19,349 10^3 m.t., page 222 (transcription checked against the original).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1964: printed figure 19,222 10^3 m.t., page 222 (transcription checked against the original).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1963: printed figure 16,752 10^3 m.t., page 222 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 82 years (92.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.2 % of the years in the series).
+- Zero printed in the source: 1 year (1.1 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 4 years (4.5 % of the years in the series).
+
+### Gap filling
+
+- 1956: Trend of the world index, anchored on two figures. Anchor years: 1955-1957. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1958-1959: Trend of the world index, anchored on two figures. Anchor years: 1957-1960. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1966: Extension after the last figure with the rate of the world index. Anchor year: 1965. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Oil · Imports
+
+In Saudi Arabia, oil imports come from UN Energy Statistics (from 1950) in 1950-2022. Of the 89 years in the series, 73 have a source figure; the rest are 16 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 16,140.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 63 years (70.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 16 years (18.0 % of the years in the series).
+- Zero printed in the source: 10 years (11.2 % of the years in the series).
+
+### Gap filling
+
+- 1936-1940: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1941: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1942-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2023-2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor years: 2022-2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Oil · Exports
+
+In Saudi Arabia, oil exports come from BGS, World Mineral Statistics in 1945-1947, from Mitchell, International Historical Statistics in 1948, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 89 years in the series, 77 have a source figure; the rest are 10 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1945 | 1947 | 3 | 599.4 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1948 | 1948 | 1 | 559.6 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 876,166.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 7,192,000 Long tons, page 235 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1946: printed figure 4,343,000 Long tons, page 235 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1945: printed figure 2,412,000 Long tons, page 235 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 77 years (86.5 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 10 years (11.2 % of the years in the series).
+
+### Gap filling
+
+- 1936-1938: Backcast before the first figure with the rate of the regional index. Anchor year: 1945. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1939: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1945. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1940-1944: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1945. Guide series: BGS, World Mineral Statistics. The figure is within a sum of parts or an apportioning.
+- 1949: Crude exports plus exported refined products. The figure is within a sum of parts or an apportioning.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Saudi Arabia, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 89 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Saudi Arabia, gas production comes from UN Energy Statistics (from 1950) in 1950-2022 and from Energy Institute, Statistical Review of World Energy from 2023. All 75 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 94,633.7 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 8,779.6 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 62 years (82.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.7 % of the years in the series).
+- Zero printed in the source: 11 years (14.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Saudi Arabia, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 26 years (65.0 % of the years in the series).
+- No data: 14 years (35.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Saudi Arabia, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 29 years (72.5 % of the years in the series).
+- No data: 11 years (27.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Saudi Arabia, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 64 years (85.3 % of the years in the series).
+- Zero set by a rule, not printed: 11 years (14.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

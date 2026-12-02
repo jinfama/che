@@ -1,0 +1,412 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Brunéi: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Brunéi: 12 series (combustible por flujo) entre 1889 y 2024; el 43,7 % de los valores es observado en la fuente, el 24,4 % derivado, el 7,8 % estimado, el 20,8 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1920 a 2024, el consumo aparente de carbón de Brunéi es la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1920 a 2024, las exportaciones de carbón de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1925 a 1929, las importaciones de carbón de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- En 1933, las importaciones de carbón de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- De 1937 a 1938, las importaciones de carbón de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- De 1950 a 2024, las importaciones de carbón de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1889 a 2024, la producción de carbón de Brunéi es la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Brunéi es la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1986, las importaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- De 1988 a 1990, las importaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- De 1999 a 2000, las importaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- De 2005 a 2006, las importaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- En 2010, las importaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+- De 2017 a 2018, las importaciones de gas de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1933 a 2024, la producción de gas de Brunéi es la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1922 a 2024, el consumo aparente de petróleo de Brunéi es la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1931 a 2024, las exportaciones de petróleo de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1922 a 2024, las importaciones de petróleo de Brunéi son la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1922 a 2024, la producción de petróleo de Brunéi es la cifra de Brunei Darussalam, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Brunéi, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1889-1919, de BGS, World Mineral Statistics en 1920-1922 y 1935-1939, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924 y de EIA, International Energy Statistics desde 1980. De los 136 años de la serie, 86 tienen cifra de fuente; el resto son 30 años con cero por regla y 20 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1889 | 1919 | 31 | 10,3 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1939 | 8 | 2,0 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 1,0 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 19.329 (Long tons.), página 61 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 18.323 (Long tons.), página 61 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1920: cifra impresa 28 Thousands of long tons, página 154 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 27 Thousands of long tons, página 154 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 19 Thousands of long tons, página 154 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 41 años (30,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 20 años (14,7 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (33,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 30 años (22,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1925-1929: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930-1934: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1935. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1940-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1939-1950.
+
+## Carbón · Importaciones
+
+En Brunéi, las importaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933 y 1937-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-1988 y 2019-2022 y de UN Comtrade en 1992-1994, 1997-1998, 2001-2004 y 2007-2008. De los 83 años de la serie, 59 tienen cifra de fuente; el resto son 21 años estimados y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 5 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 43 | 86,7 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1992 | 2008 | 11 | 0,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 1 10^3 m.t. coal equiv., página 367 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t. coal equiv., página 367 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 0 10^3 m.t. coal equiv., página 367 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 5 años (5,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 12 años (12,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (3,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 21 años (21,0 % de los años de la serie).
+- Cero impreso en la fuente: 42 años (42,0 % de los años de la serie).
+- Sin dato: 17 años (17,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926-1928: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1925-1929.
+- 1989-1991: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1988-1992.
+- 1995-1996: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1994-1997. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1999-2000: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1998-2001. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2005: Prolongación después de la última cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2004. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2006: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2009: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2008. Serie guía: UN Comtrade.
+- 2010-2011: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2008. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2012-2013: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2008. Serie guía: UN Comtrade.
+- 2014-2015: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2019. Serie guía: UN Comtrade.
+- 2016-2018: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2019. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Brunéi, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1925, 1927-1928 y 1931-1938 y de EIA, International Energy Statistics desde 1980. De los 105 años de la serie, 61 tienen cifra de fuente; el resto son 30 años con cero por regla y 14 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1938 | 16 | 1,6 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1920: cifra impresa 17.000 Long ton, página 161 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 16.210 Long ton, página 161 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1924: cifra impresa 10.337 Long ton, página 68 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 16 años (15,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (13,3 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (42,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 30 años (28,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1927. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1929-1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1928-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1939-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1938-1950.
+
+## Carbón · Consumo aparente
+
+En Brunéi, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Brunéi, la producción de petróleo sale de Mitchell, International Historical Statistics en 1931-1933, de BGS, World Mineral Statistics en 1934-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 103 años de la serie, 94 tienen cifra de fuente; el resto son 9 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1931 | 1933 | 3 | 19,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1934 | 1949 | 16 | 611,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 23.156,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 414,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 3.337.027 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 2.645.412 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.700.231 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (89,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (8,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1922-1930: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Brunéi, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 103 años de la serie, 90 tienen cifra de fuente; el resto son 8 años estimados, 3 años observados y reescalados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1938 | 17 | 0,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 1.244,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 1.006 Long tons, página 255 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 934 Long tons, página 309 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 919 Long tons, página 309 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (70,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (2,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 17 años (16,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (7,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1939-1941: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1946: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Brunéi, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1931-1938 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 94 años de la serie, 85 tienen cifra de fuente; el resto son 7 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1949 | 12 | 458,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 23.128,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 3.200.440 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 2.641.516 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.689.963 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 85 años (90,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (7,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1939-1944: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1938-1946. Serie guía: la producción del territorio.
+- 1945: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1938-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Brunéi, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 103 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Brunéi, la producción de gas sale de Mitchell, International Historical Statistics en 1933, 1940 y 1948-1949, de BGS, World Mineral Statistics en 1934-1939 y 1946, de Mohr y colaboradores, proyección de combustibles fósiles en 1941, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de Energy Institute, Statistical Review of World Energy desde 2023. De los 92 años de la serie, 87 tienen cifra de fuente; el resto son 4 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1933 | 1949 | 4 | 52,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1934 | 1946 | 7 | 15,3 | Licencia sin decidir. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1941 | 1941 | 1 | 1,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 18.226,6 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 612,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1939: cifra impresa 4.022 Million cubic feet, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 3.195.000 Thousand cubic feet, página 282 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 2.830.000 Thousand cubic feet, página 282 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (79,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (3,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 12 años (13,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (4,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1942-1943: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1941. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1944-1945: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Gas · Importaciones
+
+En Brunéi, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 47 años (68,1 % de los años de la serie).
+- Sin dato: 22 años (31,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Brunéi, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 75 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 14.334,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 410,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 71 años (94,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Brunéi, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

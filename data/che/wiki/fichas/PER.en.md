@@ -1,0 +1,471 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Peru: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Peru: 12 series (fuel by flow) between 1856 and 2024; 52.0 % of the values are observed in the source, 26.6 % derived, 10.4 % estimated, 6.7 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Energy Institute, Statistical Review of World Energy.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1856 to 1883, apparent coal consumption in Peru is the figure of Peru (to 1884), the territory of that stretch.
+- From 1884 to 1908, apparent coal consumption in Peru is the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, apparent coal consumption in Peru is the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, apparent coal consumption in Peru is the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, apparent coal consumption in Peru is the figure of Peru, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1902 to 1908, coal exports in Peru are the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, coal exports in Peru are the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, coal exports in Peru are the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, coal exports in Peru are the figure of Peru, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1860 to 1883, coal imports in Peru are the figure of Peru (to 1884), the territory of that stretch.
+- From 1884 to 1908, coal imports in Peru are the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, coal imports in Peru are the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, coal imports in Peru are the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, coal imports in Peru are the figure of Peru, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1898 to 1908, coal production in Peru is the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, coal production in Peru is the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, coal production in Peru is the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, coal production in Peru is the figure of Peru, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 2024, apparent gas consumption in Peru is the figure of Peru, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1961, gas exports in Peru are the figure of Peru, the territory of that stretch.
+- From 1963 to 1964, gas exports in Peru are the figure of Peru, the territory of that stretch.
+- From 1966 to 1967, gas exports in Peru are the figure of Peru, the territory of that stretch.
+- In 1974, gas exports in Peru are the figure of Peru, the territory of that stretch.
+- From 1978 to 1989, gas exports in Peru are the figure of Peru, the territory of that stretch.
+- From 2010 to 2024, gas exports in Peru are the figure of Peru, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1964, gas imports in Peru are the figure of Peru, the territory of that stretch.
+- In 1966, gas imports in Peru are the figure of Peru, the territory of that stretch.
+- In 1981, gas imports in Peru are the figure of Peru, the territory of that stretch.
+- From 1987 to 1989, gas imports in Peru are the figure of Peru, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1925 to 1941, gas production in Peru is the figure of Peru (1922-1942), the territory of that stretch.
+- From 1949 to 2024, gas production in Peru is the figure of Peru, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1900 to 1908, apparent oil consumption in Peru is the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, apparent oil consumption in Peru is the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, apparent oil consumption in Peru is the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, apparent oil consumption in Peru is the figure of Peru, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1902 to 1908, oil exports in Peru are the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, oil exports in Peru are the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, oil exports in Peru are the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, oil exports in Peru are the figure of Peru, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1901 to 1908, oil imports in Peru are the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1917, oil imports in Peru are the figure of Peru (1909-1922), the territory of that stretch.
+- From 1920 to 1921, oil imports in Peru are the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, oil imports in Peru are the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, oil imports in Peru are the figure of Peru, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1884 to 1908, oil production in Peru is the figure of Peru (1884-1909), the territory of that stretch.
+- From 1909 to 1921, oil production in Peru is the figure of Peru (1909-1922), the territory of that stretch.
+- From 1922 to 1941, oil production in Peru is the figure of Peru (1922-1942), the territory of that stretch.
+- From 1942 to 2024, oil production in Peru is the figure of Peru, the territory of that stretch.
+
+## Coal · Production
+
+In Peru, coal production comes from Mitchell, International Historical Statistics in 1898, 1900-1901, 1904-1919, 1924, 1927, and 1930, from Mohr and colleagues, projection of fossil fuels in 1899 and 1902-1903, from BGS, World Mineral Statistics in 1920-1923, 1925-1926, 1928-1929, 1931-1949, and 2024, from UN Energy Statistics (from 1950) in 1950-2008 and 2010-2023, and from Our World in Data, Energy in 2009. All 127 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1898 | 1930 | 22 | 123.4 | The source is cited; its data are not redistributed. |
+| Mohr and colleagues, projection of fossil fuels | 1899 | 1903 | 3 | 3.5 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1920 | 2024 | 28 | 120.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 73 | 241.5 | The figures may be published citing the source. |
+| Our World in Data, Energy | 2009 | 2009 | 1 | 3.5 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1920: printed figure 372 Thousands of long tons, page 155 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1921: printed figure 352 Thousands of long tons, page 155 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1922: printed figure 298 Thousands of long tons, page 61 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 126 years (99.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Peru, coal imports come from BGS, World Mineral Statistics in 1920-1923, 1925-1929, and 1931-1947, from Imperial Institute, Statistical Summary (earlier reading) in 1924, from UN Energy Statistics (from 1950) in 1950-2019 and 2021-2022, and from EIA, International Energy Statistics in 2020 and from 2023. Of the 165 years in the series, 102 have a source figure; the rest are 51 years estimated and 12 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 26 | 16.0 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1924 | 1924 | 1 | 1.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 507.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2020 | 2024 | 3 | 23.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 57,746 Long ton, page 90 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1921: printed figure 65,172 Long ton, page 177 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1927: printed figure 63,513 Long ton, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1920: printed figure 60,667 Long ton, page 177 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 81 years (49.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (3.6 % of the years in the series).
+- Lower bound: sum of what is known: 12 years (7.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 51 years (30.9 % of the years in the series).
+- Zero printed in the source: 15 years (9.1 % of the years in the series).
+
+### Gap filling
+
+- 1860-1861: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1862-1866: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1861-1867. Guide series: the territory's published consumption.
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868-1869: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1867-1870. Guide series: the territory's published consumption.
+- 1870: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1871: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1870-1872. Guide series: the territory's published consumption.
+- 1872-1874: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1875-1876: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1874-1877. Guide series: the territory's published consumption.
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1877-1879. Guide series: the territory's published consumption.
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1883: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1879. Guide series: the territory's published consumption.
+- 1884-1900: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1901. Guide series: the territory's published consumption.
+- 1901-1902: Lower bound: what the trading partners declare. Guide series: United States.
+- 1903-1904: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1902-1905. Guide series: the territory's published consumption.
+- 1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1908: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1905. Guide series: the territory's published consumption.
+- 1909-1919: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's published consumption.
+- 1930: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1929-1931. Guide series: the territory's published consumption.
+- 1948-1949: Straight line between two known figures, one of which is zero. Anchor years: 1947-1950.
+
+## Coal · Exports
+
+In Peru, coal exports come from BGS, World Mineral Statistics in 1920-1922 and 1938-1948, from UN Energy Statistics (from 1950) in 1950-1985, 2005-2019, and 2021-2022, from UN Comtrade in 1992, 1994-2000, and 2003, and from EIA, International Energy Statistics in 2020 and from 2023. Of the 123 years in the series, 79 have a source figure; the rest are 41 years estimated, 2 years observed and rescaled, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1948 | 14 | 5.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 53 | 114.6 | The figures may be published citing the source. |
+| UN Comtrade | 1992 | 2003 | 9 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2020 | 2024 | 3 | 93.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 55,398 Long tons, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 47,277 Long tons, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 24,820 Long tons, page 84 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 43 years (35.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (1.6 % of the years in the series).
+- Observed, no overlap year to splice: 7 years (5.7 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 41 years (33.3 % of the years in the series).
+- Zero printed in the source: 29 years (23.6 % of the years in the series).
+
+### Gap filling
+
+- 1902: Lower bound: what the trading partners declare. Guide series: United States.
+- 1903-1908: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1902. Guide series: the territory's production.
+- 1909-1919: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's production.
+- 1923-1937: Straight line between two known figures, one of which is zero. Anchor years: 1922-1938.
+- 1949: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1948. Guide series: the territory's production.
+- 1986-1991: Straight line between two known figures, one of which is zero. Anchor years: 1985-1992.
+- 1993: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1992-1994. Guide series: the territory's production.
+- 2004: Straight line between two known figures, one of which is zero. Anchor years: 2003-2005.
+
+## Coal · Apparent consumption
+
+In Peru, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 169 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Peru, oil production comes from Etemad and Luciani, World Energy Production in 1884-1895, from USGS, Mineral Resources of the United States in 1896-1912, from BGS, World Mineral Statistics in 1913-1949 and from 2023, and from UN Energy Statistics (from 1950) in 1950-2022. All 141 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1884 | 1895 | 12 | 3.9 | The figures may be published citing the source. |
+| USGS, Mineral Resources of the United States | 1896 | 1912 | 17 | 72.3 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 2024 | 39 | 2,601.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 16,443.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1936: printed figure 2,286,977 Long tons, page 281 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 2,272,059 Long tons, page 281 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 2,217,424 Long tons, page 276 (automatic reading of the PDF table).
+- Etemad and Luciani, World Energy Production, 1892: printed figure 22 (thousand metric tons), page 154 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1891: printed figure 15 (thousand metric tons), page 154 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1893: printed figure 15 (thousand metric tons), page 154 (transcription checked against the original). The original image is for internal use.
+- USGS, Mineral Resources of the United States, 1908: printed figure - barrels of 42 gallons + Thousands of barrels of 42 U.S. gallons, page 957 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1912: printed figure 1,751,143 barrels of 42 gallons, page 957 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1911: printed figure 1,368,274 barrels of 42 gallons, page 957 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 115 years (81.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 14 years (9.9 % of the years in the series).
+- Observed, no overlap year to splice: 12 years (8.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Peru, oil imports come from BGS, World Mineral Statistics in 1920-1923, 1925-1927, and 1931-1947, from Imperial Institute, Statistical Summary (earlier reading) in 1924, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 122 years in the series, 98 have a source figure; the rest are 12 years estimated, 10 years lower bound, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 24 | 11.0 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1924 | 1924 | 1 | 0.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 10,388.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 3,471 Long ton, page 234 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1923: printed figure 41,761 Long ton, page 226 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 31,222 Long tons, page 326 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 29,090 , page 251 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 92 years (74.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (4.8 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.6 % of the years in the series).
+- Lower bound: sum of what is known: 10 years (8.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (9.7 % of the years in the series).
+- No data: 2 years (1.6 % of the years in the series).
+
+### Gap filling
+
+- 1901-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1908: Extension after the last figure with the rate of the world index. Anchor year: 1905. Guide series: the world index (source figures, matched sample).
+- 1909-1910: Backcast before the first figure with the rate of the world index. Anchor year: 1911. Guide series: the world index (source figures, matched sample).
+- 1911-1915: Lower bound: what the trading partners declare. Guide series: United States.
+- 1916-1917: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample).
+- 1928-1930: Trend of the world index, anchored on two figures. Anchor years: 1927-1931. Guide series: the world index (source figures, matched sample).
+- 1948: Extension after the last figure with the rate of the regional index. Anchor year: 1947. Guide series: the index of South America (source figures, matched sample).
+- 1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Peru, oil exports come from Mitchell, International Historical Statistics in 1902-1919, 1924, and 1948-1949, from BGS, World Mineral Statistics in 1920-1923 and 1925-1947, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 123 years in the series, 121 have a source figure; the rest are 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1902 | 1949 | 21 | 199.2 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1947 | 27 | 1,414.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 7,103.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1936: printed figure 1,987,683 Long tons, page 302 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 1,983,820 Long tons, page 302 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 1,946,155 Long tons, page 297 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 101 years (82.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 20 years (16.3 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.6 % of the years in the series).
+
+### Gap filling
+
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Peru, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 125 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Peru, gas production comes from Etemad and Luciani, World Energy Production in 1925, 1929, 1933, and 1937-1938, from UN Energy Statistics (from 1950) in 1950-1962 and 1964-2022, from Mitchell, International Historical Statistics in 1963, and from Energy Institute, Statistical Review of World Energy from 2023. Of the 93 years in the series, 80 have a source figure; the rest are 13 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1925 | 1938 | 5 | 115.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 7,335.3 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1963 | 1963 | 1 | 15.7 | The source is cited; its data are not redistributed. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 1,127.8 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1937: printed figure 810 (millions cubic meters), page 126 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1938: printed figure 744 (millions cubic meters), page 136 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1933: printed figure 654 (millions cubic meters), page 136 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 78 years (78.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (13.0 % of the years in the series).
+- No data: 7 years (7.0 % of the years in the series).
+
+### Gap filling
+
+- 1926-1928: Straight line between two figures of the same source, over a short gap. Anchor years: 1925-1929.
+- 1930-1932: Trend of the world index, anchored on two figures. Anchor years: 1929-1933. Guide series: the world index (source figures, matched sample).
+- 1934-1936: Straight line between two figures of the same source, over a short gap. Anchor years: 1933-1937.
+- 1939-1941: Extension after the last figure with the rate of the world index. Anchor year: 1938. Guide series: the world index (source figures, matched sample).
+- 1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample).
+
+## Gas · Imports
+
+In Peru, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 20 years (50.0 % of the years in the series).
+- No data: 20 years (50.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Peru, gas exports come from UN Energy Statistics (from 1950) in 2010-2022 and from EIA, International Energy Statistics from 2023. Of the 44 years in the series, 15 have a source figure; the rest are 29 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2010 | 2022 | 13 | 2,431.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 335.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 13 years (17.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.7 % of the years in the series).
+- Zero set by a rule, not printed: 29 years (38.7 % of the years in the series).
+- No data: 31 years (41.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Peru, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (to be completed). Mineral Resources of the United States, Part 2: Nonmetals.

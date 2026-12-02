@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Acerca de · CHE data</title>
+<link rel="stylesheet" href="css/che.css">
+<style>
+  .equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 28px; }
+  @media (max-width: 960px) { .equipo { grid-template-columns: 1fr; } }
+  .persona { background: #fff; border: 2px solid var(--tinta); display: grid; grid-template-rows: auto 1fr; }
+  .persona .foto { display: grid; grid-template-columns: 130px 1fr; border-bottom: 2px solid var(--tinta); }
+  .persona img { width: 130px; height: 150px; object-fit: cover; filter: grayscale(1) contrast(1.05); border-right: 2px solid var(--tinta); }
+  .persona:hover img { filter: none; }
+  .persona .nom { padding: 14px 14px 10px; background: var(--azul); color: #fff; }
+  .persona:nth-child(2) .nom { background: var(--naranja); }
+  .persona:nth-child(3) .nom { background: var(--tinta); }
+  .persona h3 { font: 800 27px/1 var(--slab); margin: 0 0 8px; }
+  .persona .afil { font: 500 12.5px/1.35 var(--mono); }
+  .persona .txt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .persona .campo { font: 300 21px/1.15 var(--slab); }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .enlaces a { border: 2px solid var(--tinta); padding: 6px 10px; font: 600 12.5px/1 var(--txt); text-decoration: none; background: #fff; }
+  .enlaces a:hover { background: var(--tinta); color: #fff; box-shadow: 3px 3px 0 var(--naranja); }
+  .pubs { display: grid; gap: 14px; margin-top: 18px; }
+  .pub { display: grid; grid-template-columns: 90px 1fr; gap: 18px; align-items: start; padding: 4px 0 18px; border-bottom: 1px solid var(--linea); }
+  @media (max-width: 760px) { .pub { grid-template-columns: 1fr; } .pub .botones { grid-column: 1; } }
+  .pub .anio { font: 900 40px/1 var(--slab); color: var(--naranja); }
+  .pub h3 { font: 700 22px/1.15 var(--slab); margin: 0 0 6px; }
+  .pub .ref { font-size: 14px; color: #333; }
+  .pub .botones { display: flex; gap: 18px; grid-column: 2; margin-top: -8px; }
+  .pub .botones a { font: 600 13.5px/1 var(--txt); color: var(--azul-hondo); text-decoration: none; white-space: nowrap; }
+  .pub .botones a::after { content: " →"; }
+  .pub .botones a:hover { text-decoration: underline; }
+  .pub.prep .anio { color: var(--gris-claro); }
+  .citar { background: var(--tinta); color: #fff; padding: 16px 20px; font: 400 14px/1.6 var(--mono); border-left: 10px solid var(--naranja); }
+  .acerca p { max-width: none; font-size: 17px; }
+  .acerca .dos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .acerca .dos { grid-template-columns: 1fr; } }
+  .cascorro { border: 2px solid var(--tinta); background: #fff; box-shadow: 8px 8px 0 var(--naranja); }
+  .cascorro img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-bottom: 2px solid var(--tinta); filter: saturate(.9); }
+  .cascorro p { margin: 0; padding: 10px 14px; font-size: 13px; color: var(--gris); }
+  .ir { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 18px; }
+  .ir a { display: block; text-decoration: none; background: #fff; border: 2px solid var(--tinta); padding: 14px 16px; }
+  .ir a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--azul); }
+  .ir b { font: 900 34px/1 var(--slab); color: var(--naranja); display: block; }
+  .ir span { font: 800 22px/1.1 var(--slab); display: block; margin: 6px 0 4px; }
+  .ir i { font-style: normal; font-size: 13.5px; color: var(--gris); }
+  .indice-acerca { position: sticky; top: var(--nav); z-index: 10; }
+  .cascorro-mini { float: right; width: 112px; margin: 4px 0 12px 22px; border: 2px solid var(--tinta); background: #fff; box-shadow: 5px 5px 0 var(--naranja); }
+  .cascorro-mini img { width: 100%; display: block; border-bottom: 2px solid var(--tinta); }
+  .cascorro-mini figcaption { font-size: 10px; line-height: 1.2; color: var(--gris); padding: 4px 8px; }
+  .acerca .equipo { clear: both; }
+</style>
+</head>
+<body>
+<header class="cabecera naranja grano"><div class="envoltura">
+  <p class="etiqueta" data-en="About">Acerca de</p>
+  <h1><span data-en="what is">qué es</span> <b>CHE</b></h1>
+  <p class="entradilla" data-en="Comparative Historical Emissions: environmental trends and economic development, read together over the long run.">Comparative Historical Emissions: las tendencias ambientales y el desarrollo económico, leídos juntos y a largo plazo.</p>
+</div></header>
+<main class="envoltura acerca">
+  <nav class="indice indice-acerca" aria-label="Secciones">
+    <a href="#proyecto"><span class="num">01</span><span data-en="the project">el proyecto</span></a>
+    <a href="#equipo"><span class="num">02</span><span data-en="team">equipo</span></a>
+    <a href="#publicaciones"><span class="num">03</span><span data-en="publications">publicaciones</span></a>
+  </nav>
+
+  <h2 class="seccion" id="proyecto"><span class="num">01</span><span data-en="the">el</span> <b data-en="project">proyecto</b></h2>
+  <p data-en="The purpose of CHE is to relate environmental trends and drivers to economic development. A great deal of work exists on long-run GDP, above all the Maddison Project, and on human development, above all Leandro Prados de la Escosura's historical index; there is also a long tradition of reconstructing historical series. This website brings both lines together, not only compiling them but refining the estimates.">El objeto de CHE es relacionar las tendencias y los factores ambientales con el desarrollo económico. Hay mucho trabajo hecho sobre el PIB a largo plazo, sobre todo el del Maddison Project, y sobre el desarrollo humano, sobre todo el índice histórico de Leandro Prados de la Escosura; hay también una larga tradición de reconstrucción de series históricas. En esta web sintetizamos ambas líneas, y no solo compilándolas: refinando las estimaciones.</p>
+  <p data-en="The historical national emission series in use have problems: before 1950 they are often built with shortcuts, such as population, regional shares or constant trends, instead of what each country actually extracted, traded and burned. CHE corrects them from historical records: fossil energy figure by figure, livestock and land. And economic series alone do not account for environmental impacts: growth and wellbeing have to be read next to their emissions.">Las series históricas nacionales de emisiones que se usan tienen problemas: antes de 1950 se construyen a menudo con atajos, como la población, repartos regionales o tendencias constantes, en lugar de lo que cada país extrajo, comerció y quemó de verdad. CHE las corrige desde los registros históricos: la energía fósil cifra a cifra, el ganado y el suelo. Y las series económicas, por sí solas, no dan cuenta de los impactos ambientales: el crecimiento y el bienestar hay que leerlos al lado de sus emisiones.</p>
+  <p data-en="Here we want to analyse and go deeper into the long-run relationship between growth, wellbeing and emissions: whether progress has decoupled from carbon, which factors have driven emissions, who extracted and who burned fossil energy, and each country's historical responsibility.">Aquí queremos analizar y profundizar en la relación de largo plazo entre crecimiento, bienestar y emisiones: si el progreso se ha desacoplado del carbono, qué factores han movido las emisiones, quién extrajo y quién quemó la energía fósil, y la responsabilidad histórica de cada país.</p>
+
+  <h2 class="seccion" id="equipo"><span class="num">02</span><b data-en="team">equipo</b></h2>
+  <figure class="cascorro-mini"><img src="img/cascorro.jpg" alt="Plaza de Cascorro, Madrid"><figcaption>Plaza de Cascorro, Madrid</figcaption></figure>
+  <p data-en="CHE is the result of a long interdisciplinary collaboration between three colleagues who, after their meetings in Madrid, used to end up, quite often, in Madrid's legendary Plaza de Cascorro. That is where the project took shape, informally known as Cascorro.">CHE es el resultado de una larga colaboración interdisciplinar entre tres colegas que, tras sus encuentros en Madrid, solían terminar, bastante a menudo, en la mítica plaza de Cascorro. Ahí se fue perfilando el proyecto, conocido informalmente como Cascorro.</p>
+  <div class="equipo">
+    <article class="persona">
+      <div class="foto"><img src="img/juaninfante.jpg" alt="Juan Infante-Amate"><div class="nom"><h3>Juan Infante-Amate</h3><p class="afil">Universidad de Granada</p></div></div>
+      <div class="txt"><p class="campo" data-en="Environmental and economic history">Historia ambiental y económica</p>
+        <p class="nota" data-en="Short biography to be written by Juan.">Biografía breve: la escribe Juan.</p>
+        <div class="enlaces"><a href="https://www.ugr.es/en/staff/juan-infante-amate" target="_blank" rel="noopener">Web</a><a href="https://scholar.google.com/citations?user=s89YchgAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0003-1446-7181" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Juan-Infante-Amate" target="_blank" rel="noopener">ResearchGate</a></div></div>
+    </article>
+    <article class="persona">
+      <div class="foto"><img src="img/emiliano.webp" alt="Emiliano Travieso"><div class="nom"><h3>Emiliano Travieso</h3><p class="afil">Universidad Carlos III de Madrid</p></div></div>
+      <div class="txt"><p class="campo" data-en="Economic and environmental history">Historia económica y ambiental</p>
+        <p class="nota" data-en="Short biography to be written by Emiliano.">Biografía breve: la escribe Emiliano.</p>
+        <div class="enlaces"><a href="https://www.emilianotravieso.com/" target="_blank" rel="noopener">Web</a><a href="https://scholar.google.com/citations?user=i8KskpQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0002-6692-7680" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Emiliano-Travieso-2" target="_blank" rel="noopener">ResearchGate</a></div></div>
+    </article>
+    <article class="persona">
+      <div class="foto"><img src="img/eduardo.jpg" alt="Eduardo Aguilera"><div class="nom"><h3>Eduardo Aguilera</h3><p class="afil">CSIC · IEGD</p></div></div>
+      <div class="txt"><p class="campo" data-en="Agroecology and climate science">Agroecología y ciencia del clima</p>
+        <p class="nota" data-en="Short biography to be written by Eduardo.">Biografía breve: la escribe Eduardo.</p>
+        <div class="enlaces"><a href="https://iegd.csic.es/es/personal/eduardo-manuel-aguilera-fernandez" target="_blank" rel="noopener">Web</a><a href="https://scholar.google.es/citations?user=3c01eqQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0000-0003-4382-124X" target="_blank" rel="noopener">ORCID</a><a href="https://www.researchgate.net/profile/Eduardo-Aguilera" target="_blank" rel="noopener">ResearchGate</a></div></div>
+    </article>
+  </div>
+
+  <h2 class="seccion" id="publicaciones"><span class="num">03</span><b data-en="publications">publicaciones</b></h2>
+  <div class="pubs">
+    <article class="pub prep"><div class="anio">—</div><div><h3>CHE (Comparative Historical Emissions): national emissions re-estimated from historical records, 1750–2023</h3>
+      <p class="ref" data-en="Infante-Amate, J. et al. Data paper in preparation for Earth System Science Data. It will be the reference to cite for CHE; until it is out and the emissions are sealed, the figures in this viewer are working figures.">Infante-Amate, J. et al. Artículo de datos en preparación para <i>Earth System Science Data</i>. Será la referencia que citar para CHE; hasta que salga y las emisiones tengan sello, las cifras de este visor son de trabajo.</p></div>
+      <div class="botones"><span class="sello-provisional" data-en="in preparation">en preparación</span></div></article>
+    <article class="pub"><div class="anio">2025</div><div><h3>Green growth in the mirror of history</h3>
+      <p class="ref">Infante-Amate, J., Travieso, E. y Aguilera, E. (2025). Green growth in the mirror of history. <i>Nature Communications</i>, 16, 3766.</p></div>
+      <div class="botones"><a href="https://doi.org/10.1038/s41467-025-58777-4" target="_blank" rel="noopener">DOI</a><a href="https://www.nature.com/articles/s41467-025-58777-4" target="_blank" rel="noopener" data-en="read">leer</a></div></article>
+    <article class="pub"><div class="anio">2025</div><div><h3>The history of a +3 °C future</h3>
+      <p class="ref">Travieso, E., Infante-Amate, J. y Aguilera, E. (2025). The history of a +3 °C future: Global and regional drivers of greenhouse gas emissions (1820–2050). <i>Global Environmental Change</i>, 92, 103009.</p></div>
+      <div class="botones"><a href="https://doi.org/10.1016/j.gloenvcha.2025.103009" target="_blank" rel="noopener">DOI</a><a href="https://www.sciencedirect.com/science/article/pii/S0959378025000469" target="_blank" rel="noopener" data-en="read">leer</a></div></article>
+    <article class="pub"><div class="anio">2024</div><div><h3>Unsustainable prosperity?</h3>
+      <p class="ref">Infante-Amate, J., Travieso, E. y Aguilera, E. (2024). Unsustainable prosperity? Decoupling wellbeing, economic growth, and greenhouse gas emissions over the past 150 years. <i>World Development</i>, 184, 106754.</p></div>
+      <div class="botones"><a href="https://doi.org/10.1016/j.worlddev.2024.106754" target="_blank" rel="noopener">DOI</a></div></article>
+  </div>
+
+  <h2 class="seccion"><span class="num">→</span><span data-en="how to">cómo</span> <b data-en="cite">citar</b></h2>
+  <div class="citar" data-en="Until the data paper is published and the emissions are sealed, please do not cite or redistribute these figures.">Mientras no salga el artículo de datos y las emisiones no tengan sello, no se citan ni se redistribuyen estas cifras.</div>
+  <p style="margin-top:14px"><a class="boton" href="metodologia.html#versiones" data-en="Data sources and versions →">Fuentes de datos y versiones →</a></p>
+
+</main>
+<script type="module">
+  import { arrancar } from './js/che/comun.js';
+  arrancar('acerca.html');
+  window.__che = { listo: true };
+</script>
+</body>
+</html>

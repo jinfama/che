@@ -1,0 +1,410 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Baréin: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Baréin: 12 series (combustible por flujo) entre 1925 y 2024; el 37,1 % de los valores es observado en la fuente, el 23,0 % derivado, el 4,6 % estimado, el 20,2 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- En 1967, el consumo aparente de carbón de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+- De 1969 a 1976, el consumo aparente de carbón de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+- De 1978 a 1979, el consumo aparente de carbón de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+- De 1988 a 2024, el consumo aparente de carbón de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- En 1925, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1929, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1933, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1937 a 1938, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1950, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1953, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1955, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1957, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1960 a 1965, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1967 a 2024, las exportaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- En 1925, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1929, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1933, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1937 a 1938, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1950, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1953, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1955, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1957, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1960 a 1965, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1967 a 2024, las importaciones de carbón de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1967 a 1969, la producción de carbón de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1963 a 2024, el consumo aparente de gas de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1969, las exportaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1981 a 1982, las exportaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1984, las exportaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1986 a 1989, las exportaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1969, las importaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1988 a 1989, las importaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 2020 a 2024, las importaciones de gas de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1963 a 2024, la producción de gas de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1933 a 2023, el consumo aparente de petróleo de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1933 a 2023, las exportaciones de petróleo de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- En 1925, las importaciones de petróleo de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1929, las importaciones de petróleo de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- En 1933, las importaciones de petróleo de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+- De 1935 a 2023, las importaciones de petróleo de Baréin son la cifra de Bahrain, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1933 a 2024, la producción de petróleo de Baréin es la cifra de Bahrain, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Baréin, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 3 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Baréin, las importaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933, 1937-1938, 1950, 1953, 1955, 1957 y 1960-1965 y de EIA, International Energy Statistics desde 1980. De los 73 años de la serie, 60 tienen cifra de fuente; el resto son 10 años de cota mínima y 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1965 | 15 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t. coal equiv., página 358 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t. coal equiv., página 358 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 0 10^3 m.t. coal equiv., página 358 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 3 años (3,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (10,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (3,0 % de los años de la serie).
+- Cero impreso en la fuente: 57 años (57,0 % de los años de la serie).
+- Sin dato: 27 años (27,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1967: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1968: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Años de anclaje: 1967-1969. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1969: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1970-1971: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1969-1972. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1972-1976: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1977: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Serie guía: lo que declaran los socios comerciales.
+- 1978: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1979: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1978-1980.
+
+## Carbón · Exportaciones
+
+En Baréin, las exportaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933, 1937-1938, 1950, 1953, 1955, 1957 y 1960-1965 y de EIA, International Energy Statistics desde 1980. De los 73 años de la serie, 60 tienen cifra de fuente; el resto son 9 años estimados, 2 años con cero por regla y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1965 | 15 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 0 10^3 m.t. coal equiv., página 359 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 2 años (2,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (9,0 % de los años de la serie).
+- Cero impreso en la fuente: 58 años (58,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,0 % de los años de la serie).
+- Sin dato: 27 años (27,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1968: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1970-1976: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1969-1977.
+- 1977: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1978-1979: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1977-1980.
+
+## Carbón · Consumo aparente
+
+En Baréin, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 48 años (82,8 % de los años de la serie).
+- Sin dato: 10 años (17,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Baréin, la producción de petróleo sale de USBM, Minerals Yearbook en 1933, 1945-1946 y 1948-1949, de BGS, World Mineral Statistics en 1934-1944, 1947 y 1994-1998, de ONU, Estadísticas de energía (desde 1950) en 1950-1989 y 1999-2023 y de EIA, International Energy Statistics en 1990-1993 y 2024. De los 92 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USBM, Minerals Yearbook | 1933 | 1949 | 5 | 215,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1934 | 1998 | 17 | 832,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 65 | 14.748,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1990 | 2024 | 5 | 768,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.262.336 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 1.108.900 Long tons, página 280 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 1.044.000 Long tons, página 280 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1949: cifra impresa 10.985 thousands of barrels, página 1062 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1948: cifra impresa 10.915 thousands of barrels, página 1062 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1946: cifra impresa 8.010 thousands of barrels, página 1001 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 90 años (97,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Baréin, las importaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929 y 1933, de BGS, World Mineral Statistics en 1935-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-1989 y desde 1993 y de EIA, International Energy Statistics en 1990-1992. De los 92 años de la serie, 81 tienen cifra de fuente; el resto son 11 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1933 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1935 | 1938 | 4 | 0,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 71 | 25.391,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1990 | 1992 | 3 | 1.352,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 11.383 Long tons, página 309 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 3.176 Long tons, página 309 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 2.302 Long tons, página 309 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t., página 358 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t., página 358 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 0 10^3 m.t., página 358 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (74,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (4,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 11 años (11,1 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (3,0 % de los años de la serie).
+- Sin dato: 7 años (7,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1939-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1938. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Petróleo · Exportaciones
+
+En Baréin, las exportaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1933, de BGS, World Mineral Statistics en 1935-1944 y 1947 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 91 años de la serie, 86 tienen cifra de fuente; el resto son 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1933 | 1933 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1935 | 1947 | 11 | 672,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 40.255,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 5.621.670 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 1.316.281 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 1.115.079 Long tons, página 242 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 4 10^3 m.t., página 359 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (81,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 12 años (13,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (5,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1934: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1933. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1946: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1944-1947. Serie guía: la producción del territorio.
+- 1948: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1947. Serie guía: la producción del territorio.
+- 1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: la producción del territorio.
+
+## Petróleo · Consumo aparente
+
+En Baréin, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 91 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Baréin, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1963-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 62 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1963 | 2023 | 61 | 15.298,4 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 624,4 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 61 años (98,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Baréin, las importaciones de gas salen de EIA, International Energy Statistics desde 2020. De los 27 años de la serie, 5 tienen cifra de fuente; el resto son 22 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2020 | 2024 | 5 | 2,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (5,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 22 años (29,3 % de los años de la serie).
+- Sin dato: 48 años (64,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Baréin, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 27 años (67,5 % de los años de la serie).
+- Sin dato: 13 años (32,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Baréin, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 62 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

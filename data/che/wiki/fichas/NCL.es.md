@@ -1,0 +1,263 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Nueva Caledonia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Nueva Caledonia: 8 series (combustible por flujo) entre 1925 y 2024; el 31,6 % de los valores es observado en la fuente, el 27,6 % derivado, el 7,3 % estimado, el 31,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1925 a 2024, el consumo aparente de carbón de Nueva Caledonia es la cifra de New Caledonia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1926 a 1977, las exportaciones de carbón de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+- De 1979 a 2024, las exportaciones de carbón de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1925 a 2024, las importaciones de carbón de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1925 a 2024, la producción de carbón de Nueva Caledonia es la cifra de New Caledonia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1925 a 2024, el consumo aparente de petróleo de Nueva Caledonia es la cifra de New Caledonia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 1962, las exportaciones de petróleo de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+- De 1964 a 1965, las exportaciones de petróleo de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+- De 1967 a 2010, las exportaciones de petróleo de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+- En 2021, las exportaciones de petróleo de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1925 a 2024, las importaciones de petróleo de Nueva Caledonia son la cifra de New Caledonia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 2003, la producción de petróleo de Nueva Caledonia es la cifra de New Caledonia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Nueva Caledonia, la producción de carbón sale de BGS, World Mineral Statistics en 1925 y 1928-1929, de Mohr y colaboradores, proyección de combustibles fósiles en 1926-1927 y 1930 y de EIA, International Energy Statistics desde 1980. De los 100 años de la serie, 51 tienen cifra de fuente; el resto son 30 años con cero por regla y 19 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1929 | 3 | 1,1 | Licencia sin decidir. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1926 | 1930 | 3 | 1,1 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 22.000 Long tons, página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 16.303 Long tons, página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 1.300 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 6 años (6,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 19 años (19,0 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (45,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 30 años (30,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1931-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1930-1950.
+
+## Carbón · Importaciones
+
+En Nueva Caledonia, las importaciones de carbón salen de Imperial Institute, Statistical Summary (lectura anterior) en 1926-1927, de BGS, World Mineral Statistics en 1928-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 100 años de la serie, 99 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1926 | 1927 | 2 | 2,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 22 | 60,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 607,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 36.395 Long ton, página 104 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1926: cifra impresa 34.241 Long ton, página 104 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1943: cifra impresa 174.054 Long tons (heredada de la tabla madre), página 98 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 173.784 Long tons (heredada de la tabla madre), página 98 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 150.386 Long tons (heredada de la tabla madre), página 94 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 96 años (96,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1925: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1926. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Nueva Caledonia, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1926 y de EIA, International Energy Statistics desde 1980. De los 98 años de la serie, 46 tienen cifra de fuente; el resto son 28 años con cero por regla, 23 años estimados y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1926 | 1926 | 1 | 0,0 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1926: cifra impresa 79 Long ton, página 85 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 1 año (1,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 23 años (23,2 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (45,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 28 años (28,3 % de los años de la serie).
+- Sin dato: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1927-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1926-1950.
+- 1976: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Nueva Caledonia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 100 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Nueva Caledonia, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Nueva Caledonia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1926 y 1928-1941 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 100 años de la serie, 90 tienen cifra de fuente; el resto son 8 años observados y reescalados, 1 año estimado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1941 | 16 | 2,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.479,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 5.819 Long ton, página 270 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 4.298 Long tons, página 270 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 4.210 Long tons, página 270 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (74,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 8 años (8,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 16 años (16,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1927: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Nueva Caledonia, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1970-1979 y 1986-2010. De los 60 años de la serie, 35 tienen cifra de fuente; el resto son 18 años con cero por regla, 4 años de espejo y 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2010 | 35 | 12,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 25 años (34,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 4 años (5,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (4,2 % de los años de la serie).
+- Cero impreso en la fuente: 10 años (13,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 18 años (25,0 % de los años de la serie).
+- Sin dato: 12 años (16,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1980-1982: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1977-1989. Serie guía: lo que declaran los socios comerciales.
+- 1983: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1982-1984. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1984: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1978-1990. Serie guía: lo que declaran los socios comerciales.
+- 1985: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1984-1986.
+- 2021: Después de la última cifra, que es cero: la tasa de cualquier proxy sobre cero da cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2010.
+
+## Petróleo · Consumo aparente
+
+En Nueva Caledonia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 100 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

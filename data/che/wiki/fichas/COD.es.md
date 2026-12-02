@@ -1,0 +1,345 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en República Democrática del Congo: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+República Democrática del Congo: 10 series (combustible por flujo) entre 1920 y 2024; el 48,8 % de los valores es observado en la fuente, el 27,2 % derivado, el 2,8 % estimado, el 14,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 834 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1920 a 1959, el consumo aparente de carbón de República Democrática del Congo es la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2024, el consumo aparente de carbón de República Democrática del Congo es la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1920 a 1933, las exportaciones de carbón de República Democrática del Congo son la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 1969, las exportaciones de carbón de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+- En 1971, las exportaciones de carbón de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+- De 1976 a 1978, las exportaciones de carbón de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+- De 1980 a 2024, las exportaciones de carbón de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1920 a 1959, las importaciones de carbón de República Democrática del Congo son la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2024, las importaciones de carbón de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1920 a 1959, la producción de carbón de República Democrática del Congo es la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2024, la producción de carbón de República Democrática del Congo es la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 2006 a 2022, el consumo aparente de gas de República Democrática del Congo es la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 2006 a 2022, la producción de gas de República Democrática del Congo es la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1959, el consumo aparente de petróleo de República Democrática del Congo es la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2023, el consumo aparente de petróleo de República Democrática del Congo es la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1939, las exportaciones de petróleo de República Democrática del Congo son la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 1964, las exportaciones de petróleo de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+- De 1968 a 2024, las exportaciones de petróleo de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 1959, las importaciones de petróleo de República Democrática del Congo son la cifra de DR Congo (1910-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2023, las importaciones de petróleo de República Democrática del Congo son la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1960 a 2024, la producción de petróleo de República Democrática del Congo es la cifra de Democratic Republic of the Congo, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En República Democrática del Congo, la producción de carbón sale de BGS, World Mineral Statistics en 1920-1923 y 1925-1959, de Mohr y colaboradores, proyección de combustibles fósiles en 1924, de ONU, Estadísticas de energía (desde 1950) en 1960-1990 y de EIA, International Energy Statistics desde 1991. De los 105 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1959 | 39 | 126,0 | Licencia sin decidir. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1924 | 1924 | 1 | 2,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1960 | 1990 | 31 | 90,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1991 | 2024 | 34 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1955: cifra impresa 472.345 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1957: cifra impresa 426.223 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1956: cifra impresa 412.874 Long tons, página 82 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 70 años (66,7 % de los años de la serie).
+- Cero impreso en la fuente: 35 años (33,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En República Democrática del Congo, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1923, 1925-1945, 1948-1959 y 1991-1992, de ONU, Estadísticas de energía (desde 1950) en 1960-1990 y de EIA, International Energy Statistics desde 2001. De los 105 años de la serie, 94 tienen cifra de fuente; el resto son 10 años estimados y 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1992 | 39 | 110,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1960 | 1990 | 31 | 83,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2001 | 2024 | 24 | 17,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 300.462 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 275.875 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 245.620 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 68 años (64,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 24 años (22,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (9,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1923-1925. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1946-1947: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1945-1948.
+- 1993-1998: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1992-1999.
+- 2000: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1999-2001.
+
+## Carbón · Exportaciones
+
+En República Democrática del Congo, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1922-1923 y 1925-1933, de Darmstadter y otros, Energy in the World Economy en 1960-1965 y de EIA, International Energy Statistics desde 1980. De los 73 años de la serie, 62 tienen cifra de fuente; el resto son 8 años con cero por regla y 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1933 | 11 | 0,0 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1960 | 1965 | 6 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 544 Long ton, página 88 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 250 Long tons, página 99 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 49 Long ton, página 83 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1960: cifra impresa 0 10^3 m.t. coal equiv., página 383 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 0 10^3 m.t. coal equiv., página 383 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1962: cifra impresa 0 10^3 m.t. coal equiv., página 383 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 12 años (11,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,9 % de los años de la serie).
+- Cero impreso en la fuente: 50 años (47,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (7,6 % de los años de la serie).
+- Sin dato: 32 años (30,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1922. Serie guía: la producción del territorio.
+- 1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1923-1925. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En República Democrática del Congo, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En República Democrática del Congo, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1975-2022 y de EIA, International Energy Statistics desde 2023. De los 65 años de la serie, 50 tienen cifra de fuente; el resto son 15 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1975 | 2022 | 48 | 2.454,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 75,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 48 años (73,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 15 años (23,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En República Democrática del Congo, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923, 1925-1939 y 1944-1959, de Imperial Institute, Statistical Summary (lectura anterior) en 1924 y de ONU, Estadísticas de energía (desde 1950) en 1960-2022. De los 104 años de la serie, 99 tienen cifra de fuente; el resto son 4 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1959 | 35 | 175,7 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 0,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1960 | 2022 | 63 | 2.069,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 5.225 Long ton, página 231 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1958: cifra impresa 441.015 Long tons, página 273 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1957: cifra impresa 422.945 Long tons, página 273 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1959: cifra impresa 412.851 Long tons, página 273 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 99 años (95,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1940-1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1939-1944. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En República Democrática del Congo, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923 y 1925-1939, de Darmstadter y otros, Energy in the World Economy en 1960-1961 y 1964 y de ONU, Estadísticas de energía (desde 1950) en 1968-2022. De los 82 años de la serie, 77 tienen cifra de fuente; el resto son 3 años de espejo y 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1939 | 19 | 0,3 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1960 | 1964 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1968 | 2022 | 55 | 2.307,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 1.093 Long ton, página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 830 Long tons, página 282 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 694 Long ton, página 246 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1960: cifra impresa 0 10^3 m.t., página 383 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 0 10^3 m.t., página 383 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1964: cifra impresa 0 10^3 m.t., página 383 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (69,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (2,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,9 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (3,8 % de los años de la serie).
+- Sin dato: 23 años (21,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1923-1925. Serie guía: Imperial Institute, Statistical Summary (lectura anterior).
+- 1962: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1969-1972. Serie guía: lo que declaran los socios comerciales.
+- 1963: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1962-1964.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En República Democrática del Congo, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 104 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En República Democrática del Congo, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 2006-2015. De los 17 años de la serie, 10 tienen cifra de fuente; el resto son 7 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2006 | 2015 | 10 | 4,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 8 años (47,1 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (11,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 7 años (41,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En República Democrática del Congo, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 17 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

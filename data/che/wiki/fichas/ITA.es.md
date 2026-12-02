@@ -1,0 +1,464 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Italia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Italia: 12 series (combustible por flujo) entre 1861 y 2024; el 62,7 % de los valores es observado en la fuente, el 26,3 % derivado, el 3,6 % estimado, el 4,0 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1861 a 1865, el consumo aparente de carbón de Italia es la suma de sus partes; aquí solo entra Italy (1861-1866).
+- De 1866 a 1869, el consumo aparente de carbón de Italia es la suma de sus partes; aquí solo entra Italy (1866-1870).
+- De 1870 a 1918, el consumo aparente de carbón de Italia es la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2023, el consumo aparente de carbón de Italia es la cifra de Italy, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1903 a 1918, las exportaciones de carbón de Italia son la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2024, las exportaciones de carbón de Italia son la cifra de Italy, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1861 a 1865, las importaciones de carbón de Italia son la suma de sus partes; aquí solo entra Italy (1861-1866).
+- De 1866 a 1869, las importaciones de carbón de Italia son la suma de sus partes; aquí solo entra Italy (1866-1870).
+- De 1870 a 1918, las importaciones de carbón de Italia son la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2024, las importaciones de carbón de Italia son la cifra de Italy, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1861 a 1865, la producción de carbón de Italia es la suma de sus partes; aquí solo entra Italy (1861-1866).
+- De 1866 a 1869, la producción de carbón de Italia es la suma de sus partes; aquí solo entra Italy (1866-1870).
+- De 1870 a 1918, la producción de carbón de Italia es la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2023, la producción de carbón de Italia es la cifra de Italy, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1899 a 1918, el consumo aparente de gas de Italia es la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1950 a 2024, el consumo aparente de gas de Italia es la cifra de Italy, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de gas de Italia son la cifra de Italy, el territorio de ese tramo.
+- De 1986 a 2024, las exportaciones de gas de Italia son la cifra de Italy, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1971 a 2024, las importaciones de gas de Italia son la cifra de Italy, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1896 a 1918, la producción de gas de Italia es la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2024, la producción de gas de Italia es la cifra de Italy, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1864 a 1865, el consumo aparente de petróleo de Italia es la suma de sus partes; aquí solo entra Italy (1861-1866).
+- De 1866 a 1869, el consumo aparente de petróleo de Italia es la suma de sus partes; aquí solo entra Italy (1866-1870).
+- De 1870 a 1918, el consumo aparente de petróleo de Italia es la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2024, el consumo aparente de petróleo de Italia es la cifra de Italy, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1913 a 1918, las exportaciones de petróleo de Italia son la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1920 a 2024, las exportaciones de petróleo de Italia son la cifra de Italy, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1864 a 1865, las importaciones de petróleo de Italia son la suma de sus partes; aquí solo entra Italy (1861-1866).
+- De 1866 a 1869, las importaciones de petróleo de Italia son la suma de sus partes; aquí solo entra Italy (1866-1870).
+- De 1870 a 1918, las importaciones de petróleo de Italia son la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2024, las importaciones de petróleo de Italia son la cifra de Italy, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1861 a 1865, la producción de petróleo de Italia es la suma de sus partes; aquí solo entra Italy (1861-1866).
+- De 1866 a 1869, la producción de petróleo de Italia es la suma de sus partes; aquí solo entra Italy (1866-1870).
+- De 1870 a 1918, la producción de petróleo de Italia es la cifra de Italy (1870-1919), el territorio de ese tramo.
+- De 1919 a 2024, la producción de petróleo de Italia es la cifra de Italy, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Italia, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1861-1867 y 1871-1901, de Mitchell, International Historical Statistics (lectura anterior) en 1868-1869, de Mohr y colaboradores, proyección de combustibles fósiles en 1870, de Mitchell, International Historical Statistics en 1902-1919 y 1927, de BGS, World Mineral Statistics en 1920-1926, 1928-1938 y 1944-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2016 y de AIE, World Energy Balances Highlights desde 2017. De los 163 años de la serie, 158 tienen cifra de fuente; el resto son 5 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1861 | 1901 | 38 | 86,0 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1868 | 1869 | 2 | 5,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1870 | 1870 | 1 | 0,6 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1902 | 1927 | 19 | 160,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 24 | 509,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2016 | 67 | 1.018,0 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2017 | 2023 | 7 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 3.161.260 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 2.661.315 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 1.457.000 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1900: cifra impresa 505 (thousand metric tons), página 120 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1901: cifra impresa 454 (thousand metric tons), página 120 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1889: cifra impresa 420 (thousand metric tons), página 118 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 92 años (56,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 63 años (38,7 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (4,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Italia, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1861-1912, 1939-1942 y 1946, de BGS, World Mineral Statistics en 1913-1922, 1924-1938 y 1947-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2010, 2012-2013 y 2015-2017 y de EIA, International Energy Statistics en 2011 y 2014 y desde 2018. De los 164 años de la serie, 160 tienen cifra de fuente; el resto son 3 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1861 | 1946 | 57 | 6.416,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 28 | 7.115,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2017 | 66 | 28.984,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2011 | 2024 | 9 | 2.931,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1935: cifra impresa 13.121.640 Long tons, página 109 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 13.072.351 Long ton, página 98 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 13.836.683 Long ton, página 94 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 154 años (93,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 6 años (3,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1923: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1922-1924.
+- 1943: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1942. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1946-1950. Serie guía: EE. UU..
+
+## Carbón · Exportaciones
+
+En Italia, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920, 1922-1939 y 1947-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1989, 2000-2010, 2012-2013 y 2015-2017 y de EIA, International Energy Statistics en 2011 y 2014 y desde 2018. De los 122 años de la serie, 87 tienen cifra de fuente; el resto son 34 años estimados y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 22 | 37,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2017 | 56 | 6,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2011 | 2024 | 9 | 7,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1926: cifra impresa 209.133 Long ton, página 81 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 197.218 Long ton, página 81 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1924: cifra impresa 186.882 Long ton, página 71 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 22 años (18,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 22 años (18,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 34 años (27,9 % de los años de la serie).
+- Cero impreso en la fuente: 42 años (34,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1903: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1904: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1903. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1905-1909: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1903. Serie guía: la producción del territorio.
+- 1910-1911: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1903. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1912: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1903. Serie guía: la producción del territorio.
+- 1913: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1903. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1914-1918: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1903. Serie guía: la producción del territorio.
+- 1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1921: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1920-1922. Serie guía: la producción del territorio.
+- 1940-1944: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1939-1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945-1946: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1939-1947. Serie guía: la producción del territorio.
+- 1990-1999: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1989-2000.
+
+## Carbón · Consumo aparente
+
+En Italia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 163 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Italia, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1861-1912, de BGS, World Mineral Statistics en 1913-1918, de Etemad y Luciani, World Energy Production en 1919-1932 y 1934, de USBM, Minerals Yearbook en 1933, 1935-1940 y 1942-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 164 años de la serie, 163 tienen cifra de fuente; el resto es 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1861 | 1912 | 52 | 3,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1918 | 6 | 1,4 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1919 | 1934 | 15 | 5,1 | Las cifras pueden publicarse citando la fuente. |
+| USBM, Minerals Yearbook | 1933 | 1949 | 15 | 7,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 9.704,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 188,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1916: cifra impresa 6.922 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1913: cifra impresa 6.466 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1915: cifra impresa 6.007 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1932: cifra impresa 27 (thousand metric tons), página 161 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1934: cifra impresa 20 (thousand metric tons), página 161 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1931: cifra impresa 16 (thousand metric tons), página 161 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1933: cifra impresa 204 thousands of barrels, página 905 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1936: cifra impresa 123 in thousands of barrels, página 1039 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1935: cifra impresa 119 in thousands of barrels, página 1039 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1911: cifra impresa 74.709 United States barrels, página 1131 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1907: cifra impresa 59.875 United States barrels, página 1131 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1912: cifra impresa 53.778 United States barrels, página 1131 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 89 años (54,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 75 años (45,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Italia, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1864-1874 y 1876-1919, de BGS, World Mineral Statistics en 1920-1943 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 161 años de la serie, 157 tienen cifra de fuente; el resto son 2 años de espejo y 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1864 | 1919 | 55 | 186,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 1.257,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 257.303,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 3.513.864 , página 244 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 3.220.725 , página 244 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 2.860.000 Long tons, página 260 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 128 años (79,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 28 años (17,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (0,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1875: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1872-1877. Serie guía: EE. UU..
+- 1944: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1943-1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1943-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Italia, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1943 y 1948-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 111 años de la serie, 100 tienen cifra de fuente; el resto son 9 años estimados, 1 año de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 26 | 40,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 60.035,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 273.417 Long tons, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 152.300 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 104.000 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (66,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 26 años (23,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (0,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (8,0 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1914-1918: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1913. Serie guía: la producción del territorio.
+- 1944-1947: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1943-1948. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Italia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 161 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Italia, la producción de gas sale de Mohr y colaboradores, proyección de combustibles fósiles en 1899, de Etemad y Luciani, World Energy Production en 1900-1908 y 1913-1918, de USGS, Mineral Resources of the United States en 1909-1912, de Mitchell, International Historical Statistics en 1919 y 1927, de BGS, World Mineral Statistics en 1920-1926, 1928-1940 y 1944-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 129 años de la serie, 123 tienen cifra de fuente; el resto son 3 años estimados y 3 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1899 | 1899 | 1 | 0,0 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1900 | 1918 | 15 | 2,4 | Las cifras pueden publicarse citando la fuente. |
+| USGS, Mineral Resources of the United States | 1909 | 1912 | 4 | 1,1 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1919 | 1927 | 2 | 0,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 26 | 29,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 27.281,2 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 96,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 8.341 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 3.818 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 3.285 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1908: cifra impresa 7 (millions cubic meters), página 138 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1917: cifra impresa 7 (millions cubic meters), página 138 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1918: cifra impresa 7 (millions cubic meters), página 138 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USGS, Mineral Resources of the United States, 1911: cifra impresa 9.021.000 cubic meters, página 1483 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1910: cifra impresa 8.840.000 cubic meters, página 1483 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1909: cifra impresa 8.268.000 cubic meters, página 1483 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 121 años (93,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 5 años (3,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1896-1898: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1899. Serie guía: el consumo publicado del territorio.
+
+## Gas · Importaciones
+
+En Italia, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1971-2023 y de EIA, International Energy Statistics en 2024. De los 54 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1971 | 2023 | 53 | 76.609,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2.049,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Italia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1986-2023 y de EIA, International Energy Statistics en 2024. De los 51 años de la serie, 39 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1986 | 2023 | 38 | 481,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 21,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 38 años (50,7 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,0 % de los años de la serie).
+- Sin dato: 24 años (32,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Italia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 95 años (75,4 % de los años de la serie).
+- Sin dato: 31 años (24,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

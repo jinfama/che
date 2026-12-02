@@ -1,0 +1,295 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Ethiopia: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Ethiopia: 8 series (fuel by flow) between 1870 and 2024; 22.2 % of the values are observed in the source, 14.6 % derived, 6.9 % estimated, 26.9 % zero (published or by rule) and 7.7 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 1 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1870 to 1888, apparent coal consumption in Ethiopia is the figure of Ethiopia (to 1889), the territory of that stretch.
+- From 1941 to 1951, apparent coal consumption in Ethiopia is the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1969, apparent coal consumption in Ethiopia is between 100.0 % and 100.0 % of that of Ethiopia (1952-1993), with the share interpolated between 1946-2001. The share lies up to 23 years from the year being apportioned. Source of the share: own data of all the successors.
+- In 1972, apparent coal consumption in Ethiopia is between 100.0 % and 100.0 % of that of Ethiopia (1952-1993), with the share interpolated between 1946-2001. The share lies up to 26 years from the year being apportioned. Source of the share: own data of all the successors.
+- In 1974, apparent coal consumption in Ethiopia is between 100.0 % and 100.0 % of that of Ethiopia (1952-1993), with the share interpolated between 1946-2001. The share lies up to 27 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1976 to 1983, apparent coal consumption in Ethiopia is between 100.0 % and 100.0 % of that of Ethiopia (1952-1993), with the share interpolated between 1946-2001. The share lies up to 25 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1985 to 1990, apparent coal consumption in Ethiopia is between 100.0 % and 100.0 % of that of Ethiopia (1952-1993), with the share interpolated between 1946-2001. Source of the share: own data of all the successors.
+- In 1992, apparent coal consumption in Ethiopia is between 100.0 % and 100.0 % of that of Ethiopia (1952-1993), with the share interpolated between 1946-2001. Source of the share: own data of all the successors.
+- From 1994 to 2022, apparent coal consumption in Ethiopia is the figure of Ethiopia, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1950 to 1951, coal exports in Ethiopia are the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1974, coal exports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- From 1976 to 1990, coal exports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- In 1992, coal exports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- From 1993 to 2024, coal exports in Ethiopia are the figure of Ethiopia, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1870 to 1888, coal imports in Ethiopia are the figure of Ethiopia (to 1889), the territory of that stretch.
+- From 1941 to 1951, coal imports in Ethiopia are the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1990, coal imports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- In 1992, coal imports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- From 1993 to 2024, coal imports in Ethiopia are the figure of Ethiopia, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1951, coal production in Ethiopia is the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1979, coal production in Ethiopia is 100.0 % of that of Ethiopia (1952-1993), with the 2009 share applied to all years. The share lies up to 57 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 2009 to 2022, coal production in Ethiopia is the figure of Ethiopia, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1931 to 1935, apparent oil consumption in Ethiopia is the figure of Ethiopia (1907-1936), the territory of that stretch.
+- From 1936 to 1940, apparent oil consumption in Ethiopia is the figure of Ethiopia (Italian occupation, proper territory, 1936-1941): the historical territory does not match today's country and has not been apportioned.
+- From 1941 to 1951, apparent oil consumption in Ethiopia is the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1992, apparent oil consumption in Ethiopia is 46.8 % of that of Ethiopia (1952-1993), with the 1995 share applied to all years. The share lies up to 43 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1993 to 2022, apparent oil consumption in Ethiopia is the figure of Ethiopia, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1950 to 1951, oil exports in Ethiopia are the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1992, oil exports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- From 1993 to 2003, oil exports in Ethiopia are the figure of Ethiopia, the territory of that stretch.
+- In 2011, oil exports in Ethiopia are the figure of Ethiopia, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1931 to 1935, oil imports in Ethiopia are the figure of Ethiopia (1907-1936), the territory of that stretch.
+- From 1936 to 1940, oil imports in Ethiopia are the figure of Ethiopia (Italian occupation, proper territory, 1936-1941): the historical territory does not match today's country and has not been apportioned.
+- From 1941 to 1951, oil imports in Ethiopia are the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1992, oil imports in Ethiopia are the figure of Ethiopia (1952-1993), the territory of that stretch.
+- From 1993 to 2022, oil imports in Ethiopia are the figure of Ethiopia, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1951, oil production in Ethiopia is the figure of Ethiopia (1941-1952), the territory of that stretch.
+- From 1952 to 1979, oil production in Ethiopia is 0.0 % of that of Ethiopia (1952-1993), with the 1995 share applied to all years. The share lies up to 43 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1994 to 2000, oil production in Ethiopia is the figure of Ethiopia, the territory of that stretch.
+- From 2002 to 2003, oil production in Ethiopia is the figure of Ethiopia, the territory of that stretch.
+
+## Coal · Production
+
+In Ethiopia, coal production comes from UN Energy Statistics (from 1950) in 2009-2011 and from 2015. Of the 44 years in the series, 11 have a source figure; the rest are 30 years with a zero by rule and 3 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2009 | 2022 | 11 | 36.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 11 years (15.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (4.1 % of the years in the series).
+- Zero set by a rule, not printed: 30 years (41.1 % of the years in the series).
+- No data: 29 years (39.7 % of the years in the series).
+
+### Gap filling
+
+- 2012-2014: Straight line between two figures of the same source, over a short gap. Anchor years: 2011-2015.
+
+## Coal · Imports
+
+In Ethiopia, coal imports come from UN Energy Statistics (from 1950) in 1950-1989 and 2008-2021 and from EIA, International Energy Statistics in 1993-2007 and from 2022. Of the 102 years in the series, 72 have a source figure; the rest are 27 years estimated, 2 years with a zero by rule, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1950 | 2021 | 54 | 134.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1993 | 2024 | 18 | 67.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 34 years (21.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 9 years (5.8 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 27 years (17.4 % of the years in the series).
+- Zero printed in the source: 29 years (18.7 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (1.3 % of the years in the series).
+- No data: 53 years (34.2 % of the years in the series).
+
+### Gap filling
+
+- 1870: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1871-1886: Extension after the last figure with the rate of the world index. Anchor year: 1870. Guide series: the world index (source figures, matched sample).
+- 1887-1888: Extension after the last figure with the rate of the regional index. Anchor year: 1870. Guide series: the index of Africa (source figures, matched sample).
+- 1941-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Africa (source figures, matched sample).
+
+## Coal · Exports
+
+In Ethiopia, coal exports come from EIA, International Energy Statistics from 1993. Of the 73 years in the series, 32 have a source figure; the rest are 36 years with a zero by rule, 4 years lower bound, and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1993 | 2024 | 32 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 2 years (2.7 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (5.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 30 years (40.0 % of the years in the series).
+- Zero set by a rule, not printed: 36 years (48.0 % of the years in the series).
+- No data: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 1968: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1970: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1971: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1970-1972.
+- 1973: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1984: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Ethiopia, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 59 years (38.6 % of the years in the series).
+- Zero set by a rule, not printed: 18 years (11.8 % of the years in the series).
+- Apportioned among today's countries with a share: 17 years (11.1 % of the years in the series).
+- No data: 59 years (38.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Ethiopia, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 39 years (72.2 % of the years in the series).
+- No data: 15 years (27.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Ethiopia, oil imports come from BGS, World Mineral Statistics in 1931-1935 and 1945-1949, from UN Energy Statistics (from 1950) in 1950-1992 and from 1994, and from EIA, International Energy Statistics in 1993. Of the 92 years in the series, 83 have a source figure; the rest are 9 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1949 | 10 | 4.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 3,922.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1993 | 1993 | 1 | 31.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 21,589 Long tons (heredada de la tabla madre), page 247 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 20,412 Long tons (heredada de la tabla madre), page 247 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 19,965 Long tons (heredada de la tabla madre), page 247 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 77 years (83.7 % of the years in the series).
+- Observed, no overlap year to splice: 6 years (6.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 9 years (9.8 % of the years in the series).
+
+### Gap filling
+
+- 1936-1940: Extension after the last figure with the rate of the regional index. Anchor year: 1935. Guide series: the index of Africa (source figures, matched sample).
+- 1941-1944: Backcast before the first figure with the rate of the regional index. Anchor year: 1945. Guide series: the index of Africa (source figures, matched sample).
+
+## Oil · Exports
+
+In Ethiopia, oil exports come from UN Energy Statistics (from 1950) in 1967-1968, 1970-1992, and 1994-1999. Of the 55 years in the series, 31 have a source figure; the rest are 17 years with a zero by rule, 4 years estimated, and 3 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1967 | 1999 | 31 | 196.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 29 years (46.8 % of the years in the series).
+- Estimated from the partner's report: 3 years (4.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 4 years (6.5 % of the years in the series).
+- Zero printed in the source: 2 years (3.2 % of the years in the series).
+- Zero set by a rule, not printed: 17 years (27.4 % of the years in the series).
+- No data: 7 years (11.3 % of the years in the series).
+
+### Gap filling
+
+- 1964: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1970-1974. Guide series: what the trading partners declare.
+- 1969: Straight line between two figures of the same source, over a short gap. Anchor years: 1968-1970.
+- 1993: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1994-1997. Guide series: what the trading partners declare.
+- 2000: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1999-2001.
+- 2001: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1994-1997. Guide series: what the trading partners declare.
+- 2002: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 2001-2003.
+- 2011: After the last figure, which is zero: the rate of any proxy applied to zero gives zero. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2003.
+
+## Oil · Apparent consumption
+
+In Ethiopia, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 51 years (55.4 % of the years in the series).
+- Apportioned among today's countries with a share: 41 years (44.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

@@ -1,0 +1,338 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Zimbabue: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Zimbabue: 8 series (combustible por flujo) entre 1903 y 2024; el 50,9 % de los valores es observado en la fuente, el 26,0 % derivado, el 7,2 % estimado, el 9,1 % cero (publicado o por regla) y el 2,6 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Darmstadter y otros, Energy in the World Economy (lectura anterior).
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 564 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1903 a 1952, el consumo aparente de carbón de Zimbabue es la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- En 1954, el consumo aparente de carbón de Zimbabue es la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1955, el consumo aparente de carbón de Zimbabue es entre el 65,2 % y el 65,2 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1954-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1957, el consumo aparente de carbón de Zimbabue es entre el 62,7 % y el 62,7 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1954-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1960, el consumo aparente de carbón de Zimbabue es entre el 58,9 % y el 58,9 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1954-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1964 a 1979, el consumo aparente de carbón de Zimbabue es la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, el consumo aparente de carbón de Zimbabue es la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1903 a 1952, las exportaciones de carbón de Zimbabue son la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- De 1953 a 1954, las exportaciones de carbón de Zimbabue son la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1961 a 1963, las exportaciones de carbón de Zimbabue son la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1964 a 1979, las exportaciones de carbón de Zimbabue son la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, las exportaciones de carbón de Zimbabue son la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1909 a 1925, las importaciones de carbón de Zimbabue son la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- De 1929 a 1952, las importaciones de carbón de Zimbabue son la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- De 1953 a 1954, las importaciones de carbón de Zimbabue son la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1961 a 1963, las importaciones de carbón de Zimbabue son la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1964 a 1979, las importaciones de carbón de Zimbabue son la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, las importaciones de carbón de Zimbabue son la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1903 a 1952, la producción de carbón de Zimbabue es la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- En 1953, la producción de carbón de Zimbabue es el 96,6 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1954, la producción de carbón de Zimbabue es la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1955, la producción de carbón de Zimbabue es el 96,6 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1956, la producción de carbón de Zimbabue es la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1957, la producción de carbón de Zimbabue es el 96,6 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1958 a 1959, la producción de carbón de Zimbabue es la cifra de Southern Rhodesia (within Federation, 1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 1963, la producción de carbón de Zimbabue es el 96,6 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1964 a 1979, la producción de carbón de Zimbabue es la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, la producción de carbón de Zimbabue es la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1952, el consumo aparente de petróleo de Zimbabue es la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- De 1953 a 1963, el consumo aparente de petróleo de Zimbabue es entre el 66,2 % y el 68,8 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1952-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1964 a 1979, el consumo aparente de petróleo de Zimbabue es la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, el consumo aparente de petróleo de Zimbabue es la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1964 a 1979, las exportaciones de petróleo de Zimbabue son la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, las exportaciones de petróleo de Zimbabue son la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 1952, las importaciones de petróleo de Zimbabue son la cifra de Zimbabwe (1900-1953), el territorio de ese tramo.
+- De 1964 a 1979, las importaciones de petróleo de Zimbabue son la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2024, las importaciones de petróleo de Zimbabue son la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1964 a 1979, la producción de petróleo de Zimbabue es la cifra de Zimbabwe (1964-1980), el territorio de ese tramo.
+- De 1980 a 2003, la producción de petróleo de Zimbabue es la cifra de Zimbabwe (1980-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Zimbabue, la producción de carbón sale de Mitchell, International Historical Statistics en 1903-1912, 1954, 1956 y 1958-1959, de BGS, World Mineral Statistics en 1913-1940 y 1942-1952, de USBM, Minerals Yearbook en 1941, de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1953, 1955, 1957 y 1960-1963, de ONU, Estadísticas de energía (desde 1950) en 1964-2022 y de Energy Institute, Statistical Review of World Energy desde 2023. De los 122 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1903 | 1959 | 14 | 384,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1952 | 39 | 1.067,7 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1941 | 1941 | 1 | 38,1 | Las cifras pueden publicarse citando la fuente. |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1953 | 1963 | 7 | 547,9 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 59 | 5.688,5 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 294,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1952: cifra impresa 2.518.947 Long tons, página 76 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1951: cifra impresa 2.263.794 Long tons, página 76 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1950: cifra impresa 2.094.501 Long tons, página 76 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1957: cifra impresa 3.853 10^3 m.t., página 234 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1960: cifra impresa 3.559 10^3 m.t., página 234 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1955: cifra impresa 3.315 10^3 m.t., página 234 (transcripción cotejada con el original).
+- USBM, Minerals Yearbook, 1941: cifra impresa 1.412 thousands of metric tons, página 356 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 113 años (92,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,6 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 7 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Zimbabue, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1909, 1912 y 1917, de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1953 y 1961-1963, de BGS, World Mineral Statistics en 1931-1952 y de ONU, Estadísticas de energía (desde 1950) en 1964-2022. De los 107 años de la serie, 90 tienen cifra de fuente; el resto son 15 años estimados y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1909 | 1917 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1963 | 6 | 1,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1931 | 1952 | 22 | 0,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 59 | 54,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1951: cifra impresa 6.902 Long tons (heredada de la tabla madre), página 93 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1952: cifra impresa 6.347 Long tons (heredada de la tabla madre), página 93 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1950: cifra impresa 3.582 Long tons (heredada de la tabla madre), página 93 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 10 10^3 m.t. coal equiv., página 387 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1962: cifra impresa 10 10^3 m.t. coal equiv., página 387 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1963: cifra impresa 10 10^3 m.t. coal equiv., página 387 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1909: cifra impresa 70 Tons of 2,000 Lbs., página 133 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1917: cifra impresa 10 Tons of 2,000 Lbs., página 134 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1912: cifra impresa 3 Tons of 2,000 Lbs., página 133 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 83 años (71,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (2,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 15 años (12,9 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (3,4 % de los años de la serie).
+- Sin dato: 9 años (7,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1910-1911: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1909-1912. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1913-1916: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1912-1917. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1918-1924: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1917-1925.
+- 1930: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1929-1931.
+- 1954: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1953-1955.
+
+## Carbón · Exportaciones
+
+En Zimbabue, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1909-1917, de BGS, World Mineral Statistics en 1920-1952, de Darmstadter y otros, Energy in the World Economy en 1953 y 1961-1963, de ONU, Estadísticas de energía (desde 1950) en 1964-1997, 1999-2004 y 2009-2022, de EIA, International Energy Statistics en 1998 y 2007 y de UN Comtrade desde 2023. De los 116 años de la serie, 104 tienen cifra de fuente; el resto son 9 años estimados, 2 años observados y reescalados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1909 | 1917 | 9 | 9,8 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1952 | 33 | 411,9 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1953 | 1963 | 4 | 140,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 54 | 342,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1998 | 2007 | 2 | 2,6 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2023 | 2024 | 2 | 27,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1952: cifra impresa 956.091 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 904.825 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1951: cifra impresa 877.776 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 1.440 10^3 m.t. coal equiv., página 388 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1962: cifra impresa 1.240 10^3 m.t. coal equiv., página 388 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1963: cifra impresa 1.240 10^3 m.t. coal equiv., página 388 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1917: cifra impresa 102.314 Tons of 2,000 lbs., página 136 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1916: cifra impresa 86.354 Tons of 2,000 lbs., página 136 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1914: cifra impresa 78.477 Tons of 2,000 lbs., página 136 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 90 años (73,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (3,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 9 años (7,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (7,4 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (2,5 % de los años de la serie).
+- Sin dato: 6 años (4,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1903-1908: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1909. Serie guía: la producción del territorio.
+- 1918: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1917. Serie guía: la producción del territorio.
+- 1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1954: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1953-1955.
+- 2005: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2001-2009. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Zimbabue, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 112 años (91,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 3 años (2,5 % de los años de la serie).
+- Sin dato: 7 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Zimbabue, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 40 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Zimbabue, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1952 y de ONU, Estadísticas de energía (desde 1950) en 1964-2022. De los 94 años de la serie, 92 tienen cifra de fuente; el resto son 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1952 | 33 | 58,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 59 | 2.215,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1952: cifra impresa 167.198 Long tons, página 250 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1951: cifra impresa 152.034 Long tons, página 250 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1950: cifra impresa 125.631 Long tons, página 250 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (87,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,9 % de los años de la serie).
+- Sin dato: 11 años (10,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Zimbabue, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1964-1994. De los 61 años de la serie, 31 tienen cifra de fuente; el resto son 19 años de espejo y 11 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 1994 | 31 | 6,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 6 años (9,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 19 años (31,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 11 años (18,0 % de los años de la serie).
+- Cero impreso en la fuente: 25 años (41,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1995-1996: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1991-1992. Serie guía: lo que declaran los socios comerciales.
+- 1997-1998: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1996-1999. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1999-2002: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1991-1992. Serie guía: lo que declaran los socios comerciales.
+- 2003-2004: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2005-2006: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2004-2007. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2007-2008: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2009: Tendencia del índice de la región, anclada en dos cifras. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 2008-2010. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2010: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2011: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2010-2012. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2012: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2013: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2012-2014. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2014: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2015-2017: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2014-2018. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2018-2022: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2023: Tendencia del índice de la región, anclada en dos cifras. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 2022-2024. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Zimbabue, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 94 años (89,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 11 años (10,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

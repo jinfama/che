@@ -1,0 +1,262 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Costa Rica: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Costa Rica: 8 series (combustible por flujo) entre 1870 y 2024; el 30,6 % de los valores es observado en la fuente, el 36,4 % derivado, el 13,8 % estimado, el 19,2 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y AIE, World Energy Balances Highlights.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1870 a 2023, el consumo aparente de carbón de Costa Rica es la cifra de Costa Rica, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1913 a 2024, las exportaciones de carbón de Costa Rica son la cifra de Costa Rica, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1901 a 2023, las importaciones de carbón de Costa Rica son la cifra de Costa Rica, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1970, la producción de carbón de Costa Rica es la cifra de Costa Rica, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 2024, el consumo aparente de petróleo de Costa Rica es la cifra de Costa Rica, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2020, las exportaciones de petróleo de Costa Rica son la cifra de Costa Rica, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 2024, las importaciones de petróleo de Costa Rica son la cifra de Costa Rica, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1970, la producción de petróleo de Costa Rica es la cifra de Costa Rica, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Costa Rica, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 21 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Costa Rica, las importaciones de carbón salen de BGS, World Mineral Statistics en 1928-1929, 1931-1935, 1938-1950, 1953-1955, 1960-1964, 1966 y 1968-1969, de AIE, World Energy Balances Highlights en 1971-1988, de UN Comtrade en 1995-1996 y de ONU, Estadísticas de energía (desde 1950) desde 2000. De los 123 años de la serie, 75 tienen cifra de fuente; el resto son 31 años estimados, 10 años de cota mínima, 5 años con cero por regla y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1969 | 31 | 0,7 | Licencia sin decidir. |
+| AIE, World Energy Balances Highlights | 1971 | 1988 | 18 | 0,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| UN Comtrade | 1995 | 1996 | 2 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 2000 | 2023 | 24 | 9,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 7.761 Long ton, página 103 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 3.046 Long tons, página 118 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 2.951 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 24 años (19,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 51 años (41,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (8,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 31 años (25,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (4,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1912: Importación derivada del consumo publicado. Años de anclaje: 1905-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1913: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1905-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1914-1920: Importación derivada del consumo publicado. Años de anclaje: 1905-1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1921-1923: Importación derivada del consumo publicado. Años de anclaje: 1905-1924. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1925-1927: Importación derivada del consumo publicado. Años de anclaje: 1924-1928. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1930: Importación derivada del consumo publicado. Años de anclaje: 1929-1931. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1936-1937: Importación derivada del consumo publicado. Años de anclaje: 1935-1938. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1951: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1965: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Serie guía: BGS, World Mineral Statistics.
+- 1967: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Serie guía: BGS, World Mineral Statistics.
+- 1970: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1989: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1988. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1990: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1991. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1991-1992: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2000-2002. Serie guía: lo que declaran los socios comerciales.
+- 1993: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1992. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1994: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1995. Serie guía: EIA, International Energy Statistics.
+- 1997-1998: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1996. Serie guía: EIA, International Energy Statistics.
+- 1999: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2000. Serie guía: EIA, International Energy Statistics.
+
+## Carbón · Exportaciones
+
+En Costa Rica, las exportaciones de carbón salen de AIE, World Energy Balances Highlights en 1971-2023 y de UN Comtrade en 2024. De los 112 años de la serie, 54 tienen cifra de fuente; el resto son 37 años estimados, 18 años con cero por regla y 3 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 1971 | 2023 | 53 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| UN Comtrade | 2024 | 2024 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 37 años (33,0 % de los años de la serie).
+- Cero impreso en la fuente: 53 años (47,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 18 años (16,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1914-1949: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1913-1950.
+- 1965: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1966: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1965-1967. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1967: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Costa Rica, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 154 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Costa Rica, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 21 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Costa Rica, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925, 1928-1929 y 1931-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 105 años de la serie, 96 tienen cifra de fuente; el resto son 8 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 22 | 45,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 3.889,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 90.893 , página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 82.344 , página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 81.065 , página 248 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (70,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 22 años (21,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (7,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1922-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1926-1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1928. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Costa Rica, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) desde 1968. De los 71 años de la serie, 53 tienen cifra de fuente; el resto son 12 años con cero por regla, 5 años estimados y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1968 | 2020 | 53 | 137,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 46 años (64,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (7,0 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (9,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962-1966: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1961-1967.
+- 1967: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Costa Rica, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

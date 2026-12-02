@@ -1,0 +1,449 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Algeria: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Algeria: 12 series (fuel by flow) between 1860 and 2024; 51.5 % of the values are observed in the source, 25.1 % derived, 6.8 % estimated, 9.6 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and Energy Institute, Statistical Review of World Energy.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1860 to 1885, apparent coal consumption in Algeria is the figure of Algeria, the territory of that stretch.
+- From 1919 to 1961, apparent coal consumption in Algeria is the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2022, apparent coal consumption in Algeria is the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1919 to 1961, coal exports in Algeria are the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 1977, coal exports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+- From 1979 to 2024, coal exports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1860 to 1885, coal imports in Algeria are the figure of Algeria, the territory of that stretch.
+- From 1919 to 1961, coal imports in Algeria are the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, coal imports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Coal · Production**
+
+- In 1918, coal production in Algeria is the figure of Algeria (1902-1919), the territory of that stretch.
+- From 1919 to 1961, coal production in Algeria is the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2022, coal production in Algeria is the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 1961, apparent gas consumption in Algeria is the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, apparent gas consumption in Algeria is the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1961, gas exports in Algeria are the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, gas exports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1961, gas imports in Algeria are the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 1967, gas imports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+- In 1972, gas imports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+- From 1988 to 1989, gas imports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Gas · Production**
+
+- From 1939 to 1961, gas production in Algeria is the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, gas production in Algeria is the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1920 to 1961, apparent oil consumption in Algeria is the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, apparent oil consumption in Algeria is the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1923 to 1961, oil exports in Algeria are the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, oil exports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1920 to 1961, oil imports in Algeria are the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, oil imports in Algeria are the figure of Algeria (1962-2025), the territory of that stretch.
+
+**Oil · Production**
+
+- From 1916 to 1918, oil production in Algeria is the figure of Algeria (1902-1919), the territory of that stretch.
+- From 1919 to 1961, oil production in Algeria is the figure of Algeria (1919-1962), the territory of that stretch.
+- From 1962 to 2024, oil production in Algeria is the figure of Algeria (1962-2025), the territory of that stretch.
+
+## Coal · Production
+
+In Algeria, coal production comes from Mitchell, International Historical Statistics in 1918-1919, from BGS, World Mineral Statistics in 1920-1949, from UN Energy Statistics (from 1950) in 1950-1999, and from Our World in Data, Energy in 2000-2016. Of the 105 years in the series, 99 have a source figure; the rest are 6 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1918 | 1919 | 2 | 0.4 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 54.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1999 | 50 | 93.1 | The figures may be published citing the source. |
+| Our World in Data, Energy | 2000 | 2016 | 17 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 261,000 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 219,070 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 211,496 Long tons, page 71 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 81 years (77.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.0 % of the years in the series).
+- Zero printed in the source: 17 years (16.2 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (5.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Algeria, coal imports come from BGS, World Mineral Statistics in 1920-1944 and 1950-1959 and from UN Energy Statistics (from 1950) in 1960-2022. Of the 132 years in the series, 98 have a source figure; the rest are 22 years estimated, 10 years lower bound, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1959 | 35 | 526.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1960 | 2022 | 63 | 733.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 870,000 Long tons (heredada de la tabla madre), page 94 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1933: printed figure 644,458 Long tons, page 111 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1943: printed figure 630,000 Long tons (heredada de la tabla madre), page 94 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 66 years (40.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 25 years (15.2 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.2 % of the years in the series).
+- Lower bound: sum of what is known: 10 years (6.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 22 years (13.3 % of the years in the series).
+- Zero printed in the source: 7 years (4.2 % of the years in the series).
+- No data: 33 years (20.0 % of the years in the series).
+
+### Gap filling
+
+- 1860-1861: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1862-1866: Trend of the world index, anchored on two figures. Anchor years: 1861-1867. Guide series: the world index (source figures, matched sample).
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868: Trend of the world index, anchored on two figures. Anchor years: 1867-1869. Guide series: the world index (source figures, matched sample).
+- 1869-1872: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1873: Trend of the world index, anchored on two figures. Anchor years: 1872-1874. Guide series: the world index (source figures, matched sample).
+- 1874: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1875-1876: Trend of the world index, anchored on two figures. Anchor years: 1874-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Trend of the world index, anchored on two figures. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample).
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1885: Extension after the last figure with the rate of the world index. Anchor year: 1879. Guide series: the world index (source figures, matched sample).
+- 1919: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1945-1946: Trend of the regional index, anchored on two figures. Anchor years: 1944-1950. Guide series: the index of Africa (source figures, matched sample).
+- 1947: Trend of the regional index, anchored on two figures. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor years: 1944-1950. Guide series: the index of Africa (source figures, matched sample).
+- 1948-1949: Trend of the regional index, anchored on two figures. Anchor years: 1944-1950. Guide series: the index of Africa (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Coal · Exports
+
+In Algeria, coal exports come from BGS, World Mineral Statistics in 1922-1923, 1931-1932, 1934-1938, 1944, and 1947-1960, from Darmstadter and others, Energy in the World Economy in 1925 and 1961, and from EIA, International Energy Statistics from 1980. Of the 105 years in the series, 71 have a source figure; the rest are 20 years estimated, 9 years lower bound, and 5 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1960 | 24 | 103.5 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1961 | 2 | 0.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1935: printed figure 914,176 Long tons, page 99 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 809,009 Long tons, page 104 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 723,085 Long tons, page 104 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 15 10^3 m.t. coal equiv., page 379 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1961: printed figure 0 10^3 m.t. coal equiv., page 380 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 22 years (20.8 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (0.9 % of the years in the series).
+- Lower bound: sum of what is known: 9 years (8.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 20 years (18.9 % of the years in the series).
+- Zero printed in the source: 48 years (45.3 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (4.7 % of the years in the series).
+- No data: 1 year (0.9 % of the years in the series).
+
+### Gap filling
+
+- 1919-1920: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1922. Guide series: the territory's production.
+- 1921: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1924: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1923. Guide series: the territory's production.
+- 1926-1928: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1925. Guide series: the territory's production.
+- 1929-1930: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1931. Guide series: the territory's production.
+- 1933: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1932-1934. Guide series: the territory's production.
+- 1939-1943: Straight line between two known figures, one of which is zero. Anchor years: 1938-1944.
+- 1945-1946: Straight line between two known figures, one of which is zero. Anchor years: 1944-1947.
+- 1962: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1964-1968: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1969-1970: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1968-1971. Guide series: the territory's production.
+- 1971-1972: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1973: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1972-1974.
+- 1976: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Algeria, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 130 years (79.8 % of the years in the series).
+- No data: 33 years (20.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Algeria, oil production comes from Etemad and Luciani, World Energy Production in 1916-1920, from BGS, World Mineral Statistics in 1921-1949, from UN Energy Statistics (from 1950) in 1950-2022, and from EIA, International Energy Statistics from 2023. All 109 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1916 | 1920 | 5 | 0.2 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1921 | 1949 | 29 | 0.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 155,433.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 5,109.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1929: printed figure 3,000 Long tons, page 238 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1930: printed figure 2,376 Long tons, page 238 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1925: printed figure 1,793 Long tons, page 229 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1919: printed figure 1 (thousand metric tons), page 153 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1920: printed figure 1 (thousand metric tons), page 153 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1916: printed figure 1 (thousand metric tons), page 153 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 76 years (69.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 33 years (30.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Algeria, oil imports come from BGS, World Mineral Statistics in 1922-1931, 1933-1940, and 1944-1949 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 105 years in the series, 97 have a source figure; the rest are 6 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 24 | 204.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 3,358.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 483,819 Long tons (heredada de la tabla madre), page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 457,550 Long tons (heredada de la tabla madre), page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 380,121 Long tons (heredada de la tabla madre), page 246 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 73 years (69.5 % of the years in the series).
+- Observed, no overlap year to splice: 24 years (22.9 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (5.7 % of the years in the series).
+
+### Gap filling
+
+- 1920-1921: Backcast before the first figure with the rate of the regional index. Anchor year: 1922. Guide series: the index of Africa (source figures, matched sample).
+- 1932: Trend of the regional index, anchored on two figures. Anchor years: 1931-1933. Guide series: the index of Africa (source figures, matched sample).
+- 1941-1942: Trend of the same variable in another source, anchored on two figures. Anchor years: 1940-1944. Guide series: BGS, World Mineral Statistics.
+- 1943: Trend of the regional index, anchored on two figures. Anchor years: 1940-1944. Guide series: the index of Africa (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Algeria, oil exports come from Imperial Institute, Statistical Summary (earlier reading) in 1923, from Darmstadter and others, Energy in the World Economy in 1925 and 1929, from BGS, World Mineral Statistics in 1931-1932, 1934-1938, and 1944-1949, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 102 years in the series, 89 have a source figure; the rest are 11 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1923 | 1 | 0.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1929 | 2 | 0.2 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1931 | 1949 | 13 | 0.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 132,830.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 206,712 Gallon, page 215 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1932: printed figure 2,138 Long tons, page 282 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1931: printed figure 1,044 Long tons, page 282 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 743 Long tons, page 299 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 4 10^3 m.t., page 379 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 0 10^3 m.t., page 379 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 73 years (71.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 13 years (12.7 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (2.0 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 11 years (10.8 % of the years in the series).
+- Zero printed in the source: 1 year (1.0 % of the years in the series).
+
+### Gap filling
+
+- 1924: Straight line between two known figures, one of which is zero. Anchor years: 1923-1925.
+- 1926-1928: Straight line between two known figures, one of which is zero. Anchor years: 1925-1929.
+- 1930: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1929. Guide series: the territory's production.
+- 1933: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1932-1934. Guide series: the territory's production.
+- 1939-1943: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1938-1944. Guide series: the territory's production.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Algeria, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 105 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Algeria, gas production comes from Etemad and Luciani, World Energy Production in 1939-1960, from UN Energy Statistics (from 1950) in 1961-2022, and from Energy Institute, Statistical Review of World Energy from 2023. All 86 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1939 | 1960 | 22 | 64.7 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1961 | 2022 | 62 | 107,569.9 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 7,193.2 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1959: printed figure 120 (millions cubic meters), page 123 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1960: printed figure 5,143 TERAJOULES, page 298 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1958: printed figure 110 (millions cubic meters), page 123 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 62 years (72.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 24 years (27.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Algeria, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 21 years (52.5 % of the years in the series).
+- No data: 19 years (47.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Algeria, gas exports come from UN Energy Statistics (from 1950) in 1964-2022 and from EIA, International Energy Statistics from 2023. Of the 75 years in the series, 61 have a source figure; the rest are 14 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1964 | 2022 | 59 | 66,263.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 3,587.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 61 years (81.3 % of the years in the series).
+- Zero set by a rule, not printed: 14 years (18.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Algeria, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

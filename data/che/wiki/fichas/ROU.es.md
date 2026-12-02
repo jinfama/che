@@ -1,0 +1,521 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Rumanía: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Rumanía: 12 series (combustible por flujo) entre 1860 y 2024; el 53,0 % de los valores es observado en la fuente, el 25,8 % derivado, el 9,6 % estimado, el 6,3 % cero (publicado o por regla) y el 2,6 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1912, el consumo aparente de carbón de Rumanía es la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, el consumo aparente de carbón de Rumanía es la cifra de Romania (1913-1918), el territorio de ese tramo.
+- De 1920 a 1939, el consumo aparente de carbón de Rumanía es la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1940 a 1946, el consumo aparente de carbón de Rumanía es la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1950 a 2024, el consumo aparente de carbón de Rumanía es la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1920 a 1939, las exportaciones de carbón de Rumanía son la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1950 a 2024, las exportaciones de carbón de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1912, las importaciones de carbón de Rumanía son la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, las importaciones de carbón de Rumanía son la cifra de Romania (1913-1918), el territorio de ese tramo.
+- De 1920 a 1939, las importaciones de carbón de Rumanía son la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1940 a 1946, las importaciones de carbón de Rumanía son la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1950 a 2024, las importaciones de carbón de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1860 a 1912, la producción de carbón de Rumanía es la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, la producción de carbón de Rumanía es la cifra de Romania (1913-1918), el territorio de ese tramo.
+- En 1918, la producción de carbón de Rumanía es la cifra de Romania (1918-1919), el territorio de ese tramo.
+- En 1919, la producción de carbón de Rumanía es la cifra de Romania (1919-1920), el territorio de ese tramo.
+- De 1920 a 1939, la producción de carbón de Rumanía es entre el 100,0 % y el 100,0 % del de Romania (1920-1940), con las cuotas de .
+- De 1940 a 1946, la producción de carbón de Rumanía es la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1947 a 2024, la producción de carbón de Rumanía es la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Rumanía es la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1959 a 1990, las exportaciones de gas de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+- En 1994, las exportaciones de gas de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+- De 1996 a 2024, las exportaciones de gas de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1969, las importaciones de gas de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+- De 1978 a 2024, las importaciones de gas de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1910 a 1912, la producción de gas de Rumanía es la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1916, la producción de gas de Rumanía es la cifra de Romania (1913-1918), el territorio de ese tramo.
+- En 1918, la producción de gas de Rumanía es la cifra de Romania (1918-1919), el territorio de ese tramo.
+- En 1919, la producción de gas de Rumanía es la cifra de Romania (1919-1920), el territorio de ese tramo.
+- De 1920 a 1939, la producción de gas de Rumanía es la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1940 a 1946, la producción de gas de Rumanía es la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1947 a 2024, la producción de gas de Rumanía es la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1861 a 1912, el consumo aparente de petróleo de Rumanía es la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, el consumo aparente de petróleo de Rumanía es la cifra de Romania (1913-1918), el territorio de ese tramo.
+- De 1920 a 1939, el consumo aparente de petróleo de Rumanía es la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1940 a 1946, el consumo aparente de petróleo de Rumanía es la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1947 a 2024, el consumo aparente de petróleo de Rumanía es la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1861 a 1912, las exportaciones de petróleo de Rumanía son la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, las exportaciones de petróleo de Rumanía son la cifra de Romania (1913-1918), el territorio de ese tramo.
+- De 1920 a 1939, las exportaciones de petróleo de Rumanía son la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1940 a 1946, las exportaciones de petróleo de Rumanía son la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1947 a 2024, las exportaciones de petróleo de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1911 a 1912, las importaciones de petróleo de Rumanía son la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, las importaciones de petróleo de Rumanía son la cifra de Romania (1913-1918), el territorio de ese tramo.
+- De 1920 a 1939, las importaciones de petróleo de Rumanía son la cifra de Romania (1920-1940), el territorio de ese tramo.
+- De 1940 a 1946, las importaciones de petróleo de Rumanía son la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1950 a 2024, las importaciones de petróleo de Rumanía son la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1861 a 1912, la producción de petróleo de Rumanía es la cifra de Romania (to 1913), el territorio de ese tramo.
+- De 1913 a 1917, la producción de petróleo de Rumanía es la cifra de Romania (1913-1918), el territorio de ese tramo.
+- En 1918, la producción de petróleo de Rumanía es la cifra de Romania (1918-1919), el territorio de ese tramo.
+- En 1919, la producción de petróleo de Rumanía es la cifra de Romania (1919-1920), el territorio de ese tramo.
+- De 1920 a 1939, la producción de petróleo de Rumanía es el 100,0 % del de Romania (1920-1940), con la cuota de  aplicada a todos los años.
+- De 1940 a 1946, la producción de petróleo de Rumanía es la cifra de Romania (1940-1947), el territorio de ese tramo.
+- De 1947 a 2024, la producción de petróleo de Rumanía es la cifra de Romania (1947-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Rumanía, la producción de carbón sale de Mitchell, International Historical Statistics en 1898-1916, 1919 y 1933, de Etemad y Luciani, World Energy Production en 1917-1918 y 1948, de BGS, World Mineral Statistics en 1920-1932, 1934-1939 y 1943-1947, de USBM, Minerals Yearbook en 1940-1942, de ONU, World Energy Supplies 1929-1950 en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 165 años de la serie, 127 tienen cifra de fuente; el resto son 38 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1898 | 1933 | 21 | 76,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| Etemad y Luciani, World Energy Production | 1917 | 1948 | 3 | 56,4 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1947 | 24 | 603,5 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1940 | 1942 | 3 | 74,7 | Las cifras pueden publicarse citando la fuente. |
+| ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 19,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 18.922,4 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 80,2 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1927: cifra impresa 3.172.558 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 2.979.429 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 2.997.919 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1948: cifra impresa 2.946 (thousand metric tons), página 86 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1917: cifra impresa 322 (thousand metric tons), página 120 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1918: cifra impresa 235 (thousand metric tons), página 120 (transcripción cotejada con el original). La imagen original es de uso interno.
+- ONU, World Energy Supplies 1929-1950, 1949: cifra impresa 926 Thousand metric tons coal equivalent / Equivalence en houille, en milliers de tonnes métriques, página 79 (transcripción cotejada con el original).
+- USBM, Minerals Yearbook, 1940: cifra impresa 2.681 thousands of metric tons, página 343 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1942: cifra impresa 2.652 thousands of metric tons, página 349 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1941: cifra impresa 2.459 thousands of metric tons, página 343 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 100 años (60,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (2,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (1,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 38 años (23,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 20 años (12,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1897: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1898. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En Rumanía, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1882-1911 y 1913, de BGS, World Mineral Statistics en 1922, 1930-1940 y 2006, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1927, de ONU, Estadísticas de energía (desde 1950) en 1950-2005 y 2007-2023 y de EIA, International Energy Statistics en 2024. De los 160 años de la serie, 123 tienen cifra de fuente; el resto son 27 años estimados y 10 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1882 | 1913 | 31 | 200,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1922 | 2006 | 13 | 120,3 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1927 | 5 | 22,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 4.388,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 7,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 201.269 Long ton, página 87 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa 227.533 Long ton, página 87 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 174.982 Long ton, página 87 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1930: cifra impresa 163.315 Long ton, página 100 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 72.019 Long tons, página 110 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1932: cifra impresa 60.170 Long tons, página 110 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 105 años (63,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 11 años (6,7 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (6,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (16,4 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (3,6 % de los años de la serie).
+- Sin dato: 5 años (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1869-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1879. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1881: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1882. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1912: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1911-1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1914-1917: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1922. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1928: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1927. Serie guía: Mitchell, International Historical Statistics.
+- 1929: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1930. Serie guía: Mitchell, International Historical Statistics.
+- 1941-1946: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Rumanía, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1922-1923, 1928, 1931-1937 y 2006, de Imperial Institute, Statistical Summary (lectura anterior) en 1924-1927, de ONU, Estadísticas de energía (desde 1950) en 1950-1989, 2001-2005 y 2007-2023 y de UN Comtrade en 1991-1994 y 1996-1997. De los 95 años de la serie, 83 tienen cifra de fuente; el resto son 8 años estimados, 3 años observados y reescalados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 2006 | 11 | 4,3 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1927 | 4 | 1,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 62 | 14,9 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1991 | 1997 | 6 | 0,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 30.732 Long ton, página 83 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 27.545 Long ton, página 75 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa 21.814 Long ton, página 75 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1922: cifra impresa 71.484 Long ton, página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 34.704 Long ton, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 33.288 Long tons, página 98 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 38 años (36,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (2,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (3,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (7,6 % de los años de la serie).
+- Cero impreso en la fuente: 41 años (39,0 % de los años de la serie).
+- Sin dato: 10 años (9,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1921: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1922. Serie guía: la producción del territorio.
+- 1929-1930: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1928-1931. Serie guía: la producción del territorio.
+- 1938-1939: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1937. Serie guía: la producción del territorio.
+- 1990: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1989-1991.
+- 1995: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1994-1996. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Rumanía, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 160 años (97,0 % de los años de la serie).
+- Sin dato: 5 años (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Rumanía, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1861-1898, de Etemad y Luciani, World Energy Production en 1899-1912, de Mitchell, International Historical Statistics en 1913-1919, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 164 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1861 | 1898 | 38 | 46,9 | Las cifras pueden publicarse citando la fuente. |
+| Etemad y Luciani, World Energy Production | 1899 | 1912 | 14 | 435,7 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1913 | 1919 | 7 | 380,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 6.176,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 27.380,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 118,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 8.566.037 Long tons, página 280 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 8.332.493 Long tons, página 272 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 8.243.729 Long tons, página 275 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1912: cifra impresa 1.899 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1911: cifra impresa 1.625 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1909: cifra impresa 1.356 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USGS, Mineral Resources of the United States, 1898: cifra impresa 776 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1892: cifra impresa 593 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1895: cifra impresa 576 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 126 años (76,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 18 años (11,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 20 años (12,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Rumanía, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1926 y 1930-1940 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 109 años de la serie, 90 tienen cifra de fuente; el resto son 13 años estimados, 4 años de cota mínima, 1 año observado y reescalado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1940 | 16 | 1,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 23.644,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 3.312 Long ton, página 261 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 2.727 Long tons, página 317 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 2.602 Long tons, página 298 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 72 años (63,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 4 años (3,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (11,4 % de los años de la serie).
+- Cero impreso en la fuente: 18 años (15,8 % de los años de la serie).
+- Sin dato: 5 años (4,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1914: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1913-1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1922. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1927: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1926. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1928: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1941-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1940. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1946: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Rumanía, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1883-1914, de BGS, World Mineral Statistics en 1920-1947 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 162 años de la serie, 134 tienen cifra de fuente; el resto son 27 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1883 | 1914 | 32 | 274,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1947 | 28 | 3.654,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 17.119,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1935: cifra impresa 6.453.746 Long tons, página 289 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 6.394.716 Long tons, página 289 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 6.242.735 Long tons, página 298 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 133 años (81,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (0,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (16,5 % de los años de la serie).
+- Sin dato: 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1861-1882: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1883. Serie guía: la producción del territorio.
+- 1915-1917: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1914. Serie guía: la producción del territorio.
+- 1948: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1947. Serie guía: la producción del territorio.
+- 1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Rumanía, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 162 años (98,8 % de los años de la serie).
+- Sin dato: 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Rumanía, la producción de gas sale de Mitchell, International Historical Statistics (lectura anterior) en 1910-1912, de Mitchell, International Historical Statistics en 1913-1916, 1919 y 1947-1948, de Mohr y colaboradores, proyección de combustibles fósiles en 1918, de BGS, World Mineral Statistics en 1920-1942 y 1944-1946, de Etemad y Luciani, World Energy Production en 1943 y 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 114 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics (lectura anterior) | 1910 | 1912 | 3 | 6,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics | 1913 | 1948 | 7 | 129,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1918 | 1918 | 1 | 0,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1946 | 26 | 1.056,2 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1943 | 1949 | 2 | 197,6 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 47.873,4 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 320,9 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 75.236.368 Thousand cubic feet, página 282 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 70.881.799 Thousand cubic feet, página 282 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 65.692 Million cubic feet, página 232 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1949: cifra impresa 4.720 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1943: cifra impresa 1.412 (millions cubic meters), página 139 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 109 años (94,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (3,5 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,9 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Rumanía, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1978-2023 y de EIA, International Energy Statistics en 2024. De los 67 años de la serie, 47 tienen cifra de fuente; el resto son 20 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1978 | 2023 | 46 | 5.034,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 80,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 47 años (62,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 20 años (26,7 % de los años de la serie).
+- Sin dato: 8 años (10,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Rumanía, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1959-1989 y 2015-2023 y de EIA, International Energy Statistics en 2024. De los 62 años de la serie, 41 tienen cifra de fuente; el resto son 17 años estimados y 4 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1959 | 2023 | 40 | 311,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 82,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 33 años (50,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 17 años (25,8 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (10,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 4 años (6,1 % de los años de la serie).
+- Sin dato: 4 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1998-2014: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1997-2015.
+
+## Gas · Consumo aparente
+
+En Rumanía, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

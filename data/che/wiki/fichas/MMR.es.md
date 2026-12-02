@@ -1,0 +1,417 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Myanmar (Birmania): cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Myanmar (Birmania): 12 series (combustible por flujo) entre 1893 y 2024; el 38,2 % de los valores es observado en la fuente, el 21,5 % derivado, el 5,1 % estimado, el 15,5 % cero (publicado o por regla) y el 14,9 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y Energy Institute, Statistical Review of World Energy.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1893 a 1913, el consumo aparente de carbón de Myanmar (Birmania) es el 0,3 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de carbón de Myanmar (Birmania) es el 0,3 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 2024, el consumo aparente de carbón de Myanmar (Birmania) es la cifra de Myanmar, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+- De 1965 a 1967, las exportaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+- De 1970 a 1977, las exportaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+- En 1979, las exportaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+- De 1981 a 1982, las exportaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+- De 1984 a 2022, las exportaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1937 a 2024, las importaciones de carbón de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1893 a 1913, la producción de carbón de Myanmar (Birmania) es el 0,0 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de carbón de Myanmar (Birmania) es el 0,0 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1954 a 2024, la producción de carbón de Myanmar (Birmania) es la cifra de Myanmar, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Myanmar (Birmania) es la cifra de Myanmar, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de gas de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1989, las importaciones de gas de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+- De 2020 a 2024, las importaciones de gas de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1950 a 2024, la producción de gas de Myanmar (Birmania) es la cifra de Myanmar, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1893 a 1913, el consumo aparente de petróleo de Myanmar (Birmania) es el 4,8 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de petróleo de Myanmar (Birmania) es el 4,8 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 2024, el consumo aparente de petróleo de Myanmar (Birmania) es la cifra de Myanmar, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1937 a 2024, las exportaciones de petróleo de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1937 a 2024, las importaciones de petróleo de Myanmar (Birmania) son la cifra de Myanmar, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1893 a 1913, la producción de petróleo de Myanmar (Birmania) es el 10,8 % del de India (1893-1914), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 80 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1934, la producción de petróleo de Myanmar (Birmania) es el 10,8 % del de India (1914-1937), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 59 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1935 a 2024, la producción de petróleo de Myanmar (Birmania) es la cifra de Myanmar, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Myanmar (Birmania), la producción de carbón sale de Mitchell, International Historical Statistics en 1893-1912, de BGS, World Mineral Statistics en 1913-1936 y 2024 y de ONU, Estadísticas de energía (desde 1950) en 1954-2023. De los 115 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1893 | 1912 | 20 | 0,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 2024 | 25 | 43,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1954 | 2023 | 70 | 480,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1930: cifra impresa 23.803.048 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 23.418.734 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 23.016.695 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 69 años (52,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 44 años (33,3 % de los años de la serie).
+- Sin dato: 17 años (12,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Myanmar (Birmania), las importaciones de carbón salen de BGS, World Mineral Statistics en 1937-1940, de ONU, Estadísticas de energía (desde 1950) en 1950-2014 y de EIA, International Energy Statistics desde 2023. De los 88 años de la serie, 71 tienen cifra de fuente; el resto son 16 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1937 | 1940 | 4 | 29,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2014 | 65 | 145,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 2,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 399.239 Long tons, página 89 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1940: cifra impresa 321.942 Long tons, página 89 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1939: cifra impresa 287.892 Long tons, página 89 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 51 años (58,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 6 años (6,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 16 años (18,2 % de los años de la serie).
+- Cero impreso en la fuente: 14 años (15,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1941-1945: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1946-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2015-2020: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 2014-2021.
+- 2021: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2011-2012. Serie guía: lo que declaran los socios comerciales.
+- 2022: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2021. Serie guía: EIA, International Energy Statistics.
+
+## Carbón · Exportaciones
+
+En Myanmar (Birmania), las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1994-1998 y 2011-2017. De los 65 años de la serie, 12 tienen cifra de fuente; el resto son 33 años con cero por regla, 15 años estimados y 5 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1994 | 2017 | 12 | 4,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 7 años (9,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 5 años (6,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 15 años (20,5 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (6,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 33 años (45,2 % de los años de la serie).
+- Sin dato: 8 años (11,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1991: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1990-1992.
+- 1992-1993: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1994. Serie guía: lo que declaran los socios comerciales.
+- 1999: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1994. Serie guía: lo que declaran los socios comerciales.
+- 2000-2007: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1999-2008.
+- 2008: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2011-2015. Serie guía: lo que declaran los socios comerciales.
+- 2009: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2008. Serie guía: EIA, International Energy Statistics.
+- 2010: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2011. Serie guía: la producción del territorio.
+- 2018: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2012-2016. Serie guía: lo que declaran los socios comerciales.
+- 2019-2021: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2018. Serie guía: EIA, International Energy Statistics.
+- 2022: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2018. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Myanmar (Birmania), el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 88 años (66,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 44 años (33,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Myanmar (Birmania), la producción de petróleo sale de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919, 1921-1941 y 1945-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 132 años de la serie, 129 tienen cifra de fuente; el resto son 3 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 43,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 33 | 465,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 2.337,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 25,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1941: cifra impresa 1.112.984 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 1.084.548 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 1.064.376 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (55,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 16 años (12,1 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 42 años (31,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Myanmar (Birmania), las importaciones de petróleo salen de BGS, World Mineral Statistics en 1937-1940 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 88 años de la serie, 77 tienen cifra de fuente; el resto son 9 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1937 | 1940 | 4 | 16,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 2.951,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 121.767 Long tons, página 310 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 108.722 Long tons, página 255 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 90.048 Long tons, página 255 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 61 años (69,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (4,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (10,2 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (13,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1940. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1945: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1946-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Myanmar (Birmania), las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1937-1940 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 88 años de la serie, 77 tienen cifra de fuente; el resto son 9 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1937 | 1940 | 4 | 113,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 157,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 701.918 Long tons, página 294 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 695.639 Long tons, página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 675.476 Long tons, página 242 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 49 años (55,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (4,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (10,2 % de los años de la serie).
+- Cero impreso en la fuente: 24 años (27,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1941-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1940-1950.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Myanmar (Birmania), el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 88 años (66,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 44 años (33,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Myanmar (Birmania), la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1950-1963 y 1965-2022, de Etemad y Luciani, World Energy Production en 1964 y de Energy Institute, Statistical Review of World Energy desde 2023. De los 75 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 11.831,7 | Las cifras pueden publicarse citando la fuente. |
+| Etemad y Luciani, World Energy Production | 1964 | 1964 | 1 | 0,4 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 1.076,7 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1964: cifra impresa 10 (millions cubic meters), página 127 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 73 años (97,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Myanmar (Birmania), las importaciones de gas salen de EIA, International Energy Statistics desde 2020. De los 45 años de la serie, 5 tienen cifra de fuente; el resto son 40 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2020 | 2024 | 5 | 24,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 2 años (2,7 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (4,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 40 años (53,3 % de los años de la serie).
+- Sin dato: 30 años (40,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Myanmar (Birmania), las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1998-2019 y 2022 y de EIA, International Energy Statistics en 2020-2021 y desde 2023. De los 75 años de la serie, 27 tienen cifra de fuente; el resto son 48 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1998 | 2022 | 23 | 7.647,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2020 | 2024 | 4 | 1.624,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 25 años (33,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 48 años (64,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Myanmar (Birmania), el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

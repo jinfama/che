@@ -1,0 +1,432 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Barbados: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Barbados: 12 series (combustible por flujo) entre 1860 y 2024; el 38,9 % de los valores es observado en la fuente, el 26,5 % derivado, el 9,1 % estimado, el 16,3 % cero (publicado o por regla) y el 1,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Statistical Abstract del Reino Unido, colonias y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1866, el consumo aparente de carbón de Barbados es el 31,0 % del de British West Indies (colonial aggregate), con la cuota de 1962 aplicada a todos los años. La cuota queda a una distancia de hasta 102 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1884 a 1967, el consumo aparente de carbón de Barbados es la cifra de Barbados, el territorio de ese tramo.
+- De 1970 a 2024, el consumo aparente de carbón de Barbados es la cifra de Barbados, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1884 a 1966, las exportaciones de carbón de Barbados son la cifra de Barbados, el territorio de ese tramo.
+- De 1970 a 2023, las exportaciones de carbón de Barbados son la cifra de Barbados, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1884 a 2024, las importaciones de carbón de Barbados son la cifra de Barbados, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Barbados es la cifra de Barbados, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2023, el consumo aparente de gas de Barbados es la cifra de Barbados, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1966, las exportaciones de gas de Barbados son la cifra de Barbados, el territorio de ese tramo.
+- De 1988 a 1989, las exportaciones de gas de Barbados son la cifra de Barbados, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1966, las importaciones de gas de Barbados son la cifra de Barbados, el territorio de ese tramo.
+- De 1988 a 1996, las importaciones de gas de Barbados son la cifra de Barbados, el territorio de ese tramo.
+- De 2016 a 2023, las importaciones de gas de Barbados son la cifra de Barbados, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1944 a 2024, la producción de gas de Barbados es la cifra de Barbados, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1924 a 1943, el consumo aparente de petróleo de Barbados es la cifra de Barbados, el territorio de ese tramo.
+- De 1944 a 1950, el consumo aparente de petróleo de Barbados es el 2,4 % del de British West Indies (colonial aggregate), con la cuota de 1950 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- En 1951, el consumo aparente de petróleo de Barbados es entre el 2,4 % y el 2,4 % del de British West Indies (colonial aggregate), con la cuota interpolada entre los años 1950-1951. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1952 a 2024, el consumo aparente de petróleo de Barbados es la cifra de Barbados, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de petróleo de Barbados son la cifra de Barbados, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1893 a 1943, las importaciones de petróleo de Barbados son la cifra de Barbados, el territorio de ese tramo.
+- De 1952 a 2024, las importaciones de petróleo de Barbados son la cifra de Barbados, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1924 a 2024, la producción de petróleo de Barbados es la cifra de Barbados, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Barbados, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Barbados, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1884-1898 y 1900-1907, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1928-1932, 1934-1940 y 1945-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1989, de UN Comtrade en 1997-2016 y 2019-2021 y de EIA, International Energy Statistics desde 2022. De los 141 años de la serie, 108 tienen cifra de fuente; el resto son 30 años estimados y 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1907 | 23 | 13,5 | Las cifras pueden publicarse citando la fuente. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 1,7 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 17 | 3,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1989 | 40 | 0,4 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1997 | 2021 | 23 | 0,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2022 | 2024 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 32.868 Long ton, página 80 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 31.217 Long ton, página 80 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1928: cifra impresa 30.563 Long ton, página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 19.432 Long ton, página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 11.964 Long ton, página 92 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 85.023 Tons, página 156 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 53.182 Tons, página 156 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1904: cifra impresa 27.789 Tons, página 156 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 15 años (10,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 17 años (12,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 51 años (36,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (2,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 30 años (21,3 % de los años de la serie).
+- Cero impreso en la fuente: 25 años (17,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1899: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1898-1900. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1908-1915: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1916-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1923. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1922: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1925-1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1941-1942: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1943: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1944. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1944: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1946-1948. Serie guía: EE. UU..
+- 1990-1994: Recta entre dos cifras conocidas, una de las cuales es cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1989-1997.
+- 1995: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1989-1997.
+- 1996: Recta entre dos cifras conocidas, una de las cuales es cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1989-1997.
+- 2017-2018: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Barbados, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1884-1899 y 1901-1907, de ONU, Estadísticas de energía (desde 1950) en 1970-1989, de UN Comtrade en 1997-1999, 2001, 2003-2008, 2012 y 2021-2022 y de EIA, International Energy Statistics en 2023. De los 137 años de la serie, 57 tienen cifra de fuente; el resto son 47 años estimados, 31 años con cero por regla y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1907 | 23 | 3,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 1989 | 20 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1997 | 2022 | 13 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2023 | 2023 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 70.679 Tons, página 158 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 46.892 Tons, página 158 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1895: cifra impresa 603 Tons, página 157 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 37 años (26,4 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 47 años (33,6 % de los años de la serie).
+- Cero impreso en la fuente: 20 años (14,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 31 años (22,1 % de los años de la serie).
+- Sin dato: 3 años (2,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1900: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1899-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1908-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1907-1950.
+- 2000: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1999-2001. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2010: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 2011: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2010. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2013: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2012-2014.
+- 2017: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 2018: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 2017-2019.
+
+## Carbón · Consumo aparente
+
+En Barbados, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 139 años (84,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 7 años (4,2 % de los años de la serie).
+- Sin dato: 19 años (11,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Barbados, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1924-1925, de BGS, World Mineral Statistics en 1928-1929, 1931-1932, 1934-1950, 1955-1958, 1964-1965 y 2024, de Etemad y Luciani, World Energy Production en 1930 y 1933 y de ONU, Estadísticas de energía (desde 1950) en 1959-1963, 1967-1970 y 1972-2023. De los 101 años de la serie, 93 tienen cifra de fuente; el resto son 6 años con cero por regla y 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1924 | 1925 | 2 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1928 | 2024 | 28 | 1,2 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1930 | 1933 | 2 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1959 | 2023 | 61 | 102,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 1.357 Long tons, página 238 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1928: cifra impresa 1.213 Long tons, página 238 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1931: cifra impresa 1.131 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1930: cifra impresa 2 (thousand metric tons), página 155 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1933: cifra impresa 1 (thousand metric tons), página 155 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USGS, Mineral Resources of the United States, 1924: cifra impresa 10 Thousands of barrels of 42 U. S. gallons, página 352 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1925: cifra impresa 9 Thousands of barrels of 42 U. S. gallons, página 352 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 57 años (56,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 24 años (23,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (2,0 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (11,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (5,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1928. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Barbados, las importaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1893-1907, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1929-1943 y de ONU, Estadísticas de energía (desde 1950) en 1952-2023. De los 124 años de la serie, 104 tienen cifra de fuente; el resto son 14 años estimados, 5 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1893 | 1907 | 15 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 0,5 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1929 | 1943 | 15 | 7,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1952 | 2023 | 72 | 1.149,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa - Gallon + Long ton, página 222 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa - Gallon + Long ton, página 222 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1940: cifra impresa 17.216 Long tons, página 254 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 15.698 Long tons, página 254 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 14.316 Long tons, página 308 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1896: cifra impresa 587.848 Old Wine Gallons, página 155 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1904: cifra impresa 502.399 Old Wine Gallons, página 156 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 466.067 Old Wine Gallons, página 156 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 72 años (54,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 15 años (11,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 17 años (12,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 5 años (3,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (10,6 % de los años de la serie).
+- Sin dato: 8 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1908-1909: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1910: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1919: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1923. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1922: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1925-1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1927-1928: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Barbados, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1960-1966 y de ONU, Estadísticas de energía (desde 1950) en 1967-2023. De los 75 años de la serie, 64 tienen cifra de fuente; el resto son 10 años con cero por regla y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1960 | 1966 | 7 | 3,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1967 | 2023 | 57 | 85,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1966: cifra impresa 31.020 Long tons, página 260 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1965: cifra impresa 12.130 Long tons, página 260 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1963: cifra impresa 9.880 Long tons, página 267 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 48 años (64,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 7 años (9,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 9 años (12,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 10 años (13,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Barbados, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 93 años (92,1 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 8 años (7,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Barbados, la producción de gas sale de BGS, World Mineral Statistics en 1944-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 81 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1949 | 6 | 0,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 31,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 69 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 57 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 20 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (91,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 7 años (8,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Barbados, las importaciones de gas salen de EIA, International Energy Statistics en 2016-2019 y de ONU, Estadísticas de energía (desde 1950) desde 2020. De los 34 años de la serie, 8 tienen cifra de fuente; el resto son 26 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2016 | 2019 | 4 | 0,7 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 2020 | 2023 | 4 | 1,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 4 años (5,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (5,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 26 años (35,1 % de los años de la serie).
+- Sin dato: 40 años (54,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Barbados, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 19 años (47,5 % de los años de la serie).
+- Sin dato: 21 años (52,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Barbados, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 74 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

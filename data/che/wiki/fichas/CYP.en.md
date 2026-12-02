@@ -1,0 +1,267 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Cyprus: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Cyprus: 8 series (fuel by flow) between 1893 and 2024; 29.9 % of the values are observed in the source, 32.4 % derived, 9.7 % estimated, 25.9 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1893 to 1960, apparent coal consumption in Cyprus is the figure of Cyprus, the territory of that stretch.
+- From 1962 to 2024, apparent coal consumption in Cyprus is the figure of Cyprus, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1900 to 1960, coal exports in Cyprus are the figure of Cyprus, the territory of that stretch.
+- From 1962 to 2024, coal exports in Cyprus are the figure of Cyprus, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1893 to 1960, coal imports in Cyprus are the figure of Cyprus, the territory of that stretch.
+- From 1962 to 2024, coal imports in Cyprus are the figure of Cyprus, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1960, coal production in Cyprus is the figure of Cyprus, the territory of that stretch.
+- From 1962 to 1979, coal production in Cyprus is the figure of Cyprus, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1893 to 1913, apparent oil consumption in Cyprus is the figure of Cyprus, the territory of that stretch.
+- From 1920 to 2024, apparent oil consumption in Cyprus is the figure of Cyprus, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1950 to 2022, oil exports in Cyprus are the figure of Cyprus, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1893 to 1913, oil imports in Cyprus are the figure of Cyprus, the territory of that stretch.
+- From 1920 to 2024, oil imports in Cyprus are the figure of Cyprus, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1985, oil production in Cyprus is the figure of Cyprus, the territory of that stretch.
+
+## Coal · Production
+
+In Cyprus, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 29 years (96.7 % of the years in the series).
+- No data: 1 year (3.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Cyprus, coal imports come from UK Statistical Abstract, colonies in 1893-1900 and 1902-1907, from BGS, World Mineral Statistics in 1920-1938, from UN Energy Statistics (from 1950) in 1950-1960, 1962-2021, and 2023, and from EIA, International Energy Statistics in 2022. Of the 131 years in the series, 106 have a source figure; the rest are 19 years estimated and 6 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1893 | 1907 | 14 | 1.0 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1938 | 19 | 3.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 72 | 42.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2022 | 2022 | 1 | 1.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1931: printed figure 10,607 Long tons, page 105 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1932: printed figure 10,454 Long tons, page 105 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1933: printed figure 10,296 Long tons, page 105 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1907: printed figure 7,780 Tons, page 170 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1906: printed figure 4,780 Tons, page 170 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1905: printed figure 3,244 Tons, page 170 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 51 years (38.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (4.5 % of the years in the series).
+- Observed, no overlap year to splice: 33 years (25.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 19 years (14.4 % of the years in the series).
+- Zero printed in the source: 22 years (16.7 % of the years in the series).
+- No data: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+- 1901: Trend of the world index, anchored on two figures. Anchor years: 1900-1902. Guide series: the world index (source figures, matched sample).
+- 1908-1913: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample).
+- 1914-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1939-1943: Trend of the regional index, anchored on two figures. Anchor years: 1938-1944. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Coal · Exports
+
+In Cyprus, coal exports come from UK Statistical Abstract, colonies in 1900-1904 and 1906-1907 and from EIA, International Energy Statistics from 1980. Of the 124 years in the series, 52 have a source figure; the rest are 43 years estimated and 29 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1900 | 1907 | 7 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- UK Statistical Abstract, colonies, 1901: printed figure 299 Tons, page 172 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1902: printed figure 203 Tons, page 172 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1900: printed figure 197 Tons, page 171 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 1 year (0.8 % of the years in the series).
+- Observed, no overlap year to splice: 7 years (5.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 43 years (34.4 % of the years in the series).
+- Zero printed in the source: 44 years (35.2 % of the years in the series).
+- Zero set by a rule, not printed: 29 years (23.2 % of the years in the series).
+- No data: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+- 1905: Trend of the world index, anchored on two figures. Anchor years: 1904-1906. Guide series: the world index (source figures, matched sample).
+- 1908-1949: Straight line between two known figures, one of which is zero. Anchor years: 1907-1950.
+
+## Coal · Apparent consumption
+
+In Cyprus, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 131 years (99.2 % of the years in the series).
+- No data: 1 year (0.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Cyprus, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 36 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Cyprus, oil imports come from UK Statistical Abstract, colonies in 1893-1894 and 1897-1907, from BGS, World Mineral Statistics in 1920-1922, 1925-1938, and 1944-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 126 years in the series, 110 have a source figure; the rest are 14 years estimated and 2 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1893 | 1907 | 13 | 0.6 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 23 | 21.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 4,514.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 76,477 , page 241 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 67,866 , page 241 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 53,229 , page 241 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1906: printed figure 449,761 Gallons, page 170 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1904: printed figure 384,423 Gallons, page 170 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1900: printed figure 345,153 Gallons., page 169 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 74 years (56.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 25 years (18.9 % of the years in the series).
+- Observed, no overlap year to splice: 13 years (9.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 14 years (10.6 % of the years in the series).
+- No data: 6 years (4.5 % of the years in the series).
+
+### Gap filling
+
+- 1895-1896: Trend of the world index, anchored on two figures. Anchor years: 1894-1897. Guide series: the world index (source figures, matched sample).
+- 1908-1913: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample).
+- 1939-1941: Trend of the regional index, anchored on two figures. Anchor years: 1938-1944. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Trend of the world index, anchored on two figures. Anchor years: 1938-1944. Guide series: the world index (source figures, matched sample).
+- 1943: Trend of the regional index, anchored on two figures. Anchor years: 1938-1944. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Oil · Exports
+
+In Cyprus, oil exports come from UN Energy Statistics (from 1950) in 1955-1957, 1959, 1966, 1970-1998, and 2012-2017 and from 2021 and from BGS, World Mineral Statistics in 1968-1969. Of the 73 years in the series, 44 have a source figure; the rest are 17 years with a zero by rule, 11 years observed and rescaled, and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1955 | 2022 | 42 | 8.7 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1968 | 1969 | 2 | 0.1 | Licence not yet decided. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1968: printed figure 1,308 Long tons, page 261 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1969: printed figure 785 Long tons, page 261 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 14 years (19.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 11 years (15.1 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (2.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.4 % of the years in the series).
+- Zero printed in the source: 28 years (38.4 % of the years in the series).
+- Zero set by a rule, not printed: 17 years (23.3 % of the years in the series).
+
+### Gap filling
+
+- 1967: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1966. Guide series: BGS, World Mineral Statistics.
+
+## Oil · Apparent consumption
+
+In Cyprus, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 126 years (95.5 % of the years in the series).
+- No data: 6 years (4.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Board of Trade (Statistical Department), London: HMSO (to be completed). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

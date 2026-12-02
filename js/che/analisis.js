@@ -1,0 +1,1317 @@
+// CHE · análisis. Columna de análisis | columna de variables | gráfica con los mandos de tiempo debajo (Juan, 2-dic).
+// El visor no estima: lee data/che/panel y data/che/resp tal como los deja la base. Operaciones de presentación, todas
+// declaradas al lector en la nota de método de cada análisis: por habitante (÷ población de la base del mismo año),
+// cociente de dos series de la base del mismo país y año, cuotas, tasas de crecimiento entre dos años con cifra,
+// descomposición LMDI, medianas y coeficientes de correlación. Nunca se interpola, rellena, imputa ni extrapola: un año
+// sin cifra se queda sin cifra. Lo estimado se ve distinto (hueco, trazos blancos o rayado) y los totales parciales de
+// energía (ene_total_*, bandera 1) se marcan aparte (borde de trazos o puntos blancos).
+// Juan, 2-dic-2026: «en el tiempo ya está en series» → intensidades; «comparar países … piensa mejor un nombre» →
+// relaciones con correlación; desacoplamiento con energía, IDH y mapa por cuadrantes; Kaya con identidad a elegir;
+// responsabilidad con mapa y ranking; letra que crece con la pantalla y ejes con el primer y el último año.
+// Juan, 2-dic-2026: «y la de recesiones del paper de green growth» → recesiones: la figura 4 de Infante-Amate, Travieso y
+// Aguilera (2025, Nat. Commun. 16, 3766) rehecha con las series de CHE (caídas de emisiones con el PIB cayendo o creciendo).
+import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, desRLE, tip, geoMundo } from './comun.js';
+
+arrancar('analisis.html');
+const indice = await cargar('indice.json');
+const porIso = new Map(indice.map((p) => [p.iso3, p]));
+await avisoProvisional(document.querySelector('.an-lienzo'));
+try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* sin API de fuentes */ }
+
+// ───────── letra: tamaños reales de --fs-eje / --fs-ley y ancho de los textos ─────────
+const sonda = document.createElement('span');
+sonda.setAttribute('aria-hidden', 'true');
+sonda.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
+document.body.append(sonda);
+let F = { fe: 12, fl: 13 };
+function medirLetra() {
+  sonda.style.fontSize = 'var(--fs-eje)'; const fe = parseFloat(getComputedStyle(sonda).fontSize) || 12;
+  sonda.style.fontSize = 'var(--fs-ley)'; const fl = parseFloat(getComputedStyle(sonda).fontSize) || 13;
+  F = { fe, fl };
+}
+medirLetra();
+const FAM = { mono: '"IBM Plex Mono", ui-monospace, Consolas, monospace', txt: '"IBM Plex Sans", system-ui, "Segoe UI", sans-serif', slab: 'Rokkitt, Rockwell, Georgia, serif' };
+const ctxTxt = document.createElement('canvas').getContext('2d');
+function anchoTxt(s, px, fam = 'mono', peso = 400) {
+  ctxTxt.font = `${peso} ${px}px ${FAM[fam]}`;
+  const w = ctxTxt.measureText(String(s)).width;
+  return fam === 'mono' ? Math.max(w, String(s).length * px * 0.6) : w;
+}
+function recorta(s, px, max, fam = 'txt', peso = 500) {
+  if (anchoTxt(s, px, fam, peso) <= max) return s;
+  let r = s; while (r.length > 3 && anchoTxt(`${r}…`, px, fam, peso) > max) r = r.slice(0, -1);
+  return `${r}…`;
+}
+
+// ───────── datos ─────────
+const EST = 1, PARC = 2, NUL = [null, 0];
+const P = {};
+async function panel(sid) {
+  if (!(sid in P)) {
+    const p = await cargar(`panel/${sid}.json`).catch(() => null);
+    P[sid] = p ? { p, idx: new Map(p.iso.map((i, k) => [i, k])), fl: p.f.map((r) => desRLE(r, p.y1 - p.y0 + 1)), parcial: sid.startsWith('ene_total_') } : null;
+  }
+  return P[sid];
+}
+const cargarPaneles = (sids) => Promise.all([...new Set(sids)].map(panel));
+// [valor, banderas]: bandera 1 de la base = estimado; en los totales de energía, bandera 1 = total parcial
+function val(sid, iso, y) {
+  const q = P[sid]; if (!q) return NUL;
+  const k = q.idx.get(iso); if (k == null) return NUL;
+  const j = y - q.p.y0; if (j < 0 || j >= q.p.v[k].length) return NUL;
+  const v = q.p.v[k][j]; if (v == null) return NUL;
+  return [v, q.fl[k][j] === 1 ? (q.parcial ? PARC : EST) : 0];
+}
+const serie = (sid) => (i, y) => val(sid, i, y);
+
+// series de la base que se pueden elegir (rótulo, unidad, tipo)
+const BASE = {
+  co2_fosil: [t('CO2 fósil', 'Fossil CO2'), 'Mt CO2', 'co2'],
+  co2_carbon: [t('CO2 del carbón', 'CO2 from coal'), 'Mt CO2', 'co2'],
+  co2_petroleo: [t('CO2 del petróleo', 'CO2 from oil'), 'Mt CO2', 'co2'],
+  co2_gas: [t('CO2 del gas', 'CO2 from gas'), 'Mt CO2', 'co2'],
+  co2_cemento: [t('CO2 del cemento', 'CO2 from cement'), 'Mt CO2', 'co2'],
+  co2_suelo: [t('CO2 de usos del suelo', 'Land-use CO2'), 'Mt CO2', 'co2'],
+  co2e_total: [t('GEI, todos los gases (CO2e)', 'GHG, all gases (CO2e)'), 'Mt CO2e', 'gei'],
+  co2e_sin_suelo: [t('GEI sin usos del suelo (CO2e)', 'GHG without land use (CO2e)'), 'Mt CO2e', 'gei'],
+  ene_total_cons: [t('Energía fósil consumida', 'Fossil energy consumed'), 'PJ', 'ene'],
+  ene_total_prod: [t('Energía fósil extraída', 'Fossil energy extracted'), 'PJ', 'ene'],
+  ene_carbon_cons: [t('Consumo de carbón', 'Coal consumption'), 'PJ', 'ene'],
+  ene_petroleo_cons: [t('Consumo de petróleo', 'Oil consumption'), 'PJ', 'ene'],
+  ene_gas_cons: [t('Consumo de gas', 'Gas consumption'), 'PJ', 'ene'],
+  ene_carbon_prod: [t('Extracción de carbón', 'Coal extraction'), 'PJ', 'ene'],
+  ene_petroleo_prod: [t('Extracción de petróleo', 'Oil extraction'), 'PJ', 'ene'],
+  ene_gas_prod: [t('Extracción de gas', 'Gas extraction'), 'PJ', 'ene'],
+  pib_total: [t('PIB total', 'Total GDP'), 'int$ 2011', 'pib'],
+  pib_pc: [t('PIB por habitante', 'GDP per person'), 'int$ 2011', 'pib'],
+  pob: [t('Población', 'Population'), t('personas', 'people'), 'pob'],
+  idh: [t('IDH reestimado', 'Re-estimated HDI'), '0–1', 'idx'],
+  idh_pnud: [t('IDH del PNUD (desde 1990)', 'UNDP HDI (from 1990)'), '0–1', 'idx'],
+  vida: [t('Esperanza de vida', 'Life expectancy'), t('años', 'years'), 'idx'],
+  escuela: [t('Años de escolarización', 'Years of schooling'), t('años', 'years'), 'idx'],
+};
+const NUMS = ['co2_fosil', 'co2e_total', 'co2e_sin_suelo', 'co2_carbon', 'co2_petroleo', 'co2_gas', 'co2_cemento', 'co2_suelo', 'ene_total_cons', 'ene_total_prod', 'ene_carbon_cons', 'ene_petroleo_cons', 'ene_gas_cons', 'ene_carbon_prod', 'ene_petroleo_prod', 'ene_gas_prod'];
+const DEN = {
+  nada: t('nada (la serie tal cual)', 'nothing (the series as it is)'),
+  pob: t('población', 'population'),
+  pib: t('PIB', 'GDP'),
+  ene_total_cons: t('energía fósil consumida', 'fossil energy consumed'),
+  ene_carbon_cons: t('consumo de carbón', 'coal consumption'),
+  ene_petroleo_cons: t('consumo de petróleo', 'oil consumption'),
+  ene_gas_cons: t('consumo de gas', 'gas consumption'),
+  idh: t('población × IDH', 'population × HDI'),
+  vida: t('población × esperanza de vida', 'population × life expectancy'),
+};
+// cociente de dos series de la base del mismo país y año. Por unidad de PIB = cifra por habitante ÷ PIB por habitante
+// (las dos con la población de la base del mismo año): así la intensidad es la misma que usa la descomposición de Kaya.
+function cociente(n, d) {
+  const [nes, u0, k] = BASE[n], gas = k === 'gei' ? 'CO2e' : 'CO2', fn = serie(n);
+  const pc = k === 'ene' ? 'GJ' : `t ${gas}`;
+  const porHab = (i, y) => { const [a, ea] = fn(i, y); if (a == null) return NUL; const [p, ep] = val('pob', i, y); return p > 0 ? [a * 1e6 / p, ea | ep] : NUL; };
+  const entre = (sid, mult) => (i, y) => { const [a, ea] = porHab(i, y); if (a == null) return NUL; const [b, eb] = val(sid, i, y); return b > 0 ? [a / b * mult, ea | eb] : NUL; };
+  const r = { n, d, invalido: n === d };
+  if (d === 'nada') return { ...r, es: nes, u: u0, need: [n], f: fn, op: '' };
+  if (d === 'pob') return { ...r, es: `${nes} ${t('por habitante', 'per person')}`, u: `${pc} ${t('por hab.', 'per person')}`, need: [n, 'pob'], f: porHab, op: t('÷ población del mismo año', '÷ population of the same year') };
+  if (d === 'pib') return { ...r, es: `${nes} ${t('por unidad de PIB', 'per unit of GDP')}`, u: `${k === 'ene' ? 'MJ' : `kg ${gas}`} ${t('por int$ 2011', 'per int$ 2011')}`, need: [n, 'pob', 'pib_pc'], f: entre('pib_pc', 1e3), op: t('por habitante ÷ PIB por habitante', 'per person ÷ GDP per person') };
+  if (d === 'idh') return { ...r, es: `${nes} ${t('por habitante y unidad de IDH', 'per person per unit of HDI')}`, u: `${pc} ${t('por hab. ÷ IDH', 'per person ÷ HDI')}`, need: [n, 'pob', 'idh'], f: entre('idh', 1), op: t('por habitante ÷ IDH reestimado', 'per person ÷ re-estimated HDI') };
+  if (d === 'vida') return { ...r, es: `${nes} ${t('por habitante y año de esperanza de vida', 'per person per year of life expectancy')}`, u: `${k === 'ene' ? 'MJ' : `kg ${gas}`} ${t('por hab. y año de vida', 'per person per year of life')}`, need: [n, 'pob', 'vida'], f: entre('vida', 1e3), op: t('por habitante ÷ esperanza de vida', 'per person ÷ life expectancy') };
+  // energía en el denominador: Mt / PJ = 1000 t/TJ
+  const fd = serie(d), mult = k === 'ene' ? 1 : 1e3;
+  return { ...r, es: k === 'ene' ? `${nes} ÷ ${DEN[d]}` : `${nes} ${t('por unidad de', 'per unit of')} ${DEN[d]}`, u: k === 'ene' ? t('cociente', 'ratio') : `t ${gas} ${t('por TJ', 'per TJ')}`, need: [n, d],
+    f: (i, y) => { const [a, ea] = fn(i, y); if (a == null) return NUL; const [b, eb] = fd(i, y); return b > 0 ? [a / b * mult, ea | eb] : NUL; }, op: `÷ ${DEN[d]} ${t('del mismo año', 'of the same year')}` };
+}
+const PRESETS = [
+  ['co2_fosil', 'pob', t('CO2 por habitante', 'CO2 per person')],
+  ['co2_fosil', 'pib', t('Intensidad de carbono de la economía · CO2 / PIB', 'Carbon intensity of the economy · CO2 / GDP')],
+  ['ene_total_cons', 'pib', t('Intensidad energética · energía / PIB', 'Energy intensity · energy / GDP')],
+  ['co2_fosil', 'ene_total_cons', t('Carbono de la energía · CO2 / energía', 'Carbon intensity of energy · CO2 / energy'), true],
+  ['ene_total_cons', 'pob', t('Energía por habitante', 'Energy per person')],
+  ['co2e_total', 'pob', t('GEI por habitante', 'GHG per person')],
+  ['co2_fosil', 'idh', t('Carbono del bienestar · CO2 por hab. / IDH', 'Carbon intensity of wellbeing · CO2 per person / HDI')],
+];
+
+// variables de los ejes en «relaciones»
+const VARS = {};
+const vBase = (k, sid, g, div = 1, u) => {
+  VARS[k] = { es: BASE[sid][0], u: u || BASE[sid][1], need: [sid], g, f: div === 1 ? serie(sid) : (i, y) => { const [v, e] = val(sid, i, y); return v == null ? NUL : [v / div, e]; } };
+};
+const vCoc = (k, n, d, g) => { const C = cociente(n, d); VARS[k] = { es: C.es, u: C.u, need: C.need, g, f: C.f }; };
+vBase('pib_pc', 'pib_pc', 'eco'); vBase('pib_total', 'pib_total', 'eco', 1e9, t('mil M int$ 2011', 'bn int$ 2011')); vBase('pob', 'pob', 'eco', 1e6, t('millones', 'million'));
+vBase('idh', 'idh', 'eco'); vBase('idh_pnud', 'idh_pnud', 'eco'); vBase('vida', 'vida', 'eco'); vBase('escuela', 'escuela', 'eco');
+vBase('co2_fosil', 'co2_fosil', 'emi'); vCoc('co2_fosil_pc', 'co2_fosil', 'pob', 'emi'); vBase('gei', 'co2e_total', 'emi'); vCoc('gei_pc', 'co2e_total', 'pob', 'emi'); vBase('co2_suelo', 'co2_suelo', 'emi');
+vBase('ene', 'ene_total_cons', 'ene'); vCoc('ene_pc', 'ene_total_cons', 'pob', 'ene'); vCoc('ene_prod_pc', 'ene_total_prod', 'pob', 'ene');
+[['carbon'], ['petroleo'], ['gas']].forEach(([c]) => { vCoc(`cons_${c}_pc`, `ene_${c}_cons`, 'pob', 'ene'); vCoc(`prod_${c}_pc`, `ene_${c}_prod`, 'pob', 'ene'); });
+vCoc('intensidad', 'co2_fosil', 'pib', 'int'); vCoc('ene_pib', 'ene_total_cons', 'pib', 'int'); vCoc('co2_ene', 'co2_fosil', 'ene_total_cons', 'int'); vCoc('gei_pib', 'co2e_total', 'pib', 'int'); vCoc('co2_idh', 'co2_fosil', 'idh', 'int');
+const GRUPOS = [['eco', t('Economía, población y bienestar', 'Economy, population and wellbeing')], ['emi', t('Emisiones', 'Emissions')], ['ene', t('Energía fósil', 'Fossil energy')], ['int', t('Intensidades', 'Intensities')]];
+const vl = (k) => VARS[k].es;
+const selVars = (id, sel) => `<select class="eje-sel" id="${id}">${GRUPOS.map(([g, l]) => `<optgroup label="${l}">${Object.keys(VARS).filter((k) => VARS[k].g === g).map((k) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${vl(k)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+
+// desacoplamiento: actividad o bienestar frente a presión
+const ACT = {
+  pib_total: { es: t('PIB total', 'total GDP'), art: t('el PIB', 'GDP') },
+  pib_pc: { es: t('PIB por habitante', 'GDP per person'), art: t('el PIB por habitante', 'GDP per person') },
+  idh: { es: t('IDH reestimado', 're-estimated HDI'), art: t('el IDH', 'HDI') },
+  idh_pnud: { es: t('IDH del PNUD', 'UNDP HDI'), art: t('el IDH del PNUD', 'UNDP HDI') },
+};
+const PRES = {
+  co2_fosil: { es: t('CO2 fósil', 'fossil CO2'), art: t('el CO2 fósil', 'fossil CO2') },
+  co2e_total: { es: t('GEI, todos los gases (CO2e)', 'GHG, all gases (CO2e)'), art: t('los GEI', 'GHG') },
+  ene_total_cons: { es: t('energía fósil consumida', 'fossil energy consumed'), art: t('la energía fósil consumida', 'fossil energy use') },
+  ene_total_prod: { es: t('energía fósil extraída', 'fossil energy extracted'), art: t('la energía fósil extraída', 'fossil energy extraction') },
+};
+const CLASES = {
+  abs: { col: '#2d6ab0', zona: '#d6e7f8', es: t('Desacoplamiento absoluto', 'Absolute decoupling'), exp: t('la actividad crece y la presión baja', 'activity grows and pressure falls') },
+  rel: { col: '#8fbbe8', zona: '#edf4fb', es: t('Desacoplamiento relativo', 'Relative decoupling'), exp: t('las dos crecen, la presión más despacio', 'both grow, pressure more slowly') },
+  aco: { col: '#ee5a24', zona: '#fdece4', es: t('Acoplamiento', 'Coupling'), exp: t('la presión crece al ritmo de la actividad o más deprisa', 'pressure grows as fast as activity or faster') },
+  rbaj: { col: '#e3a92f', zona: '#fbf3df', es: t('Retroceso con menos presión', 'Decline, less pressure'), exp: t('la actividad cae y la presión también', 'activity falls and so does pressure') },
+  rsub: { col: '#7a2a10', zona: '#f3e5de', es: t('Retroceso con más presión', 'Decline, more pressure'), exp: t('la actividad cae y la presión sube', 'activity falls while pressure rises') },
+};
+const clase = (ga, gp) => (ga > 0 ? (gp < 0 ? 'abs' : gp < ga ? 'rel' : 'aco') : gp < 0 ? 'rbaj' : 'rsub');
+const listaClases = () => `<ul class="clases">${Object.values(CLASES).map((c) => `<li><i style="background:${c.col}"></i><span><b>${c.es}</b>: ${c.exp}.</span></li>`).join('')}</ul>`;
+const SIN = '#e4e0d6';
+
+// Kaya: identidades (el producto de los factores es exactamente el total)
+const q2 = (a, b, mult = 1) => (i, y) => { const [x, ex] = val(a, i, y), [p, ep] = val(b, i, y); return x != null && p > 0 ? [x / p * mult, ex | ep] : NUL; };
+const q3 = (a, b, c) => (i, y) => { const [x, ex] = val(a, i, y), [p, ep] = val(b, i, y), [g, eg] = val(c, i, y); return x != null && p > 0 && g > 0 ? [x / p / g, ex | ep | eg] : NUL; };
+const FAC = {
+  pob: { es: t('población', 'population'), c: 'P', col: '#4b92dc', f: serie('pob') },
+  renta: { es: t('PIB por habitante', 'GDP per person'), c: 'PIB/P', col: '#ee5a24', f: serie('pib_pc') },
+  idh: { es: t('IDH reestimado', 're-estimated HDI'), c: t('IDH', 'HDI'), col: '#8c7aa8', f: serie('idh') },
+  ei: { es: t('energía por unidad de PIB', 'energy per unit of GDP'), c: 'E/PIB', col: '#6f8f3a', f: q3('ene_total_cons', 'pob', 'pib_pc') },
+  ci: { es: t('CO2 por unidad de energía', 'CO2 per unit of energy'), c: 'CO2/E', col: '#e3a92f', f: q2('co2_fosil', 'ene_total_cons') },
+  cg: { es: t('CO2 por unidad de PIB', 'CO2 per unit of GDP'), c: 'CO2/PIB', col: '#6f8f3a', f: q3('co2_fosil', 'pob', 'pib_pc') },
+  cb: { es: t('CO2 por habitante y unidad de IDH', 'CO2 per person per unit of HDI'), c: t('CO2/(P·IDH)', 'CO2/(P·HDI)'), col: '#6f8f3a', f: q3('co2_fosil', 'pob', 'idh') },
+};
+const IDENT = {
+  kaya4: { tot: 'co2_fosil', u: 'Mt CO2', fac: ['pob', 'renta', 'ei', 'ci'], need: ['co2_fosil', 'ene_total_cons', 'pob', 'pib_pc'], formula: t('CO2 = P × PIB/P × E/PIB × CO2/E', 'CO2 = P × GDP/P × E/GDP × CO2/E'), nom: t('clásica de Kaya', 'classic Kaya'), art: t('el CO2 fósil', 'fossil CO2') },
+  kaya3: { tot: 'co2_fosil', u: 'Mt CO2', fac: ['pob', 'renta', 'cg'], need: ['co2_fosil', 'pob', 'pib_pc'], formula: t('CO2 = P × PIB/P × CO2/PIB', 'CO2 = P × GDP/P × CO2/GDP'), nom: t('sin energía (más años y países)', 'without energy (more years and countries)'), art: t('el CO2 fósil', 'fossil CO2') },
+  energia: { tot: 'ene_total_cons', u: 'PJ', fac: ['pob', 'renta', 'ei'], need: ['ene_total_cons', 'pob', 'pib_pc'], formula: t('E = P × PIB/P × E/PIB', 'E = P × GDP/P × E/GDP'), nom: t('de la energía fósil', 'of fossil energy'), art: t('la energía fósil consumida', 'fossil energy use') },
+  bienestar: { tot: 'co2_fosil', u: 'Mt CO2', fac: ['pob', 'idh', 'cb'], need: ['co2_fosil', 'pob', 'idh'], formula: t('CO2 = P × IDH × CO2/(P·IDH)', 'CO2 = P × HDI × CO2/(P·HDI)'), nom: t('con bienestar (IDH en lugar de renta)', 'with wellbeing (HDI instead of income)'), art: t('el CO2 fósil', 'fossil CO2') },
+};
+for (const I of Object.values(IDENT)) I.facNom = I.fac.map((k) => FAC[k].es);
+const REGS = [...new Set(indice.map((p) => p.regm).filter(Boolean))].sort();
+const PAL = ['#15181e', '#4b92dc', '#ee5a24', '#e3a92f', '#6f8f3a', '#a0572f', '#8c7aa8', '#2d6ab0', '#9a948a'];
+const colReg = (r) => PAL[REGS.indexOf(r) % PAL.length] || '#9a948a';
+const PAL_SEQ = ['#fde3d6', '#f8b796', '#f28a5c', '#ee5a24', '#c4421a', '#7f2a0f'];
+
+// recesiones (figura 4 del artículo de green growth): emisiones y PIB que se pueden elegir, colores y crisis
+const REC_EMI = {
+  co2_fosil: { corto: t('CO2 fósil', 'fossil CO2'), nom: t('las emisiones de CO2 fósil', 'fossil CO2 emissions'), u: 'Mt CO2', ref: 60, refC: 67 },
+  co2e_total: { corto: t('todos los gases (CO2e)', 'all gases (CO2e)'), nom: t('las emisiones de todos los gases', 'emissions of all gases'), u: 'Mt CO2e', ref: 40, refC: null },
+};
+const REC_PIB = {
+  pib_total: { corto: t('PIB total', 'total GDP'), art: t('el PIB total', 'total GDP'), cae: t('en recesión: cae el PIB total', 'in recession: total GDP falls'), sube: t('creciendo: sube el PIB total', 'with growth: total GDP rises') },
+  pib_pc: { corto: t('PIB por habitante', 'GDP per person'), art: t('el PIB por habitante', 'GDP per person'), cae: t('en recesión: cae el PIB por habitante', 'in recession: GDP per person falls'), sube: t('creciendo: sube el PIB por habitante', 'with growth: GDP per person rises') },
+};
+const REC_COL = { rec: '#15181e', cre: CLASES.abs.col };
+// las cinco crisis mundiales con las ventanas de años del código publicado del artículo (Zenodo 13944279, figures.R,
+// «Patterns_Recessions»); cada caída cuenta en el segundo año (la de 1929 a 1930, en 1930)
+const CRISIS = [
+  { k: 'guerras', es: t('guerras mundiales', 'world wars'), col: '#ee5a24', tramos: [[1914, 1921, t('I GM', 'WWI')], [1939, 1949, t('II GM', 'WWII')]] },
+  { k: 'c1929', es: t('crisis de 1929', '1929 crisis'), col: '#e3a92f', tramos: [[1929, 1935, '1929']] },
+  { k: 'petroleo', es: t('crisis del petróleo', 'oil crises'), col: '#6f8f3a', tramos: [[1973, 1975, t('petróleo', 'oil')], [1980, 1983, '']] },
+  { k: 'c2008', es: t('crisis de 2008', '2008 crisis'), col: '#8c7aa8', tramos: [[2008, 2015, '2008']] },
+  { k: 'covid', es: 'covid', col: '#a0572f', tramos: [[2020, 2021, 'covid']] },
+];
+const OTRAS = { k: 'otras', es: t('otras recesiones', 'other recessions'), col: REC_COL.rec, tramos: [] };
+const crisisDe = (y) => CRISIS.find((c) => c.tramos.some(([a, b]) => y >= a && y <= b)) || OTRAS;
+
+// ───────── estado (URL) ─────────
+const MODOS_K = ['relaciones', 'intensidades', 'desacople', 'recesiones', 'factores', 'responsabilidad', 'extraer'];
+const Q = new URLSearchParams(location.search);
+const qb = (k, def) => (Q.has(k) ? Q.get(k) !== '0' : def);
+const qs = (k, ok, def) => (ok.includes(Q.get(k)) ? Q.get(k) : def);
+const amQ = Q.get('am') || 'relaciones';
+const deTiempo = amQ === 'tiempo';
+let am0 = { dispersion: 'relaciones', tiempo: 'intensidades' }[amQ] || amQ;
+if (!MODOS_K.includes(am0)) am0 = 'relaciones';
+// enlaces viejos de «en el tiempo» (?am=tiempo&v=…): la variable pasa a numerador ÷ denominador
+const V_VIEJA = { co2_fosil_pc: ['co2_fosil', 'pob'], co2_fosil: ['co2_fosil', 'nada'], intensidad: ['co2_fosil', 'pib'], gei_pc: ['co2e_total', 'pob'], gei: ['co2e_total', 'nada'], co2_suelo: ['co2_suelo', 'nada'] };
+['carbon', 'petroleo', 'gas'].forEach((c) => { V_VIEJA[`cons_${c}_pc`] = [`ene_${c}_cons`, 'pob']; V_VIEJA[`prod_${c}_pc`] = [`ene_${c}_prod`, 'pob']; });
+const vv = deTiempo ? V_VIEJA[Q.get('v')] : null;
+const act0 = qs('act', Object.keys(ACT), 'pib_total');
+const E = {
+  am: am0,
+  x: VARS[Q.get('x')] ? Q.get('x') : 'pib_pc', y: VARS[Q.get('y')] ? Q.get('y') : 'co2_fosil_pc', lx: qb('lx', true), ly: qb('ly', true), a: +(Q.get('a') || 2019),
+  num: qs('num', NUMS, vv ? vv[0] : 'co2_fosil'), den: qs('den', Object.keys(DEN), vv ? vv[1] : 'pob'), lt: qb('lt', false), fac: qb('fac', false), med: qb('med', false),
+  // recesiones abre con el tramo del artículo (1820–2022); los demás análisis, con 1850–2019
+  a0: +(Q.get('a0') || (am0 === 'recesiones' ? 1820 : 1850)), a1: +(Q.get('a1') || (am0 === 'recesiones' ? 2022 : 2019)),
+  remi: qs('remi', Object.keys(REC_EMI), 'co2_fosil'), rpib: qs('rpib', Object.keys(REC_PIB), 'pib_total'), rpa: qs('rpa', ['todos', 'elegidos'], 'todos'),
+  act: act0, pre: qs('pre', Object.keys(PRES), Q.get('v') === 'gei' ? 'co2e_total' : 'co2_fosil'), dpc: qb('dpc', act0 !== 'pib_total'), dvis: qs('dvis', ['cuad', 'mapa'], 'cuad'),
+  kid: qs('kid', Object.keys(IDENT), 'kaya4'), vis: qs('vis', ['barras', 'cascada', 'indices'], 'barras'), per: qs('per', ['decadas', 'anios', 'tramo'], 'decadas'),
+  rvis: qs('rvis', ['mapa', 'reglas'], 'mapa'), rmap: qs('rmap', ['circulos', 'cuota'], 'circulos'), pc: qb('pc', false),
+  mide: qs('mide', ['acumulado', 'calentamiento'], 'acumulado'), alc: qs('alc', ['co2_fosil', 'co2_fosil_suelo', 'gei_co2e'], 'co2_fosil'), ini: qs('ini', ['1750', '1851'], '1851'), hue: qs('hue', ['las_dos', 'huecos_estimados', 'cota_minima', 'desde_primera_cifra'], 'las_dos'),
+  comb: qs('comb', ['carbon', 'petroleo', 'gas', 'total'], 'carbon'),
+  p: (Q.get('p') ?? 'GBR,USA,DEU,CHN,IND,ESP').split(',').filter((i) => porIso.has(i)),
+};
+E.a0 = Math.max(1750, Math.min(2019, E.a0)); E.a1 = Math.max(E.a0 + 5, Math.min(2024, E.a1));
+const CLAVES = {
+  relaciones: ['x', 'y', 'lx', 'ly', 'a'], intensidades: ['num', 'den', 'lt', 'fac', 'med', 'a0', 'a1'], desacople: ['act', 'pre', 'dpc', 'dvis', 'a0', 'a1'], recesiones: ['remi', 'rpib', 'rpa', 'a0', 'a1'],
+  factores: ['kid', 'vis', 'per', 'a0', 'a1'], responsabilidad: ['rvis', 'rmap', 'mide', 'alc', 'ini', 'hue', 'pc', 'a'], extraer: ['comb', 'a'],
+};
+function guardar() {
+  const q = new URLSearchParams({ am: E.am });
+  CLAVES[E.am].forEach((k) => q.set(k, typeof E[k] === 'boolean' ? (E[k] ? 1 : 0) : E[k]));
+  q.set('p', E.p.join(','));
+  history.replaceState(null, '', `?${q}`);
+}
+
+// ───────── columna de análisis ─────────
+const ICON = {
+  relaciones: '<svg viewBox="0 0 60 30"><g fill="none" stroke="#15181e" stroke-width="2"><circle cx="10" cy="23" r="3"/><circle cx="25" cy="16" r="4"/><circle cx="46" cy="7" r="5"/></g><line x1="4" y1="28" x2="56" y2="3" stroke="#15181e" stroke-width="1.2" stroke-dasharray="3 3"/></svg>',
+  intensidades: '<svg viewBox="0 0 60 30"><g fill="none" stroke="#15181e" stroke-width="2.4"><polyline points="2,6 18,9 32,16 46,20 58,24"/><polyline points="2,16 18,12 32,14 46,10 58,8"/></g></svg>',
+  desacople: '<svg viewBox="0 0 60 30"><g stroke="#15181e" stroke-width="2"><line x1="30" y1="2" x2="30" y2="28"/><line x1="4" y1="15" x2="56" y2="15"/></g><circle class="rel" cx="44" cy="22" r="4" fill="#15181e"/></svg>',
+  recesiones: '<svg viewBox="0 0 60 30"><line x1="2" y1="5" x2="58" y2="5" stroke="#15181e" stroke-width="1.4"/><g stroke="#15181e" stroke-width="5"><line x1="9" y1="5" x2="9" y2="10"/><line x1="19" y1="5" x2="19" y2="25"/><line x1="29" y1="5" x2="29" y2="9"/><line x1="39" y1="5" x2="39" y2="13"/><line x1="49" y1="5" x2="49" y2="28"/></g></svg>',
+  factores: '<svg viewBox="0 0 60 30"><g stroke="#15181e" stroke-width="2" fill="none"><rect x="6" y="8" width="12" height="12"/><rect x="24" y="3" width="12" height="17"/><rect x="42" y="16" width="12" height="10"/></g></svg>',
+  responsabilidad: '<svg viewBox="0 0 60 30"><g stroke="#15181e" stroke-width="6"><line x1="2" y1="6" x2="56" y2="6"/><line x1="2" y1="16" x2="38" y2="16"/><line x1="2" y1="26" x2="20" y2="26"/></g></svg>',
+  extraer: '<svg viewBox="0 0 60 30"><line x1="4" y1="28" x2="56" y2="2" stroke="#15181e" stroke-width="2"/><circle class="rel" cx="18" cy="8" r="4" fill="#15181e"/></svg>',
+};
+const MODOS = [
+  ['relaciones', t('Relaciones', 'Relationships'), t('dos variables frente a frente, con su correlación', 'two variables against each other, with their correlation')],
+  ['intensidades', t('Intensidades', 'Intensities'), t('por habitante, por PIB, por energía, en el tiempo', 'per person, per GDP, per energy, over time')],
+  ['desacople', t('Desacoplamiento', 'Decoupling'), t('actividad frente a presión, en cuadrantes y en mapa', 'activity against pressure, quadrants and map')],
+  ['recesiones', t('Recesiones', 'Recessions'), t('cuánto bajaron las emisiones en recesión y cuánto creciendo', 'how much emissions fell in recessions and how much with growth')],
+  ['factores', t('Factores (Kaya)', 'Drivers (Kaya)'), t('qué movió las emisiones o la energía', 'what drove emissions or energy')],
+  ['responsabilidad', t('Responsabilidad histórica', 'Historical responsibility'), t('acumulado con método a elegir, mapa y ranking', 'cumulative, chosen method, map and ranking')],
+  ['extraer', t('Extraer o quemar', 'Extract or burn'), t('extracción frente a consumo', 'extraction vs consumption')],
+];
+const modos = document.getElementById('modos');
+modos.innerHTML = MODOS.map(([k, l, s]) => `<button type="button" data-m="${k}" aria-pressed="${k === E.am}">${ICON[k]}<span>${l}</span><small>${s}</small></button>`).join('');
+modos.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; E.am = b.dataset.m;
+  // al entrar en recesiones con el tramo de partida sin tocar, el del artículo
+  if (E.am === 'recesiones' && E.a0 === 1850 && E.a1 === 2019) { E.a0 = 1820; E.a1 = 2022; }
+  modos.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); montar(); });
+
+// ───────── columna de opciones ─────────
+const opc = document.getElementById('opc');
+const PRE = { G7: 'USA,JPN,DEU,GBR,FRA,ITA,CAN', BRICS: 'BRA,RUS,IND,CHN,ZAF', [t('Pioneros', 'Pioneers')]: 'GBR,BEL,DEU,FRA,USA', [t('América Latina', 'Latin America')]: 'MEX,BRA,ARG,CHL,COL,PER', [t('Petroleros', 'Oil states')]: 'SAU,IRN,IRQ,KWT,VEN,NGA' };
+const SERIE_COL = ['#ee5a24', '#2d6ab0', '#15181e', '#6f8f3a', '#e3a92f', '#a0572f', '#8c7aa8', '#4b92dc'];
+const colorPais = (iso) => SERIE_COL[Math.max(0, E.p.indexOf(iso)) % SERIE_COL.length];
+const MET = await cargar('resp/metodos.json');
+const MET_ID = new Map(MET.map((m) => [m.metodo_id, m]));
+// E.mide: acumulado | calentamiento · E.alc: co2_fosil | co2_fosil_suelo | gei_co2e · E.ini: 1750 | 1851 · E.hue: huecos_estimados | cota_minima | desde_primera_cifra | las_dos
+function idMetodo(hue) {
+  const hab = E.pc ? 'hab' : 'total';
+  if (E.mide === 'calentamiento') return `calentamiento_${E.alc === 'gei_co2e' ? 'gei' : E.alc}_ref1850_cota_minima_${hab}`;
+  return `${E.alc}_${E.ini}_${hue}_${hab}`;
+}
+const HUECOS = [
+  ['las_dos', t('las dos, una al lado de la otra', 'both, side by side')],
+  ['huecos_estimados', t('huecos estimados', 'estimated gaps')],
+  ['cota_minima', t('cota mínima', 'lower bound')],
+  ['desde_primera_cifra', t('desde la primera cifra', 'from the first figure')],
+];
+const grupo = (id, ops, sel) => `<div class="pastillas" id="${id}">${ops.map(([k, l, off]) => `<button type="button" data-k="${k}" aria-pressed="${sel === k}" ${off ? 'disabled' : ''}>${l}</button>`).join('')}</div>`;
+const casilla = (id, on, txt) => `<label class="an-fila"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${txt}</label>`;
+function montarOpciones() {
+  let n = 0, h = '';
+  const paso = (txt) => `<h3><span class="paso-n">${++n}</span>${txt}</h3>`;
+  if (E.am === 'relaciones') {
+    h += paso(t('Ejes', 'Axes')) + `<p class="nota">${t('Las dos variables se eligen en los propios ejes de la gráfica; cada punto es un país en el año de abajo. Arriba, a la derecha, la correlación de ese año.', 'The two variables are chosen on the chart axes; each point is a country in the year below. Top right: the correlation for that year.')}</p>`;
+  }
+  if (E.am === 'intensidades') {
+    const C = cociente(E.num, E.den);
+    h += paso(t('Cociente', 'Ratio')) + `<div class="presets" id="presets">${PRESETS.map(([a, b, l], i) => `<button type="button" data-i="${i}" aria-pressed="${E.num === a && E.den === b}">${l}</button>`).join('')}</div>`;
+    h += paso(t('Numerador y denominador', 'Numerator and denominator'))
+      + `<label class="an-campo">${t('numerador', 'numerator')}<select id="snum">${NUMS.map((k) => `<option value="${k}" ${k === E.num ? 'selected' : ''}>${BASE[k][0]}</option>`).join('')}</select></label>`
+      + `<label class="an-campo">${t('dividido entre', 'divided by')}<select id="sden">${Object.entries(DEN).map(([k, l]) => `<option value="${k}" ${k === E.den ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`
+      + `<p class="nota formula">${C.invalido ? t('Numerador y denominador son la misma serie.', 'Numerator and denominator are the same series.') : `${C.es} → <b>${C.u}</b>`}</p>`;
+    h += paso(t('Presentación', 'Display')) + casilla('lt', E.lt, t('escala logarítmica', 'log scale')) + casilla('fac', E.fac, t('una gráfica por país (misma escala)', 'one chart per country (same scale)')) + casilla('med', E.med, t('mediana de todos los países con cifra', 'median of all countries with a figure'));
+  }
+  if (E.am === 'desacople') {
+    h += paso(t('Actividad o bienestar', 'Activity or wellbeing')) + grupo('act', Object.entries(ACT).map(([k, a]) => [k, a.es]), E.act);
+    h += paso(t('Presión', 'Pressure')) + `<label class="an-campo"><select id="spre">${Object.entries(PRES).map(([k, a]) => `<option value="${k}" ${k === E.pre ? 'selected' : ''}>${a.es}</option>`).join('')}</select></label>`
+      + casilla('dpc', E.dpc, t('por habitante (para comparar con PIB por habitante o IDH)', 'per person (to compare with GDP per person or HDI)'));
+    h += paso(t('Vista', 'View')) + grupo('dvis', [['cuad', t('cuadrantes', 'quadrants')], ['mapa', t('mapa', 'map')]], E.dvis)
+      + `<p class="nota">${t('Tasas medias anuales entre los dos años que eliges abajo. Cada país cae en una clase:', 'Average annual rates between the two years chosen below. Each country falls in a class:')}</p>`
+      + listaClases();
+  }
+  if (E.am === 'recesiones') {
+    h += paso(t('Emisiones', 'Emissions')) + grupo('remi', Object.entries(REC_EMI).map(([k, r]) => [k, r.corto]), E.remi);
+    h += paso(t('Recesión', 'Recession')) + grupo('rpib', Object.entries(REC_PIB).map(([k, r]) => [k, r.corto]), E.rpib)
+      + `<p class="nota">${t('Un año es de recesión en un país si su PIB es menor que el del año anterior; el artículo usa el PIB total.', 'A year is a recession year in a country if its GDP is below the previous year\'s; the paper uses total GDP.')}</p>`;
+    h += paso(t('Qué países se suman', 'Which countries are added up')) + grupo('rpa', [['todos', t('todos los que tienen cifra', 'all with figures')], ['elegidos', t('solo los elegidos', 'only the chosen ones')]], E.rpa)
+      + `<p class="nota">${t('Como en la figura 4 del artículo: cada barra suma lo que bajaron las emisiones en los países ese año, separando los que estaban en recesión de los que crecían. A la derecha, el reparto de toda la caída del tramo.', 'As in Fig. 4 of the paper: each bar adds up how much emissions fell in each country that year, separating countries in recession from growing ones. On the right, the split of the whole fall in the span.')}</p>`;
+  }
+  if (E.am === 'factores') {
+    h += paso(t('Identidad', 'Identity')) + `<div class="presets" id="kid">${Object.entries(IDENT).map(([k, I]) => `<button type="button" data-k="${k}" aria-pressed="${E.kid === k}"><b>${I.formula}</b><small>${I.nom}</small></button>`).join('')}</div>`;
+    h += paso(t('Visualización', 'Chart')) + grupo('vis', [['barras', t('barras apiladas', 'stacked bars')], ['cascada', t('cascada', 'waterfall')], ['indices', t('índices', 'indices')]], E.vis);
+    h += paso(t('Periodo', 'Period')) + grupo('per', [['decadas', t('décadas', 'decades')], ['anios', t('años', 'years')], ['tramo', t('tramo entero', 'whole span')]], E.per)
+      + `<p class="nota">${t('E es la energía fósil consumida (carbón, petróleo y gas). Con varios países, una faceta por país.', 'E is fossil energy consumed (coal, oil and gas). Several countries: one facet each.')}</p>`;
+  }
+  if (E.am === 'responsabilidad') {
+    const cal = E.mide === 'calentamiento', mapaV = E.rvis === 'mapa';
+    const ref = MET_ID.get(idMetodo(E.hue === 'las_dos' ? 'huecos_estimados' : E.hue)) || MET_ID.get(idMetodo('cota_minima'));
+    h += paso(t('Vista', 'View')) + grupo('rvis', [['mapa', t('mapa y ranking', 'map and ranking')], ['reglas', t('comparar reglas', 'compare rules')]], E.rvis);
+    if (mapaV) h += grupo('rmap', [['circulos', t('círculos: total', 'circles: total'), E.pc], ['cuota', t('colores: cuota', 'colours: share'), E.pc]], E.pc ? '' : E.rmap) + (E.pc ? `<p class="nota">${t('Por habitante: el mapa colorea la cifra por habitante.', 'Per person: the map colours the per-person figure.')}</p>` : '');
+    h += paso(t('Qué se mide', 'What is measured')) + grupo('mide', [['acumulado', t('emisiones acumuladas', 'cumulative emissions')], ['calentamiento', t('calentamiento atribuido', 'attributed warming')]], E.mide)
+      + paso(t('Qué gases', 'Which gases')) + grupo('alc', [['co2_fosil', t('CO2 fósil', 'fossil CO2')], ['co2_fosil_suelo', t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2')], ['gei_co2e', t('todos los gases (CO2e)', 'all gases (CO2e)')]], E.alc)
+      + paso(t('Desde', 'Since')) + grupo('ini', [['1750', '1750', cal], ['1851', '1851', cal]], cal ? '' : E.ini) + (cal ? `<p class="nota">${t('Calentamiento con referencia 1850.', 'Warming relative to 1850.')}</p>` : '')
+      + paso(t('Años sin cifra', 'Years without a figure')) + grupo('hue', HUECOS.map(([k, l]) => [k, l, (cal && k !== 'cota_minima') || (mapaV && k === 'las_dos')]), cal ? 'cota_minima' : mapaV && E.hue === 'las_dos' ? 'huecos_estimados' : E.hue)
+      + (mapaV && E.hue === 'las_dos' && !cal ? `<p class="nota">${t('El mapa enseña una regla (huecos estimados); para verlas juntas, «comparar reglas».', 'The map shows one rule (estimated gaps); to see both, «compare rules».')}</p>` : '')
+      + `<p class="nota">${t('La regla la decide Juan (ficha EH-ACUMULADO-REGLA-0212); hasta entonces se enseñan las reglas sin elegir por él. La estricta no se enseña: deja sin cifra a casi todos los países.', 'The rule is Juan\'s decision; until then rules are shown without choosing.')}</p>`
+      + casilla('pc', E.pc, t('por habitante (acumulado hasta el año ÷ población de ese año)', 'per person (cumulative ÷ population of the year)'))
+      + (ref ? `<div class="metodo activo"><b>${t(ref.label_es, ref.label_en)}</b><p>${t(ref.texto_es, ref.texto_en)}</p></div>` : '')
+      + `<div class="metodo apagado"><b>${t('De consumo (huella)', 'Consumption-based')}</b><p>${t('Llega cuando se selle la base de consumo.', 'Comes when the consumption base is sealed.')}</p></div>`
+      + `<div class="metodo apagado"><b>${t('Por persona (desigualdad)', 'Per person (inequality)')}</b><p>${t('Es del módulo de desigualdad, con su propia escritora: se enlazará.', 'Belongs to the inequality module; it will be linked.')}</p></div>`;
+  }
+  if (E.am === 'extraer') {
+    h += paso(t('Combustible', 'Fuel')) + grupo('comb', [['carbon', t('carbón', 'coal')], ['petroleo', t('petróleo', 'oil')], ['gas', 'gas'], ['total', t('total fósil', 'fossil total')]], E.comb)
+      + `<p class="nota">${t('El total fósil es el que publica la base; un total parcial (falta algún combustible) sale con borde de trazos y nunca se completa con ceros.', 'The fossil total is published by the dataset; a partial total (some fuel missing) has a dashed border and is never completed with zeros.')}</p>`;
+  }
+  h += paso(t('Países', 'Countries'))
+    + `<div class="an-buscar"><input id="pb" type="search" placeholder="${t('añadir país…', 'add country…')}" autocomplete="off"></div><div class="an-sug" id="ps"></div>`
+    + `<div class="chips">${E.p.map((i) => `<span class="chip"><i style="background:${colorPais(i)}"></i>${nombre(porIso.get(i))}<button data-q="${i}" aria-label="${t('quitar', 'remove')}">×</button></span>`).join('')}</div>`
+    + `<div class="preajustes">${Object.keys(PRE).map((k) => `<button type="button" data-p="${k}">${k}</button>`).join('')}<button type="button" data-p="_">${t('vaciar', 'clear')}</button></div>`
+    + (['desacople', 'responsabilidad', 'relaciones'].includes(E.am) ? `<p class="nota">${t('Pulsa un país en la gráfica o en el mapa para seguirlo en todos los análisis.', 'Click a country on the chart or map to follow it in every analysis.')}</p>` : '');
+  opc.innerHTML = h;
+  opc.querySelectorAll('.pastillas button, #kid button').forEach((b) => b.addEventListener('click', () => {
+    const g = b.parentElement.id; E[g] = b.dataset.k;
+    if (g === 'act') E.dpc = E.act !== 'pib_total';
+    montarOpciones(); montarMandos(); dibujar();
+  }));
+  // un preajuste puede pedir escala logarítmica (CO2/energía: los años con total de energía parcial dan cifras extremas)
+  opc.querySelectorAll('#presets button').forEach((b) => b.addEventListener('click', () => { const [a, d, , lg] = PRESETS[+b.dataset.i]; E.num = a; E.den = d; if (lg) E.lt = true; montarOpciones(); dibujar(); }));
+  opc.querySelector('#snum')?.addEventListener('change', (e) => { E.num = e.target.value; montarOpciones(); dibujar(); });
+  opc.querySelector('#sden')?.addEventListener('change', (e) => { E.den = e.target.value; montarOpciones(); dibujar(); });
+  opc.querySelector('#spre')?.addEventListener('change', (e) => { E.pre = e.target.value; dibujar(); });
+  ['lt', 'fac', 'med', 'dpc'].forEach((k) => opc.querySelector(`#${k}`)?.addEventListener('change', (e) => { E[k] = e.target.checked; dibujar(); }));
+  opc.querySelector('#pc')?.addEventListener('change', (e) => { E.pc = e.target.checked; montarOpciones(); dibujar(); });
+  const pb = opc.querySelector('#pb'), ps = opc.querySelector('#ps');
+  pb.addEventListener('input', () => { const q = sinTildes(pb.value.trim()); ps.innerHTML = q ? indice.filter((p) => sinTildes(p.es).includes(q) || sinTildes(p.en).includes(q)).slice(0, 7).map((p) => `<button data-a="${p.iso3}">${nombre(p)}</button>`).join('') : ''; });
+  pb.addEventListener('keydown', (e) => { if (e.key === 'Enter') ps.querySelector('button')?.click(); });
+  opc.onclick = (e) => {
+    const a = e.target.closest('[data-a]'), q = e.target.closest('[data-q]'), pr = e.target.closest('[data-p]');
+    if (a) E.p = [...new Set([...E.p, a.dataset.a])]; else if (q) E.p = E.p.filter((i) => i !== q.dataset.q);
+    else if (pr) E.p = pr.dataset.p === '_' ? [] : PRE[pr.dataset.p].split(','); else return;
+    montarOpciones(); dibujar();
+  };
+}
+// pulsar un país en una gráfica o un mapa: entra o sale de la selección común a todos los análisis
+function alternar(iso) { E.p = E.p.includes(iso) ? E.p.filter((i) => i !== iso) : [...E.p, iso]; tip(null); montarOpciones(); dibujar(); }
+
+// ───────── mandos de tiempo, siempre debajo de la gráfica ─────────
+const mandos = document.getElementById('mandos');
+let timer = null;
+let _ancho = window.innerWidth, _alto = window.innerHeight;
+window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - _ancho) > 30 || Math.abs(window.innerHeight - _alto) > 30) { _ancho = window.innerWidth; _alto = window.innerHeight; medirLetra(); dibujar(true); } });
+const UN_ANIO = ['relaciones', 'responsabilidad', 'extraer'];
+function montarMandos() {
+  parar();
+  if (UN_ANIO.includes(E.am)) {
+    const min = E.am === 'extraer' ? 1850 : E.am === 'responsabilidad' ? 1851 : 1800;
+    E.a = Math.max(min, Math.min(2023, E.a));
+    mandos.innerHTML = `<button class="boton" id="play" type="button" aria-label="${t('Reproducir', 'Play')}">▶</button><span class="anio-grande" id="ya">${E.a}</span><input type="range" id="ra" min="${min}" max="2023" value="${E.a}" aria-label="${t('Año', 'Year')}">`;
+  } else {
+    mandos.innerHTML = `<button class="boton" id="play" type="button" aria-label="${t('Reproducir', 'Play')}">▶</button><span class="anio-grande" id="ya">${E.a0}–${E.a1}</span>
+      <div class="rango"><input type="range" id="ra0" min="1750" max="2019" value="${E.a0}" aria-label="${t('Desde', 'From')}"><input type="range" id="ra1" min="1760" max="2024" value="${E.a1}" aria-label="${t('Hasta', 'To')}"></div>`;
+  }
+  mandos.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
+    parar();
+    if (r.id === 'ra') E.a = +r.value;
+    if (r.id === 'ra0') E.a0 = Math.min(+r.value, E.a1 - 5);
+    if (r.id === 'ra1') E.a1 = Math.max(+r.value, E.a0 + 5);
+    mandos.querySelector('#ya').textContent = r.id === 'ra' ? E.a : `${E.a0}–${E.a1}`;
+    dibujar(true);
+  }));
+  mandos.querySelector('#play').addEventListener('click', () => (timer ? parar() : correr()));
+}
+function correr() {
+  const ra = mandos.querySelector('#ra'), ra1 = mandos.querySelector('#ra1');
+  mandos.querySelector('#play').textContent = '❚❚';
+  if (ra) { if (E.a >= 2023) E.a = +ra.min; } else if (E.a1 >= 2024) E.a1 = E.a0 + 10;
+  timer = d3.interval(() => {
+    if (ra) { E.a++; ra.value = E.a; mandos.querySelector('#ya').textContent = E.a; if (E.a >= 2023) parar(); }
+    else { E.a1++; ra1.value = E.a1; mandos.querySelector('#ya').textContent = `${E.a0}–${E.a1}`; if (E.a1 >= 2024) parar(); }
+    dibujar(true);
+  }, ra ? 140 : 90);
+}
+function parar() { if (timer) { timer.stop(); timer = null; } const b = mandos.querySelector('#play'); if (b) b.textContent = '▶'; }
+
+// ───────── utilidades de dibujo ─────────
+const G = document.getElementById('grafico');
+const GRAF = G.parentElement;
+let CSV = [];
+const vacio = (a, b) => { G.innerHTML = `<div class="vacio-an"><b>${a}</b>${b}</div>`; };
+// la gráfica y sus mandos caben en la pantalla sin mover la página: el alto sale del sitio que queda
+function ajustarAlto() {
+  const top = GRAF.getBoundingClientRect().top + window.scrollY;
+  const mh = mandos.offsetHeight ? mandos.offsetHeight + 10 : 0;
+  GRAF.style.height = `${Math.max(340, Math.floor(window.innerHeight - top - mh - 10))}px`;
+}
+function titulo(html) { document.getElementById('pregunta').innerHTML = html; ajustarAlto(); }
+function armar(arriba = '', abajo = '') {
+  G.innerHTML = `${arriba ? `<div class="g-arriba">${arriba}</div>` : ''}<div class="g-plot"></div>${abajo ? `<div class="g-abajo">${abajo}</div>` : ''}`;
+  return G.querySelector('.g-plot');
+}
+function svgEn(cont) {
+  const W = Math.max(240, Math.floor(cont.clientWidth)), H = Math.max(140, Math.floor(cont.clientHeight));
+  const svg = d3.select(cont).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
+  return { svg, W, H };
+}
+let nTrama = 0;
+function tramas(svg, suave = false) {
+  const id = ++nTrama, defs = svg.append('defs');
+  defs.append('pattern').attr('id', `est${id}`).attr('width', 6).attr('height', 6).attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+    .append('rect').attr('width', suave ? 1.4 : 1.7).attr('height', 6).attr('fill', '#fff').attr('opacity', suave ? 0.6 : 0.8);
+  const pp = defs.append('pattern').attr('id', `par${id}`).attr('width', 7).attr('height', 7).attr('patternUnits', 'userSpaceOnUse');
+  pp.append('circle').attr('cx', 3.5).attr('cy', 3.5).attr('r', 1.5).attr('fill', '#fff').attr('opacity', suave ? 0.85 : 1);
+  return { est: `url(#est${id})`, par: `url(#par${id})` };
+}
+// marcas de un eje numérico: cuántas caben según la letra; en logaritmos, 1-2-5, solo potencias o una de cada varias
+function marcas(sc, log, largo, horiz) {
+  if (!log) {
+    const n = Math.max(2, Math.min(10, Math.floor(largo / (horiz ? F.fe * 7 : F.fe * 2.8))));
+    return { vals: sc.ticks(n), f: (v) => fmt(v) };
+  }
+  const [lo, hi] = d3.extent(sc.domain());
+  const dec = Math.max(0.3, Math.log10(hi / lo)), porDec = largo / dec;
+  const need = horiz ? anchoTxt(fmt(hi), F.fe) + F.fe * 1.2 : F.fe * 1.6;
+  const mults = porDec > need * 3.4 ? [1, 2, 5] : [1];
+  const pasoE = porDec > need ? 1 : Math.ceil(need / porDec);
+  const vals = [];
+  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) {
+    if (pasoE > 1 && ((e % pasoE) + pasoE) % pasoE) continue;
+    mults.forEach((mm) => { const v = +(mm * 10 ** e).toPrecision(6); if (v >= lo * 0.9999 && v <= hi * 1.0001) vals.push(v); });
+  }
+  return { vals: vals.length ? vals : [lo, hi], f: (v) => fmt(v) };
+}
+const margenIzq = (my) => Math.ceil(d3.max(my.vals, (v) => anchoTxt(my.f(v), F.fe)) || 16) + 12;
+// margen derecho para que la última cifra del eje horizontal no se corte
+const margenDer = (x, m) => Math.max(m, Math.ceil(anchoTxt(fmt(d3.max(x.domain())), F.fe) / 2) + 4);
+// rótulos de países junto a sus puntos sin pisarse ni salirse: a la derecha, a la izquierda, arriba o abajo
+function etiquetar(svg, items, W, H) {
+  const hh = F.fe * 1.2, puestas = [];
+  const caja = ([x, y, a], w) => ({ x0: a === 'start' ? x : x - w, x1: a === 'start' ? x + w : x, y0: y - hh / 2, y1: y + hh / 2 });
+  const choca = (b) => b.x0 < 1 || b.x1 > W - 1 || b.y0 < 0 || b.y1 > H || puestas.some((q) => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0);
+  items.forEach((it) => {
+    const w = anchoTxt(it.txt, F.fe, 'txt', 600) + 2, r = it.r || 0;
+    const cands = [[it.x + r + 3, it.y, 'start'], [it.x - r - 3, it.y, 'end'], [it.x + r * 0.6 + 2, it.y - r - hh * 0.55, 'start'], [it.x + r * 0.6 + 2, it.y + r + hh * 0.55, 'start'], [it.x - r * 0.6 - 2, it.y - r - hh * 0.55, 'end'], [it.x - r * 0.6 - 2, it.y + r + hh * 0.55, 'end']];
+    let c = cands.find((q) => !choca(caja(q, w)));
+    if (!c) {
+      const base = caja(cands[0], w).x1 > W - 1 ? cands[1] : cands[0];
+      for (const k of [1, -1, 2, -2, 3, -3, 4, -4]) { const q = [base[0], it.y + k * hh, base[2]]; if (!choca(caja(q, w))) { c = q; break; } }
+      c ||= base;
+    }
+    puestas.push(caja(c, w));
+    svg.append('text').attr('class', 'etq-pais').attr('x', c[0]).attr('y', c[1]).attr('dy', '0.35em').attr('text-anchor', c[2]).text(it.txt);
+  });
+}
+// eje de años: siempre el primero y el último; fuera las marcas intermedias que los pisarían
+function ejeAnios(svg, x, yPx, a0, a1) {
+  const lw = anchoTxt('0000', F.fe) + F.fe;
+  const largo = Math.abs(x(a1) - x(a0));
+  const n = Math.floor(largo / (lw * 1.9));
+  const lejos = lw * 1.25;
+  const mid = n >= 2 ? d3.ticks(a0, a1, Math.min(n, 12)).filter((v) => Number.isInteger(v) && v > a0 && v < a1 && x(v) - x(a0) >= lejos && x(a1) - x(v) >= lejos) : [];
+  return svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${yPx})`)
+    .call(d3.axisBottom(x).tickValues(a1 > a0 ? [a0, ...mid, a1] : [a0]).tickFormat(d3.format('d')).tickSizeOuter(0));
+}
+function rejillaY(svg, y, my, m, W) {
+  svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(my.vals).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(my.vals).tickFormat(my.f).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+}
+function leer(html, honradez) { document.getElementById('leer').innerHTML = html; document.getElementById('honradez').innerHTML = `<b>${t('Para leerlo bien', 'Read it right')}.</b> ${honradez}`; }
+const HUECO = t('Punto hueco: al menos una de las cifras es estimada (por CHE o por la base de la que se toma). ', 'Hollow point: at least one figure is estimated (by CHE or by the source dataset). ');
+const marcaTxt = (e) => `${e & EST ? ` <span class="t-est">${t('con cifra estimada', 'with an estimated figure')}</span>` : ''}${e & PARC ? ` <span class="t-est">${t('total parcial', 'partial total')}</span>` : ''}`;
+const pct = (v) => `${v > 0 ? '+' : ''}${fmt(v, 2)} %`;
+const fmtC = (v) => (Math.abs(v) >= 1e9 ? `${fmt(v / 1e9)} ${t('mil M', 'bn')}` : Math.abs(v) >= 1e6 ? `${fmt(v / 1e6)} M` : fmt(v));
+// correlación: Pearson y Spearman (rangos medios en los empates)
+function pearson(a, b) {
+  const ma = d3.mean(a), mb = d3.mean(b); let sab = 0, saa = 0, sbb = 0;
+  for (let i = 0; i < a.length; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; saa += da * da; sbb += db * db; }
+  return saa && sbb ? sab / Math.sqrt(saa * sbb) : null;
+}
+function rangos(v) {
+  const o = v.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]), r = new Array(v.length);
+  for (let k = 0; k < o.length;) { let j = k; while (j + 1 < o.length && o[j + 1][0] === o[k][0]) j++; for (let q = k; q <= j; q++) r[o[q][1]] = (k + j) / 2; k = j + 1; }
+  return r;
+}
+const spearman = (a, b) => pearson(rangos(a), rangos(b));
+// tramos de línea que tocan un año con la bandera pedida
+function tramosCon(f, vis, bit) {
+  const out = []; let cur = null;
+  for (let i = 0; i < f.length - 1; i++) {
+    const a = f[i], b = f[i + 1];
+    if (vis(a) && vis(b) && ((a.e | b.e) & bit)) { if (!cur) { cur = [a]; out.push(cur); } cur.push(b); } else cur = null;
+  }
+  return out;
+}
+function facetas(plot, titulos, aspecto = 1.7) {
+  const n = titulos.length, W = plot.clientWidth, H = plot.clientHeight;
+  let cols = 1, mejor = 0;
+  for (let c = 1; c <= n; c++) { const s = Math.min(W / c / aspecto, H / Math.ceil(n / c)); if (s > mejor + 0.5) { mejor = s; cols = c; } }
+  plot.innerHTML = `<div class="facetas" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${Math.ceil(n / cols)},minmax(0,1fr))">${titulos.map((h) => `<div class="faceta"><h4>${h}</h4><div class="lienzo"></div></div>`).join('')}</div>`;
+  return [...plot.querySelectorAll('.faceta .lienzo')];
+}
+const muestra = (extra, col = '#15181e', dash = '') => `<svg class="mues" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="${col}" stroke-width="3" ${dash ? `stroke-dasharray="${dash}"` : ''}/>${extra}</svg>`;
+const M_EST = '<line x1="0" y1="5" x2="28" y2="5" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/>';
+const M_PAR = '<line x1="3" y1="5" x2="28" y2="5" stroke="#fff" stroke-width="2.2" stroke-dasharray="0.1 6" stroke-linecap="round"/>';
+function leyendaLineas({ parcial, ref }) {
+  return `<div class="leyenda"><span>${muestra('')}${t('cifras de fuente', 'source figures')}</span><span>${muestra(M_EST)}${t('con alguna cifra estimada', 'with an estimated figure')}</span>`
+    + `${parcial ? `<span>${muestra(M_PAR)}${t('total de energía parcial (falta algún combustible)', 'partial energy total (a fuel is missing)')}</span>` : ''}`
+    + `${ref ? `<span>${muestra('', '#8a8f98', '6 4')}${t('mediana de los países con cifra', 'median of countries with a figure')}</span>` : ''}</div>`;
+}
+
+// gráfica de líneas en el tiempo: rótulos al final de cada línea, trazos blancos en lo estimado, puntos en lo parcial
+function graficoLineas(cont, o) {
+  const { svg, W, H } = svgEn(cont);
+  const vis = (d) => d != null && d.v != null && Number.isFinite(d.v) && (!o.log || d.v > 0);
+  const dentro = (d) => d.y >= o.a0 && d.y <= o.a1;
+  const todas = [...o.series, ...(o.ref ? [o.ref] : [])];
+  const todos = todas.flatMap((s) => s.f).filter((d) => vis(d) && dentro(d));
+  if (!todos.length) { svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').attr('class', 'rotulo-slab').text(t('Sin cifras en este tramo', 'No figures in this span')); return null; }
+  const lw = Math.max(2.2, F.fe / 5);
+  const ult = (f) => { for (let i = f.length - 1; i >= 0; i--) if (vis(f[i]) && dentro(f[i])) return f[i]; return null; };
+  const m = { t: Math.round(F.fe * (o.unidad ? 2 : 0.9)), b: Math.round(F.fe * 2.3), r: Math.ceil(anchoTxt('0000', F.fe) / 2 + 6), l: 40 };
+  const etq = [];
+  if (o.finales) {
+    todas.forEach((s) => { const u = ult(s.f); if (u) etq.push({ s, u, txt: `${s.nom} ${fmt(u.v)}`, col: s.col || '#8a8f98' }); });
+    if (etq.length) m.r = Math.min(Math.round(W * 0.34), Math.ceil(d3.max(etq, (e) => anchoTxt(e.txt, F.fl, 'slab', 700))) + Math.round(F.fe * 1.8));
+  }
+  const ext = o.dominio || d3.extent(todos, (d) => d.v);
+  const y = o.log ? d3.scaleLog().domain([ext[0], ext[1] > ext[0] ? ext[1] : ext[0] * 10]) : d3.scaleLinear().domain([Math.min(0, ext[0]), ext[1] > 0 ? ext[1] * 1.04 : 1]);
+  y.range([H - m.b, m.t]).nice();
+  const my = marcas(y, o.log, H - m.t - m.b, false);
+  m.l = Math.max(margenIzq(my), Math.ceil(anchoTxt('0000', F.fe) / 2) + 6);
+  const x = d3.scaleLinear([o.a0, o.a1], [m.l, W - m.r]);
+  rejillaY(svg, y, my, m, W);
+  ejeAnios(svg, x, H - m.b, o.a0, o.a1);
+  if (o.unidad) svg.append('text').attr('class', 'rotulo').attr('x', m.l + 4).attr('y', m.t - Math.round(F.fe * 0.6)).text(o.unidad);
+  const linea = d3.line().defined(vis).x((d) => x(d.y)).y((d) => y(d.v));
+  const tramo = d3.line().x((d) => x(d.y)).y((d) => y(d.v));
+  const dibuja = (s, col, ancho, dash) => {
+    const f = s.f.filter(dentro);
+    svg.append('path').datum(f).attr('d', linea).attr('fill', 'none').attr('stroke', col).attr('stroke-width', ancho).attr('stroke-linejoin', 'round').attr('stroke-dasharray', dash || null);
+    f.forEach((d, i) => { if (vis(d) && !vis(f[i - 1]) && !vis(f[i + 1])) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.v)).attr('r', ancho * 1.3).attr('fill', d.e ? '#fff' : col).attr('stroke', col).attr('stroke-width', ancho * 0.7); });
+    tramosCon(f, vis, EST).forEach((tr) => svg.append('path').attr('d', tramo(tr)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', ancho * 0.5).attr('stroke-dasharray', `${ancho * 1.7} ${ancho * 1.7}`));
+    tramosCon(f, vis, PARC).forEach((tr) => svg.append('path').attr('d', tramo(tr)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', ancho * 0.72).attr('stroke-dasharray', `0.1 ${ancho * 2.4}`).attr('stroke-linecap', 'round'));
+  };
+  if (o.ref) dibuja(o.ref, '#8a8f98', lw * 0.85, `${lw * 2.6} ${lw * 1.8}`);
+  o.series.forEach((s) => dibuja(s, s.col, lw));
+  if (etq.length) {
+    const gap = F.fl * 1.12, fondo = H - m.b, techo = m.t;
+    etq.forEach((e) => { e.y0 = y(e.u.v); e.yy = e.y0; });
+    etq.sort((a, b) => a.yy - b.yy);
+    for (let i = 1; i < etq.length; i++) if (etq[i].yy - etq[i - 1].yy < gap) etq[i].yy = etq[i - 1].yy + gap;
+    if (etq[etq.length - 1].yy > fondo) { etq[etq.length - 1].yy = fondo; for (let i = etq.length - 2; i >= 0; i--) if (etq[i + 1].yy - etq[i].yy < gap) etq[i].yy = etq[i + 1].yy - gap; }
+    if (etq[0].yy < techo) { etq[0].yy = techo; for (let i = 1; i < etq.length; i++) if (etq[i].yy - etq[i - 1].yy < gap) etq[i].yy = etq[i - 1].yy + gap; }
+    const xl = W - m.r + F.fe * 1.1;
+    etq.forEach((e) => {
+      svg.append('path').attr('d', `M${x(e.u.y) + lw},${e.y0}L${xl - 4},${e.yy}`).attr('fill', 'none').attr('stroke', e.col).attr('stroke-width', 1);
+      svg.append('text').attr('class', 'etq-fin').attr('x', xl).attr('y', e.yy).attr('dy', '0.35em').attr('fill', e.col).text(e.txt);
+    });
+  }
+  const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#15181e').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(1, W - m.l - m.r)).attr('height', Math.max(1, H - m.t - m.b)).attr('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const yr = Math.max(o.a0, Math.min(o.a1, Math.round(x.invert(d3.pointer(ev)[0]))));
+      regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
+      const filas = todas.map((s) => ({ s, d: s.f.find((q) => q.y === yr) })).filter((r) => vis(r.d)).sort((a, b) => b.d.v - a.d.v);
+      tip(`<b>${yr}</b>${filas.map((r) => `<div class="t-proc"><i class="t-cuad" style="background:${r.s.col || '#8a8f98'}"></i>${r.s.nom}: <span class="t-num">${fmt(r.d.v)}</span> ${o.unidad || ''}${r.d.n ? ` (${r.d.n} ${t('países', 'countries')})` : ''}${marcaTxt(r.d.e)}</div>`).join('') || `<div class="t-proc">${t('Sin cifra ese año', 'No figure that year')}</div>`}`, ev);
+    })
+    .on('mouseleave', () => { regla.style('display', 'none'); tip(null); });
+  return { x, y, m, W, H };
+}
+
+// mapa del mundo (Equal Earth, sin la Antártida) con color, tramas, selección, lectura y clic
+let MUNDO = null;
+async function mundo() {
+  if (!MUNDO) {
+    const g = await geoMundo();
+    MUNDO = { type: 'FeatureCollection', features: g.fc.features.filter((f) => f.iso3 !== 'ATA') };
+  }
+  return MUNDO;
+}
+function centro(path, f) {
+  if (f.geometry.type !== 'MultiPolygon') return path.centroid(f);
+  let mejor = null, am = -1;
+  f.geometry.coordinates.forEach((c) => { const g = { type: 'Polygon', coordinates: c }; const a = d3.geoArea(g); if (a > am) { am = a; mejor = g; } });
+  return path.centroid(mejor);
+}
+async function mapa(cont, { color, trama = () => 0, tipF, abajo = 0 }) {
+  const fc = await mundo();
+  const { svg, W, H } = svgEn(cont);
+  const proj = d3.geoEqualEarth().fitExtent([[2, 2], [W - 2, H - 2 - abajo]], fc);
+  const path = d3.geoPath(proj);
+  const tr = tramas(svg, true);
+  const conIso = (f) => f.iso3 && porIso.has(f.iso3);
+  svg.append('path').attr('d', path({ type: 'Sphere' })).attr('fill', '#f6f3ec').attr('stroke', '#d8d3c8');
+  svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path).attr('fill', (f) => (f.iso3 ? color(f.iso3) : SIN)).attr('stroke', '#fff').attr('stroke-width', 0.6)
+    .attr('class', (f) => (conIso(f) ? 'pais-mapa' : null))
+    .on('mousemove', (ev, f) => { const h = conIso(f) ? tipF(f.iso3) : null; if (h) tip(h, ev); else tip(null); })
+    .on('mouseleave', () => tip(null))
+    .on('click', (ev, f) => { if (conIso(f)) alternar(f.iso3); });
+  const conTrama = fc.features.filter((f) => f.iso3 && trama(f.iso3));
+  svg.append('g').attr('pointer-events', 'none').selectAll('path').data(conTrama).join('path').attr('d', path).attr('fill', (f) => (trama(f.iso3) & PARC ? tr.par : tr.est));
+  svg.append('g').attr('pointer-events', 'none').selectAll('path').data(conTrama.filter((f) => (trama(f.iso3) & (EST | PARC)) === (EST | PARC))).join('path').attr('d', path).attr('fill', tr.est);
+  svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => E.p.includes(f.iso3))).join('path').attr('d', path).attr('fill', 'none').attr('stroke', '#15181e').attr('stroke-width', Math.max(1.6, F.fe / 7));
+  return { svg, W, H, proj, path, fc };
+}
+
+// ───────── 1 relaciones: dos variables frente a frente y su correlación ─────────
+async function relaciones() {
+  await cargarPaneles([...VARS[E.x].need, ...VARS[E.y].need, 'pob']);
+  titulo(`${t('¿Cómo se relacionan', 'How do')} <b>${vl(E.x)}</b> ${t('y', 'and')} <b>${vl(E.y)}</b> ${t('en', 'relate in')} ${E.a}?`);
+  const X = VARS[E.x], Y = VARS[E.y];
+  const pts = indice.map((p) => { const [xv, ex] = X.f(p.iso3, E.a), [yv, ey] = Y.f(p.iso3, E.a), [pv] = val('pob', p.iso3, E.a); return { iso: p.iso3, p, x: xv, y: yv, e: ex | ey, pob: pv }; })
+    .filter((d) => d.x != null && d.y != null && Number.isFinite(d.x) && Number.isFinite(d.y) && (!E.lx || d.x > 0) && (!E.ly || d.y > 0));
+  CSV = pts.map((d) => ({ pais: d.p.es, iso3: d.iso, anio: E.a, [E.x]: d.x, [E.y]: d.y, estimado: d.e & EST ? 'sí' : 'no', total_parcial: d.e & PARC ? 'sí' : 'no' }));
+  let corr = '', rho = null, r = null;
+  if (pts.length >= 3) {
+    const tx = (v) => (E.lx ? Math.log10(v) : v), ty = (v) => (E.ly ? Math.log10(v) : v);
+    rho = spearman(pts.map((d) => d.x), pts.map((d) => d.y)); r = pearson(pts.map((d) => tx(d.x)), pts.map((d) => ty(d.y)));
+    const sobre = E.lx && E.ly ? t('sobre logaritmos', 'on logs') : E.lx || E.ly ? t('sobre lo dibujado: un eje en log', 'as drawn: one log axis') : t('sobre los valores', 'on the values');
+    corr = `<span class="corr">Spearman ρ <b>${fmt(rho, 2)}</b> · Pearson r <b>${fmt(r, 2)}</b> <small>(${sobre})</small> · ${pts.length} ${t('países', 'countries')}</span>`;
+  }
+  const arriba = `<span class="nota">${t('eje vertical', 'vertical axis')}</span>${selVars('ey', E.y)}<label class="chk"><input type="checkbox" id="ly" ${E.ly ? 'checked' : ''}> log</label>${corr}`;
+  const abajo = `<div class="eje-x-abajo"><span class="nota">${t('eje horizontal', 'horizontal axis')}</span>${selVars('ex', E.x)}<label class="chk"><input type="checkbox" id="lx" ${E.lx ? 'checked' : ''}> log</label></div>`
+    + `<div class="leyenda ley-centro">${REGS.map((rg) => `<span><i class="cuad" style="background:${colReg(rg)}"></i>${rg}</span>`).join('')}<span><i class="cuad hueco"></i>${t('alguna cifra estimada', 'an estimated figure')}</span></div>`;
+  const plot = armar(arriba, abajo);
+  G.querySelector('#ex').addEventListener('change', (e) => { E.x = e.target.value; dibujar(); });
+  G.querySelector('#ey').addEventListener('change', (e) => { E.y = e.target.value; dibujar(); });
+  G.querySelector('#lx').addEventListener('change', (e) => { E.lx = e.target.checked; dibujar(); });
+  G.querySelector('#ly').addEventListener('change', (e) => { E.ly = e.target.checked; dibujar(); });
+  const { svg, W, H } = svgEn(plot);
+  if (pts.length < 3) { svg.append('text').attr('x', W / 2).attr('y', H / 2).attr('text-anchor', 'middle').attr('class', 'rotulo-slab').text(t(`Solo ${pts.length} países con las dos cifras en ${E.a}: prueba otro año o quita el logaritmo`, `Only ${pts.length} countries with both figures in ${E.a}: try another year or drop the log`)); leer('', HUECO); return; }
+  const m = { t: Math.round(F.fe * 1.9), r: Math.round(F.fe * 1.5), b: Math.round(F.fe * 2.4), l: 40 };
+  const ex = d3.extent(pts, (d) => d.x), ey = d3.extent(pts, (d) => d.y);
+  const y = (E.ly ? d3.scaleLog().domain(ey[1] > ey[0] ? ey : [ey[0] / 2, ey[0] * 2]) : d3.scaleLinear().domain([Math.min(0, ey[0]), ey[1] > 0 ? ey[1] : 1])).range([H - m.b, m.t]).nice();
+  const my = marcas(y, E.ly, H - m.t - m.b, false);
+  m.l = margenIzq(my);
+  const x = (E.lx ? d3.scaleLog().domain(ex[1] > ex[0] ? ex : [ex[0] / 2, ex[0] * 2]) : d3.scaleLinear().domain([Math.min(0, ex[0]), ex[1] > 0 ? ex[1] : 1])).nice();
+  m.r = margenDer(x, m.r); x.range([m.l, W - m.r]);
+  const mx = marcas(x, E.lx, W - m.l - m.r, true);
+  rejillaY(svg, y, my, m, W);
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickFormat(mx.f).tickSizeOuter(0));
+  svg.append('text').attr('class', 'rotulo').attr('x', W - m.r).attr('y', H - m.b - F.fe * 0.6).attr('text-anchor', 'end').text(X.u);
+  svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', m.t - F.fe * 0.6).text(Y.u);
+  svg.append('text').attr('class', 'marca-agua').attr('x', W - m.r - 8).attr('y', m.t + Math.min(H * 0.16, W * 0.09)).attr('text-anchor', 'end').style('font-size', `${Math.round(Math.min(H * 0.18, W * 0.1))}px`).text(E.a);
+  const rad = d3.scaleSqrt().domain([0, d3.max(pts, (d) => d.pob || 0) || 1]).range([Math.max(2.5, F.fe * 0.22), Math.max(16, Math.min(W, H) * 0.055)]);
+  const okX = (v) => v != null && (!E.lx || v > 0), okY = (v) => v != null && (!E.ly || v > 0);
+  E.p.forEach((iso) => {
+    const tr = [];
+    for (let yy = Math.max(1800, E.a - 60); yy <= E.a; yy++) { const [a] = X.f(iso, yy), [b] = Y.f(iso, yy); if (okX(a) && okY(b)) tr.push([x(a), y(b)]); else if (tr.length && tr[tr.length - 1] !== null) tr.push(null); }
+    const segs = []; let cur = [];
+    tr.forEach((p) => { if (p) cur.push(p); else { if (cur.length > 1) segs.push(cur); cur = []; } });
+    if (cur.length > 1) segs.push(cur);
+    segs.forEach((sg) => svg.append('path').attr('d', d3.line()(sg)).attr('fill', 'none').attr('stroke', colorPais(iso)).attr('stroke-width', Math.max(1.6, F.fe / 7)).attr('opacity', 0.8));
+  });
+  svg.append('g').selectAll('circle').data(pts.slice().sort((a, b) => (b.pob || 0) - (a.pob || 0))).join('circle')
+    .attr('cx', (d) => x(d.x)).attr('cy', (d) => y(d.y)).attr('r', (d) => rad(d.pob || 0)).style('cursor', 'pointer')
+    .attr('fill', (d) => (d.e ? '#fff' : colReg(d.p.regm))).attr('fill-opacity', (d) => (d.e ? 1 : 0.78))
+    .attr('stroke', (d) => (E.p.includes(d.iso) ? '#15181e' : colReg(d.p.regm))).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : 1.3)).attr('stroke-dasharray', (d) => (d.e & PARC ? '3 2' : null))
+    .on('mousemove', (ev, d) => tip(`<b>${nombre(d.p)}</b> · ${E.a}<br>${vl(E.x)}: <span class="t-num">${fmt(d.x)}</span> ${X.u}<br>${vl(E.y)}: <span class="t-num">${fmt(d.y)}</span> ${Y.u}${marcaTxt(d.e)}`, ev))
+    .on('mouseleave', () => tip(null)).on('click', (ev, d) => alternar(d.iso));
+  etiquetar(svg, pts.filter((d) => E.p.includes(d.iso)).map((d) => ({ x: x(d.x), y: y(d.y), r: rad(d.pob || 0), txt: nombre(d.p) })), W, H);
+  leer(`<p>${t(`${pts.length} países con las dos cifras en ${E.a}. <b>ρ de Spearman = ${fmt(rho, 2)}</b>: compara el orden de los países en las dos variables (1, el mismo orden; 0, ninguna relación; −1, orden inverso) y no depende de la escala. <b>r de Pearson = ${fmt(r, 2)}</b>: mide cuánto se alinean los puntos en una recta tal como están dibujados (sobre logaritmos en los ejes logarítmicos). Tamaño: población; líneas: los últimos 60 años de los países elegidos.`,
+    `${pts.length} countries with both figures in ${E.a}. <b>Spearman ρ = ${fmt(rho, 2)}</b>: compares the order of countries on both variables (1 same order, 0 none, −1 reversed) and does not depend on the scale. <b>Pearson r = ${fmt(r, 2)}</b>: how closely points line up as drawn (on logs for log axes). Size: population; lines: last 60 years of the chosen countries.`)}</p>`,
+    HUECO + t('Por habitante: ÷ población de la base del mismo año; por unidad de PIB: cifra por habitante ÷ PIB por habitante. Una correlación entre países no dice qué causa qué. Pulsa un punto para seguir a ese país.', 'Per person: ÷ population of the same year; per unit of GDP: per-person figure ÷ GDP per person. Correlation across countries is not causation. Click a point to follow that country.'));
+}
+
+// ───────── 2 intensidades: cocientes en el tiempo, varios países ─────────
+async function intensidades() {
+  const C = cociente(E.num, E.den);
+  await cargarPaneles(C.need);
+  titulo(`<b>${C.es}</b>, ${E.a0}–${E.a1}`);
+  if (C.invalido) return vacio(t('Numerador y denominador son la misma serie', 'Numerator and denominator are the same series'), t('Elige otro denominador.', 'Pick another denominator.'));
+  if (!E.p.length) return vacio(t('Elige al menos un país', 'Pick at least one country'), t('Usa el buscador o un grupo.', 'Use the search box or a group.'));
+  const anios = d3.range(E.a0, E.a1 + 1);
+  CSV = [];
+  const series = E.p.map((iso) => ({ iso, nom: nombre(porIso.get(iso)), col: colorPais(iso),
+    f: anios.map((y) => { const [v, e] = C.f(iso, y); if (v != null) CSV.push({ pais: porIso.get(iso).es, iso3: iso, anio: y, valor: v, unidad: C.u, estimado: e & EST ? 'sí' : 'no', total_parcial: e & PARC ? 'sí' : 'no' }); return { y, v, e }; }) }));
+  let ref = null;
+  if (E.med) {
+    ref = { nom: t('mediana', 'median'), col: '#8a8f98', f: anios.map((y) => {
+      const vs = []; indice.forEach((p) => { const [v] = C.f(p.iso3, y); if (v != null && (!E.lt || v > 0)) vs.push(v); });
+      return { y, v: vs.length >= 5 ? d3.median(vs) : null, e: 0, n: vs.length };
+    }) };
+  }
+  const parcial = C.need.some((s) => s.startsWith('ene_total_'));
+  // aviso, sin tocar nada, cuando una sola cifra extrema aplasta la escala lineal
+  let aviso = '';
+  if (!E.lt) {
+    const todosV = series.flatMap((s) => s.f.map((d) => ({ s, d }))).filter((q) => q.d.v != null);
+    const vs = todosV.map((q) => q.d.v).sort(d3.ascending);
+    if (vs.length > 20) {
+      const p95 = d3.quantileSorted(vs, 0.95), top = todosV.reduce((a, q) => (q.d.v > a.d.v ? q : a));
+      if (p95 > 0 && top.d.v > 8 * p95) aviso = `<span class="nota aviso-escala">${t(`La cifra más alta (${top.s.nom}, ${top.d.y}: ${fmt(top.d.v)}${top.d.e & PARC ? ', con total de energía parcial' : ''}) aplasta la escala: prueba la escala logarítmica, una gráfica por país o quita ese país.`, `The highest figure (${top.s.nom}, ${top.d.y}: ${fmt(top.d.v)}${top.d.e & PARC ? ', partial energy total' : ''}) flattens the scale: try the log scale, one chart per country or remove that country.`)}</span>`;
+    }
+  }
+  const plot = armar(aviso, leyendaLineas({ parcial, ref: !!ref }));
+  const vis = (d) => d.v != null && (!E.lt || d.v > 0);
+  if (E.fac && series.length > 1) {
+    const todos = [...series.flatMap((s) => s.f), ...(ref ? ref.f : [])].filter(vis);
+    if (!todos.length) return vacio(t('Sin cifras en ese tramo', 'No figures in that span'), t('Amplía los años o cambia el cociente.', 'Widen the years or change the ratio.'));
+    const dom = d3.extent(todos, (d) => d.v);
+    const ss = series.slice(0, 16);
+    const conts = facetas(plot, ss.map((s) => { const u = [...s.f].reverse().find(vis); return `<i class="cuad" style="background:${s.col}"></i>${s.nom}${u ? ` <span class="fac-v">${fmt(u.v)} (${u.y})</span>` : ''}`; }));
+    conts.forEach((c, k) => graficoLineas(c, { series: [ss[k]], ref, a0: E.a0, a1: E.a1, log: E.lt, unidad: C.u, finales: false, dominio: dom }));
+  } else if (!graficoLineas(plot, { series, ref, a0: E.a0, a1: E.a1, log: E.lt, unidad: C.u, finales: true })) {
+    return vacio(t('Sin cifras en ese tramo', 'No figures in that span'), t('Amplía los años o cambia el cociente.', 'Widen the years or change the ratio.'));
+  }
+  // tasa media anual entre los dos años del tramo, solo si los dos tienen cifra
+  const filasT = series.map((s) => { const a = s.f[0], b = s.f[s.f.length - 1]; const g = a.v > 0 && b.v > 0 ? 100 * ((b.v / a.v) ** (1 / (E.a1 - E.a0)) - 1) : null; return `<tr><td><i class="cuad" style="background:${s.col}"></i>${s.nom}</td><td class="n">${fmt(a.v)}</td><td class="n">${fmt(b.v)}</td><td class="n">${g == null ? '—' : pct(g)}</td></tr>`; }).join('');
+  leer(`<p>${t('Cociente', 'Ratio')}: ${BASE[E.num][0]} ${C.op} (<b>${C.u}</b>).</p><table class="che tabla-an"><thead><tr><th>${t('País', 'Country')}</th><th>${E.a0}</th><th>${E.a1}</th><th>${t('% al año', '% per year')}</th></tr></thead><tbody>${filasT}</tbody></table>`,
+    t('Cada cifra es el cociente de dos series de la base del mismo país y año; si falta una de las dos, ese año queda en blanco: el visor no rellena ni interpola. La tasa anual solo se da si hay cifra en los dos años del tramo. ', 'Each figure is the ratio of two dataset series for the same country and year; if one is missing, that year stays blank: the viewer never fills or interpolates. The annual rate is given only when both years of the span have figures. ')
+    + (C.need.some((s) => s.startsWith('ene_')) ? t('La energía es solo la fósil (carbón, petróleo y gas, consumo aparente): no incluye leña, hidráulica, nuclear ni renovables. Un total parcial (falta algún combustible) se queda corto. ', 'Energy is fossil only (coal, oil and gas, apparent consumption): no fuelwood, hydro, nuclear or renewables. A partial total (a fuel missing) falls short. ') : '')
+    + (C.need.includes('co2_fosil') && C.need.some((s) => s.startsWith('ene_')) ? t('El CO2 fósil incluye el del cemento y el gas quemado en antorcha. ', 'Fossil CO2 includes cement and gas flaring. ') : '')
+    + (C.need.includes('idh') ? t('El IDH reestimado la base lo da entero como estimación, así que con él toda la línea lleva trazos blancos. ', 'The dataset gives the re-estimated HDI as estimates throughout, so the whole line is dashed. ') : '')
+    + (ref ? t('Mediana: la de todos los países con cifra ese año (al menos 5); su número cambia de un año a otro. ', 'Median: of all countries with a figure that year (at least 5); their number changes over time. ') : ''));
+}
+
+// ───────── 3 desacoplamiento: actividad o bienestar frente a presión, cuadrantes y mapa ─────────
+function datosDesacople() {
+  const A = serie(E.act), Pz = E.dpc ? cociente(E.pre, 'pob').f : serie(E.pre);
+  const n = E.a1 - E.a0, out = new Map();
+  indice.forEach((p) => {
+    const [a0, ea0] = A(p.iso3, E.a0), [a1, ea1] = A(p.iso3, E.a1), [p0, ep0] = Pz(p.iso3, E.a0), [p1, ep1] = Pz(p.iso3, E.a1);
+    if (!(a0 > 0 && a1 > 0 && p0 > 0 && p1 > 0)) return;
+    const ga = 100 * ((a1 / a0) ** (1 / n) - 1), gp = 100 * ((p1 / p0) ** (1 / n) - 1);
+    out.set(p.iso3, { iso: p.iso3, p, a0, a1, p0, p1, ga, gp, e: ea0 | ea1 | ep0 | ep1, c: clase(ga, gp), pob: val('pob', p.iso3, E.a1)[0] });
+  });
+  return out;
+}
+async function desacople() {
+  await cargarPaneles([E.act, E.pre, 'pob']);
+  const nomA = ACT[E.act], presEs = E.dpc ? `${PRES[E.pre].es} ${t('por habitante', 'per person')}` : PRES[E.pre].es, presArt = E.dpc ? `${PRES[E.pre].art} ${t('por habitante', 'per person')}` : PRES[E.pre].art;
+  titulo(`${t('¿Quién hizo crecer', 'Who raised')} <b>${nomA.art}</b> ${t('sin aumentar', 'without raising')} <b>${presArt}</b>? ${E.a0}–${E.a1}`);
+  const D = datosDesacople(), pts = [...D.values()];
+  const tipD = (d) => `<b>${nombre(d.p)}</b> · ${E.a0}–${E.a1}<br><span style="color:${CLASES[d.c].col === '#7a2a10' ? '#e7a98d' : CLASES[d.c].col}">■</span> ${CLASES[d.c].es}<br>${nomA.es}: <span class="t-num">${pct(d.ga)}</span> ${t('al año', 'per year')} <span class="t-gris">(${fmtC(d.a0)} → ${fmtC(d.a1)})</span><br>${presEs}: <span class="t-num">${pct(d.gp)}</span> ${t('al año', 'per year')} <span class="t-gris">(${fmtC(d.p0)} → ${fmtC(d.p1)})</span>${marcaTxt(d.e)}`;
+  CSV = pts.map((d) => ({ pais: d.p.es, iso3: d.iso, desde: E.a0, hasta: E.a1, actividad: E.act, actividad_inicio: d.a0, actividad_fin: d.a1, crec_actividad_pct_anual: d.ga, presion: E.pre + (E.dpc ? '_por_hab' : ''), presion_inicio: d.p0, presion_fin: d.p1, crec_presion_pct_anual: d.gp, clase: CLASES[d.c].es, estimado: d.e & EST ? 'sí' : 'no', total_parcial: d.e & PARC ? 'sí' : 'no' }));
+  if (pts.length < 3) return vacio(t('Pocos países con las cuatro cifras', 'Too few countries with all four figures'), t('Prueba años más recientes u otras variables.', 'Try more recent years or other variables.'));
+  const cuenta = d3.rollup(pts, (v) => v.length, (d) => d.c);
+  const conParc = pts.some((d) => d.e & PARC);
+  const mapaV = E.dvis === 'mapa';
+  const ley = `<div class="leyenda ley-centro">${Object.entries(CLASES).map(([k, c]) => `<span><i class="cuad" style="background:${c.col}"></i>${c.es} · <b>${cuenta.get(k) || 0}</b></span>`).join('')}`
+    + (mapaV ? `<span><i class="cuad" style="background:${SIN}"></i>${t('sin cifra', 'no figure')} · <b>${indice.length - pts.length}</b></span><span><i class="cuad rayado"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>${conParc ? `<span><i class="cuad punteado"></i>${t('total de energía parcial', 'partial energy total')}</span>` : ''}`
+      : `<span><i class="cuad hueco"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>${conParc ? `<span><i class="cuad hueco disc"></i>${t('total de energía parcial', 'partial energy total')}</span>` : ''}`)
+    + '</div>';
+  const plot = armar('', ley);
+  if (mapaV) {
+    await mapa(plot, { color: (iso) => (D.has(iso) ? CLASES[D.get(iso).c].col : SIN), trama: (iso) => D.get(iso)?.e || 0,
+      tipF: (iso) => (D.has(iso) ? tipD(D.get(iso)) : `<b>${nombre(porIso.get(iso))}</b><br>${t('Sin cifra de las dos variables en los dos años.', 'No figure for both variables in both years.')}`) });
+  } else {
+    const { svg, W, H } = svgEn(plot);
+    const m = { t: Math.round(F.fe * 1.9), r: Math.round(F.fe * 1.2), b: Math.round(F.fe * 2.4), l: 40 };
+    const lim = (v) => Math.max(0.5, d3.max(v, Math.abs) * 1.08);
+    const lx = Math.min(12, lim(pts.map((d) => d.ga))), ly = Math.min(15, lim(pts.map((d) => d.gp)));
+    const y = d3.scaleLinear().domain([-ly, ly]).range([H - m.b, m.t]).clamp(true);
+    const my = marcas(y, false, H - m.t - m.b, false); m.l = margenIzq(my);
+    const x = d3.scaleLinear().domain([-lx, lx]).range([m.l, W - m.r]).clamp(true);
+    const d0 = Math.min(lx, ly);
+    const zona = (pts2, c) => svg.append('path').attr('d', `M${pts2.map(([a, b]) => `${x(a)},${y(b)}`).join('L')}Z`).attr('fill', CLASES[c].zona);
+    zona([[0, 0], [lx, 0], [lx, -ly], [0, -ly]], 'abs');
+    zona([[0, 0], [lx, 0], [lx, Math.min(lx, ly)], [d0, d0]], 'rel');
+    zona([[0, 0], [d0, d0], [lx, Math.min(lx, ly)], [lx, ly], [0, ly]], 'aco');
+    zona([[0, 0], [-lx, 0], [-lx, -ly], [0, -ly]], 'rbaj');
+    zona([[0, 0], [-lx, 0], [-lx, ly], [0, ly]], 'rsub');
+    rejillaY(svg, y, my, m, W);
+    const mx = marcas(x, false, W - m.l - m.r, true);
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickFormat((v) => fmt(v)).tickSizeOuter(0));
+    svg.append('line').attr('x1', x(-lx)).attr('x2', x(lx)).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#15181e').attr('stroke-width', 1.4);
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', y(-ly)).attr('y2', y(ly)).attr('stroke', '#15181e').attr('stroke-width', 1.4);
+    svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(d0)).attr('y2', y(d0)).attr('stroke', '#15181e').attr('stroke-dasharray', '5 4');
+    svg.append('text').attr('class', 'rotulo').attr('x', W - m.r).attr('y', y(0) - F.fe * 0.6).attr('text-anchor', 'end').text(`${nomA.es}, % ${t('al año', 'per year')} →`);
+    svg.append('text').attr('class', 'rotulo').attr('x', x(0) + 6).attr('y', m.t - F.fe * 0.6).text(`↑ ${presEs}, % ${t('al año', 'per year')}`);
+    [[lx * 0.62, -ly * 0.88, 'abs'], [lx * 0.98, Math.min(lx, ly) * 0.16, 'rel', 'end'], [lx * 0.3, ly * 0.9, 'aco'], [-lx * 0.55, -ly * 0.88, 'rbaj'], [-lx * 0.55, ly * 0.9, 'rsub']]
+      .forEach(([a, b, c, anc]) => svg.append('text').attr('class', 'cuadrante').attr('x', x(a)).attr('y', y(b)).attr('text-anchor', anc || 'middle').attr('fill', CLASES[c].col === '#8fbbe8' ? '#4f86c2' : CLASES[c].col).text(CLASES[c].es));
+    const rad = d3.scaleSqrt().domain([0, d3.max(pts, (d) => d.pob || 0) || 1]).range([Math.max(2.5, F.fe * 0.22), Math.max(14, Math.min(W, H) * 0.05)]);
+    svg.append('g').selectAll('circle').data(pts.slice().sort((a, b) => (b.pob || 0) - (a.pob || 0))).join('circle').attr('cx', (d) => x(d.ga)).attr('cy', (d) => y(d.gp)).attr('r', (d) => rad(d.pob || 0)).style('cursor', 'pointer')
+      .attr('fill', (d) => (d.e ? '#fff' : CLASES[d.c].col)).attr('fill-opacity', (d) => (d.e ? 0.9 : 0.8))
+      .attr('stroke', (d) => (E.p.includes(d.iso) ? '#15181e' : d3.color(CLASES[d.c].col).darker(0.6))).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : d.e ? 1.8 : 1.1)).attr('stroke-dasharray', (d) => (d.e & PARC ? '3 2' : null))
+      .on('mousemove', (e, d) => tip(tipD(d), e)).on('mouseleave', () => tip(null)).on('click', (e, d) => alternar(d.iso));
+    etiquetar(svg, pts.filter((d) => E.p.includes(d.iso)).map((d) => ({ x: x(d.ga), y: y(d.gp), r: rad(d.pob || 0), txt: nombre(d.p) })), W, H);
+  }
+  const sel = E.p.filter((i) => D.has(i)).map((i) => D.get(i));
+  leer(`<p>${t(`De ${pts.length} países con las cuatro cifras, <b>${cuenta.get('abs') || 0}</b> hicieron crecer ${nomA.art} mientras bajaban ${presArt}, y <b>${cuenta.get('rel') || 0}</b> los hicieron crecer los dos, pero ${presArt} más despacio.`, `Of ${pts.length} countries with all four figures, <b>${cuenta.get('abs') || 0}</b> raised ${nomA.art} while cutting ${presArt}, and <b>${cuenta.get('rel') || 0}</b> raised both, ${presArt} more slowly.`)}</p>`
+    + (sel.length ? `<p>${sel.map((d) => `<b>${nombre(d.p)}</b>: ${CLASES[d.c].es.toLowerCase()} (${pct(d.ga)} ${t('frente a', 'vs')} ${pct(d.gp)})`).join(' · ')}</p>` : '')
+    + listaClases(),
+    (mapaV ? t('Rayado: alguna de las cuatro cifras es estimada; puntos: total de energía parcial; gris: sin las cuatro cifras. Los países muy pequeños no tienen forma en este mapa: están en el CSV y en los cuadrantes. ', 'Hatched: an estimated figure among the four; dotted: partial energy total; grey: missing figures. Very small countries have no shape on this map: see the CSV and the quadrants. ') : HUECO + t('Borde de trazos: total de energía parcial. Lo que se sale de la escala se dibuja en el borde (el valor exacto, al pasar el ratón). ', 'Dashed border: partial energy total. Off-scale points sit on the edge (exact value on hover). '))
+    + t('Tasas medias anuales compuestas entre los dos años, solo con cifra (positiva) de las dos variables en los dos años; lo que pasa entre medias no cuenta. Emisiones y energía territoriales; la energía es solo la fósil. ', 'Compound average annual rates between the two years, only with (positive) figures for both variables in both years; what happens in between is ignored. Territorial emissions and energy; energy is fossil only. ')
+    + (E.act === 'pib_total' ? t('El PIB total es el de la base, que lo marca entero como calculado con partes estimadas: con él, todo sale estimado; con PIB por habitante se ve qué cifras son de fuente. ', 'Total GDP is the dataset\'s, flagged throughout as computed with estimated parts: with it, everything shows as estimated; GDP per person shows which figures are sourced. ') : '')
+    + (E.act === 'idh' ? t('El IDH reestimado es todo él estimación de la base; el del PNUD, de fuente, empieza en 1990. ', 'The re-estimated HDI is entirely an estimate; the UNDP HDI, sourced, starts in 1990. ') : ''));
+}
+
+// ───────── 3b recesiones: la figura 4 de Infante-Amate, Travieso y Aguilera (2025), rehecha con las series de CHE ─────────
+// Operaciones de presentación, declaradas al lector: para cada país y año, PIB y emisiones frente a los del año anterior,
+// solo si hay cifra en los dos años; recesión = PIB menor que el del año anterior; caída = diferencia de emisiones entre
+// los dos años; cada barra suma las caídas de los países ese año. Nada se interpola ni se rellena: lo que no tiene las
+// cuatro cifras queda fuera y se cuenta.
+const sum2 = (a) => a[0] + a[1];
+function datosRecesiones() {
+  const emi = E.remi, pib = E.rpib;
+  const isos = E.rpa === 'elegidos' ? E.p : indice.map((p) => p.iso3);
+  const anios = d3.range(E.a0 + 1, E.a1 + 1);
+  const mapa = new Map(anios.map((y) => [y, { y, rec: [0, 0], cre: [0, 0], nRec: 0, nCre: 0, nPar: 0, top: [] }]));
+  const porCrisis = new Map([...CRISIS, OTRAS].map((c) => [c.k, [0, 0]]));
+  const porPais = new Map(), filas = [];
+  const rec = [0, 0], cre = [0, 0];
+  let nPar = 0, nRec = 0, nCre = 0, fueraE = 0, fueraP = 0, igual = 0;
+  for (const iso of isos) {
+    const pp = { rec: 0, cre: 0, nRec: 0, nCre: 0, nPar: 0 };
+    for (const y of anios) {
+      const [g0, fg0] = val(pib, iso, y - 1), [g1, fg1] = val(pib, iso, y), [e0, fe0] = val(emi, iso, y - 1), [e1, fe1] = val(emi, iso, y);
+      const hayE = e0 != null && e1 != null, hayP = g0 > 0 && g1 != null;
+      if (!hayE || !hayP) { if (e0 != null || e1 != null || g0 != null || g1 != null) { if (!hayE) fueraE++; else fueraP++; } continue; }
+      const A = mapa.get(y), de = e1 - e0, dg = g1 - g0, est = (fg0 | fg1 | fe0 | fe1) & EST ? 1 : 0;
+      nPar++; pp.nPar++; A.nPar++;
+      let cuenta = 'no', cri = '';
+      if (de < 0 && dg === 0) igual++;
+      else if (de < 0) {
+        const k = dg < 0 ? 'rec' : 'cre';
+        A[k][est] += de; pp[k] += de;
+        if (k === 'rec') { rec[est] += de; nRec++; A.nRec++; pp.nRec++; A.top.push([iso, de]); const c = crisisDe(y); porCrisis.get(c.k)[est] += de; cri = c.es; cuenta = t('en recesión', 'in recession'); }
+        else { cre[est] += de; nCre++; A.nCre++; pp.nCre++; cuenta = t('creciendo', 'with growth'); }
+      }
+      filas.push({ pais: porIso.get(iso).es, iso3: iso, anio: y, pib_serie: pib, pib_anio_anterior: g0, pib_anio: g1, crec_pib_pct: 100 * (g1 / g0 - 1), emisiones_serie: emi, emisiones_anio_anterior: e0, emisiones_anio: e1, cambio_emisiones: de, unidad_emisiones: REC_EMI[emi].u, en_la_figura: cuenta, crisis: cri, estimado: est ? 'sí' : 'no' });
+    }
+    porPais.set(iso, pp);
+  }
+  return { anios, porAnio: [...mapa.values()], mapa, porCrisis, porPais, filas, rec, cre, totRec: sum2(rec), totCre: sum2(cre), nPar, nRec, nCre, fueraE, fueraP, igual };
+}
+// rótulos de las crisis encima de las barras: un rótulo por tramo con nombre (el segundo tramo del petróleo va con el
+// primero) y, si se pisan, una segunda fila
+function bandasRec() {
+  const out = [];
+  CRISIS.forEach((c) => c.tramos.forEach(([a, b, l], i) => {
+    if (b < E.a0 + 1 || a > E.a1) return;
+    out.push({ a: Math.max(a, E.a0 + 1), b: Math.min(b, E.a1), col: c.col, c, l, i });
+  }));
+  const etq = [];
+  out.forEach((o, k) => {
+    if (!o.l) { const prev = etq[etq.length - 1]; if (prev && prev.c === o.c) prev.b = o.b; else etq.push({ ...o, l: o.c.tramos.find((tr) => tr[2])[2] }); return; }
+    etq.push({ ...o });
+  });
+  return { tramos: out, etq };
+}
+function barrasRecesiones(cont, D, u) {
+  const { svg, W, H } = svgEn(cont);
+  const tr = tramas(svg, true);
+  const fe = F.fe, filaH = Math.round(fe * 1.35);
+  const minV = Math.min(-1e-9, d3.min(D.porAnio, (A) => sum2(A.rec) + sum2(A.cre)) || 0);
+  const maxPar = d3.max(D.porAnio, (A) => A.nPar) || 1;
+  const { tramos, etq } = bandasRec();
+  // arriba, filas de rótulos (la unidad, a la izquierda de la primera; las crisis donde no se pisen); abajo, el eje de
+  // años y, debajo, la franja de cuántos países tienen las cuatro cifras cada año
+  const ejeH = Math.round(fe * 2.3), etqFr = Math.round(fe * 1.3), franjaH = Math.round(Math.max(fe * 1.5, Math.min(H * 0.07, fe * 2.6)));
+  const m = { r: Math.ceil(anchoTxt('0000', fe) / 2 + 6), b: ejeH + etqFr + franjaH + 2, l: 40 };
+  const unidad = `${u} · ${t('caída de un año al siguiente', 'fall from one year to the next')}`;
+  // dos pasadas: con tres filas de rótulos, y otra vez con las que de verdad hagan falta
+  const montaje = (nf) => {
+    const y0 = nf * filaH + Math.round(fe * 0.5);
+    const y = d3.scaleLinear().domain([minV * 1.03, 0]).range([H - m.b, y0]).nice();
+    const my = marcas(y, false, H - m.b - y0, false);
+    m.l = Math.max(margenIzq(my), Math.ceil(anchoTxt('0000', fe) / 2) + 6);
+    const x = d3.scaleLinear([E.a0, E.a1], [m.l, W - m.r]);
+    const puestas = [[[m.l - 2, m.l + anchoTxt(unidad, fe, 'txt', 500) + 10]], [], []]; let usadas = 1;
+    const etqs = etq.map((e) => {
+      const cx = (x(e.a - 1) + x(e.b)) / 2, w = anchoTxt(e.l, fe, 'txt', 700) + 8;
+      let fila = puestas.findIndex((f) => f.every(([p0, p1]) => cx + w / 2 < p0 || cx - w / 2 > p1));
+      if (fila < 0) fila = puestas.length - 1;
+      puestas[fila].push([cx - w / 2, cx + w / 2]); usadas = Math.max(usadas, fila + 1);
+      return { ...e, cx: Math.max(m.l + w / 2, Math.min(W - w / 2, cx)), fila };
+    });
+    return { y0, y, my, x, etqs, usadas };
+  };
+  let L = montaje(3);
+  if (L.usadas < 3) L = montaje(L.usadas);
+  const { y0, y, my, x, etqs } = L;
+  const abajo = H - m.b, franjaT = abajo + ejeH + etqFr;
+  // bandas de las crisis (fondo) y sus rótulos
+  tramos.forEach((o) => { const xa = x(o.a - 1), xb = x(o.b); svg.append('rect').attr('x', xa).attr('width', Math.max(1, xb - xa)).attr('y', y0 - Math.round(fe * 0.3)).attr('height', abajo - y0 + Math.round(fe * 0.3)).attr('fill', o.col).attr('opacity', 0.15); });
+  etqs.forEach((e) => svg.append('text').attr('class', 'banda-etq').attr('x', e.cx).attr('y', e.fila * filaH + filaH * 0.74).attr('text-anchor', 'middle').attr('fill', d3.color(e.col).darker(0.6)).text(e.l));
+  svg.append('text').attr('class', 'rotulo').attr('x', m.l).attr('y', filaH * 0.74).text(unidad);
+  rejillaY(svg, y, my, m, W);
+  // franja de abajo: cuántos países tienen las cuatro cifras cada año
+  const hs = d3.scaleLinear([0, maxPar], [0, franjaH]);
+  svg.append('g').selectAll('rect').data(D.porAnio).join('rect').attr('x', (A) => x(A.y - 1)).attr('width', (A) => Math.max(0.6, x(A.y) - x(A.y - 1) - 0.3))
+    .attr('y', (A) => franjaT + franjaH - hs(A.nPar)).attr('height', (A) => hs(A.nPar)).attr('fill', '#cfc9bd');
+  svg.append('text').attr('class', 'rotulo gris').attr('x', m.l).attr('y', franjaT - Math.round(fe * 0.35)).text(`${t('países con las cuatro cifras cada año', 'countries with all four figures each year')} · ${t('máx.', 'max')} ${maxPar}`);
+  // barras hacia abajo: recesión junto al cero, crecimiento debajo; rayado lo que tiene alguna cifra estimada
+  const gB = svg.append('g');
+  D.porAnio.forEach((A) => {
+    const xa = x(A.y - 1), w = x(A.y) - xa, pad = w > 3 ? w * 0.14 : 0, bx = xa + pad / 2, bw = Math.max(0.8, w - pad);
+    let c = 0;
+    [['rec', 0], ['rec', 1], ['cre', 0], ['cre', 1]].forEach(([k, e]) => {
+      const v = A[k][e]; if (!(v < 0)) return;
+      const top = y(c), bot = y(c + v); c += v;
+      gB.append('rect').attr('x', bx).attr('width', bw).attr('y', top).attr('height', Math.max(0.5, bot - top)).attr('fill', REC_COL[k]);
+      if (e) gB.append('rect').attr('x', bx).attr('width', bw).attr('y', top).attr('height', Math.max(0.5, bot - top)).attr('fill', tr.est);
+    });
+  });
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0).attr('stroke', '#15181e').attr('stroke-width', 1.3);
+  ejeAnios(svg, x, abajo, E.a0, E.a1);
+  // lectura de un año al pasar el ratón (barras y franja)
+  const marco = svg.append('rect').attr('fill', 'none').attr('stroke', '#15181e').attr('stroke-width', 1).attr('pointer-events', 'none').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', y0).attr('width', Math.max(1, W - m.l - m.r)).attr('height', Math.max(1, H - y0)).attr('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const yr = Math.max(E.a0 + 1, Math.min(E.a1, Math.ceil(x.invert(d3.pointer(ev)[0])))), A = D.mapa.get(yr);
+      if (!A) return;
+      marco.attr('x', x(yr - 1)).attr('width', Math.max(1, x(yr) - x(yr - 1))).attr('y', y0).attr('height', abajo - y0).style('display', null);
+      const r = sum2(A.rec), c = sum2(A.cre), cr = crisisDe(yr);
+      const top = A.top.slice().sort((p, q) => p[1] - q[1]).slice(0, 4).map(([i, v]) => `${nombre(porIso.get(i))} <span class="t-num">${fmt(v)}</span>`).join(' · ');
+      const linea = (k, txt, v, n, ve) => `<div class="t-proc"><i class="t-cuad" style="background:${REC_COL[k]}"></i>${txt}: <span class="t-num">${fmt(v)}</span> ${u} (${n} ${t('países', 'countries')})${ve ? ` <span class="t-est">${fmt(ve)} ${t('con alguna cifra estimada', 'with an estimated figure')}</span>` : ''}</div>`;
+      tip(`<b>${yr - 1} → ${yr}</b>${cr !== OTRAS ? ` <span class="t-gris">· ${cr.es}</span>` : ''}${linea('rec', t('en recesión', 'in recession'), r, A.nRec, A.rec[1])}${linea('cre', t('creciendo', 'with growth'), c, A.nCre, A.cre[1])}`
+        + `<div class="t-proc t-gris">${A.nPar} ${t('países con las cuatro cifras', 'countries with all four figures')}</div>${top ? `<div class="t-proc">${t('Mayores caídas en recesión', 'Largest falls in recession')}: ${top}</div>` : ''}`, ev);
+    })
+    .on('mouseleave', () => { marco.style('display', 'none'); tip(null); });
+}
+// columnas de la derecha: reparto de toda la caída del tramo (recesión / crecimiento) y de la caída en recesión por crisis
+function cuotasRecesiones(cont, D, u) {
+  const { svg, W, H } = svgEn(cont);
+  const tr = tramas(svg, true);
+  const fe = F.fe, tot = D.totRec + D.totCre;
+  const R = E.rpib === 'pib_total' && E.rpa === 'todos' ? REC_EMI[E.remi] : null;
+  const m = { t: Math.round(fe * 0.6), b: Math.round(fe * (R ? 4.1 : 2.9)) };
+  const y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+  const wc = Math.max(fe * 2.2, Math.min(W * 0.3, fe * 5.5)), cx = [W * 0.26, W * 0.74], xs = cx.map((c) => c - wc / 2);
+  const claro = (col) => d3.lab(col).l > 62;
+  const grupos = (lista, base) => { let c = 0; return lista.filter((g) => g.mt[0] + g.mt[1] < 0).map((g) => { const v = 100 * sum2(g.mt) / base, ve = 100 * g.mt[1] / base; const o = { ...g, a: c, b: c + v, v, ve }; c += v; return o; }); };
+  const colA = grupos([{ k: 'rec', nom: t('en recesión', 'in recession'), col: REC_COL.rec, mt: D.rec }, { k: 'cre', nom: t('creciendo', 'with growth'), col: REC_COL.cre, mt: D.cre }], tot);
+  const colB = D.totRec < 0 ? grupos([...CRISIS, OTRAS].map((c) => ({ k: c.k, nom: c.es, col: c.col, mt: D.porCrisis.get(c.k) })), D.totRec) : [];
+  // embudo: la columna de la derecha abre la parte en recesión de la de la izquierda
+  const gR = colA.find((g) => g.k === 'rec');
+  if (gR && colB.length) svg.append('path').attr('d', `M${xs[0] + wc},${y(gR.a)}L${xs[1]},${y(0)}L${xs[1]},${y(100)}L${xs[0] + wc},${y(gR.b)}Z`).attr('fill', '#efebe2');
+  const columna = (gs, x0, base) => gs.forEach((g) => {
+    const top = y(g.b), alto = Math.max(0.5, y(g.a) - y(g.b));
+    svg.append('rect').attr('x', x0).attr('width', wc).attr('y', top).attr('height', alto).attr('fill', g.col)
+      .on('mousemove', (ev) => tip(`<b>${g.nom}</b><br><span class="t-num">${fmt(g.v, 1)} %</span> ${base} · <span class="t-num">${fmt(-sum2(g.mt))}</span> ${u}${g.mt[1] ? `<br><span class="t-est">${t('con alguna cifra estimada', 'with an estimated figure')}: ${fmt(-g.mt[1])} ${u}</span>` : ''}`, ev))
+      .on('mouseleave', () => tip(null));
+    if (g.ve > 0) svg.append('rect').attr('x', x0).attr('width', wc).attr('y', top).attr('height', Math.max(0.5, y(g.b - g.ve) - top)).attr('fill', tr.est).attr('pointer-events', 'none');
+    svg.append('rect').attr('x', x0).attr('width', wc).attr('y', top).attr('height', alto).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 1).attr('pointer-events', 'none');
+    // la cifra lleva un halo del color de la columna para leerse sobre el rayado
+    if (alto >= fe * 1.25) svg.append('text').attr('class', 'pct-in').attr('x', x0 + wc / 2).attr('y', top + alto / 2).attr('dy', '0.35em').attr('text-anchor', 'middle')
+      .attr('fill', claro(g.col) ? '#15181e' : '#fff').attr('stroke', g.col).attr('stroke-width', Math.max(3, fe * 0.3)).attr('stroke-linejoin', 'round').style('paint-order', 'stroke').text(`${fmt(g.v, 0)} %`);
+  });
+  columna(colA, xs[0], t('de toda la caída', 'of the whole fall'));
+  columna(colB, xs[1], t('de la caída en recesión', 'of the fall in recession'));
+  // cifras del artículo (su propia base, 1820–2022): raya de trazos en la columna
+  const refs = R ? [R.ref, R.refC] : [];
+  refs.forEach((r, k) => {
+    if (r == null) return;
+    const yy = y(r), x0 = xs[k] - 4, x1 = xs[k] + wc + 4;
+    svg.append('line').attr('x1', x0).attr('x2', x1).attr('y1', yy).attr('y2', yy).attr('stroke', '#fff').attr('stroke-width', 4);
+    svg.append('line').attr('x1', x0).attr('x2', x1).attr('y1', yy).attr('y2', yy).attr('stroke', '#15181e').attr('stroke-width', 1.6).attr('stroke-dasharray', '4 3');
+  });
+  const lab = [[t('toda', 'the whole'), t('la caída', 'fall')], [t('la caída', 'the fall'), t('en recesión', 'in recession')]];
+  lab.forEach((ls, k) => ls.forEach((s, j) => svg.append('text').attr('class', 'rotulo').attr('x', cx[k]).attr('y', H - m.b + fe * (1.2 + 1.15 * j)).attr('text-anchor', 'middle').text(s)));
+  if (R) {
+    const txt = `${t('artículo', 'paper')}: ${R.ref} %${R.refC != null ? ` · ${R.refC} %` : ''}`, yy = H - m.b + fe * 3.55, w = anchoTxt(txt, fe * 0.92, 'txt') + 18;
+    const x0 = Math.max(1, W / 2 - w / 2);
+    svg.append('line').attr('x1', x0).attr('x2', x0 + 13).attr('y1', yy - fe * 0.3).attr('y2', yy - fe * 0.3).attr('stroke', '#15181e').attr('stroke-width', 1.6).attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('class', 'rotulo gris').style('font-size', `${fe * 0.92}px`).attr('x', x0 + 17).attr('y', yy).text(txt);
+  }
+}
+async function recesiones() {
+  await cargarPaneles([E.remi, E.rpib]);
+  const Re = REC_EMI[E.remi], Pb = REC_PIB[E.rpib], u = Re.u;
+  titulo(`${t('¿Cuánto de la caída de', 'How much of the fall in')} <b>${Re.nom}</b> ${t('ocurrió en recesión?', 'happened in recessions?')} ${E.a0}–${E.a1}`);
+  if (E.rpa === 'elegidos' && !E.p.length) return vacio(t('Elige al menos un país', 'Pick at least one country'), t('O vuelve a «todos los que tienen cifra».', 'Or go back to «all with figures».'));
+  const D = datosRecesiones();
+  CSV = D.filas;
+  const tot = D.totRec + D.totCre;
+  if (!(tot < 0)) return vacio(t('Ninguna caída de emisiones con las cuatro cifras en este tramo', 'No fall in emissions with all four figures in this span'), t('Amplía los años o cambia los países.', 'Widen the years or change the countries.'));
+  const cita = `<p class="cita-fig">${t('Figura rehecha con los datos de CHE a partir de', 'Figure remade with CHE data from')} <b>Infante-Amate, Travieso ${t('y', 'and')} Aguilera (2025)</b>, <i>Nature Communications</i> 16, 3766, ${t('figura 4', 'Fig. 4')} (<a href="https://doi.org/10.1038/s41467-025-58777-4" target="_blank" rel="noopener">doi:10.1038/s41467-025-58777-4</a>). `
+    + `${t('El artículo usó su propia base (CO2 fósil del Global Carbon Project, CO2 de usos del suelo de Jones y otros, metano y óxido nitroso de PRIMAP-hist, PIB del Maddison Project); aquí las emisiones son las reestimaciones nuevas de CHE desde los registros históricos, y el PIB, el panel de CHE sobre el Maddison Project 2023.', 'The paper used its own dataset (fossil CO2 from the Global Carbon Project, land-use CO2 from Jones et al., methane and nitrous oxide from PRIMAP-hist, GDP from the Maddison Project); here emissions are CHE\'s new re-estimates from historical records, and GDP is CHE\'s panel built on the Maddison Project 2023.')}</p>`;
+  const ley = `<div class="leyenda ley-centro"><span><i class="cuad" style="background:${REC_COL.rec}"></i>${Pb.cae} · <b>${fmt(D.nRec)}</b> ${t('casos', 'cases')}</span><span><i class="cuad" style="background:${REC_COL.cre}"></i>${Pb.sube} (${t('desacoplamiento absoluto', 'absolute decoupling')}) · <b>${fmt(D.nCre)}</b></span>`
+    + `<span><i class="cuad rayado oscuro"></i>${t('con alguna cifra estimada', 'with an estimated figure')}</span>`
+    + `${CRISIS.map((c) => `<span><i class="cuad" style="background:${c.col}"></i>${c.es}</span>`).join('')}</div>${cita}`;
+  const plot = armar('', ley);
+  plot.innerHTML = `<div class="rc-split"><div class="rc-main"></div><div class="rc-cuota"><h4>${t('Reparto de la caída', 'Split of the fall')} ${E.a0}–${E.a1}</h4><div class="rc-cuota-svg"></div></div></div>`;
+  barrasRecesiones(plot.querySelector('.rc-main'), D, u);
+  cuotasRecesiones(plot.querySelector('.rc-cuota-svg'), D, u);
+  const pR = 100 * D.totRec / tot, pCasos = 100 * D.nRec / (D.nRec + D.nCre);
+  const pCrisis = D.totRec < 0 ? 100 * (D.totRec - sum2(D.porCrisis.get('otras'))) / D.totRec : null;
+  const sel = E.p.filter((i) => D.porPais.get(i)?.nPar).slice(0, 12);
+  const tabla = sel.length ? `<table class="che tabla-an"><thead><tr><th>${t('País', 'Country')}</th><th>${t('caída en recesión', 'fall in recession')}</th><th>${t('caída creciendo', 'fall with growth')}</th><th>% ${t('en recesión', 'in recession')}</th></tr></thead><tbody>`
+    + sel.map((i) => { const q = D.porPais.get(i), s = q.rec + q.cre; return `<tr><td><i class="cuad" style="background:${colorPais(i)}"></i>${nombre(porIso.get(i))}</td><td class="n">${fmt(-q.rec)} <small>(${q.nRec})</small></td><td class="n">${fmt(-q.cre)} <small>(${q.nCre})</small></td><td class="n">${s < 0 ? `${fmt(100 * q.rec / s, 0)}&nbsp;%` : '—'}</td></tr>`; }).join('')
+    + `</tbody></table><p class="nota">${t(`En ${u}; entre paréntesis, los años con caída.`, `In ${u}; in brackets, the years with a fall.`)}</p>` : '';
+  leer(`<p>${t(`Entre ${E.a0} y ${E.a1}, ${Re.nom} bajaron de un año al siguiente en <b>${fmt(D.nRec + D.nCre)}</b> de ${fmt(D.nPar)} casos país-año con las cuatro cifras. Con ${Pb.art} cayendo (recesión) fueron ${fmt(D.nRec)} casos (${fmt(pCasos, 0)}&nbsp;%), pero sumaron el <b>${fmt(pR, 0)}&nbsp;%</b> de toda la caída (${fmt(-D.totRec)} de ${fmt(-tot)} ${u}); con ${Pb.art} creciendo (desacoplamiento absoluto), ${fmt(D.nCre)} casos y el ${fmt(100 - pR, 0)}&nbsp;%.`,
+    `Between ${E.a0} and ${E.a1}, ${Re.nom} fell from one year to the next in <b>${fmt(D.nRec + D.nCre)}</b> of ${fmt(D.nPar)} country-years with all four figures. With ${Pb.art} falling (recession) there were ${fmt(D.nRec)} cases (${fmt(pCasos, 0)}&nbsp;%), but they added up to <b>${fmt(pR, 0)}&nbsp;%</b> of the whole fall (${fmt(-D.totRec)} of ${fmt(-tot)} ${u}); with ${Pb.art} growing (absolute decoupling), ${fmt(D.nCre)} cases and ${fmt(100 - pR, 0)}&nbsp;%.`)}</p>`
+    + (pCrisis != null ? `<p>${t(`Las cinco crisis mundiales que señala el artículo (las dos guerras mundiales, 1929, las crisis del petróleo, 2008 y la covid) suman el <b>${fmt(pCrisis, 0)}&nbsp;%</b> de la caída en recesión.`, `The five global crises singled out by the paper (the two world wars, 1929, the oil crises, 2008 and covid) add up to <b>${fmt(pCrisis, 0)}&nbsp;%</b> of the fall in recession.`)}</p>` : '')
+    + `<p>${t(`Quedan fuera ${fmt(D.fueraE + D.fueraP)} casos país-año a los que les falta alguna de las cuatro cifras: ${fmt(D.fueraE)} por las emisiones (casi todos, años anteriores a la primera cifra del país) y ${fmt(D.fueraP)} por el PIB${D.igual ? `; además, ${fmt(D.igual)} caídas con el PIB igual al del año anterior no cuentan en ningún lado` : ''}.`, `Left out: ${fmt(D.fueraE + D.fueraP)} country-years missing one of the four figures: ${fmt(D.fueraE)} for emissions (mostly years before the country's first figure) and ${fmt(D.fueraP)} for GDP${D.igual ? `; also, ${fmt(D.igual)} falls with GDP equal to the previous year's count on neither side` : ''}.`)}</p>`
+    + `<p>${t('En el artículo, con su propia base y para 1820–2022, el 60&nbsp;% de la caída acumulada del CO2 fósil ocurrió en recesión (el 40&nbsp;% con todos los gases), y las cinco crisis suman el 67&nbsp;% de la caída del CO2 fósil en recesión (raya de trazos a la derecha, con el PIB total y todos los países).', 'In the paper, with its own dataset and for 1820–2022, 60&nbsp;% of the cumulative fall in fossil CO2 happened in recessions (40&nbsp;% with all gases), and the five crises add up to 67&nbsp;% of the fall in fossil CO2 in recession (dashed line on the right, with total GDP and all countries).')}</p>`
+    + tabla,
+    t('Operaciones de presentación sobre las series de la base, y ninguna más: para cada país y año, el PIB y las emisiones se comparan con los del año anterior, solo si hay cifra en los dos años. Un año es de recesión si el PIB es menor que el del año anterior; la caída es la diferencia de emisiones entre los dos años, y cada barra suma las caídas de los países ese año (en el eje, la barra entre dos años es el cambio del uno al otro). No se interpola ni se rellena nada. La suma depende de cuántos países tienen cifra (franja gris de abajo): antes de 1900 son pocos. Rayado: la parte de la caída en la que alguna de las cuatro cifras es estimada (por CHE o por la base de la que se toma). ', 'Display operations on the dataset series, and nothing else: for each country and year, GDP and emissions are compared with the previous year\'s, only when both years have figures. A year is a recession year if GDP is below the previous year\'s; the fall is the difference in emissions between the two years, and each bar adds up the falls of all countries that year (on the axis, the bar between two years is the change from one to the other). Nothing is interpolated or filled. The sum depends on how many countries have figures (grey strip at the bottom): before 1900 they are few. Hatched: the part of the fall where one of the four figures is estimated (by CHE or by the source dataset). ')
+    + (E.rpib === 'pib_total' ? t('El PIB total es el de la base, que lo marca entero como calculado con partes estimadas: con él, todo sale rayado; con PIB por habitante se ve qué parte descansa en cifras de fuente. ', 'Total GDP is the dataset\'s, flagged throughout as computed with estimated parts: with it, everything is hatched; GDP per person shows which part rests on source figures. ') : '')
+    + t('Las ventanas de las cinco crisis son las del código publicado con el artículo (Zenodo, registro 13944279): guerras mundiales 1914–1921 y 1939–1949, 1929–1935, petróleo 1973–1975 y 1980–1983, 2008–2015 y covid 2020–2021, con cada caída contada en su segundo año. El artículo cuenta la caída neta (descontando lo que subieran a la vez otras emisiones del país) y dice que con la bruta el resultado apenas cambia; aquí se cuenta la caída de la serie elegida. Emisiones territoriales, fronteras de hoy.', 'The windows of the five crises are those of the code published with the paper (Zenodo, record 13944279): world wars 1914–1921 and 1939–1949, 1929–1935, oil 1973–1975 and 1980–1983, 2008–2015 and covid 2020–2021, each fall counted in its second year. The paper counts the net fall (net of any simultaneous rise in the country\'s other emissions) and says the gross fall barely changes the result; here the fall of the chosen series is counted. Territorial emissions, present-day borders.'));
+}
+
+// ───────── 4 factores (Kaya, LMDI) con identidad a elegir ─────────
+const Lm = (a, b) => (a === b ? a : (a - b) / (Math.log(a) - Math.log(b)));
+function lmdi(iso, a, b, I) {
+  const [c0, e0] = val(I.tot, iso, a), [c1, e1] = val(I.tot, iso, b);
+  if (!(c0 > 0 && c1 > 0)) return null;
+  const w = Lm(c1, c0), ef = {}; let e = e0 | e1;
+  for (const k of I.fac) { const [f0, x0] = FAC[k].f(iso, a), [f1, x1] = FAC[k].f(iso, b); if (!(f0 > 0 && f1 > 0)) return null; ef[k] = w * Math.log(f1 / f0); e |= x0 | x1; }
+  return { a, b, c0, c1, ef, total: c1 - c0, e };
+}
+function periodos() {
+  if (E.per === 'tramo') return [[E.a0, E.a1]];
+  const paso = E.per === 'decadas' ? 10 : 1, out = []; let a = E.a0;
+  for (; a + paso <= E.a1; a += paso) out.push([a, a + paso]);
+  if (a < E.a1) out.push([a, E.a1]);
+  return out;
+}
+function dibujaKaya(cont, iso, I, solo) {
+  if (E.vis === 'indices') {
+    const anios = d3.range(E.a0, E.a1 + 1);
+    const fns = [['tot', (y) => val(I.tot, iso, y), t('total', 'total'), '#15181e'], ...I.fac.map((k) => [k, (y) => FAC[k].f(iso, y), FAC[k].es, FAC[k].col])];
+    const base = anios.find((y) => fns.every(([, fn]) => fn(y)[0] > 0));
+    if (base == null) { cont.innerHTML = `<p class="nota">${t('Ningún año con todas las cifras en este tramo.', 'No year with every figure in this span.')}</p>`; return false; }
+    const series = fns.map(([k, fn, nom, col]) => { const b = fn(base)[0]; return { nom: k === 'tot' ? (I.tot === 'co2_fosil' ? t('CO2 fósil', 'fossil CO2') : t('energía fósil', 'fossil energy')) : nom, col, f: anios.map((y) => { const [v, e] = fn(y); return { y, v: v > 0 ? 100 * v / b : null, e }; }) }; });
+    const vs = series.flatMap((s) => s.f.map((d) => d.v)).filter((v) => v > 0);
+    const log = d3.max(vs) / d3.min(vs) > 20;
+    CSV.push(...series.flatMap((s) => s.f.filter((d) => d.v != null).map((d) => ({ pais: porIso.get(iso).es, serie: s.nom, anio: d.y, indice: d.v, base, estimado: d.e & EST ? 'sí' : 'no', total_parcial: d.e & PARC ? 'sí' : 'no' }))));
+    graficoLineas(cont, { series, a0: E.a0, a1: E.a1, log, unidad: `${t('índice', 'index')}, ${base} = 100${log ? t(' · escala log', ' · log scale') : ''}`, finales: solo });
+    return true;
+  }
+  const filasD = periodos().map(([a, b]) => lmdi(iso, a, b, I)).filter(Boolean);
+  CSV.push(...filasD.map((d) => ({ pais: porIso.get(iso).es, identidad: I.formula, desde: d.a, hasta: d.b, ...Object.fromEntries(I.fac.map((k) => [`efecto_${FAC[k].c}`, d.ef[k]])), cambio_total: d.total, unidad: I.u, estimado: d.e & EST ? 'sí' : 'no', total_parcial: d.e & PARC ? 'sí' : 'no' })));
+  if (!filasD.length) { cont.innerHTML = `<p class="nota">${t('Sin periodos con todas las cifras en sus dos extremos.', 'No periods with every figure at both ends.')}</p>`; return false; }
+  const { svg, W, H } = svgEn(cont);
+  const tr = tramas(svg);
+  const m = { t: Math.round(F.fe * 1.9), r: Math.ceil(anchoTxt('0000', F.fe) / 2 + 6), b: Math.round(F.fe * 2.3), l: 40 };
+  const marcar = (sel, e) => { if (e & EST) sel.clone().attr('fill', tr.est).attr('pointer-events', 'none'); if (e & PARC) sel.clone().attr('fill', tr.par).attr('pointer-events', 'none'); };
+  if (E.vis === 'cascada') {
+    const s = (k) => d3.sum(filasD, (d) => d.ef[k]);
+    const c0 = filasD[0].c0, c1 = filasD[filasD.length - 1].c1, eAll = filasD.reduce((a, d) => a | d.e, 0);
+    const pasos = [[`${filasD[0].a}`, 0, c0, '#15181e', eAll]]; let acc = c0;
+    I.fac.forEach((k) => { pasos.push([FAC[k].c, acc, acc + s(k), FAC[k].col, eAll]); acc += s(k); });
+    pasos.push([`${filasD[filasD.length - 1].b}`, 0, c1, '#15181e', eAll]);
+    const y = d3.scaleLinear().domain([Math.min(0, d3.min(pasos, (p) => Math.min(p[1], p[2]))), d3.max(pasos, (p) => Math.max(p[1], p[2]))]).range([H - m.b, m.t]).nice();
+    const my = marcas(y, false, H - m.t - m.b, false); m.l = margenIzq(my);
+    const x = d3.scaleBand().domain(pasos.map((p) => p[0])).range([m.l, W - m.r]).padding(0.28);
+    rejillaY(svg, y, my, m, W);
+    svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(F.fe * 0.5));
+    pasos.forEach(([l, a, b, c, e], k) => {
+      const bar = svg.append('rect').attr('x', x(l)).attr('width', x.bandwidth()).attr('y', y(Math.max(a, b))).attr('height', Math.max(1, Math.abs(y(a) - y(b)))).attr('fill', c)
+        .on('mousemove', (ev) => tip(`<b>${nombre(porIso.get(iso))} · ${filasD[0].a}–${filasD[filasD.length - 1].b}</b><br>${k === 0 || k === pasos.length - 1 ? `${l}: <span class="t-num">${fmt(b)}</span> ${I.u}` : `${FAC[I.fac[k - 1]].es}: <span class="t-num">${b - a >= 0 ? '+' : ''}${fmt(b - a)}</span> ${I.u}`}${marcaTxt(e)}`, ev)).on('mouseleave', () => tip(null));
+      marcar(bar, e);
+      svg.append('text').attr('class', 'rotulo').attr('x', x(l) + x.bandwidth() / 2).attr('y', y(Math.max(a, b)) - 4).attr('text-anchor', 'middle').text((k === 0 || k === pasos.length - 1 ? '' : b - a >= 0 ? '+' : '') + fmt(k === 0 || k === pasos.length - 1 ? b : b - a));
+    });
+    svg.append('text').attr('class', 'rotulo').attr('x', m.l + 4).attr('y', m.t - F.fe * 0.6).text(I.u);
+    return true;
+  }
+  const ext = [d3.min(filasD, (d) => Math.min(d.total, d3.sum(I.fac, (k) => Math.min(0, d.ef[k])))), d3.max(filasD, (d) => Math.max(d.total, d3.sum(I.fac, (k) => Math.max(0, d.ef[k]))))];
+  const y = d3.scaleLinear().domain([Math.min(0, ext[0]), Math.max(0, ext[1]) || 1]).range([H - m.b, m.t]).nice();
+  const my = marcas(y, false, H - m.t - m.b, false); m.l = Math.max(margenIzq(my), Math.ceil(anchoTxt('0000', F.fe) / 2) + 6);
+  const x = d3.scaleLinear([E.a0, E.a1], [m.l, W - m.r]);
+  rejillaY(svg, y, my, m, W);
+  ejeAnios(svg, x, H - m.b, E.a0, E.a1);
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#15181e');
+  const hueco = E.per === 'anios' ? 0.12 : 0.2;
+  filasD.forEach((d) => {
+    const x0 = x(d.a), w = x(d.b) - x0, bx = x0 + w * hueco / 2, bw = Math.max(1, w * (1 - hueco));
+    let pos = 0, neg = 0;
+    I.fac.forEach((k) => {
+      const v = d.ef[k], y0 = v >= 0 ? pos : neg, y1 = y0 + v;
+      if (v >= 0) pos = y1; else neg = y1;
+      const bar = svg.append('rect').attr('x', bx).attr('width', bw).attr('y', y(Math.max(y0, y1))).attr('height', Math.abs(y(y0) - y(y1))).attr('fill', FAC[k].col)
+        .on('mousemove', (e) => tip(`<b>${nombre(porIso.get(iso))} · ${d.a}–${d.b}</b><br>${FAC[k].es}: <span class="t-num">${v >= 0 ? '+' : ''}${fmt(v)}</span> ${I.u}<br>${t('cambio total', 'total change')}: <span class="t-num">${fmt(d.total)}</span> ${I.u}${marcaTxt(d.e)}`, e)).on('mouseleave', () => tip(null));
+      marcar(bar, d.e);
+    });
+    svg.append('rect').attr('x', bx + bw * 0.15).attr('width', bw * 0.7).attr('y', y(d.total) - 1.5).attr('height', 3).attr('fill', '#15181e').attr('pointer-events', 'none');
+  });
+  svg.append('text').attr('class', 'rotulo').attr('x', m.l + 4).attr('y', m.t - F.fe * 0.6).text(`${I.u} · ${t('cambio en cada periodo', 'change in each period')}`);
+  return true;
+}
+async function factores() {
+  const I = IDENT[E.kid];
+  await cargarPaneles(I.need);
+  const quien = E.p.length === 1 ? nombre(porIso.get(E.p[0])) : `${E.p.length} ${t('países', 'countries')}`;
+  titulo(`${t('¿Qué movió', 'What drove')} ${I.art}? <b>${quien}</b>, ${E.a0}–${E.a1} <small class="formula-t">${I.formula}</small>`);
+  if (!E.p.length) return vacio(t('Elige uno o varios países', 'Pick one or more countries'), t('Con varios, una faceta por país.', 'Several: one facet each.'));
+  CSV = [];
+  const conE = I.need.includes('ene_total_cons');
+  const ley = E.vis === 'indices' ? leyendaLineas({ parcial: conE }) + `<div class="leyenda">${[[t('total', 'total'), '#15181e'], ...I.fac.map((k) => [FAC[k].es, FAC[k].col])].map(([l, c]) => `<span><i class="cuad" style="background:${c}"></i>${l}</span>`).join('')}</div>`
+    : `<div class="leyenda">${I.fac.map((k) => `<span><i class="cuad" style="background:${FAC[k].col}"></i>${FAC[k].c} · ${FAC[k].es}</span>`).join('')}${E.vis === 'barras' ? `<span><i style="border-top:3px solid #15181e"></i>${t('cambio total', 'total change')}</span>` : ''}<span><i class="cuad rayado oscuro"></i>${t('con alguna cifra estimada', 'with an estimated figure')}</span>${conE ? `<span><i class="cuad punteado oscuro"></i>${t('total de energía parcial', 'partial energy total')}</span>` : ''}</div>`;
+  const plot = armar('', ley);
+  if (E.p.length === 1) dibujaKaya(plot, E.p[0], I, true);
+  else {
+    const ps = E.p.slice(0, 12);
+    facetas(plot, ps.map((iso) => `<i class="cuad" style="background:${colorPais(iso)}"></i>${nombre(porIso.get(iso))}`), 1.5).forEach((c, k) => dibujaKaya(c, ps[k], I, false));
+  }
+  leer(`<p>${I.formula}: ${I.fac.map((k) => `<b>${FAC[k].c}</b> ${FAC[k].es}`).join(' · ')}. ${t('Cada barra reparte el cambio del periodo entre los factores; la raya negra es el cambio total.', 'Each bar splits the change in the period between the factors; the black tick is the total change.')}</p>`,
+    t('Descomposición LMDI aditiva (media logarítmica de Ang): los efectos suman exactamente el cambio total. Solo entran los periodos con todas las cifras en sus dos extremos; los factores son cocientes de series de la base del mismo año (por habitante y por unidad de PIB con la población de la base). Rayado: alguna cifra estimada. ', 'Additive LMDI decomposition (Ang\'s logarithmic mean): effects add up exactly to the total change. Only periods with every figure at both ends; factors are ratios of dataset series of the same year. Hatched: an estimated figure. ')
+    + (conE ? t('E es solo la energía fósil (consumo aparente): E/PIB baja también cuando entran leña, hidráulica, nuclear o renovables, y CO2/E recoge sobre todo el paso del carbón al petróleo y al gas (el CO2 fósil incluye cemento y antorcha). Puntos: total de energía parcial (falta algún combustible), que deforma el periodo. ', 'E is fossil energy only (apparent consumption): E/GDP also falls when fuelwood, hydro, nuclear or renewables come in, and CO2/E mostly reflects the shift from coal to oil and gas (fossil CO2 includes cement and flaring). Dots: partial energy total (a fuel missing), which distorts the period. ') : '')
+    + (E.kid === 'bienestar' ? t('Con el IDH reestimado, que la base da entero como estimación, todos los periodos salen rayados. ', 'With the re-estimated HDI, an estimate throughout, every period is hatched. ') : '')
+    + t('Índices: cada factor y el total con base 100 en el primer año del tramo con todas las cifras.', 'Indices: each factor and the total with base 100 in the first year of the span with every figure.'));
+}
+
+// ───────── 5 responsabilidad histórica (métodos de la base: resp/<metodo>.json, prototipo de la capataz) ─────────
+const R = {};
+async function resp(mid) { if (!(mid in R)) { const p = await cargar(`resp/${mid}.json`).catch(() => null); R[mid] = p ? { p, idx: new Map(p.iso.map((i, k) => [i, k])) } : null; } return R[mid]; }
+const rv = (mid, iso, y) => { const q = R[mid]; if (!q) return null; const k = q.idx.get(iso); if (k == null) return null; const j = y - q.p.y0; return j >= 0 && j < q.p.v[k].length ? q.p.v[k][j] : null; };
+const etqMet = (mid) => t(MET_ID.get(mid).label_es, MET_ID.get(mid).label_en);
+async function responsabilidad() {
+  const cal = E.mide === 'calentamiento', mapaV = E.rvis === 'mapa';
+  const reglas = cal ? ['cota_minima'] : E.hue === 'las_dos' ? (mapaV ? ['huecos_estimados'] : ['huecos_estimados', 'cota_minima']) : [E.hue];
+  const ids = reglas.map((h) => idMetodo(h));
+  await Promise.all(ids.map(resp));
+  const m0 = MET_ID.get(ids[0]);
+  titulo(`${cal ? t('¿Quién ha calentado más el planeta?', 'Who has warmed the planet most?') : t('¿Quién ha emitido más?', 'Who has emitted most?')} <b>${E.a}</b>`);
+  if (!m0 || !R[ids[0]]) return vacio(t('Ese método no está en la tabla de la base', 'Method not in the dataset table'), '');
+  const u = m0.unidad || '';
+  const filasR = indice.map((p) => ({ p, v: ids.map((mid) => rv(mid, p.iso3, E.a)) })).filter((d) => d.v[0] != null && d.v[0] > 0).sort((a, b) => b.v[0] - a.v[0]);
+  const sinCifra = indice.length - filasR.length;
+  CSV = filasR.flatMap((d) => ids.map((mid, k) => ({ pais: d.p.es, iso3: d.p.iso3, anio: E.a, metodo: mid, valor: d.v[k], unidad: u })));
+  if (!filasR.length) return vacio(t('Ningún país con cifra con este método ese año', 'No country with a figure'), t('Prueba otro año.', 'Try another year.'));
+  const suma = d3.sum(filasR, (d) => d.v[0]);
+  if (mapaV) await respMapa(filasR, u, suma); else respReglas(filasR, ids, u);
+  const dif = ids.length === 2 ? d3.sum(filasR, (d) => Math.abs((d.v[0] ?? 0) - (d.v[1] ?? 0))) / (suma || 1) : null;
+  const top3 = filasR.slice(0, 3).map((d) => `${nombre(d.p)} (${E.pc ? fmt(d.v[0]) + ' ' + u : fmt(100 * d.v[0] / suma, 1) + ' %'})`).join(', ');
+  leer(`<p>${E.pc ? t(`Más por habitante en ${E.a}: ${top3}.`, `Highest per person in ${E.a}: ${top3}.`) : t(`En ${E.a}, los tres primeros suman ${fmt(100 * d3.sum(filasR.slice(0, 3), (d) => d.v[0]) / suma, 1)} % del total de los países con cifra: ${top3}.`, `In ${E.a}, the top three add up to ${fmt(100 * d3.sum(filasR.slice(0, 3), (d) => d.v[0]) / suma, 1)} % of the total of countries with figures: ${top3}.`)}</p>`
+    + ids.map((mid) => `<p><b>${etqMet(mid)}.</b> ${t(MET_ID.get(mid).texto_es, MET_ID.get(mid).texto_en)}</p>`).join('')
+    + `<p>${t(`Con este método, ${sinCifra} países no tienen cifra en ${E.a}.`, `With this method, ${sinCifra} countries have no figure in ${E.a}.`)}${dif != null ? ' ' + t(`Entre las dos reglas, la diferencia suma el ${fmt(100 * dif, 2)} % del total de estos países.`, `The two rules differ by ${fmt(100 * dif, 2)} % of the total.`) : ''}</p>`,
+    t('Cifras leídas tal cual de la tabla de métodos de la base (prototipo sin sello, sobre la candidata del 13-nov). Fronteras de hoy. La regla de los años sin cifra la decide Juan. ', 'Figures read as published in the dataset method table (unsealed prototype). Present-day borders. ')
+    + (mapaV ? t('Cuota: sobre la suma de los países con cifra con ese método y año. Círculos: área proporcional a la cifra. Colores: cinco cortes en los cuantiles, redondeados. Los países muy pequeños no tienen forma en el mapa: están en el ranking y en el CSV.', 'Share: of the sum of countries with a figure for that method and year. Circles: area proportional to the figure. Colours: quantile breaks, rounded. Very small countries have no shape on the map: see the ranking and the CSV.') : ''));
+}
+function respReglas(filasR, ids, u) {
+  const COLR = ['#15181e', '#a9adb3'];
+  const plot = armar('', `<div class="leyenda">${ids.map((mid, k) => `<span><i class="cuad" style="background:${COLR[k]}"></i>${etqMet(mid)}</span>`).join('')}<span>${u}</span></div>`);
+  const { svg, W, H } = svgEn(plot);
+  const m = { t: 4, b: Math.round(F.fe * 2.3) };
+  const rowH = F.fe * (ids.length === 2 ? 2.6 : 1.9);
+  const top = filasR.slice(0, Math.max(5, Math.min(40, Math.floor((H - m.t - m.b) / rowH))));
+  const txtV = (d) => d.v.map((v) => (v == null ? '—' : fmt(v))).join(' · ');
+  m.l = Math.ceil(d3.max(top, (d) => anchoTxt(nombre(d.p), F.fe, 'txt', 500))) + 12;
+  m.r = Math.ceil(d3.max(top, (d) => anchoTxt(txtV(d), F.fe, 'txt', 500))) + 10;
+  const x = d3.scaleLinear().domain([0, d3.max(top, (d) => d3.max(d.v.filter((v) => v != null)))]).range([m.l, W - m.r]).nice();
+  const y = d3.scaleBand().domain(top.map((d) => d.p.iso3)).range([m.t, H - m.b]).padding(0.18);
+  const sub = d3.scaleBand().domain(d3.range(ids.length)).range([0, y.bandwidth()]).padding(0.08);
+  const mx = marcas(x, false, W - m.l - m.r, true);
+  svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickSize(-(H - m.t - m.b)).tickFormat(''));
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickFormat((v) => fmt(v)).tickSizeOuter(0));
+  top.forEach((d) => {
+    const yy = y(d.p.iso3);
+    d.v.forEach((v, k) => { if (v != null) svg.append('rect').attr('x', x(0)).attr('width', Math.max(0, x(v) - x(0))).attr('y', yy + sub(k)).attr('height', sub.bandwidth()).attr('fill', COLR[k]); });
+    svg.append('text').attr('class', `rotulo${E.p.includes(d.p.iso3) ? ' fuerte' : ''}`).attr('x', m.l - 8).attr('y', yy + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(nombre(d.p));
+    svg.append('text').attr('class', 'rotulo').attr('x', x(d3.max(d.v.filter((v) => v != null))) + 5).attr('y', yy + y.bandwidth() / 2).attr('dy', '0.35em').text(txtV(d));
+    svg.append('rect').attr('x', 0).attr('width', W).attr('y', yy).attr('height', y.bandwidth()).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('mousemove', (e) => tip(`<b>${nombre(d.p)}</b> · ${E.a}${ids.map((mid, k) => `<br>${etqMet(mid)}: <span class="t-num">${d.v[k] != null ? fmt(d.v[k]) : '—'}</span> ${u}`).join('')}`, e)).on('mouseleave', () => tip(null)).on('click', () => alternar(d.p.iso3));
+  });
+}
+async function respMapa(filasR, u, suma) {
+  const modo = E.pc ? 'hab' : E.rmap;
+  const dat = new Map(filasR.map((d, k) => [d.p.iso3, { d, v: d.v[0], cuota: 100 * d.v[0] / suma, rank: k + 1 }]));
+  const valor = (o) => (modo === 'cuota' ? o.cuota : o.v);
+  const uVal = modo === 'cuota' ? t('cuota del total, %', 'share of total, %') : u;
+  let colorF = (iso) => (dat.has(iso) ? '#f3efe6' : SIN), leyHtml = '';
+  if (modo !== 'circulos') {
+    const vs = [...dat.values()].map(valor).sort(d3.ascending);
+    const cortes = [...new Set([1, 2, 3, 4, 5].map((k) => +d3.quantileSorted(vs, k / 6).toPrecision(2)))].filter((c) => c > vs[0]);
+    const cols = PAL_SEQ.slice(PAL_SEQ.length - cortes.length - 1);
+    const esc = d3.scaleThreshold().domain(cortes).range(cols);
+    colorF = (iso) => (dat.has(iso) ? esc(valor(dat.get(iso))) : SIN);
+    leyHtml = `<span>${uVal}:</span>` + cols.map((c, i) => `<span><i class="cuad" style="background:${c}"></i>${i === 0 ? `< ${fmt(cortes[0])}` : i === cols.length - 1 ? `≥ ${fmt(cortes[i - 1])}` : `${fmt(cortes[i - 1])}–${fmt(cortes[i])}`}</span>`).join('');
+  }
+  const plot = armar('', `<div class="leyenda ley-centro">${leyHtml}<span><i class="cuad" style="background:${SIN}"></i>${t('sin cifra', 'no figure')}</span><span><i class="cuad marco"></i>${t('países elegidos', 'chosen countries')}</span></div>`);
+  plot.innerHTML = '<div class="r-split"><div class="r-mapa"></div><div class="r-rank"></div></div>';
+  const tipR = (iso) => { const o = dat.get(iso); return o ? `<b>${nombre(o.d.p)}</b> · ${E.a}<br><span class="t-num">${fmt(o.v)}</span> ${u}${modo !== 'hab' ? `<br>${t('cuota', 'share')}: <span class="t-num">${fmt(o.cuota, 2)} %</span>` : ''}<br>${t('puesto', 'rank')} ${o.rank} ${t('de', 'of')} ${dat.size}` : `<b>${nombre(porIso.get(iso))}</b><br>${t('Sin cifra con este método ese año.', 'No figure with this method that year.')}`; };
+  const caja = plot.querySelector('.r-mapa');
+  const rMax = Math.max(18, Math.min(caja.clientWidth * 0.08, caja.clientHeight * 0.1));
+  const M = await mapa(caja, { color: colorF, tipF: tipR, abajo: modo === 'circulos' ? Math.round(rMax * 1.6) : 0 });
+  if (modo === 'circulos') {
+    const max = filasR[0].v[0];
+    const rad = d3.scaleSqrt().domain([0, max]).range([0, rMax]);
+    const cen = new Map(M.fc.features.filter((f) => f.iso3 && dat.has(f.iso3)).map((f) => [f.iso3, centro(M.path, f)]));
+    const circ = filasR.filter((d) => cen.has(d.p.iso3));
+    M.svg.append('g').selectAll('circle').data(circ).join('circle').attr('cx', (d) => cen.get(d.p.iso3)[0]).attr('cy', (d) => cen.get(d.p.iso3)[1]).attr('r', (d) => Math.max(1.5, rad(d.v[0])))
+      .attr('fill', '#ee5a24').attr('fill-opacity', 0.55).attr('stroke', (d) => (E.p.includes(d.p.iso3) ? '#15181e' : '#c4421a')).attr('stroke-width', (d) => (E.p.includes(d.p.iso3) ? 2.4 : 1)).style('cursor', 'pointer')
+      .on('mousemove', (e, d) => tip(tipR(d.p.iso3), e)).on('mouseleave', () => tip(null)).on('click', (e, d) => alternar(d.p.iso3));
+    // leyenda de círculos, abajo a la izquierda
+    const refs = [max, max / 4, max / 20].map((v) => +v.toPrecision(1)).filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+    const cx = rMax + 8, base = M.H - 6;
+    const gl = M.svg.append('g').attr('pointer-events', 'none');
+    refs.forEach((v) => {
+      gl.append('circle').attr('cx', cx).attr('cy', base - rad(v)).attr('r', rad(v)).attr('fill', 'none').attr('stroke', '#646a73');
+      gl.append('line').attr('x1', cx).attr('x2', cx + rMax + 10).attr('y1', base - 2 * rad(v)).attr('y2', base - 2 * rad(v)).attr('stroke', '#646a73').attr('stroke-dasharray', '2 2');
+      gl.append('text').attr('class', 'rotulo').attr('x', cx + rMax + 14).attr('y', base - 2 * rad(v)).attr('dy', '0.35em').text(`${fmt(v)} ${u}`);
+    });
+  }
+  rankingSvg(plot.querySelector('.r-rank'), filasR, dat, u, modo);
+}
+// ranking: número, país y cifra en una línea; debajo, una barra fina proporcional (cabe en una columna estrecha)
+function rankingSvg(cont, filasR, dat, u, modo) {
+  const { svg, W, H } = svgEn(cont);
+  const rowH = Math.round(F.fe * 1.95), top0 = Math.round(F.fl * 2.1);
+  const n = Math.max(3, Math.min(filasR.length, Math.floor((H - top0) / rowH)));
+  const filas = filasR.slice(0, n);
+  const txtV = (d) => (modo === 'hab' ? fmt(d.v[0]) : `${fmt(d.v[0])} · ${fmt(dat.get(d.p.iso3).cuota, 1)} %`);
+  const wNum = anchoTxt(`${n}`, F.fe), x0 = wNum + 7;
+  const x = d3.scaleLinear([0, filas[0].v[0]], [x0, W - 2]);
+  svg.append('text').attr('class', 'rotulo fuerte').attr('x', 0).attr('y', F.fl).text(recorta(`${t('Ranking', 'Ranking')} · ${u}${modo !== 'hab' ? t(' · % del total', ' · % of total') : ''}`, F.fe, W - 4, 'txt', 700));
+  filas.forEach((d, k) => {
+    const yy = top0 + k * rowH, sel = E.p.includes(d.p.iso3), yt = yy + rowH * 0.42;
+    const wVal = anchoTxt(txtV(d), F.fe) + 4;
+    const g = svg.append('g').style('cursor', 'pointer').on('click', () => alternar(d.p.iso3))
+      .on('mousemove', (e) => tip(`<b>${nombre(d.p)}</b><br><span class="t-num">${fmt(d.v[0])}</span> ${u}${modo !== 'hab' ? ` · ${fmt(dat.get(d.p.iso3).cuota, 2)} %` : ''}<br>${t('puesto', 'rank')} ${k + 1}`, e)).on('mouseleave', () => tip(null));
+    g.append('rect').attr('x', 0).attr('y', yy).attr('width', W).attr('height', rowH).attr('fill', sel ? '#fcdccd' : 'transparent');
+    g.append('text').attr('class', 'rotulo gris num').attr('x', wNum).attr('y', yt).attr('dy', '0.35em').attr('text-anchor', 'end').text(k + 1);
+    g.append('text').attr('class', `rotulo${sel ? ' fuerte' : ''}`).attr('x', x0).attr('y', yt).attr('dy', '0.35em').text(recorta(nombre(d.p), F.fe, Math.max(30, W - x0 - wVal - 8)));
+    g.append('text').attr('class', 'rotulo num').attr('x', W - 2).attr('y', yt).attr('dy', '0.35em').attr('text-anchor', 'end').text(txtV(d));
+    g.append('rect').attr('x', x0).attr('y', yy + rowH * 0.8).attr('width', Math.max(1.5, x(d.v[0]) - x0)).attr('height', Math.max(3, rowH * 0.14)).attr('fill', '#ee5a24');
+  });
+}
+
+// ───────── 6 extraer o quemar (por combustible) ─────────
+async function extraer() {
+  const pr = `ene_${E.comb}_prod`, co = `ene_${E.comb}_cons`;
+  await cargarPaneles([pr, co]);
+  const nomC = { carbon: t('carbón', 'coal'), petroleo: t('petróleo', 'oil'), gas: 'gas', total: t('energía fósil', 'fossil energy') }[E.comb];
+  titulo(`${t('¿Quién', 'Who')} <b>${t('extrae', 'extracts')}</b> ${t('y quién', 'and who')} <b>${t('quema', 'burns')}</b> ${nomC}? ${E.a}`);
+  const pts = indice.map((p) => { const [a, e1] = val(pr, p.iso3, E.a), [b, e2] = val(co, p.iso3, E.a); return { p, iso: p.iso3, pr: a, co: b, e: e1 | e2 }; }).filter((d) => d.pr > 0.5 && d.co > 0.5);
+  CSV = pts.map((d) => ({ pais: d.p.es, iso3: d.iso, anio: E.a, combustible: E.comb, extraccion_pj: d.pr, consumo_aparente_pj: d.co, estimado: d.e & EST ? 'sí' : 'no', total_parcial: d.e & PARC ? 'sí' : 'no' }));
+  if (pts.length < 3) return vacio(t('Pocos países con extracción y consumo ese año', 'Too few countries that year'), t('Prueba un año posterior u otro combustible.', 'Try a later year or another fuel.'));
+  const plot = armar('', `<div class="leyenda ley-centro"><span><i class="cuad" style="background:#4b92dc"></i>${t('extrae más de lo que consume', 'extracts more than it consumes')}</span><span><i class="cuad" style="background:#ee5a24"></i>${t('consume más de lo que extrae', 'consumes more than it extracts')}</span><span><i class="cuad hueco"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>${E.comb === 'total' ? `<span><i class="cuad hueco disc"></i>${t('total parcial (falta algún combustible)', 'partial total (a fuel missing)')}</span>` : ''}</div>`);
+  const { svg, W, H } = svgEn(plot);
+  const m = { t: Math.round(F.fe * 1.9), r: Math.round(F.fe * 1.5), b: Math.round(F.fe * 2.4), l: 40 };
+  const ext = d3.extent([...pts.map((d) => d.pr), ...pts.map((d) => d.co)]);
+  const y = d3.scaleLog().domain(ext).range([H - m.b, m.t]).nice();
+  const my = marcas(y, true, H - m.t - m.b, false); m.l = margenIzq(my);
+  const x = d3.scaleLog().domain(ext).nice();
+  m.r = margenDer(x, m.r); x.range([m.l, W - m.r]);
+  const mx = marcas(x, true, W - m.l - m.r, true);
+  rejillaY(svg, y, my, m, W);
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickFormat(mx.f).tickSizeOuter(0));
+  svg.append('text').attr('class', 'rotulo').attr('x', W - m.r).attr('y', H - m.b - F.fe * 0.6).attr('text-anchor', 'end').text(t('consumo aparente, PJ', 'apparent consumption, PJ'));
+  svg.append('text').attr('class', 'rotulo').attr('x', m.l + 6).attr('y', m.t - F.fe * 0.6).text(t('extracción, PJ', 'extraction, PJ'));
+  const [a, b] = x.domain();
+  svg.append('line').attr('x1', x(a)).attr('y1', y(a)).attr('x2', x(b)).attr('y2', y(b)).attr('stroke', '#15181e').attr('stroke-width', 1.4).attr('stroke-dasharray', '6 4');
+  svg.append('text').attr('class', 'cuadrante').attr('x', m.l + F.fe * 2).attr('y', m.t + F.fe * 2).text(t('extrae más de lo que quema', 'extracts more than it burns'));
+  svg.append('text').attr('class', 'cuadrante').attr('x', W - m.r - 10).attr('y', H - m.b - F.fe * 2.2).attr('text-anchor', 'end').text(t('quema más de lo que extrae', 'burns more than it extracts'));
+  const rr = Math.max(5, F.fe * 0.42);
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.co)).attr('cy', (d) => y(d.pr)).attr('r', rr).style('cursor', 'pointer')
+    .attr('fill', (d) => (d.e ? '#fff' : d.pr > d.co ? '#4b92dc' : '#ee5a24')).attr('stroke', (d) => (E.p.includes(d.iso) ? '#15181e' : d.pr > d.co ? '#2d6ab0' : '#c4421a')).attr('stroke-width', (d) => (E.p.includes(d.iso) ? 2.6 : 1.5)).attr('stroke-dasharray', (d) => (d.e & PARC ? '2.5 2' : null))
+    .on('mousemove', (e, d) => tip(`<b>${nombre(d.p)}</b> · ${E.a}<br>${t('extracción', 'extraction')}: <span class="t-num">${fmt(d.pr)}</span> PJ<br>${t('consumo aparente', 'apparent consumption')}: <span class="t-num">${fmt(d.co)}</span> PJ${d.e & PARC ? `<br><span class="t-est">${t('total parcial: falta algún combustible', 'partial total: some fuel missing')}</span>` : ''}${d.e & EST ? `<br><span class="t-est">${t('con alguna cifra estimada', 'with an estimated figure')}</span>` : ''}`, e)).on('mouseleave', () => tip(null))
+    .on('click', (e, d) => alternar(d.iso));
+  const grandes = pts.slice().sort((p, q) => Math.max(q.pr, q.co) - Math.max(p.pr, p.co)).slice(0, 10).map((d) => d.iso);
+  const conEtq = [...pts.filter((d) => E.p.includes(d.iso)), ...pts.filter((d) => !E.p.includes(d.iso) && grandes.includes(d.iso))];
+  etiquetar(svg, conEtq.map((d) => ({ x: x(d.co), y: y(d.pr), r: rr, txt: nombre(d.p) })), W, H);
+  leer(`<p>${t(`En ${E.a}, ${pts.filter((d) => d.pr > d.co).length} de ${pts.length} países extraían más ${nomC} del que consumían.`, `In ${E.a}, ${pts.filter((d) => d.pr > d.co).length} of ${pts.length} countries extracted more ${nomC} than they consumed.`)}</p>`,
+    HUECO + t('Borde de trazos: total parcial (falta algún combustible). Solo países con extracción y consumo mayores que 0,5 PJ (los ceros no caben en la escala logarítmica).', 'Dashed border: partial total (a fuel missing). Only countries above 0.5 PJ in both (zeros do not fit a log scale).'));
+}
+
+// ───────── montar ─────────
+const FN = { relaciones, intensidades, desacople, recesiones, factores, responsabilidad, extraer };
+function montar() { montarOpciones(); montarMandos(); return dibujar(); }
+let turno = 0;
+async function dibujar(rapido) {
+  const mio = ++turno;
+  guardar();
+  if (!rapido) G.innerHTML = `<p class="cargando">${t('Calculando…', 'Computing…')}</p>`;
+  document.getElementById('leer').innerHTML = '';
+  try { await FN[E.am](); } catch (err) { if (mio === turno) { console.error(err); vacio(t('No se pudo dibujar', 'Could not draw'), String(err.message || err)); } }
+}
+document.getElementById('csv').addEventListener('click', () => {
+  if (!CSV.length) return;
+  const cols = [...new Set(CSV.flatMap((r) => Object.keys(r)))];
+  const txt = [`# CHE data · ${E.am} · ${new Date().toISOString().slice(0, 10)}`, '# Cifras provisionales: no publicar', cols.join(','), ...CSV.map((r) => cols.map((c) => (typeof r[c] === 'number' ? +r[c].toPrecision(6) : `"${String(r[c] ?? '').replace(/"/g, '""')}"`)).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = `che_${E.am}.csv`; a.click();
+});
+document.getElementById('enlace').addEventListener('click', () => navigator.clipboard?.writeText(location.href));
+await montar();
+window.__che = { listo: true };

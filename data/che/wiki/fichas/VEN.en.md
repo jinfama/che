@@ -1,0 +1,447 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Venezuela: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Venezuela: 12 series (fuel by flow) between 1867 and 2024; 50.3 % of the values are observed in the source, 27.6 % derived, 10.0 % estimated, 6.1 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1867 to 2024, apparent coal consumption in Venezuela is the figure of Venezuela, the territory of that stretch.
+
+**Coal · Exports**
+
+- In 1925, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- In 1929, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- In 1933, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- From 1937 to 1964, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- In 1969, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- In 1971, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- In 1973, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- In 1978, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- From 1980 to 2024, coal exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1867 to 2024, coal imports in Venezuela are the figure of Venezuela, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1904 to 2024, coal production in Venezuela is the figure of Venezuela, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 2024, apparent gas consumption in Venezuela is the figure of Venezuela, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1961, gas exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- From 1981 to 1989, gas exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1961, gas imports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- From 1988 to 1989, gas imports in Venezuela are the figure of Venezuela, the territory of that stretch.
+- From 2007 to 2022, gas imports in Venezuela are the figure of Venezuela, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1929 to 2024, gas production in Venezuela is the figure of Venezuela, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1884 to 2024, apparent oil consumption in Venezuela is the figure of Venezuela, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1914 to 2024, oil exports in Venezuela are the figure of Venezuela, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1884 to 2024, oil imports in Venezuela are the figure of Venezuela, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1884 to 2024, oil production in Venezuela is the figure of Venezuela, the territory of that stretch.
+
+## Coal · Production
+
+In Venezuela, coal production comes from Mohr and colleagues, projection of fossil fuels in 1904-1919, 1923-1924, and 1927, from BGS, World Mineral Statistics in 1920-1922, 1925-1926, 1928-1931, 1934-1947, and 1949, from USBM, Minerals Yearbook in 1932-1933, from Mitchell, International Historical Statistics in 1948, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 121 years in the series, 119 have a source figure; the rest are 2 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mohr and colleagues, projection of fossil fuels | 1904 | 1927 | 19 | 4.2 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 24 | 6.3 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1932 | 1933 | 2 | 0.3 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1948 | 1948 | 1 | 0.1 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 3,706.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1920: printed figure 30 Thousands of long tons, page 155 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1922: printed figure 29 Thousands of long tons, page 61 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 24,528 Long tons, page 70 (two independent automatic readers that agree).
+- USBM, Minerals Yearbook, 1932: printed figure 5 in thousands of metric tons, page 875 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1933: printed figure 5 thousands of metric tons, page 734 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 74 years (61.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 38 years (31.4 % of the years in the series).
+- Zero printed in the source: 9 years (7.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Venezuela, coal imports come from BGS, World Mineral Statistics in 1922, 1925-1926, 1928-1929, 1931-1932, 1934-1939, 1943, and 1945-1947, from Imperial Institute, Statistical Summary (earlier reading) in 1923-1924 and 1927, from Darmstadter and others, Energy in the World Economy in 1933, from UN Energy Statistics (from 1950) in 1950-1992, from EIA, International Energy Statistics in 1993-2006, 2008-2011, 2013, and 2024, and from UN Comtrade in 2007 and 2012. Of the 158 years in the series, 86 have a source figure; the rest are 68 years estimated and 4 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1947 | 17 | 4.3 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1927 | 3 | 1.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1933 | 1933 | 1 | 0.3 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 1992 | 43 | 18.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1993 | 2024 | 20 | 40.5 | The figures may be published citing the source. |
+| UN Comtrade | 2007 | 2012 | 2 | 70.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 14,798 Long ton, page 91 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1927: printed figure 12,077 Long ton, page 102 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 11,621 Long ton, page 91 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1929: printed figure 23,803 Long ton, page 104 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 23,441 Long ton, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 15,994 Long tons (heredada de la tabla madre), page 97 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 11 10^3 m.t. coal equiv., page 348 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 58 years (36.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (1.3 % of the years in the series).
+- Observed, no overlap year to splice: 22 years (13.9 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (2.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 68 years (43.0 % of the years in the series).
+- Zero printed in the source: 4 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1867-1900: Backcast before the first figure with the rate of the world index. Anchor year: 1901. Guide series: the world index (source figures, matched sample).
+- 1901: Lower bound: what the trading partners declare. Guide series: United States.
+- 1902: Trend of the world index, anchored on two figures. Anchor years: 1901-1903. Guide series: the world index (source figures, matched sample).
+- 1903-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1913: Extension after the last figure with the rate of the world index. Anchor year: 1905. Guide series: the world index (source figures, matched sample).
+- 1914-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1920: Backcast before the first figure with the rate of the regional index. Anchor year: 1922. Guide series: the index of South America (source figures, matched sample).
+- 1921: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1930: Trend of the world index, anchored on two figures. Anchor years: 1929-1931. Guide series: the world index (source figures, matched sample).
+- 1940-1942: Trend of the same variable in another source, anchored on two figures. Anchor years: 1939-1943. Guide series: BGS, World Mineral Statistics.
+- 1944: Trend of the world index, anchored on two figures. Anchor years: 1943-1945. Guide series: the world index (source figures, matched sample).
+- 1948: Extension after the last figure with the rate of the world index. Anchor year: 1947. Guide series: the world index (source figures, matched sample).
+- 1949: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1950. Guide series: the territory's published consumption.
+- 2014-2017: Trend of the same variable in another source, anchored on two figures. Anchor years: 2013-2024. Guide series: EIA, International Energy Statistics.
+- 2018-2022: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 2013-2024. Guide series: the territory's published consumption.
+- 2023: Trend of the regional index, anchored on two figures. Anchor years: 2013-2024. Guide series: the index of South America (source figures, matched sample).
+
+## Coal · Exports
+
+In Venezuela, coal exports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, 1937-1938, and 1961-1964, from BGS, World Mineral Statistics in 1950-1960, from EIA, International Energy Statistics in 1980-1982, 1993-2006, 2008-2011, and 2013 and from 2023, and from UN Energy Statistics (from 1950) in 1983-1992, 2007, 2012, and 2014-2022. Of the 80 years in the series, 65 have a source figure; the rest are 11 years estimated and 4 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1964 | 9 | 0.0 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1950 | 1960 | 11 | 0.2 | Licence not yet decided. |
+| EIA, International Energy Statistics | 1980 | 2024 | 24 | 2,997.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1983 | 2022 | 21 | 614.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1950: printed figure 2,225 Long tons, page 90 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1951: printed figure 1,919 Long tons, page 90 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1954: printed figure 1,053 Long tons, page 90 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 0 10^3 m.t. coal equiv., page 349 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 0 10^3 m.t. coal equiv., page 349 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 0 10^3 m.t. coal equiv., page 349 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 36 years (36.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.0 % of the years in the series).
+- Observed, no overlap year to splice: 7 years (7.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 11 years (11.0 % of the years in the series).
+- Zero printed in the source: 20 years (20.0 % of the years in the series).
+- Zero set by a rule, not printed: 4 years (4.0 % of the years in the series).
+- No data: 20 years (20.0 % of the years in the series).
+
+### Gap filling
+
+- 1939-1949: Straight line between two known figures, one of which is zero. Anchor years: 1938-1950.
+
+## Coal · Apparent consumption
+
+In Venezuela, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 158 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Venezuela, oil production comes from Mitchell, International Historical Statistics (earlier reading) in 1884-1914, from Mitchell, International Historical Statistics in 1915-1916, from BGS, World Mineral Statistics in 1917-1949, from UN Energy Statistics (from 1950) in 1950-2022, and from EIA, International Energy Statistics from 2023. All 141 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics (earlier reading) | 1884 | 1914 | 31 | 84.6 | The source is cited; its data are not redistributed. |
+| Mitchell, International Historical Statistics | 1915 | 1916 | 2 | 0.6 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1917 | 1949 | 33 | 30,325.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 426,421.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 4,488.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 70,503,375 Long tons, page 218 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 69,343,100 Long tons, page 218 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 62,979,666 Long tons, page 218 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 106 years (75.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 35 years (24.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Venezuela, oil imports come from Imperial Institute, Statistical Summary (earlier reading) in 1923-1924, from BGS, World Mineral Statistics in 1925-1926, 1928-1929, 1931-1932, 1934-1943, 1945-1947, and 1950-1969, from Darmstadter and others, Energy in the World Economy in 1933, and from UN Energy Statistics (from 1950) in 1970-2022. Of the 141 years in the series, 95 have a source figure; the rest are 25 years estimated and 21 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1924 | 2 | 0.4 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1925 | 1969 | 39 | 40.5 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1933 | 1933 | 1 | 0.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1970 | 2022 | 53 | 5,688.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 5,903 Long ton, page 234 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 3,603 Long ton, page 234 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1954: printed figure 128,861 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1953: printed figure 94,563 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1951: printed figure 85,209 Long tons, page 266 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 2 10^3 m.t., page 348 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 52 years (36.9 % of the years in the series).
+- Observed, no overlap year to splice: 42 years (29.8 % of the years in the series).
+- Lower bound: sum of what is known: 21 years (14.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 25 years (17.7 % of the years in the series).
+- Zero printed in the source: 1 year (0.7 % of the years in the series).
+
+### Gap filling
+
+- 1884-1893: Lower bound: what the trading partners declare. Guide series: United States.
+- 1894-1900: Trend of the world index, anchored on two figures. Anchor years: 1893-1901. Guide series: the world index (source figures, matched sample).
+- 1901-1903: Lower bound: what the trading partners declare. Guide series: United States.
+- 1904: Trend of the world index, anchored on two figures. Anchor years: 1903-1905. Guide series: the world index (source figures, matched sample).
+- 1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1910: Trend of the world index, anchored on two figures. Anchor years: 1905-1911. Guide series: the world index (source figures, matched sample).
+- 1911-1915: Lower bound: what the trading partners declare. Guide series: United States.
+- 1916-1919: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample).
+- 1920: Backcast before the first figure with the rate of the regional index. Anchor year: 1923. Guide series: the index of South America (source figures, matched sample).
+- 1921-1922: Backcast before the first figure with the rate of the world index. Anchor year: 1923. Guide series: the world index (source figures, matched sample).
+- 1927: Trend of the world index, anchored on two figures. Anchor years: 1926-1928. Guide series: the world index (source figures, matched sample).
+- 1930: Trend of the world index, anchored on two figures. Anchor years: 1929-1931. Guide series: the world index (source figures, matched sample).
+- 1944: Lower bound: what the trading partners declare. Guide series: United States.
+- 1948: Lower bound: what the trading partners declare. Guide series: United States.
+- 1949: Extension after the last figure with the rate of the world index. Anchor year: 1948. Guide series: the world index (source figures, matched sample).
+- 2023-2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor years: 2022-2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Oil · Exports
+
+In Venezuela, oil exports come from Mitchell, International Historical Statistics in 1914-1921, 1923, 1927, and 1933, from BGS, World Mineral Statistics in 1922, 1924-1926, 1928-1932, and 1934-1949, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 111 years in the series, 109 have a source figure; the rest are 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1914 | 1933 | 11 | 1,101.8 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1922 | 1949 | 25 | 28,112.2 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 368,705.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 67,035,463 Long tons, page 235 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1949: printed figure 65,724,900 Long tons, page 235 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1947: printed figure 59,406,784 Long tons, page 235 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 73 years (65.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 33 years (29.7 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.8 % of the years in the series).
+- Zero printed in the source: 3 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Venezuela, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 141 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Venezuela, gas production comes from Darmstadter and others, Energy in the World Economy (earlier reading) in 1929, from Mitchell, International Historical Statistics in 1932-1938 and 1941-1949, from UN Energy Statistics (from 1950) in 1950-2022, and from EIA, International Energy Statistics from 2023. Of the 96 years in the series, 92 have a source figure; the rest are 4 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy (earlier reading) | 1929 | 1929 | 1 | 12.5 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1932 | 1949 | 16 | 418.7 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 41,952.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 1,503.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1929: printed figure 330 10^6 c.m., page 215 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 73 years (76.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 19 years (19.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 4 years (4.2 % of the years in the series).
+
+### Gap filling
+
+- 1930: Extension after the last figure with the rate of the world index. Anchor year: 1929. Guide series: the world index (source figures, matched sample).
+- 1931: Backcast before the first figure with the rate of the world index. Anchor year: 1932. Guide series: the world index (source figures, matched sample).
+- 1939: Trend of the same variable in another source, anchored on two figures. Anchor years: 1938-1941. Guide series: BGS, World Mineral Statistics.
+- 1940: Trend of the same variable in another source, anchored on two figures. Anchor years: 1938-1941. Guide series: Our World in Data, Energy.
+
+## Gas · Imports
+
+In Venezuela, gas imports come from UN Energy Statistics (from 1950) in 2007-2017. Of the 30 years in the series, 11 have a source figure; the rest are 19 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2007 | 2017 | 11 | 417.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 9 years (12.3 % of the years in the series).
+- Zero printed in the source: 2 years (2.7 % of the years in the series).
+- Zero set by a rule, not printed: 19 years (26.0 % of the years in the series).
+- No data: 43 years (58.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Venezuela, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 21 years (52.5 % of the years in the series).
+- No data: 19 years (47.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Venezuela, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (to be completed). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

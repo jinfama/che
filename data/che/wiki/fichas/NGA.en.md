@@ -1,0 +1,442 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Nigeria: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Nigeria: 12 series (fuel by flow) between 1899 and 2024; 55.7 % of the values are observed in the source, 27.4 % derived, 6.4 % estimated, 7.6 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and Energy Institute, Statistical Review of World Energy.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1900 to 1905, apparent coal consumption in Nigeria is the sum of its parts; here only Southern Nigeria (1899-1906) enters.
+- From 1906 to 1912, apparent coal consumption in Nigeria is the sum of its parts; here only Southern Nigeria (1906-1913) enters.
+- From 1915 to 1959, apparent coal consumption in Nigeria is the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, apparent coal consumption in Nigeria is the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2023, apparent coal consumption in Nigeria is the figure of Nigeria, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1899 to 1905, coal exports in Nigeria are the sum of its parts; here only Southern Nigeria (1899-1906) enters.
+- From 1906 to 1912, coal exports in Nigeria are the sum of its parts; here only Southern Nigeria (1906-1913) enters.
+- From 1915 to 1959, coal exports in Nigeria are the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, coal exports in Nigeria are the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 1969, coal exports in Nigeria are the figure of Nigeria, the territory of that stretch.
+- From 1971 to 2024, coal exports in Nigeria are the figure of Nigeria, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1899 to 1905, coal imports in Nigeria are the sum of its parts; here only Southern Nigeria (1899-1906) enters.
+- From 1906 to 1912, coal imports in Nigeria are the sum of its parts; here only Southern Nigeria (1906-1913) enters.
+- From 1915 to 1959, coal imports in Nigeria are the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, coal imports in Nigeria are the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2024, coal imports in Nigeria are the figure of Nigeria, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1915 to 1959, coal production in Nigeria is the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, coal production in Nigeria is the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2023, coal production in Nigeria is the figure of Nigeria, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1962 to 2024, apparent gas consumption in Nigeria is the figure of Nigeria, the territory of that stretch.
+
+**Gas · Exports**
+
+- In 1960, gas exports in Nigeria are the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 1988, gas exports in Nigeria are the figure of Nigeria, the territory of that stretch.
+- From 1999 to 2024, gas exports in Nigeria are the figure of Nigeria, the territory of that stretch.
+
+**Gas · Imports**
+
+- In 1960, gas imports in Nigeria are the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 1989, gas imports in Nigeria are the figure of Nigeria, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1962 to 2024, gas production in Nigeria is the figure of Nigeria, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1900 to 1905, apparent oil consumption in Nigeria is the sum of its parts; here only Southern Nigeria (1899-1906) enters.
+- From 1906 to 1912, apparent oil consumption in Nigeria is the sum of its parts; here only Southern Nigeria (1906-1913) enters.
+- From 1920 to 1959, apparent oil consumption in Nigeria is the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, apparent oil consumption in Nigeria is the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2024, apparent oil consumption in Nigeria is the figure of Nigeria, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1944 to 1959, oil exports in Nigeria are the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, oil exports in Nigeria are the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2024, oil exports in Nigeria are the figure of Nigeria, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1900 to 1905, oil imports in Nigeria are the sum of its parts; here only Southern Nigeria (1899-1906) enters.
+- From 1906 to 1912, oil imports in Nigeria are the sum of its parts; here only Southern Nigeria (1906-1913) enters.
+- From 1920 to 1959, oil imports in Nigeria are the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, oil imports in Nigeria are the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2024, oil imports in Nigeria are the figure of Nigeria, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1957 to 1959, oil production in Nigeria is the figure of Nigeria (1914-1960), the territory of that stretch.
+- In 1960, oil production in Nigeria is the figure of Nigeria (1960-1961), the territory of that stretch.
+- From 1961 to 2024, oil production in Nigeria is the figure of Nigeria, the territory of that stretch.
+
+## Coal · Production
+
+In Nigeria, coal production comes from BGS, World Mineral Statistics in 1915-1949, from UN Energy Statistics (from 1950) in 1950-1967 and 1969-2022, from Mitchell, International Historical Statistics in 1968, and from World Mining Data in 2023. All 109 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1915 | 1949 | 35 | 288.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 634.3 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1968 | 1968 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+| World Mining Data | 2023 | 2023 | 1 | 11.4 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 613,926 Long tons, page 69 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 607,757 Long tons, page 69 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 607,652 Long tons, page 69 (automatic reading of the PDF table).
+- World Mining Data, 2023: printed figure 481,692 metr. t, page 148 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 106 years (97.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.9 % of the years in the series).
+- Zero printed in the source: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Nigeria, coal imports come from UK Statistical Abstract, colonies in 1900, 1902, and 1906-1907, from BGS, World Mineral Statistics in 1920-1944, from UN Energy Statistics (from 1950) in 1950-1986, from UN Comtrade in 1996-1999, and from EIA, International Energy Statistics from 2000. Of the 124 years in the series, 95 have a source figure; the rest are 29 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1900 | 1907 | 4 | 2.4 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1944 | 25 | 12.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1986 | 37 | 6.6 | The figures may be published citing the source. |
+| UN Comtrade | 1996 | 1999 | 4 | 1.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2000 | 2024 | 25 | 8.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1937: printed figure 38,143 Long tons, page 108 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 37,118 Long tons, page 87 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 32,596 Long tons, page 108 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1907: printed figure 32,988 Tons, page 128 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1906: printed figure 27,608 Tons, page 128 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1902: printed figure 17,497 Tons., page 124 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 56 years (44.4 % of the years in the series).
+- Observed, no overlap year to splice: 29 years (23.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 29 years (23.0 % of the years in the series).
+- Zero printed in the source: 10 years (7.9 % of the years in the series).
+- No data: 2 years (1.6 % of the years in the series).
+
+### Gap filling
+
+- 1899: Backcast before the first figure with the rate of the world index. Anchor year: 1900. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1901: Straight line between two figures of the same source, over a short gap. Anchor years: 1900-1902. The figure is within a sum of parts or an apportioning.
+- 1903-1905: Trend of the world index, anchored on two figures. Anchor years: 1902-1906. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1908-1912: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1915-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1945-1947: Extension after the last figure with the rate of the regional index. Anchor year: 1944. Guide series: the index of Africa (source figures, matched sample).
+- 1948: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Africa (source figures, matched sample).
+- 1949: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1950. Guide series: the territory's published consumption.
+- 1987-1995: Straight line between two known figures, one of which is zero. Anchor years: 1986-1996.
+
+## Coal · Exports
+
+In Nigeria, coal exports come from UK Statistical Abstract, colonies in 1899, 1903, and 1905-1906, from BGS, World Mineral Statistics in 1920-1949, from UN Energy Statistics (from 1950) in 1950-1967 and 1972-1993, from UN Comtrade in 2003, 2007, and 2011 and from 2021, and from EIA, International Energy Statistics in 2013-2020. Of the 123 years in the series, 89 have a source figure; the rest are 28 years estimated and 6 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1899 | 1906 | 4 | 0.0 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 45.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1993 | 40 | 32.7 | The figures may be published citing the source. |
+| UN Comtrade | 2003 | 2024 | 7 | 4.2 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2013 | 2020 | 8 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 187,627 Long tons, page 79 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 184,797 Long tons, page 79 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 177,528 Long tons, page 79 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1899: printed figure 76 Tons, page 129 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1903: printed figure 64 Tons., page 126 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1905: printed figure 60 Tons., page 126 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 39 years (31.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 30 years (23.8 % of the years in the series).
+- Observed, no overlap year to splice: 15 years (11.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 28 years (22.2 % of the years in the series).
+- Zero printed in the source: 5 years (4.0 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (4.8 % of the years in the series).
+- No data: 3 years (2.4 % of the years in the series).
+
+### Gap filling
+
+- 1900-1902: Trend of the world index, anchored on two figures. Anchor years: 1899-1903. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1904: Straight line between two figures of the same source, over a short gap. Anchor years: 1903-1905. The figure is within a sum of parts or an apportioning.
+- 1907: Extension after the last figure with the rate of the regional index. Anchor year: 1906. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1908-1912: Extension after the last figure with the rate of the world index. Anchor year: 1906. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1915: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1916-1919: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's production.
+- 1994-1998: Straight line between two known figures, one of which is zero. Anchor years: 1993-1999.
+- 2000-2002: Straight line between two known figures, one of which is zero. Anchor years: 1999-2003.
+- 2004-2005: Straight line between two known figures, one of which is zero. Anchor years: 2003-2006.
+- 2009-2010: Straight line between two known figures, one of which is zero. Anchor years: 2008-2011.
+- 2012: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 2011. Guide series: the territory's production.
+
+## Coal · Apparent consumption
+
+In Nigeria, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 122 years (98.4 % of the years in the series).
+- No data: 2 years (1.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Nigeria, oil production comes from UN Energy Statistics (from 1950) in 1957-2022 and from EIA, International Energy Statistics from 2023. All 68 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1957 | 2022 | 66 | 221,893.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 5,952.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 66 years (97.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Nigeria, oil imports come from UK Statistical Abstract, colonies in 1900-1907, from BGS, World Mineral Statistics in 1920-1946 and 1948-1949, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 118 years in the series, 110 have a source figure; the rest are 6 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1900 | 1907 | 8 | 0.8 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 51.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 15,832.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 163,338 Long tons, page 237 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 150,917 Long tons, page 237 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1942: printed figure 67,832 Long tons, page 252 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1907: printed figure 1,442,850 Galls., page 128 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1906: printed figure 1,067,007 Galls., page 128 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1903: printed figure 531,773 Galls., page 128 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 81 years (64.8 % of the years in the series).
+- Observed, no overlap year to splice: 29 years (23.2 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (4.8 % of the years in the series).
+- No data: 7 years (5.6 % of the years in the series).
+
+### Gap filling
+
+- 1908-1912: Extension after the last figure with the rate of the world index. Anchor year: 1907. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1947: Trend of the regional index, anchored on two figures. Anchor years: 1946-1948. Guide series: the index of Africa (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Nigeria, oil exports come from BGS, World Mineral Statistics in 1944 and 1947 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 81 years in the series, 75 have a source figure; the rest are 4 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1947 | 2 | 0.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 208,822.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 2,470 Long tons, page 228 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 0 Long tons, page 228 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 73 years (90.1 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (1.2 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 4 years (4.9 % of the years in the series).
+- Zero printed in the source: 1 year (1.2 % of the years in the series).
+
+### Gap filling
+
+- 1945-1946: Straight line between two known figures, one of which is zero. Anchor years: 1944-1947.
+- 1948: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1947. Guide series: BGS, World Mineral Statistics.
+- 1949: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1950. Guide series: BGS, World Mineral Statistics.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Nigeria, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 118 years (94.4 % of the years in the series).
+- No data: 7 years (5.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Nigeria, gas production comes from UN Energy Statistics (from 1950) in 1962-1976 and 1979-2022 and from Energy Institute, Statistical Review of World Energy in 1977-1978 and from 2023. All 63 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1962 | 2022 | 59 | 29,814.5 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 1977 | 2024 | 4 | 2,867.1 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 60 years (95.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (3.2 % of the years in the series).
+- Zero printed in the source: 1 year (1.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Nigeria, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 30 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Nigeria, gas exports come from UN Energy Statistics (from 1950) in 1999-2022 and from EIA, International Energy Statistics from 2023. Of the 55 years in the series, 26 have a source figure; the rest are 29 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1999 | 2022 | 24 | 15,690.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 1,229.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 24 years (36.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (3.1 % of the years in the series).
+- Zero set by a rule, not printed: 29 years (44.6 % of the years in the series).
+- No data: 10 years (15.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Nigeria, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 63 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (to be completed). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- Reichl, Christian; Schatz, Michael (2025). World Mining Data 2025, Volume 40 / World Mining Data 2026, Volume 41: Minerals Production (Iron and Ferro-Alloy Metals, Non-Ferrous Metals, Precious Metals, Industrial Minerals, Mineral Fuels). https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html

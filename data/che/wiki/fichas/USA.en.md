@@ -1,0 +1,502 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in United States: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+United States: 12 series (fuel by flow) between 1800 and 2024; 68.7 % of the values are observed in the source, 26.2 % derived, 2.7 % estimated, 0.4 % zero (published or by rule) and 1.9 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Etemad and Luciani, World Energy Production.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 9 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1803 to 1847, apparent coal consumption in United States is the figure of United States (1803-1848), the territory of that stretch.
+- From 1848 to 1866, apparent coal consumption in United States is the figure of United States (1848-1867), the territory of that stretch.
+- From 1867 to 1897, apparent coal consumption in United States is the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1945, apparent coal consumption in United States is the sum of its parts; here only United States (1867-1959) enters.
+- From 1946 to 1958, apparent coal consumption in United States is the sum of 2 historical territories: Territory of Hawaii + United States (1867-1959).
+- From 1959 to 2024, apparent coal consumption in United States is the figure of United States of America, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1867 to 1897, coal exports in United States are the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1958, coal exports in United States are the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, coal exports in United States are the figure of United States of America, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1859 to 1866, coal imports in United States are the figure of United States (1848-1867), the territory of that stretch.
+- From 1867 to 1897, coal imports in United States are the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1945, coal imports in United States are the sum of its parts; here only United States (1867-1959) enters.
+- From 1946 to 1958, coal imports in United States are the sum of 2 historical territories: Territory of Hawaii + United States (1867-1959).
+- From 1959 to 2024, coal imports in United States are the figure of United States of America, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1800 to 1802, coal production in United States is the figure of United States (original): the historical territory does not match today's country and has not been apportioned.
+- From 1803 to 1847, coal production in United States is the figure of United States (1803-1848), the territory of that stretch.
+- From 1848 to 1866, coal production in United States is the figure of United States (1848-1867), the territory of that stretch.
+- From 1867 to 1897, coal production in United States is the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1958, coal production in United States is the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, coal production in United States is the figure of United States of America, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1934 to 1958, apparent gas consumption in United States is the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, apparent gas consumption in United States is the figure of United States of America, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1942 to 1958, gas exports in United States are the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, gas exports in United States are the figure of United States of America, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1934 to 1958, gas imports in United States are the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, gas imports in United States are the figure of United States of America, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1882 to 1897, gas production in United States is the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1958, gas production in United States is the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, gas production in United States is the figure of United States of America, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1859 to 1866, apparent oil consumption in United States is the figure of United States (1848-1867), the territory of that stretch.
+- From 1867 to 1897, apparent oil consumption in United States is the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1936, apparent oil consumption in United States is the sum of its parts; here only United States (1867-1959) enters.
+- From 1937 to 1958, apparent oil consumption in United States is the sum of 2 historical territories: Territory of Hawaii + United States (1867-1959).
+- From 1959 to 2024, apparent oil consumption in United States is the figure of United States of America, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1860 to 1866, oil exports in United States are the figure of United States (1848-1867), the territory of that stretch.
+- From 1867 to 1897, oil exports in United States are the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1958, oil exports in United States are the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, oil exports in United States are the figure of United States of America, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1876 to 1897, oil imports in United States are the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1936, oil imports in United States are the sum of its parts; here only United States (1867-1959) enters.
+- From 1937 to 1958, oil imports in United States are the sum of 2 historical territories: Territory of Hawaii + United States (1867-1959).
+- From 1959 to 2024, oil imports in United States are the figure of United States of America, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1859 to 1866, oil production in United States is the figure of United States (1848-1867), the territory of that stretch.
+- From 1867 to 1897, oil production in United States is the figure of United States (1867-1959), the territory of that stretch.
+- From 1898 to 1958, oil production in United States is the sum of its parts; here only United States (1867-1959) enters.
+- From 1959 to 2024, oil production in United States is the figure of United States of America, the territory of that stretch.
+
+## Coal · Production
+
+In United States, coal production comes from Etemad and Luciani, World Energy Production in 1800 and 1815-1919, from Mohr and colleagues, projection of fossil fuels in 1801-1814, from BGS, World Mineral Statistics in 1920-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. All 225 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1800 | 1919 | 106 | 351,590.2 | The figures may be published citing the source. |
+| Mohr and colleagues, projection of fossil fuels | 1801 | 1814 | 14 | 61.3 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 414,187.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,286,227.4 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 10,612.2 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 614,119,402 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 610,069,288 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1920: printed figure - Long tons + Thousands of long tons, page 154 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1918: printed figure 615,264 (thousand metric tons), page 90 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1917: printed figure 590,840 (thousand metric tons), page 90 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1916: printed figure 535,234 (thousand metric tons), page 90 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 211 years (93.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 14 years (6.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In United States, coal imports come from Mitchell, International Historical Statistics in 1867-1875, 1877-1908, 1912, and 1931-1938, from USGS, Mineral Resources of the United States in 1909-1911, from BGS, World Mineral Statistics in 1913-1930 and 1939-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 166 years in the series, 157 have a source figure; the rest are 7 years estimated and 2 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1867 | 1938 | 50 | 1,321.0 | The source is cited; its data are not redistributed. |
+| USGS, Mineral Resources of the United States | 1909 | 1911 | 3 | 118.2 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 29 | 773.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 11,544.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 47.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1922: printed figure 4,720,730 Long ton, page 88 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1923: printed figure 1,943,543 Long ton, page 88 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1916: printed figure 1,535,904 long tons)., page 21 (two independent automatic readers that agree).
+- USGS, Mineral Resources of the United States, 1910: printed figure 1,994,454 long tons, page 794 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1909: printed figure 1,278,094 long tons, page 794 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1911: printed figure 1,237,461 long tons, page 794 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 113 years (68.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 31 years (18.7 % of the years in the series).
+- Lower bound: sum of what is known: 2 years (1.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 7 years (4.2 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 13 years (7.8 % of the years in the series).
+
+### Gap filling
+
+- 1859: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1860: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1859-1861. Guide series: the territory's published consumption.
+- 1861: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1862-1866: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1861-1867. Guide series: the territory's published consumption.
+- 1876: Trend of the world index, anchored on two figures. Anchor years: 1875-1877. Guide series: the world index (source figures, matched sample).
+- 1946: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1947-1948: Extension after the last figure with the rate of the world index. Anchor year: 1946. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1949: Imports derived from published consumption. Anchor year: 1946. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1950: Imports derived from published consumption. Anchor year: 1946. Guide series: the territory's published consumption. The figure is within a sum of parts or an apportioning.
+- 1951-1958: Extension after the last figure with the rate of the regional index. Anchor year: 1946. Guide series: the index of Oceania (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Exports
+
+In United States, coal exports come from Mitchell, International Historical Statistics in 1867-1868, 1870-1875, 1877-1908, 1912, and 1931-1938, from USGS, Mineral Resources of the United States in 1909-1911, from BGS, World Mineral Statistics in 1913-1930 and 1939-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 158 years in the series, 156 have a source figure; the rest are 2 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1867 | 1938 | 49 | 7,016.6 | The source is cited; its data are not redistributed. |
+| USGS, Mineral Resources of the United States | 1909 | 1911 | 3 | 1,156.1 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 29 | 22,215.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 126,895.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2,516.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 77,470,790 Long tons, page 83 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 46,965,392 Long tons, page 83 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 42,570,786 Long tons, page 83 (two independent automatic readers that agree).
+- USGS, Mineral Resources of the United States, 1911: printed figure 17,432,753 long tons, page 794 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1910: printed figure 13,805,866 long tons, page 794 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1909: printed figure 12,536,557 long tons, page 794 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 126 years (79.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 30 years (19.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (1.3 % of the years in the series).
+
+### Gap filling
+
+- 1869: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1868-1870. Guide series: the territory's production.
+- 1876: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1875-1877. Guide series: the territory's production.
+
+## Coal · Apparent consumption
+
+In United States, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 222 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In United States, oil production comes from USGS, Mineral Resources of the United States in 1859-1912, from BGS, World Mineral Statistics in 1913-1949 and 2024, and from UN Energy Statistics (from 1950) in 1950-2023. All 166 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1859 | 1912 | 54 | 17,135.6 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 2024 | 38 | 250,089.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,422,196.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 293,574,671 Long tons, page 217 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 270,021,849 Long tons, page 217 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1947: printed figure 269,548,781 Long tons, page 217 (automatic reading of the PDF table).
+- USGS, Mineral Resources of the United States, 1912: printed figure 222,935,044 barrels of 42 gallons, page 953 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1911: printed figure 220,449,391 barrels of 42 gallons, page 953 (transcription checked against the original).
+- USGS, Mineral Resources of the United States, 1910: printed figure 209,557,248 barrels of 42 gallons, page 953 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 134 years (80.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 32 years (19.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In United States, oil imports come from Statistical Abstract of the United States in 1882-1890, 1894, and 1898, from Commerce and Navigation of the United States in 1901-1905 and 1911-1915, from Mitchell, International Historical Statistics in 1916-1924, from BGS, World Mineral Statistics in 1925-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 149 years in the series, 129 have a source figure; the rest are 19 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Statistical Abstract of the United States | 1882 | 1898 | 11 | 0.5 | The figures may be published citing the source. |
+| Commerce and Navigation of the United States | 1901 | 1915 | 10 | 313.5 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1916 | 1924 | 9 | 4,266.3 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1925 | 1949 | 25 | 13,809.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,105,501.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 33,728,573 , page 250 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 27,018,256 , page 250 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 23,369,809 , page 250 (two independent automatic readers that agree).
+- Statistical Abstract of the United States, 1885: printed figure 983,919 Gallons., page 37 (automatic reading of the PDF table).
+- Statistical Abstract of the United States, 1890: printed figure 721,932 Gallons., page 103 (automatic reading of the PDF table).
+- Statistical Abstract of the United States, 1884: printed figure 449,041 Gallons., page 103 (automatic reading of the PDF table).
+- Commerce and Navigation of the United States, 1914: printed figure 791,120,224 Gallons., page 242 (automatic reading of the PDF table).
+- Commerce and Navigation of the United States, 1915: printed figure 662,185,502 Gallons., page 242 (automatic reading of the PDF table).
+- Commerce and Navigation of the United States, 1913: printed figure 529,737,403 Gallons., page 242 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 97 years (65.1 % of the years in the series).
+- Observed, no overlap year to splice: 10 years (6.7 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 19 years (12.8 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 22 years (14.8 % of the years in the series).
+
+### Gap filling
+
+- 1876-1881: Backcast before the first figure with the rate of the world index. Anchor year: 1882. Guide series: the world index (source figures, matched sample).
+- 1891-1893: Trend of the same variable in another source, anchored on two figures. Anchor years: 1890-1894. Guide series: Statistical Abstract of the United States.
+- 1895: Trend of the world index, anchored on two figures. Anchor years: 1894-1898. Guide series: the world index (source figures, matched sample).
+- 1896-1897: Trend of the same variable in another source, anchored on two figures. Anchor years: 1894-1898. Guide series: Statistical Abstract of the United States.
+- 1899: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1898. Guide series: Statistical Abstract of the United States. The figure is within a sum of parts or an apportioning.
+- 1900: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1901. Guide series: Statistical Abstract of the United States. The figure is within a sum of parts or an apportioning.
+- 1906-1910: Trend of the world index, anchored on two figures. Anchor years: 1905-1911. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1937: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1938: Trend of the regional index, anchored on two figures. Anchor years: 1937-1943. Guide series: the index of Oceania (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1939-1942: Trend of the world index, anchored on two figures. Anchor years: 1937-1943. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1943-1945: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1946-1949: Extension after the last figure with the rate of the world index. Anchor year: 1945. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1950: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1945. Guide series: the territory's published consumption. The figure is within a sum of parts or an apportioning.
+- 1951-1958: Extension after the last figure with the rate of the regional index. Anchor year: 1945. Guide series: the index of Oceania (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In United States, oil exports come from UK Statistical Abstract, foreign countries in 1862 and 1864-1891, from Statistical Abstract of the United States in 1892-1905, from Commerce and Navigation of the United States in 1911-1915, from Mitchell, International Historical Statistics in 1921-1924, from BGS, World Mineral Statistics in 1925-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 165 years in the series, 151 have a source figure; the rest are 12 years estimated, 1 year observed, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, foreign countries | 1862 | 1891 | 29 | 1,327.2 | The figures may be published citing the source. |
+| Statistical Abstract of the United States | 1892 | 1905 | 14 | 2,144.9 | The figures may be published citing the source. |
+| Commerce and Navigation of the United States | 1911 | 1915 | 5 | 1,297.4 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1921 | 1924 | 4 | 2,160.7 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1925 | 1949 | 25 | 19,070.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 233,968.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 24,682,274 Long tons, page 234 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1938: printed figure 23,716,221 Long tons, page 301 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 23,459,899 Long tons, page 248 (two independent automatic readers that agree).
+- Statistical Abstract of the United States, 1902: printed figure 1,242,522,418 Gallons., page 37 (automatic reading of the PDF table).
+- Statistical Abstract of the United States, 1905: printed figure 1,205,798,422 Gallons., page 103 (automatic reading of the PDF table).
+- Statistical Abstract of the United States, 1898: printed figure 1,198,069,214 Gallons., page 103 (automatic reading of the PDF table).
+- UK Statistical Abstract, foreign countries, 1891: printed figure 708,221,000 Gallons, page 136 (automatic reading of the PDF table).
+- UK Statistical Abstract, foreign countries, 1890: printed figure 661,846,000 Gallons, page 136 (automatic reading of the PDF table).
+- UK Statistical Abstract, foreign countries, 1889: printed figure 614,511,000 Gallons, page 136 (automatic reading of the PDF table).
+- Commerce and Navigation of the United States, 1915: printed figure 2,177,387,640 Gallons., page 681 (automatic reading of the PDF table).
+- Commerce and Navigation of the United States, 1914: printed figure 2,168,240,820 Gallons., page 681 (automatic reading of the PDF table).
+- Commerce and Navigation of the United States, 1913: printed figure 1,962,259,145 Gallons., page 681 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 121 years (73.3 % of the years in the series).
+- Observed, no overlap year to splice: 31 years (18.8 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (7.3 % of the years in the series).
+
+### Gap filling
+
+- 1860-1861: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1862. Guide series: the territory's production.
+- 1863: Straight line between two figures of the same source, over a short gap. Anchor years: 1862-1864.
+- 1906-1908: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1905. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1909-1910: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1911. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1916-1917: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1915. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1918-1919: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In United States, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 166 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In United States, gas production comes from Etemad and Luciani, World Energy Production in 1882-1905, from Mitchell, International Historical Statistics in 1906-1919, 1933, and 1941, from BGS, World Mineral Statistics in 1920-1932, 1934-1940, and 1942-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. All 143 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1882 | 1905 | 24 | 4,171.7 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1906 | 1941 | 16 | 11,553.0 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 62,160.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,332,011.1 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 37,126.4 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 5,419,736 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 5,148,020 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 4,582,173 Million cubic feet, page 219 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1905: printed figure 9,939 (millions cubic meters), page 136 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1888: printed figure 9,712 (millions cubic meters), page 135 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1904: printed figure 8,778 (millions cubic meters), page 136 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 126 years (88.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 17 years (11.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In United States, gas imports come from BGS, World Mineral Statistics in 1934-1939 and 1944-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 91 years in the series, 87 have a source figure; the rest are 4 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1934 | 1949 | 12 | 1.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 129,438.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3,093.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1938: printed figure 425,605 1,000 cu. ft., page 324 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 245,322 1,000 cu. ft., page 324 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 191,044 1,000 cu. ft., page 266 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 79 years (86.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 4 years (4.4 % of the years in the series).
+- Zero printed in the source: 7 years (7.7 % of the years in the series).
+
+### Gap filling
+
+- 1940-1943: Straight line between two known figures, one of which is zero. Anchor years: 1939-1944. The figure is within a sum of parts or an apportioning.
+
+## Gas · Exports
+
+In United States, gas exports come from BGS, World Mineral Statistics in 1944-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 83 years in the series, 81 have a source figure; the rest are 2 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1949 | 6 | 55.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 58,504.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 7,630.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 13,337 million cu. ft., page 234 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 13,247 million cu. ft., page 234 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 10,248 million cu. ft., page 234 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 80 years (96.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.2 % of the years in the series).
+- Lower bound: sum of what is known: 2 years (2.4 % of the years in the series).
+
+### Gap filling
+
+- 1942-1943: Lower bound of an incomplete total: sum of the products that have PJ. Guide series: BGS, World Mineral Statistics. The figure is within a sum of parts or an apportioning.
+
+## Gas · Apparent consumption
+
+In United States, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 91 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- US Bureau of the Census (1899). Statistical Abstract of the United States. US Bureau of the Census.
+- Board of Trade (Statistical and Commercial Department), London: HMSO (to be completed). Statistical Abstract for the Principal and other Foreign Countries in each year. Board of Trade (Statistical and Commercial Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United States. Department of the Treasury, Register of the Treasury (hasta 1865); United States. Department of the Treasury, Bureau of Statistics (1866-1903); United States. Department of Commerce and Labor, Bureau of Statistics (1903-1912); United States. Department of Commerce, Bureau of Foreign and Domestic Commerce (1912-1941); United States. Department of Commerce, Bureau of the Census (desde 1941) (1850-1941). Commerce and Navigation of the United States (informes anuales del Register of the Treasury y del Bureau of Statistics) / The Foreign Commerce and Navigation of the United States. Government Printing Office, Washington.
+- U.S. Geological Survey (to be completed). Mineral Resources of the United States, Part 2: Nonmetals.

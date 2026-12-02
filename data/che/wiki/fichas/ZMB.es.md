@@ -1,0 +1,280 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Zambia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Zambia: 8 series (combustible por flujo) entre 1920 y 2024; el 48,4 % de los valores es observado en la fuente, el 29,6 % derivado, el 1,9 % estimado, el 11,7 % cero (publicado o por regla) y el 3,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Darmstadter y otros, Energy in the World Economy.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 693 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1920 a 1952, el consumo aparente de carbón de Zambia es la cifra de Northern Rhodesia (1911-1953): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1954, el consumo aparente de carbón de Zambia es la cifra de Northern Rhodesia within Federation of Rhodesia and Nyasaland (1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1955, el consumo aparente de carbón de Zambia es entre el 33,2 % y el 33,2 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1954-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1957, el consumo aparente de carbón de Zambia es entre el 35,5 % y el 35,5 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1954-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1960, el consumo aparente de carbón de Zambia es entre el 38,9 % y el 38,9 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1954-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1964 a 2023, el consumo aparente de carbón de Zambia es la cifra de Zambia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1964 a 2024, las exportaciones de carbón de Zambia son la cifra de Zambia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1920 a 1952, las importaciones de carbón de Zambia son la cifra de Northern Rhodesia (1911-1953): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1953 a 1954, las importaciones de carbón de Zambia son la cifra de Northern Rhodesia within Federation of Rhodesia and Nyasaland (1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1961 a 1963, las importaciones de carbón de Zambia son la cifra de Northern Rhodesia within Federation of Rhodesia and Nyasaland (1953-1964): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1964 a 2024, las importaciones de carbón de Zambia son la cifra de Zambia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- En 1953, la producción de carbón de Zambia es el 3,4 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1955, la producción de carbón de Zambia es el 3,4 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1957, la producción de carbón de Zambia es el 3,4 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1960 a 1963, la producción de carbón de Zambia es el 3,4 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota de 1966 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1966 a 2023, la producción de carbón de Zambia es la cifra de Zambia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1952, el consumo aparente de petróleo de Zambia es la cifra de Northern Rhodesia (1911-1953): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1953 a 1963, el consumo aparente de petróleo de Zambia es entre el 23,5 % y el 25,3 % del de Federation of Rhodesia and Nyasaland (1953-1964), con la cuota interpolada entre los años 1952-1964. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1964 a 2023, el consumo aparente de petróleo de Zambia es la cifra de Zambia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1964 a 1970, las exportaciones de petróleo de Zambia son la cifra de Zambia, el territorio de ese tramo.
+- De 1973 a 2024, las exportaciones de petróleo de Zambia son la cifra de Zambia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 1952, las importaciones de petróleo de Zambia son la cifra de Northern Rhodesia (1911-1953): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1964 a 2023, las importaciones de petróleo de Zambia son la cifra de Zambia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1964 a 1985, la producción de petróleo de Zambia es la cifra de Zambia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Zambia, la producción de carbón sale de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1953, 1955, 1957 y 1960-1963 y de ONU, Estadísticas de energía (desde 1950) desde 1966. De los 65 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1953 | 1963 | 7 | 19,4 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1966 | 2023 | 58 | 755,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1957: cifra impresa 3.853 10^3 m.t., página 234 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1960: cifra impresa 3.559 10^3 m.t., página 234 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1955: cifra impresa 3.315 10^3 m.t., página 234 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 56 años (78,9 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 7 años (9,9 % de los años de la serie).
+- Sin dato: 6 años (8,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Zambia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1953, de Darmstadter y otros, Energy in the World Economy en 1961-1963, de ONU, Estadísticas de energía (desde 1950) en 1964-1994, 2007-2012 y 2014-2023, de EIA, International Energy Statistics en 1995-2006 y 2013 y de UN Comtrade en 2024. De los 99 años de la serie, 98 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1953 | 34 | 293,9 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1961 | 1963 | 3 | 76,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2023 | 47 | 183,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1995 | 2013 | 13 | 10,4 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2024 | 2024 | 1 | 6,8 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1953: cifra impresa 795.439 Long tons, página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1952: cifra impresa 756.379 Long tons, página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1951: cifra impresa 696.181 Long tons, página 92 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 1.080 10^3 m.t. coal equiv., página 387 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1962: cifra impresa 990 10^3 m.t. coal equiv., página 387 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1963: cifra impresa 940 10^3 m.t. coal equiv., página 387 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 67 años (63,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 4 años (3,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,0 % de los años de la serie).
+- Cero impreso en la fuente: 27 años (25,7 % de los años de la serie).
+- Sin dato: 6 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1954: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1953. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Zambia, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1970, 1974-2000 y 2007-2023, de EIA, International Energy Statistics en 2001-2006 y de UN Comtrade en 2024. De los 61 años de la serie, 52 tienen cifra de fuente; el resto son 6 años con cero por regla, 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 45 | 18,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2001 | 2006 | 6 | 1,2 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2024 | 2024 | 1 | 4,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 43 años (70,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (3,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,6 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (13,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (9,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1965: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1974. Serie guía: lo que declaran los socios comerciales.
+- 1966: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1965-1967. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1967: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1974-1977. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Zambia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 94 años (90,4 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 3 años (2,9 % de los años de la serie).
+- Sin dato: 7 años (6,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Zambia, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 22 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Zambia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1952 y de ONU, Estadísticas de energía (desde 1950) desde 1964. De los 93 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1952 | 33 | 14,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2023 | 60 | 1.996,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1952: cifra impresa 55.495 Long tons, página 249 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1951: cifra impresa 48.023 Long tons, página 249 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1950: cifra impresa 36.787 Long tons, página 249 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 93 años (89,4 % de los años de la serie).
+- Sin dato: 11 años (10,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Exportaciones
+
+En Zambia, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1965, 1970 y 1973-2019. De los 59 años de la serie, 49 tienen cifra de fuente; el resto son 5 años de espejo, 3 años estimados y 2 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1965 | 2019 | 49 | 54,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 42 años (68,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 5 años (8,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (4,9 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (11,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (3,3 % de los años de la serie).
+- Sin dato: 2 años (3,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1966: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1965-1969.
+- 1967: Recta entre dos cifras conocidas, una de las cuales es cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1965-1969.
+- 1968: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1965-1969.
+- 2020-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2015-2019. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Zambia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 93 años (89,4 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 11 años (10,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

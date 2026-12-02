@@ -1,0 +1,295 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Sierra Leona: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Sierra Leona: 8 series (combustible por flujo) entre 1893 y 2024; el 30,5 % de los valores es observado en la fuente, el 30,1 % derivado, el 14,1 % estimado, el 22,8 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Statistical Abstract del Reino Unido, colonias.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1893 a 1903, el consumo aparente de carbón de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1905 a 1908, el consumo aparente de carbón de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1910 a 1916, el consumo aparente de carbón de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1918 a 1960, el consumo aparente de carbón de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 2023, el consumo aparente de carbón de Sierra Leona es la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1893 a 1960, las exportaciones de carbón de Sierra Leona son la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 2024, las exportaciones de carbón de Sierra Leona son la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1893 a 1960, las importaciones de carbón de Sierra Leona son la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 2023, las importaciones de carbón de Sierra Leona son la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1960, la producción de carbón de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 1979, la producción de carbón de Sierra Leona es la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1903 a 1918, el consumo aparente de petróleo de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1920 a 1960, el consumo aparente de petróleo de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 2023, el consumo aparente de petróleo de Sierra Leona es la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1960, las exportaciones de petróleo de Sierra Leona son la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 2001, las exportaciones de petróleo de Sierra Leona son la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+- De 2003 a 2022, las exportaciones de petróleo de Sierra Leona son la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1903 a 1918, las importaciones de petróleo de Sierra Leona son la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1920 a 1960, las importaciones de petróleo de Sierra Leona son la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 2023, las importaciones de petróleo de Sierra Leona son la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1960, la producción de petróleo de Sierra Leona es la cifra de Sierra Leone (1889-1961), el territorio de ese tramo.
+- De 1961 a 1985, la producción de petróleo de Sierra Leona es la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+- De 2000 a 2003, la producción de petróleo de Sierra Leona es la cifra de Sierra Leone (1961-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Sierra Leona, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Sierra Leona, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1893-1903, 1905-1908 y 1910-1916, de BGS, World Mineral Statistics en 1920-1922 y 1925-1944, de ONU, Estadísticas de energía (desde 1950) en 1950-1965, 1970-1989 y 2002-2004 y de EIA, International Energy Statistics desde 2022. De los 131 años de la serie, 86 tienen cifra de fuente; el resto son 33 años estimados, 7 años con cero por regla, 3 años de cota mínima y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1893 | 1916 | 22 | 13,6 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1944 | 23 | 66,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2004 | 39 | 8,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2022 | 2023 | 2 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 330.978 Long tons, página 88 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 322.185 Long tons, página 88 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 289.257 Long tons, página 88 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1912: cifra impresa 49.025 Tons, página 174 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1914: cifra impresa 44.662 Tons, página 174 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1911: cifra impresa 44.515 Tons, página 174 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 18 años (13,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 23 años (17,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 24 años (18,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,5 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 33 años (25,2 % de los años de la serie).
+- Cero impreso en la fuente: 21 años (16,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 7 años (5,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1904: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Serie guía: Statistical Abstract del Reino Unido, colonias.
+- 1909: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Serie guía: Statistical Abstract del Reino Unido, colonias.
+- 1917: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Serie guía: Statistical Abstract del Reino Unido, colonias.
+- 1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1917. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1923-1924: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1922-1925. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1945-1947: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1944. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1948-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1968: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1963. Serie guía: lo que declaran los socios comerciales.
+- 1993: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1992-1997.
+- 1994-1996: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1992-1997.
+- 1997: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2002-2004. Serie guía: lo que declaran los socios comerciales.
+- 1998: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1997-1999.
+- 2000-2001: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1999-2002.
+- 2005-2013: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2004. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2014-2021: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2022. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Sierra Leona, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1893-1896, 1898-1901 y 1904-1917 y de EIA, International Energy Statistics desde 1980. De los 132 años de la serie, 67 tienen cifra de fuente; el resto son 35 años estimados y 30 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1893 | 1917 | 22 | 10,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Statistical Abstract del Reino Unido, colonias, 1912: cifra impresa 45.585 Tons, página 176 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1911: cifra impresa 41.544 Tons, página 176 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1914: cifra impresa 35.942 Tons, página 176 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 22 años (16,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 35 años (26,5 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (34,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 30 años (22,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1897: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1896-1898.
+- 1902-1903: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1901-1904. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1918-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1917-1950.
+
+## Carbón · Consumo aparente
+
+En Sierra Leona, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 128 años (97,7 % de los años de la serie).
+- Sin dato: 3 años (2,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Sierra Leona, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 40 años (74,1 % de los años de la serie).
+- Sin dato: 14 años (25,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Sierra Leona, las importaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1903-1917, de BGS, World Mineral Statistics en 1920-1960 y de ONU, Estadísticas de energía (desde 1950) desde 1961. De los 120 años de la serie, 119 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1903 | 1917 | 15 | 0,9 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1960 | 41 | 72,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1961 | 2023 | 63 | 716,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1957: cifra impresa 355.176 Long tons, página 262 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1960: cifra impresa 318.327 Long tons, página 280 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1959: cifra impresa 297.808 Long tons, página 262 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1913: cifra impresa 528.019 Galls., página 174 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1916: cifra impresa 508.051 Galls., página 174 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1914: cifra impresa 493.169 Galls., página 174 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (61,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 30 años (24,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 15 años (12,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,8 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1917. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Exportaciones
+
+En Sierra Leona, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1938-1963 y de ONU, Estadísticas de energía (desde 1950) en 1968-1998. De los 102 años de la serie, 57 tienen cifra de fuente; el resto son 38 años estimados, 3 años con cero por regla, 3 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1938 | 1963 | 26 | 78,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1968 | 1998 | 31 | 4,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1961: cifra impresa 305.023 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1962: cifra impresa 275.980 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1960: cifra impresa 275.910 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 42 años (40,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (2,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 38 años (36,9 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (11,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 3 años (2,9 % de los años de la serie).
+- Sin dato: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1937: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1938. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1964: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1963-1965.
+- 1967: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1966-1968.
+- 1999-2001: Cota mínima: lo que declaran los socios comerciales. Años de anclaje: 1998-2003.
+- 2004-2007: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 2003-2014.
+- 2008-2013: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 2003-2014.
+- 2014: Cifra espejo: lo que declaran los socios principales, tal cual. Serie guía: lo que declaran los socios comerciales.
+- 2015-2020: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2014. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2021: Prolongación después de la última cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Año de anclaje: 2014. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2014. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Petróleo · Consumo aparente
+
+En Sierra Leona, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 120 años (99,2 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

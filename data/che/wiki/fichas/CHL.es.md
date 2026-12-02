@@ -1,0 +1,461 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Chile: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Chile: 12 series (combustible por flujo) entre 1844 y 2024; el 58,0 % de los valores es observado en la fuente, el 25,3 % derivado, el 4,7 % estimado, el 8,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Yáñez y otros, carbón en América Latina.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1844 a 1883, el consumo aparente de carbón de Chile es la cifra de Chile (to 1884), el territorio de ese tramo.
+- De 1884 a 1898, el consumo aparente de carbón de Chile es la cifra de Chile (1884-1899), el territorio de ese tramo.
+- De 1899 a 1901, el consumo aparente de carbón de Chile es la cifra de Chile (1899-1902), el territorio de ese tramo.
+- De 1902 a 2024, el consumo aparente de carbón de Chile es la cifra de Chile, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1844 a 1883, las exportaciones de carbón de Chile son la cifra de Chile (to 1884), el territorio de ese tramo.
+- De 1884 a 1898, las exportaciones de carbón de Chile son la cifra de Chile (1884-1899), el territorio de ese tramo.
+- De 1899 a 1901, las exportaciones de carbón de Chile son la cifra de Chile (1899-1902), el territorio de ese tramo.
+- De 1902 a 2024, las exportaciones de carbón de Chile son la cifra de Chile, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1844 a 1883, las importaciones de carbón de Chile son la cifra de Chile (to 1884), el territorio de ese tramo.
+- De 1884 a 1898, las importaciones de carbón de Chile son la cifra de Chile (1884-1899), el territorio de ese tramo.
+- De 1899 a 1901, las importaciones de carbón de Chile son la cifra de Chile (1899-1902), el territorio de ese tramo.
+- De 1902 a 2024, las importaciones de carbón de Chile son la cifra de Chile, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1844 a 1883, la producción de carbón de Chile es la cifra de Chile (to 1884), el territorio de ese tramo.
+- De 1884 a 1898, la producción de carbón de Chile es la cifra de Chile (1884-1899), el territorio de ese tramo.
+- De 1899 a 1901, la producción de carbón de Chile es la cifra de Chile (1899-1902), el territorio de ese tramo.
+- De 1902 a 2024, la producción de carbón de Chile es la cifra de Chile, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Chile es la cifra de Chile, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1966, las exportaciones de gas de Chile son la cifra de Chile, el territorio de ese tramo.
+- De 1976 a 2024, las exportaciones de gas de Chile son la cifra de Chile, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1966, las importaciones de gas de Chile son la cifra de Chile, el territorio de ese tramo.
+- De 1997 a 2024, las importaciones de gas de Chile son la cifra de Chile, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1949 a 2024, la producción de gas de Chile es la cifra de Chile, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1884 a 1898, el consumo aparente de petróleo de Chile es la cifra de Chile (1884-1899), el territorio de ese tramo.
+- De 1899 a 1901, el consumo aparente de petróleo de Chile es la cifra de Chile (1899-1902), el territorio de ese tramo.
+- De 1913 a 1918, el consumo aparente de petróleo de Chile es la cifra de Chile, el territorio de ese tramo.
+- De 1920 a 2023, el consumo aparente de petróleo de Chile es la cifra de Chile, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 2024, las exportaciones de petróleo de Chile son la cifra de Chile, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1884 a 1898, las importaciones de petróleo de Chile son la cifra de Chile (1884-1899), el territorio de ese tramo.
+- De 1899 a 1901, las importaciones de petróleo de Chile son la cifra de Chile (1899-1902), el territorio de ese tramo.
+- De 1902 a 1918, las importaciones de petróleo de Chile son la cifra de Chile, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Chile son la cifra de Chile, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1915 a 2023, la producción de petróleo de Chile es la cifra de Chile, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Chile, la producción de carbón sale de Yáñez y otros, carbón en América Latina en 1844-1890, de Mohr y colaboradores, proyección de combustibles fósiles en 1891-1894, de Mitchell, International Historical Statistics en 1895-1913, 1915-1919 y 1924, de Etemad y Luciani, World Energy Production en 1914, de BGS, World Mineral Statistics en 1920-1923 y 1925-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 181 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Yáñez y otros, carbón en América Latina | 1844 | 1890 | 47 | 392,6 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1891 | 1894 | 4 | 0,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1895 | 1924 | 25 | 546,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Etemad y Luciani, World Energy Production | 1914 | 1914 | 1 | 26,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 1.184,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 2.674,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 2.243.437 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 2.229.353 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 2.198.774 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- Yáñez y otros, carbón en América Latina, 1890: cifra impresa 625.970 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1889: cifra impresa 620.512 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1888: cifra impresa 615.055 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1914: cifra impresa 1.087 (thousand metric tons), página 90 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 121 años (66,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 49 años (27,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 7 años (3,9 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (2,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Chile, las importaciones de carbón salen de Yáñez y otros, carbón en América Latina en 1844-1912 y 1918-1919, de BGS, World Mineral Statistics en 1913-1917, 1920-1923, 1925-1942, 1944-1949, 1952-1953 y 1961, de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de ONU, Estadísticas de energía (desde 1950) en 1950-1951, 1954-1960, 1962-2021 y 2023 y de EIA, International Energy Statistics en 2022 y 2024. De los 181 años de la serie, 180 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Yáñez y otros, carbón en América Latina | 1844 | 1919 | 71 | 717,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1961 | 36 | 194,9 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 6,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 70 | 5.705,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2022 | 2024 | 2 | 324,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 229.595 Long ton, página 90 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1913: cifra impresa 1.561.577 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 1.283.505 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1916: cifra impresa 511.529 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- Yáñez y otros, carbón en América Latina, 1908: cifra impresa 1.641.471 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1912: cifra impresa 1.577.221 toneladas métricas, página 36 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1907: cifra impresa 1.521.653 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 132 años (72,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 47 años (26,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,6 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1943: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1942-1944. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Chile, las exportaciones de carbón salen de Yáñez y otros, carbón en América Latina en 1844-1910, de BGS, World Mineral Statistics en 1921-1923, 1925-1949, 1952-1953, 1961 y 1964, de ONU, Estadísticas de energía (desde 1950) en 1950-1951, 1954-1960, 1962-1963, 1965-1989 y 2010-2018, de UN Comtrade en 1991 y 2005-2009, de EIA, International Energy Statistics en 1992-2002, 2019-2022 y 2024 y de AIE, World Energy Balances Highlights en 2023. De los 181 años de la serie, 167 tienen cifra de fuente; el resto son 12 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Yáñez y otros, carbón en América Latina | 1844 | 1910 | 67 | 260,6 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1921 | 1964 | 32 | 40,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2018 | 45 | 151,3 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1991 | 2009 | 6 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1992 | 2024 | 16 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2023 | 2023 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1934: cifra impresa 159.552 Long tons, página 100 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 149.616 Long tons, página 100 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 130.078 Long tons, página 105 (dos lectores automáticos independientes que coinciden).
+- Yáñez y otros, carbón en América Latina, 1908: cifra impresa 621.133 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1910: cifra impresa 585.046 toneladas métricas, página 36 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+- Yáñez y otros, carbón en América Latina, 1905: cifra impresa 481.116 toneladas métricas, página 35 (lectura automática de la tabla del PDF). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 97 años (53,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 28 años (15,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 21 años (11,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (6,6 % de los años de la serie).
+- Cero impreso en la fuente: 21 años (11,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1915: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1910. Serie guía: Yáñez y otros, carbón en América Latina.
+- 1916-1920: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1921. Serie guía: Yáñez y otros, carbón en América Latina.
+- 1924: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1923-1925. Serie guía: Yáñez y otros, carbón en América Latina.
+- 1990: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1989-1991.
+- 2003-2004: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2013-2014. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Chile, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 181 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Chile, la producción de petróleo sale de Mitchell, International Historical Statistics en 1915-1948, de ONU, World Energy Supplies 1929-1950 en 1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 109 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1915 | 1948 | 34 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 3.324,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- ONU, World Energy Supplies 1929-1950, 1949: cifra impresa 7 Thousand metric tons; En milliers de tonnes métriques, página 84 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (67,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Cero impreso en la fuente: 34 años (31,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Chile, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1923, 1925-1927, 1931-1932 y 1934-1949, de Imperial Institute, Statistical Summary (lectura anterior) en 1924 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 140 años de la serie, 98 tienen cifra de fuente; el resto son 23 años estimados, 14 años de cota mínima, 3 años de espejo y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 23 | 912,5 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 38,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 24.031,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 830.458 Long ton, página 234 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1948: cifra impresa 2.057.610 , página 251 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.843.963 , página 251 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.814.515 , página 251 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (52,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 26 años (18,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (2,1 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 14 años (9,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 23 años (16,3 % de los años de la serie).
+- Sin dato: 1 año (0,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1884-1893: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1894-1898: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1893. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1899-1900: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1902-1910: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1914-1915: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1924. Serie guía: EE. UU..
+- 1916-1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1922. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1927. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1929. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Chile, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1926 y 1928-1942 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 105 años de la serie, 91 tienen cifra de fuente; el resto son 13 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1942 | 17 | 3,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.144,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 22.772 Long tons, página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 10.412 Long ton, página 239 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 10.039 Long tons, página 248 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 71 años (67,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 17 años (16,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (12,4 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1946: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1942. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1947-1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Chile, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 128 años (91,4 % de los años de la serie).
+- Sin dato: 12 años (8,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Chile, la producción de gas sale de Etemad y Luciani, World Energy Production en 1950-1951, de Mitchell, International Historical Statistics en 1953, de ONU, Estadísticas de energía (desde 1950) en 1954-1968 y 1970-2023, de BGS, World Mineral Statistics en 1969 y de EIA, International Energy Statistics en 2024. De los 76 años de la serie, 74 tienen cifra de fuente; el resto son 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1950 | 1951 | 2 | 11,5 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1953 | 1953 | 1 | 2,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1954 | 2023 | 69 | 2.656,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1969 | 1969 | 1 | 76,0 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 36,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 80.000 Million cubic feet, página 248 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1950: cifra impresa 199 (millions cubic meters), página 125 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1951: cifra impresa 143 (millions cubic meters), página 125 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 70 años (92,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (3,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (2,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1952: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1951. Serie guía: Etemad y Luciani, World Energy Production.
+
+## Gas · Importaciones
+
+En Chile, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1997-2023 y de EIA, International Energy Statistics en 2024. De los 45 años de la serie, 28 tienen cifra de fuente; el resto son 17 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1997 | 2023 | 27 | 3.921,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 189,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 27 años (36,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 17 años (22,7 % de los años de la serie).
+- Sin dato: 30 años (40,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Chile, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1976-1989, 1994-1998 y 2016-2018, de AIE, World Energy Balances Highlights en 1990-1993, 1999-2015 y 2019-2023 y de EIA, International Energy Statistics en 2024. De los 66 años de la serie, 49 tienen cifra de fuente; el resto son 17 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1976 | 2018 | 22 | 95,0 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 26 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 4,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 13 años (17,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 35 años (46,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 17 años (22,7 % de los años de la serie).
+- Sin dato: 9 años (12,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Chile, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- César Yáñez; Mar Rubio; José Jofré; Albert Carreras (2013). El consumo aparente de carbón mineral en América Latina, 1841–2000.
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

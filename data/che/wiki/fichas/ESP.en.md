@@ -1,0 +1,514 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Spain: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Spain: 12 series (fuel by flow) between 1800 and 2024; 34.6 % of the values are observed in the source, 23.4 % derived, 7.2 % estimated, 17.5 % zero (published or by rule) and 14.2 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Mitchell, International Historical Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1830 to 2024, apparent coal consumption in Spain is the figure of Spain, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1904 to 1930, coal exports in Spain are the figure of Spain, the territory of that stretch.
+- From 1931 to 1932, coal exports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- From 1933 to 1941, coal exports in Spain are the figure of Spain, the territory of that stretch.
+- From 1942 to 1949, coal exports in Spain are the sum of 2 historical territories: Spain + Ceuta.
+- From 1950 to 1962, coal exports in Spain are the sum of 3 historical territories: Spain + Canary Islands + Ceuta.
+- From 1963 to 1964, coal exports in Spain are the sum of 2 historical territories: Spain + Ceuta.
+- In 1965, coal exports in Spain are the sum of 3 historical territories: Spain + Canary Islands + Ceuta.
+- From 1966 to 2022, coal exports in Spain are the sum of 2 historical territories: Spain + Ceuta.
+- From 2023 to 2024, coal exports in Spain are the figure of Spain, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1830 to 1930, coal imports in Spain are the figure of Spain, the territory of that stretch.
+- From 1931 to 1932, coal imports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- In 1933, coal imports in Spain are the figure of Spain, the territory of that stretch.
+- In 1934, coal imports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- From 1935 to 1941, coal imports in Spain are the figure of Spain, the territory of that stretch.
+- From 1942 to 1943, coal imports in Spain are the sum of 3 historical territories: Spain + Canary Islands + Ceuta.
+- From 1944 to 1962, coal imports in Spain are the sum of 4 historical territories: Spain + Canary Islands + Ceuta + Melilla.
+- From 1963 to 1964, coal imports in Spain are the sum of 3 historical territories: Spain + Ceuta + Melilla.
+- From 1965 to 1969, coal imports in Spain are the sum of 4 historical territories: Spain + Canary Islands + Ceuta + Melilla.
+- From 1970 to 2022, coal imports in Spain are the sum of 2 historical territories: Spain + Ceuta.
+- From 2023 to 2024, coal imports in Spain are the figure of Spain, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1830 to 2024, coal production in Spain is the figure of Spain, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1913 to 2024, apparent gas consumption in Spain is the figure of Spain, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1800 to 1962, gas exports in Spain are the figure of Spain, the territory of that stretch.
+- From 1964 to 1965, gas exports in Spain are the figure of Spain, the territory of that stretch.
+- From 1967 to 1970, gas exports in Spain are the figure of Spain, the territory of that stretch.
+- From 2008 to 2024, gas exports in Spain are the figure of Spain, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1800 to 1949, gas imports in Spain are the figure of Spain, the territory of that stretch.
+- From 1969 to 2024, gas imports in Spain are the figure of Spain, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1913 to 2024, gas production in Spain is the figure of Spain, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1879 to 2024, apparent oil consumption in Spain is the figure of Spain, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1920 to 1930, oil exports in Spain are the figure of Spain, the territory of that stretch.
+- From 1931 to 1932, oil exports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- In 1933, oil exports in Spain are the figure of Spain, the territory of that stretch.
+- In 1934, oil exports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- From 1935 to 1944, oil exports in Spain are the figure of Spain, the territory of that stretch.
+- From 1945 to 1965, oil exports in Spain are the sum of 4 historical territories: Spain + Canary Islands + Ceuta + Melilla.
+- From 1966 to 1969, oil exports in Spain are the sum of 3 historical territories: Spain + Canary Islands + Melilla.
+- From 1970 to 2022, oil exports in Spain are the sum of 2 historical territories: Spain + Melilla.
+- From 2023 to 2024, oil exports in Spain are the figure of Spain, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1869 to 1921, oil imports in Spain are the figure of Spain, the territory of that stretch.
+- From 1922 to 1924, oil imports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- From 1925 to 1930, oil imports in Spain are the figure of Spain, the territory of that stretch.
+- From 1931 to 1932, oil imports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- In 1933, oil imports in Spain are the figure of Spain, the territory of that stretch.
+- In 1934, oil imports in Spain are the sum of 2 historical territories: Spain + Canary Islands.
+- From 1935 to 1944, oil imports in Spain are the figure of Spain, the territory of that stretch.
+- In 1945, oil imports in Spain are the sum of 3 historical territories: Spain + Ceuta + Melilla.
+- From 1946 to 1969, oil imports in Spain are the sum of 4 historical territories: Spain + Canary Islands + Ceuta + Melilla.
+- From 1970 to 2022, oil imports in Spain are the sum of 3 historical territories: Spain + Ceuta + Melilla.
+- From 2023 to 2024, oil imports in Spain are the figure of Spain, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1879 to 2024, oil production in Spain is the figure of Spain, the territory of that stretch.
+
+## Coal · Production
+
+In Spain, coal production comes from Mitchell, International Historical Statistics in 1839-1840, 1842, 1844-1845, 1847-1848, 1850, 1854-1856, 1858, 1860-1919, and 1936-1937, from BGS, World Mineral Statistics in 1920-1935 and 1938-1949, from UN Energy Statistics (from 1950) in 1950-2018, from IEA, World Energy Balances Highlights in 2019-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 195 years in the series, 177 have a source figure; the rest are 18 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1839 | 1937 | 74 | 2,957.8 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 5,202.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2018 | 69 | 22,684.8 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2019 | 2023 | 5 | 0.0 | The source is cited; its data are not redistributed. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 0.8 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 12,045,864 Long tons, page 70 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 12,009,824 Long tons, page 70 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 11,991,587 Long tons, page 70 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 69 years (35.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 103 years (52.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 18 years (9.2 % of the years in the series).
+- Zero printed in the source: 5 years (2.6 % of the years in the series).
+
+### Gap filling
+
+- 1830-1838: Backcast before the first figure with the rate of the regional index. Anchor year: 1839. Guide series: the index of Europe (source figures, matched sample).
+- 1841: Trend of the regional index, anchored on two figures. Anchor years: 1840-1842. Guide series: the index of Europe (source figures, matched sample).
+- 1843: Trend of the regional index, anchored on two figures. Anchor years: 1842-1844. Guide series: the index of Europe (source figures, matched sample).
+- 1846: Trend of the regional index, anchored on two figures. Anchor years: 1845-1847. Guide series: the index of Europe (source figures, matched sample).
+- 1849: Trend of the regional index, anchored on two figures. Anchor years: 1848-1850. Guide series: the index of Europe (source figures, matched sample).
+- 1851-1853: Trend of the regional index, anchored on two figures. Anchor years: 1850-1854. Guide series: the index of Europe (source figures, matched sample).
+- 1857: Trend of the regional index, anchored on two figures. Anchor years: 1856-1858. Guide series: the index of Europe (source figures, matched sample).
+- 1859: Trend of the regional index, anchored on two figures. Anchor years: 1858-1860. Guide series: the index of Europe (source figures, matched sample).
+
+## Coal · Imports
+
+In Spain, coal imports come from Mitchell, International Historical Statistics in 1830-1912, 1918, and 1930-1933, from BGS, World Mineral Statistics in 1913-1917, 1919, 1934, and 1942-1949, from Darmstadter and others, Energy in the World Economy in 1937-1938, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 195 years in the series, 180 have a source figure; the rest are 12 years estimated and 3 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1830 | 1933 | 88 | 2,015.9 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1969 | 35 | 456.7 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1937 | 1938 | 2 | 28.6 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 17,106.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 134.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1913: printed figure 2,658,489 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1914: printed figure 2,464,726 long tons)., page 21 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1916: printed figure 1,984,823 long tons)., page 21 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 566 10^3 m.t. coal equiv., page 334 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 428 10^3 m.t. coal equiv., page 334 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 26 years (13.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 88 years (45.1 % of the years in the series).
+- Observed, no overlap year to splice: 4 years (2.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (6.2 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 65 years (33.3 % of the years in the series).
+
+### Gap filling
+
+- 1921-1929: Trend of the same variable in another source, anchored on two figures. Anchor years: 1920-1930. Guide series: Mitchell, International Historical Statistics.
+- 1934: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1933. Guide series: Mitchell, International Historical Statistics. The figure is within a sum of parts or an apportioning.
+- 1935: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1933. Guide series: Mitchell, International Historical Statistics.
+- 1936: Backcast before the first figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Europe (source figures, matched sample).
+- 1939: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Europe (source figures, matched sample).
+- 1945: Trend of the regional index, anchored on two figures. Anchor years: 1944-1946. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1960-2022: Extension after the last figure with the rate of the regional index. Anchor year: 1959. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1960: Straight line between two known figures, one of which is zero. Anchor years: 1959-1961. The figure is within a sum of parts or an apportioning.
+- 1963-1964: Trend of the regional index, anchored on two figures. Anchor years: 1962-1965. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Exports
+
+In Spain, coal exports come from BGS, World Mineral Statistics in 1920-1922, 1925-1935, and 1942-1949, from Imperial Institute, Statistical Summary (earlier reading) in 1923-1924, from Darmstadter and others, Energy in the World Economy in 1937-1938, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 121 years in the series, 100 have a source figure; the rest are 20 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1965 | 36 | 19.5 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1924 | 2 | 1.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1937 | 1938 | 2 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 506.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 22,176 Long ton, page 75 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 20,931 Long ton, page 75 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1926: printed figure 159,583 Long ton, page 82 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1920: printed figure 150,049 Long ton, page 164 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 120,426 Long tons, page 83 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 0 10^3 m.t. coal equiv., page 334 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 0 10^3 m.t. coal equiv., page 334 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 15 years (12.4 % of the years in the series).
+- Observed, no overlap year to splice: 14 years (11.6 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 20 years (16.5 % of the years in the series).
+- Zero printed in the source: 2 years (1.7 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 69 years (57.0 % of the years in the series).
+
+### Gap filling
+
+- 1904: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's production.
+- 1905: Backcast before the first figure with the rate of the regional index. Anchor year: 1920. Guide series: the index of Europe (source figures, matched sample).
+- 1906-1919: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's production.
+- 1936: Straight line between two known figures, one of which is zero. Anchor years: 1935-1937.
+- 1939-1941: Straight line between two known figures, one of which is zero. Anchor years: 1938-1944.
+- 1942-1943: Straight line between two known figures, one of which is zero. Anchor years: 1938-1944. The figure is within a sum of parts or an apportioning.
+- 1945-1948: Straight line between two known figures, one of which is zero. Anchor years: 1944-1949. The figure is within a sum of parts or an apportioning.
+- 1960-2022: Extension after the last figure with the rate of the regional index. Anchor year: 1959. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Spain, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 195 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Spain, oil production comes from Darmstadter and others, Energy in the World Economy (earlier reading) in 1925, 1929, 1933, and 1937-1938, from BGS, World Mineral Statistics in 1931-1932 and 1934, from UN, World Energy Supplies 1929-1950 in 1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 146 years in the series, 84 have a source figure; the rest are 62 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy (earlier reading) | 1925 | 1938 | 5 | 1.2 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1931 | 1934 | 3 | 0.6 | Licence not yet decided. |
+| UN, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0.2 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 1,909.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1932: printed figure 5,846 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1931: printed figure 5,608 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1934: printed figure 2,818 Long tons, page 272 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1925: printed figure 6 10^3 m.t., page 208 (transcription checked against the original).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1929: printed figure 6 10^3 m.t., page 208 (transcription checked against the original).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1937: printed figure 6 10^3 m.t., page 208 (transcription checked against the original).
+- UN, World Energy Supplies 1929-1950, 1949: printed figure 4 Thousand metric tons / En milliers de tonnes métriques, page 85 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 74 years (50.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.7 % of the years in the series).
+- Observed, no overlap year to splice: 9 years (6.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 62 years (42.5 % of the years in the series).
+
+### Gap filling
+
+- 1879: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1880-1881: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Europe (source figures, matched sample).
+- 1882-1889: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1890: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Europe (source figures, matched sample).
+- 1891-1894: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1895-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Europe (source figures, matched sample).
+- 1926-1928: Trend of the regional index, anchored on two figures. Anchor years: 1925-1929. Guide series: the index of Europe (source figures, matched sample).
+- 1930: Extension after the last figure with the rate of the regional index. Anchor year: 1929. Guide series: the index of Europe (source figures, matched sample).
+- 1935: Extension after the last figure with the rate of the regional index. Anchor year: 1934. Guide series: the index of Europe (source figures, matched sample).
+- 1936: Backcast before the first figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Europe (source figures, matched sample).
+- 1939-1943: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Europe (source figures, matched sample).
+- 1944-1948: Backcast before the first figure with the rate of the regional index. Anchor year: 1949. Guide series: the index of Europe (source figures, matched sample).
+
+## Oil · Imports
+
+In Spain, oil imports come from Mitchell, International Historical Statistics in 1869-1874, 1876-1912, 1914-1935, 1945, 1947, and 1949, from BGS, World Mineral Statistics in 1946 and 1948, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 156 years in the series, 144 have a source figure; the rest are 10 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1869 | 1949 | 70 | 664.0 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1922 | 1969 | 31 | 3,847.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 163,708.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1969: printed figure 7,646,022 Long tons, page 284 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1968: printed figure 7,638,575 Long tons, page 284 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1967: printed figure 6,522,218 Long tons, page 284 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 20 years (12.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 59 years (37.8 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 10 years (6.4 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 65 years (41.7 % of the years in the series).
+
+### Gap filling
+
+- 1875: Straight line between two known figures, one of which is zero. Anchor years: 1874-1876.
+- 1913: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1911-1915. Guide series: United States.
+- 1936-1937: Trend of the regional index, anchored on two figures. Anchor years: 1935-1945. Guide series: the index of Europe (source figures, matched sample).
+- 1938: Trend of the same variable in another source, anchored on two figures. Anchor years: 1935-1945. Guide series: Darmstadter and others, Energy in the World Economy.
+- 1939-1944: Trend of the regional index, anchored on two figures. Anchor years: 1935-1945. Guide series: the index of Europe (source figures, matched sample).
+- 1949: Imports raised to the level of exports (re-export) in a territory without production. The figure is within a sum of parts or an apportioning.
+- 1950: Trend of the regional index, anchored on two figures. Anchor years: 1949-1951. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1960-2022: Extension after the last figure with the rate of the regional index. Anchor years: 1959-1969. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Spain, oil exports come from BGS, World Mineral Statistics in 1920-1923, 1925-1934, and 1946-1959, from Imperial Institute, Statistical Summary (earlier reading) in 1924, from Darmstadter and others, Energy in the World Economy in 1937-1938, from Mitchell, International Historical Statistics in 1945, and from UN Energy Statistics (from 1950) in 1960-2023. Of the 105 years in the series, 96 have a source figure; the rest are 8 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1969 | 39 | 719.9 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1924 | 1924 | 1 | 0.1 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1937 | 1938 | 2 | 4.4 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1945 | 1946 | 2 | 1.9 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 26,844.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 2,158 Long ton, page 215 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1948: printed figure 1,539,644 Long tons, page 233 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1965: printed figure 1,296,610 Long tons, page 267 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1959: printed figure 1,244,570 Long tons, page 256 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 52 10^3 m.t., page 334 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 52 10^3 m.t., page 334 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 6 years (5.7 % of the years in the series).
+- Observed, no overlap year to splice: 14 years (13.3 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 8 years (7.6 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 76 years (72.4 % of the years in the series).
+
+### Gap filling
+
+- 1935: Extension after the last figure with the rate of the regional index. Anchor year: 1934. Guide series: the index of Europe (source figures, matched sample).
+- 1936: Backcast before the first figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Europe (source figures, matched sample).
+- 1939-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Europe (source figures, matched sample).
+- 1942-1943: Backcast before the first figure with the rate of the regional index. Anchor year: 1945. Guide series: the index of Europe (source figures, matched sample).
+- 1944: Backcast before the first figure with the rate of the world index. Anchor year: 1945. Guide series: the world index (source figures, matched sample).
+- 1947: Extension after the last figure with the rate of the world index. Anchor year: 1946. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1948: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1946. Guide series: BGS, World Mineral Statistics. The figure is within a sum of parts or an apportioning.
+- 1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1949-1950: Extension after the last figure with the rate of the world index. Anchor year: 1948. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1950: Trend of the world index, anchored on two figures. Anchor years: 1949-1953. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1951-1952: Trend of the regional index, anchored on two figures. Anchor years: 1949-1953. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1951-2022: Extension after the last figure with the rate of the regional index. Anchor year: 1948. Guide series: the index of Africa (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Spain, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 146 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Spain, gas production comes from Etemad and Luciani, World Energy Production in 1913-1921, 1926-1928, and 1930-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 112 years in the series, 107 have a source figure; the rest are 5 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1913 | 1949 | 32 | 160.3 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 483.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1949: printed figure 256 (millions cubic meters), page 132 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1948: printed figure 234 (millions cubic meters), page 132 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1947: printed figure 214 (millions cubic meters), page 132 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 61 years (54.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.9 % of the years in the series).
+- Observed, no overlap year to splice: 32 years (28.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (4.5 % of the years in the series).
+- Zero printed in the source: 13 years (11.6 % of the years in the series).
+
+### Gap filling
+
+- 1922-1925: Trend of the regional index, anchored on two figures. Anchor years: 1921-1926. Guide series: the index of Europe (source figures, matched sample).
+- 1929: Trend of the regional index, anchored on two figures. Anchor years: 1928-1930. Guide series: the index of Europe (source figures, matched sample).
+
+## Gas · Imports
+
+In Spain, gas imports come from UN Energy Statistics (from 1950) in 1969-2023 and from EIA, International Energy Statistics in 2024. Of the 206 years in the series, 56 have a source figure; the rest are 150 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1969 | 2023 | 55 | 33,335.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,098.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 56 years (24.9 % of the years in the series).
+- Zero set by a rule, not printed: 150 years (66.7 % of the years in the series).
+- No data: 19 years (8.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Spain, gas exports come from UN Energy Statistics (from 1950) in 2008-2023 and from EIA, International Energy Statistics in 2024. Of the 186 years in the series, 17 have a source figure; the rest are 169 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2008 | 2023 | 16 | 1,962.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 107.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 17 years (7.6 % of the years in the series).
+- Zero set by a rule, not printed: 169 years (75.1 % of the years in the series).
+- No data: 39 years (17.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Spain, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 112 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

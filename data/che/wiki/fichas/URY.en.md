@@ -1,0 +1,383 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Uruguay: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Uruguay: 12 series (fuel by flow) between 1856 and 2024; 24.3 % of the values are observed in the source, 32.9 % derived, 13.2 % estimated, 26.4 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1856 to 2024, apparent coal consumption in Uruguay is the figure of Uruguay, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1903 to 1970, coal exports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- In 1972, coal exports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- From 1974 to 1978, coal exports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- From 1980 to 2024, coal exports in Uruguay are the figure of Uruguay, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1856 to 2024, coal imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1970 to 1979, coal production in Uruguay is the figure of Uruguay, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 1974, apparent gas consumption in Uruguay is the figure of Uruguay, the territory of that stretch.
+- From 1980 to 1982, apparent gas consumption in Uruguay is the figure of Uruguay, the territory of that stretch.
+- In 1985, apparent gas consumption in Uruguay is the figure of Uruguay, the territory of that stretch.
+- From 1988 to 2024, apparent gas consumption in Uruguay is the figure of Uruguay, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1989, gas exports in Uruguay are the figure of Uruguay, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1974, gas imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- From 1980 to 1982, gas imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- In 1985, gas imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- From 1988 to 1989, gas imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+- From 1998 to 2024, gas imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1944 to 2024, gas production in Uruguay is the figure of Uruguay, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1882 to 2024, apparent oil consumption in Uruguay is the figure of Uruguay, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1948 to 2023, oil exports in Uruguay are the figure of Uruguay, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1882 to 2024, oil imports in Uruguay are the figure of Uruguay, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1985, oil production in Uruguay is the figure of Uruguay, the territory of that stretch.
+- In 1994, oil production in Uruguay is the figure of Uruguay, the territory of that stretch.
+
+## Coal · Production
+
+In Uruguay, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 10 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Uruguay, coal imports come from BGS, World Mineral Statistics in 1925-1929 and 1931-1944 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 169 years in the series, 93 have a source figure; the rest are 59 years estimated, 12 years lower bound, 4 years mirror, and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1944 | 19 | 143.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 41.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1929: printed figure 466,224 Long ton, page 104 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 446,757 Long tons (heredada de la tabla madre), page 97 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1927: printed figure 419,764 Long ton, page 101 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (43.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.6 % of the years in the series).
+- Estimated from the partner's report: 4 years (2.4 % of the years in the series).
+- Lower bound: sum of what is known: 12 years (7.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 59 years (34.9 % of the years in the series).
+- Zero printed in the source: 19 years (11.2 % of the years in the series).
+
+### Gap filling
+
+- 1856-1859: Imports derived from published consumption. Anchor year: 1860. Guide series: the world index (source figures, matched sample).
+- 1860-1861: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1862-1866: Imports derived from published consumption. Anchor years: 1861-1867. Guide series: the world index (source figures, matched sample).
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868-1869: Imports derived from published consumption. Anchor years: 1867-1870. Guide series: the world index (source figures, matched sample).
+- 1870: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1871: Imports derived from published consumption. Anchor years: 1870-1872. Guide series: the world index (source figures, matched sample).
+- 1872-1874: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1875-1876: Imports derived from published consumption. Anchor years: 1874-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Imports derived from published consumption. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample).
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1900: Imports derived from published consumption. Anchor years: 1879-1901. Guide series: the world index (source figures, matched sample).
+- 1901-1902: Lower bound: what the trading partners declare. Guide series: United States.
+- 1903-1920: Imports derived from published consumption. Anchor years: 1902-1924. Guide series: the world index (source figures, matched sample).
+- 1921: Imports derived from published consumption. Anchor years: 1902-1924. Guide series: the index of South America (source figures, matched sample).
+- 1922-1923: Imports derived from published consumption. Anchor years: 1902-1924. Guide series: the world index (source figures, matched sample).
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1930: Imports derived from published consumption. Anchor years: 1929-1931. Guide series: the world index (source figures, matched sample).
+- 1945: Imports derived from published consumption. Anchor year: 1944. Guide series: the world index (source figures, matched sample).
+- 1946-1949: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1950-1951. Guide series: United States.
+
+## Coal · Exports
+
+In Uruguay, coal exports come from BGS, World Mineral Statistics in 1926-1929 and 1931-1942 and from EIA, International Energy Statistics from 1980. Of the 119 years in the series, 61 have a source figure; the rest are 31 years estimated and 27 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1926 | 1942 | 16 | 32.6 | Licence not yet decided. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1928: printed figure 135,169 Long ton, page 89 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1927: printed figure 130,317 Long ton, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 120,594 Long tons, page 105 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed, no overlap year to splice: 16 years (13.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 31 years (25.4 % of the years in the series).
+- Zero printed in the source: 45 years (36.9 % of the years in the series).
+- Zero set by a rule, not printed: 27 years (22.1 % of the years in the series).
+- No data: 3 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1903-1925: Backcast before the first figure with the rate of the world index. Anchor year: 1926. Guide series: the world index (source figures, matched sample).
+- 1930: Trend of the world index, anchored on two figures. Anchor years: 1929-1931. Guide series: the world index (source figures, matched sample).
+- 1943-1949: Straight line between two known figures, one of which is zero. Anchor years: 1942-1950.
+
+## Coal · Apparent consumption
+
+In Uruguay, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 169 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Uruguay, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 37 years (82.2 % of the years in the series).
+- No data: 8 years (17.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Uruguay, oil imports come from BGS, World Mineral Statistics in 1925-1929 and 1931-1941 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 143 years in the series, 90 have a source figure; the rest are 38 years estimated, 8 years observed and rescaled, 6 years lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1941 | 16 | 212.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 6,032.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1940: printed figure 572,866 Long tons, page 268 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 459,992 Long tons, page 268 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 393,885 Long tons, page 327 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (51.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 8 years (5.6 % of the years in the series).
+- Observed, no overlap year to splice: 16 years (11.2 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.7 % of the years in the series).
+- Lower bound: sum of what is known: 6 years (4.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 38 years (26.6 % of the years in the series).
+
+### Gap filling
+
+- 1882-1910: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1911. Guide series: the territory's published consumption.
+- 1911-1915: Lower bound: what the trading partners declare. Guide series: United States.
+- 1916-1923: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1915-1924. Guide series: the territory's published consumption.
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1930: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1929-1931. Guide series: the territory's published consumption.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Uruguay, oil exports come from BGS, World Mineral Statistics in 1948-1949 and from UN Energy Statistics (from 1950) from 1950. All 76 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1948 | 1949 | 2 | 3.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 140.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 35,300 Long tons, page 235 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1948: printed figure 34,600 Long tons, page 235 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 51 years (67.1 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (2.6 % of the years in the series).
+- Zero printed in the source: 23 years (30.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Apparent consumption
+
+In Uruguay, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 143 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Uruguay, gas production comes from BGS, World Mineral Statistics in 1944-1948, 1950-1951, and 1970-1971, from Etemad and Luciani, World Energy Production in 1949, and from EIA, International Energy Statistics from 1980. Of the 81 years in the series, 55 have a source figure; the rest are 26 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1971 | 9 | 2.4 | Licence not yet decided. |
+| Etemad and Luciani, World Energy Production | 1949 | 1949 | 1 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 150 Million cubic feet, page 219 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1944: printed figure 132 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 111 Million cubic feet, page 219 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1949: printed figure 1 (millions cubic meters), page 126 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed, no overlap year to splice: 10 years (12.3 % of the years in the series).
+- Zero printed in the source: 45 years (55.6 % of the years in the series).
+- Zero set by a rule, not printed: 26 years (32.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Uruguay, gas imports come from UN Energy Statistics (from 1950) in 1998-2023 and from EIA, International Energy Statistics in 2024. Of the 58 years in the series, 27 have a source figure; the rest are 31 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1998 | 2023 | 26 | 57.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 26 years (34.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 31 years (41.3 % of the years in the series).
+- No data: 17 years (22.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Uruguay, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 40 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Uruguay, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 66 years (88.0 % of the years in the series).
+- No data: 9 years (12.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

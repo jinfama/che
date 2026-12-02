@@ -1,0 +1,373 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Mozambique: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Mozambique: 11 series (combustible por flujo) entre 1924 y 2024; el 58,4 % de los valores es observado en la fuente, el 27,9 % derivado, el 4,1 % estimado, el 9,5 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1926 a 1974, el consumo aparente de carbón de Mozambique es la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2024, el consumo aparente de carbón de Mozambique es la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1926 a 1974, las exportaciones de carbón de Mozambique son la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2024, las exportaciones de carbón de Mozambique son la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1926 a 1974, las importaciones de carbón de Mozambique son la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2024, las importaciones de carbón de Mozambique son la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1927 a 1974, la producción de carbón de Mozambique es la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2024, la producción de carbón de Mozambique es la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1992 a 2024, el consumo aparente de gas de Mozambique es la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 2004 a 2024, las exportaciones de gas de Mozambique son la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1992 a 2024, la producción de gas de Mozambique es la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1924 a 1974, el consumo aparente de petróleo de Mozambique es la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2023, el consumo aparente de petróleo de Mozambique es la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 1974, las exportaciones de petróleo de Mozambique son la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 1990, las exportaciones de petróleo de Mozambique son la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+- De 1992 a 2024, las exportaciones de petróleo de Mozambique son la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1924 a 1974, las importaciones de petróleo de Mozambique son la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2024, las importaciones de petróleo de Mozambique son la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1974, la producción de petróleo de Mozambique es la cifra de Mozambique (1891-1975), el territorio de ese tramo.
+- De 1975 a 2023, la producción de petróleo de Mozambique es la cifra de Mozambique (1975-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Mozambique, la producción de carbón sale de Mitchell, International Historical Statistics en 1927, de BGS, World Mineral Statistics en 1928, 1932-1949 y 2024, de Mohr y colaboradores, proyección de combustibles fósiles en 1929-1931 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 98 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1927 | 1927 | 1 | 0,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1928 | 2024 | 20 | 422,9 | Licencia sin decidir. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1929 | 1931 | 3 | 0,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 3.331,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1934: cifra impresa 21.524 Long tons, página 84 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 20.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1932: cifra impresa 19.430 Long tons, página 84 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (75,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 21 años (21,4 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (3,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Mozambique, las importaciones de carbón salen de Imperial Institute, Statistical Summary (lectura anterior) en 1926-1927, de BGS, World Mineral Statistics en 1928-1929, 1931-1932 y 1934-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1997, de EIA, International Energy Statistics en 2000-2019 y 2022-2023 y de UN Comtrade en 2020-2021 y 2024. De los 99 años de la serie, 95 tienen cifra de fuente; el resto son 4 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1926 | 1927 | 2 | 3,7 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 20 | 69,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1997 | 48 | 229,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2000 | 2023 | 22 | 5,0 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2020 | 2024 | 3 | 9,3 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 74.365 Long ton, página 99 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1926: cifra impresa 66.426 Long ton, página 99 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1949: cifra impresa 191.844 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 180.861 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 180.457 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 68 años (68,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 27 años (27,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (4,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1998: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1997. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1999: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2000. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Mozambique, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1928-1929, 1931-1932 y 1934-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1985 y 1996-2023 y de EIA, International Energy Statistics en 2024. De los 99 años de la serie, 85 tienen cifra de fuente; el resto son 9 años de espejo y 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1949 | 20 | 2,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 64 | 3.127,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 505,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 9.509 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 9.108 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 8.341 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 63 años (63,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 21 años (21,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 9 años (9,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (5,1 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1927: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1928. Serie guía: la producción del territorio.
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1933: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: la producción del territorio.
+- 1986-1994: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1981-2000. Serie guía: lo que declaran los socios comerciales.
+- 1995: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1994. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Mozambique, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 99 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Mozambique, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) desde 2004. De los 74 años de la serie, 20 tienen cifra de fuente; el resto son 54 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2004 | 2023 | 20 | 54,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (27,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 54 años (73,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Mozambique, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1928-1929, 1931-1932 y 1934-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 101 años de la serie, 93 tienen cifra de fuente; el resto son 5 años estimados, 2 años de espejo y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1949 | 20 | 16,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 2.156,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 50.736 , página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 42.561 , página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 35.136 , página 247 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (72,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 20 años (19,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (5,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1925-1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Mozambique, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1961-1984, 1995-2000 y 2004-2022 y de EIA, International Energy Statistics en 2001-2003. De los 74 años de la serie, 52 tienen cifra de fuente; el resto son 14 años con cero por regla, 4 años de espejo y 4 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1961 | 2022 | 49 | 210,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2001 | 2003 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 45 años (60,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 4 años (5,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (5,3 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (9,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 14 años (18,7 % de los años de la serie).
+- Sin dato: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1985: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1977-1981. Serie guía: lo que declaran los socios comerciales.
+- 1986-1988: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1985-1989.
+- 1993: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1992-1994.
+- 1994: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1995-2004. Serie guía: lo que declaran los socios comerciales.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Mozambique, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 100 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Mozambique, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1992-2023 y de EIA, International Energy Statistics en 2024. De los 33 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 2.897,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 394,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (97,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Mozambique, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2004-2023 y de EIA, International Energy Statistics en 2024. De los 21 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2004 | 2023 | 20 | 2.548,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 318,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (95,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (4,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Mozambique, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

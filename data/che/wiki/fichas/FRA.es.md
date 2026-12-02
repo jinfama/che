@@ -1,0 +1,450 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Francia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Francia: 12 series (combustible por flujo) entre 1800 y 2024; el 62,2 % de los valores es observado en la fuente, el 25,1 % derivado, el 9,0 % estimado, el 1,4 % cero (publicado o por regla) y el 1,6 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Mitchell, International Historical Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 122.059 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1800 a 1813, el consumo aparente de carbón de Francia es el 100,0 % del de France (before Savoy and Nice, to 1860), con la cuota de 1814 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- De 1814 a 1859, el consumo aparente de carbón de Francia es la cifra de France (before Savoy and Nice, to 1860): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1860 a 1870, el consumo aparente de carbón de Francia es la cifra de France (with Savoy, Nice and Alsace-Lorraine, 1860-1871): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1871 a 1918, el consumo aparente de carbón de Francia es la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1919 a 2024, el consumo aparente de carbón de Francia es la cifra de France, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1800 a 1859, las exportaciones de carbón de Francia son la cifra de France (before Savoy and Nice, to 1860): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1860 a 1870, las exportaciones de carbón de Francia son la cifra de France (with Savoy, Nice and Alsace-Lorraine, 1860-1871): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1871 a 1918, las exportaciones de carbón de Francia son la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1919 a 2024, las exportaciones de carbón de Francia son la cifra de France, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1800 a 1859, las importaciones de carbón de Francia son la cifra de France (before Savoy and Nice, to 1860): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1860 a 1870, las importaciones de carbón de Francia son la cifra de France (with Savoy, Nice and Alsace-Lorraine, 1860-1871): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1871 a 1918, las importaciones de carbón de Francia son la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1919 a 2024, las importaciones de carbón de Francia son la cifra de France, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1800 a 1813, la producción de carbón de Francia es el 100,0 % del de France (before Savoy and Nice, to 1860), con la cuota de 1814 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- De 1814 a 1859, la producción de carbón de Francia es la cifra de France (before Savoy and Nice, to 1860): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1860 a 1870, la producción de carbón de Francia es la cifra de France (with Savoy, Nice and Alsace-Lorraine, 1860-1871): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1871 a 1918, la producción de carbón de Francia es la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1919 a 2024, la producción de carbón de Francia es la cifra de France, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Francia es la cifra de France, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1971 a 2024, las exportaciones de gas de Francia son la cifra de France, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1965 a 2024, las importaciones de gas de Francia son la cifra de France, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1928 a 2024, la producción de gas de Francia es la cifra de France, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1855 a 1859, el consumo aparente de petróleo de Francia es la cifra de France (before Savoy and Nice, to 1860): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1860 a 1870, el consumo aparente de petróleo de Francia es la cifra de France (with Savoy, Nice and Alsace-Lorraine, 1860-1871): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1879 a 1917, el consumo aparente de petróleo de Francia es la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1920 a 2024, el consumo aparente de petróleo de Francia es la cifra de France, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1902 a 1915, las exportaciones de petróleo de Francia son la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1919 a 2024, las exportaciones de petróleo de Francia son la cifra de France, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1871 a 1918, las importaciones de petróleo de Francia son la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1920 a 2024, las importaciones de petróleo de Francia son la cifra de France, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1879 a 1918, la producción de petróleo de Francia es la cifra de France (without Alsace-Lorraine, 1871-1919): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1919 a 2024, la producción de petróleo de Francia es la cifra de France, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Francia, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1800, 1802, 1804, 1810-1814, 1816-1819, 1821-1824 y 1826, de Mohr y colaboradores, proyección de combustibles fósiles en 1801, 1803 y 1805-1809, de Mitchell, International Historical Statistics (lectura anterior) en 1815, 1820, 1825 y 1827-1859, de Mitchell, International Historical Statistics en 1860-1918, de Our World in Data, Energy en 1919, de BGS, World Mineral Statistics en 1920-1948, de ONU, World Energy Supplies 1929-1950 en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2004 y de EIA, International Energy Statistics desde 2005. De los 225 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1800 | 1826 | 17 | 442,0 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1801 | 1809 | 7 | 153,2 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1815 | 1859 | 36 | 3.617,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics | 1860 | 1918 | 59 | 36.791,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Our World in Data, Energy | 1919 | 1919 | 1 | 776,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1948 | 29 | 34.967,7 | Licencia sin decidir. |
+| ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 1.376,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2004 | 55 | 42.666,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2005 | 2024 | 20 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1924: cifra impresa 58.039 Thousands of long tons, página 60 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 54.234.696 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 54.185.272 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1826: cifra impresa 1.541 (thousand metric tons), página 95 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1824: cifra impresa 1.326 (thousand metric tons), página 95 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1823: cifra impresa 1.195 (thousand metric tons), página 95 (transcripción cotejada con el original). La imagen original es de uso interno.
+- ONU, World Energy Supplies 1929-1950, 1949: cifra impresa 52.306 Thousand metric tons coal equivalent / Equivalence en houille, en milliers de tonnes métriques, página 79 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 185 años (82,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 6 años (2,7 % de los años de la serie).
+- Cero impreso en la fuente: 20 años (8,9 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 14 años (6,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Francia, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1827-1912 y 1919-1949, de BGS, World Mineral Statistics en 1913-1918, de ONU, Estadísticas de energía (desde 1950) en 1950-2015, de AIE, World Energy Balances Highlights en 2016 y 2018 y de EIA, International Energy Statistics en 2017 y desde 2019. De los 225 años de la serie, 198 tienen cifra de fuente; el resto son 27 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1827 | 1949 | 117 | 29.507,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1918 | 6 | 2.852,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2015 | 66 | 29.529,1 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2016 | 2018 | 2 | 747,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2017 | 2024 | 7 | 1.826,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1915: cifra impresa 18.761.292 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1916: cifra impresa 18.472.986 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1913: cifra impresa 18.410.224 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 124 años (55,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 74 años (32,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (12,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1800-1826: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1827. Serie guía: el consumo publicado del territorio.
+
+## Carbón · Exportaciones
+
+En Francia, las exportaciones de carbón salen de Mitchell, International Historical Statistics en 1827-1912 y 1919-1949, de BGS, World Mineral Statistics en 1913-1918, de ONU, Estadísticas de energía (desde 1950) en 1950-2015, de AIE, World Energy Balances Highlights en 2016 y 2018 y de EIA, International Energy Statistics en 2017 y desde 2019. De los 225 años de la serie, 198 tienen cifra de fuente; el resto son 27 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1827 | 1949 | 117 | 2.178,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1918 | 6 | 103,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2015 | 66 | 1.455,8 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2016 | 2018 | 2 | 3,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2017 | 2024 | 7 | 33,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1918: cifra impresa 1.800.742 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1913: cifra impresa 1.131.956 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 601.720 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 119 años (52,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 74 años (32,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (12,0 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (2,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1800-1826: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1827. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Francia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 211 años (93,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 14 años (6,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Francia, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1913 y 1918, de BGS, World Mineral Statistics en 1919-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 146 años de la serie, 108 tienen cifra de fuente; el resto son 38 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1913 | 1918 | 2 | 4,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1919 | 1949 | 31 | 89,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.797,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 23,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1933: cifra impresa 88.654 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1932: cifra impresa 83.612 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 81.276 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1913: cifra impresa 55 (thousand metric tons), página 161 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1918: cifra impresa 52 (thousand metric tons), página 161 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 76 años (52,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 32 años (21,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 38 años (26,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1879: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1880-1881: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1882-1883: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1884: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1913. Serie guía: el consumo publicado del territorio.
+- 1885-1889: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1890: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1891-1893: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1894: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1913. Serie guía: el consumo publicado del territorio.
+- 1895-1903: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1904: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1913. Serie guía: el consumo publicado del territorio.
+- 1905-1912: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1914-1917: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1913-1918. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Francia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 153 años de la serie, 104 tienen cifra de fuente; el resto son 27 años de cota mínima, 21 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 4.954,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 279.501,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 12.223.285 , página 244 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 8.426.697 , página 244 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 8.006.095 Long tons, página 314 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 104 años (67,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 27 años (17,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 21 años (13,6 % de los años de la serie).
+- Sin dato: 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1871-1890: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1891: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1890-1892. Serie guía: el consumo publicado del territorio.
+- 1892-1893: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1894-1910: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1893-1911. Serie guía: el consumo publicado del territorio.
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1918: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Francia, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 120 años de la serie, 104 tienen cifra de fuente; el resto son 12 años estimados, 3 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 275,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 44.299,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 2.191.538 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 881.543 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 555.120 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 104 años (84,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (9,8 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1902: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1903: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1902-1904. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1904-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1914: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1905. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1915: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Francia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 160 años (94,1 % de los años de la serie).
+- Sin dato: 10 años (5,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Francia, la producción de gas sale de BGS, World Mineral Statistics en 1928-1929, 1931 y 1934-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 97 años de la serie, 94 tienen cifra de fuente; el resto son 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1949 | 19 | 28,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 7.997,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 8.052 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 6.145 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 5.191 Million cubic feet, página 219 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (76,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 20 años (20,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (3,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1932-1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1931-1934. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Gas · Importaciones
+
+En Francia, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1965-2023 y de EIA, International Energy Statistics en 2024. De los 60 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1965 | 2023 | 59 | 65.059,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.547,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 59 años (98,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Francia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1971-2023 y de EIA, International Energy Statistics en 2024. De los 54 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1971 | 2023 | 53 | 4.138,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 502,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 53 años (98,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Francia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

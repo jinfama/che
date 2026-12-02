@@ -1,0 +1,426 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Túnez: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Túnez: 12 series (combustible por flujo) entre 1860 y 2024; el 41,2 % de los valores es observado en la fuente, el 26,9 % derivado, el 9,9 % estimado, el 16,4 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 3 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1880, el consumo aparente de carbón de Túnez es la cifra de Beylik of Tunis: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1916 a 2024, el consumo aparente de carbón de Túnez es la cifra de Tunisia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de carbón de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+- De 1963 a 2024, las exportaciones de carbón de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1880, las importaciones de carbón de Túnez son la cifra de Beylik of Tunis: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1881 a 2024, las importaciones de carbón de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1916 a 2024, la producción de carbón de Túnez es la cifra de Tunisia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Túnez es la cifra de Tunisia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1966, las exportaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+- De 1970 a 1977, las exportaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+- En 1980, las exportaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+- De 1982 a 1986, las exportaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+- De 1988 a 2017, las exportaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1961, las importaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+- De 1984 a 2024, las importaciones de gas de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1950 a 2024, la producción de gas de Túnez es la cifra de Tunisia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1922 a 2024, el consumo aparente de petróleo de Túnez es la cifra de Tunisia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de petróleo de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1922 a 2024, las importaciones de petróleo de Túnez son la cifra de Tunisia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1966 a 2024, la producción de petróleo de Túnez es la cifra de Tunisia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Túnez, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1916-1918 y 1922, de Mohr y colaboradores, proyección de combustibles fósiles en 1919 y 1924, de BGS, World Mineral Statistics en 1920-1921, 1923, 1940 y 1942-1951, de USBM, Minerals Yearbook en 1939 y 1941 y de EIA, International Energy Statistics desde 1980. De los 109 años de la serie, 67 tienen cifra de fuente; el resto son 24 años con cero por regla y 18 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1916 | 1922 | 4 | 1,4 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1919 | 1924 | 2 | 0,7 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1951 | 14 | 10,9 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1939 | 1941 | 2 | 1,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 138.655 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 93.465 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 75.166 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1918: cifra impresa 45 (thousand metric tons), página 113 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1917: cifra impresa 33 (thousand metric tons), página 113 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1916: cifra impresa 11 (thousand metric tons), página 113 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1941: cifra impresa 102 thousands of metric tons, página 356 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1939: cifra impresa 2 thousands of metric tons, página 356 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 22 años (20,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (16,5 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (41,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 24 años (22,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1925-1931: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1932-1938: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1939. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1952-1955: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1951-1956.
+
+## Carbón · Importaciones
+
+En Túnez, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1926 y 1928-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1998 y 2010-2012 y de UN Comtrade en 2013-2016 y desde 2018. De los 165 años de la serie, 92 tienen cifra de fuente; el resto son 62 años estimados, 5 años de espejo, 4 años de cota mínima y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 133,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2012 | 52 | 45,7 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2013 | 2024 | 11 | 2,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1946: cifra impresa 282.299 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 273.700 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 232.367 Long tons, página 118 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 53 años (32,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 40 años (24,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 5 años (3,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 4 años (2,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 62 años (37,6 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1861-1866: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1860-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1869-1870: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1871-1880: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1870. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1881-1885: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1886-1888: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1889-1892: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1893: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1894-1895: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1896: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1897-1905: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1906: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1907-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1999: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1998. Serie guía: EIA, International Energy Statistics.
+- 2002-2003: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1994-2010. Serie guía: lo que declaran los socios comerciales.
+- 2004-2005: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 2003-2006. Serie guía: EIA, International Energy Statistics.
+- 2006: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1998-2014. Serie guía: lo que declaran los socios comerciales.
+- 2007: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 2006-2008. Serie guía: UN Comtrade.
+- 2008: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2010-2015. Serie guía: lo que declaran los socios comerciales.
+- 2009: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2008. Serie guía: EIA, International Energy Statistics.
+- 2017: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2014-2019. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Túnez, las exportaciones de carbón salen de EIA, International Energy Statistics en 1980-2022 y de UN Comtrade desde 2023. De los 74 años de la serie, 45 tienen cifra de fuente; el resto son 25 años con cero por regla, 3 años de cota mínima y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2022 | 43 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2023 | 2024 | 2 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 2 años (2,7 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (4,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 43 años (57,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 25 años (33,3 % de los años de la serie).
+- Sin dato: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1967-1968: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1970: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1971: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1970-1972.
+
+## Carbón · Consumo aparente
+
+En Túnez, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 130 años (78,8 % de los años de la serie).
+- Sin dato: 35 años (21,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Túnez, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1966-2022 y de EIA, International Energy Statistics desde 2023. De los 59 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1966 | 2022 | 57 | 9.378,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 136,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 57 años (96,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Túnez, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1926 y 1928-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 103 años de la serie, 100 tienen cifra de fuente; el resto son 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 27 | 86,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 7.268,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 201.208 , página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 158.544 , página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 130.489 , página 248 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 100 años (97,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Túnez, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1951, 1953-1955 y 1960-1962 y de ONU, Estadísticas de energía (desde 1950) en 1964 y 1966-2022. De los 75 años de la serie, 65 tienen cifra de fuente; el resto son 6 años estimados, 2 años con cero por regla y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1951 | 1962 | 7 | 1,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 58 | 8.400,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1951: cifra impresa 19.303 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1953: cifra impresa 4.274 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1954: cifra impresa 4.056 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 60 años (80,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (4,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (8,0 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1956-1959: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1955-1960.
+- 1963: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1962. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1965: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1964-1966.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Túnez, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 103 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Túnez, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de BGS, World Mineral Statistics desde 2023. De los 75 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 2.583,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 2023 | 2024 | 2 | 140,4 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 73 años (97,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Túnez, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1984-2022 y de EIA, International Energy Statistics desde 2023. De los 53 años de la serie, 41 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1984 | 2022 | 39 | 2.915,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 302,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 41 años (54,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,0 % de los años de la serie).
+- Sin dato: 22 años (29,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Túnez, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1990-2006. De los 61 años de la serie, 17 tienen cifra de fuente; el resto son 34 años con cero por regla y 10 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1990 | 2006 | 17 | 324,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 17 años (25,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (14,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 34 años (50,0 % de los años de la serie).
+- Sin dato: 7 años (10,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2007-2016: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2006-2017.
+
+## Gas · Consumo aparente
+
+En Túnez, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

@@ -1,0 +1,565 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in China: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+China: 12 series (fuel by flow) between 1860 and 2024; 48.3 % of the values are observed in the source, 22.6 % derived, 9.0 % estimated, 9.8 % zero (published or by rule) and 7.5 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), Energy Institute, Statistical Review of World Energy, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1896 to 1910, apparent coal consumption in China is 100.0 % of that of China (1895-1913), with the 1913 share applied to all years. Source of the share: own data of all the successors.
+- From 1911 to 1912, apparent coal consumption in China is the figure of China (1895-1913), the territory of that stretch.
+- In 1913, apparent coal consumption in China is the sum of its parts; here only China (1913-1914) enters.
+- From 1914 to 1920, apparent coal consumption in China is the sum of its parts; here only China (1914-1921) enters.
+- From 1921 to 1931, apparent coal consumption in China is the sum of its parts; here only China (1921-1932) enters.
+- From 1932 to 1944, apparent coal consumption in China is the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, apparent coal consumption in China is the sum of its parts; here only China (1945-1947) enters.
+- In 1946, apparent coal consumption in China is between 100.0 % and 100.0 % of that of China (1945-1947), with the share interpolated between 1945-1946. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1947, apparent coal consumption in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1945-1947. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1948, apparent coal consumption in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1947-1948. Source of the share: own data of 1 of 2 successors.
+- In 1949, apparent coal consumption in China is the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, apparent coal consumption in China is the figure of China (PRC), the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1901 to 1912, coal exports in China are the figure of China (1895-1913), the territory of that stretch.
+- In 1913, coal exports in China are the sum of its parts; here only China (1913-1914) enters.
+- From 1914 to 1920, coal exports in China are the sum of its parts; here only China (1914-1921) enters.
+- From 1921 to 1931, coal exports in China are the sum of its parts; here only China (1921-1932) enters.
+- From 1932 to 1944, coal exports in China are the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, coal exports in China are the sum of its parts; here only China (1945-1947) enters.
+- In 1949, coal exports in China are the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, coal exports in China are the figure of China (PRC), the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1860 to 1894, coal imports in China are the figure of China (to 1895), the territory of that stretch.
+- From 1895 to 1912, coal imports in China are the figure of China (1895-1913), the territory of that stretch.
+- In 1913, coal imports in China are the sum of its parts; here only China (1913-1914) enters.
+- From 1914 to 1920, coal imports in China are the sum of its parts; here only China (1914-1921) enters.
+- From 1921 to 1931, coal imports in China are the sum of its parts; here only China (1921-1932) enters.
+- From 1932 to 1944, coal imports in China are the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, coal imports in China are the sum of its parts; here only China (1945-1947) enters.
+- In 1946, coal imports in China are the figure of China (1945-1947), the territory of that stretch.
+- From 1947 to 1948, coal imports in China are the figure of China (1947-1949), the territory of that stretch.
+- In 1949, coal imports in China are the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, coal imports in China are the figure of China (PRC), the territory of that stretch.
+
+**Coal · Production**
+
+- From 1896 to 1910, coal production in China is 100.0 % of that of China (1895-1913), with the 1913 share applied to all years. Source of the share: own data of all the successors.
+- From 1911 to 1912, coal production in China is the figure of China (1895-1913), the territory of that stretch.
+- In 1913, coal production in China is the sum of its parts; here only China (1913-1914) enters.
+- From 1914 to 1920, coal production in China is the sum of its parts; here only China (1914-1921) enters.
+- From 1921 to 1931, coal production in China is the sum of 2 historical territories: China (1921-1932) + Kwantung Leased Territory.
+- From 1932 to 1944, coal production in China is the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, coal production in China is the sum of its parts; here only China (1945-1947) enters.
+- In 1946, coal production in China is between 100.0 % and 100.0 % of that of China (1945-1947), with the share interpolated between 1945-1946. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1947, coal production in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1945-1947. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1948, coal production in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1947-1948. Source of the share: own data of 1 of 2 successors.
+- In 1949, coal production in China is the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, coal production in China is the figure of China (PRC), the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 2024, apparent gas consumption in China is the figure of China (PRC), the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 2024, gas exports in China are the figure of China (PRC), the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1989, gas imports in China are the figure of China (PRC), the territory of that stretch.
+- From 2006 to 2024, gas imports in China are the figure of China (PRC), the territory of that stretch.
+
+**Gas · Production**
+
+- In 1944, gas production in China is the sum of its parts; here only China (1932-1945) enters.
+- In 1945, gas production in China is the sum of its parts; here only China (1945-1947) enters.
+- In 1946, gas production in China is between 100.0 % and 100.0 % of that of China (1945-1947), with the share interpolated between 1945-1946. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1947, gas production in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1945-1947. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1948, gas production in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1947-1948. Source of the share: own data of 1 of 2 successors.
+- In 1949, gas production in China is the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, gas production in China is the figure of China (PRC), the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1901 to 1910, apparent oil consumption in China is 100.0 % of that of China (1895-1913), with the 1913 share applied to all years. Source of the share: own data of all the successors.
+- From 1911 to 1912, apparent oil consumption in China is the figure of China (1895-1913), the territory of that stretch.
+- In 1913, apparent oil consumption in China is the sum of its parts; here only China (1913-1914) enters.
+- From 1914 to 1917, apparent oil consumption in China is the sum of its parts; here only China (1914-1921) enters.
+- In 1920, apparent oil consumption in China is the sum of its parts; here only China (1914-1921) enters.
+- From 1921 to 1931, apparent oil consumption in China is the sum of 2 historical territories: China (1921-1932) + Kwantung Leased Territory.
+- From 1932 to 1944, apparent oil consumption in China is the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, apparent oil consumption in China is the sum of its parts; here only China (1945-1947) enters.
+- In 1946, apparent oil consumption in China is between 100.0 % and 100.0 % of that of China (1945-1947), with the share interpolated between 1945-1946. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1947, apparent oil consumption in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1945-1947. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1948, apparent oil consumption in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1947-1948. Source of the share: own data of 1 of 2 successors.
+- From 1950 to 2024, apparent oil consumption in China is the figure of China (PRC), the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1924 to 1931, oil exports in China are the sum of its parts; here only China (1921-1932) enters.
+- In 1945, oil exports in China are the sum of its parts; here only China (1945-1947) enters.
+- In 1946, oil exports in China are the figure of China (1945-1947), the territory of that stretch.
+- From 1947 to 1948, oil exports in China are the figure of China (1947-1949), the territory of that stretch.
+- In 1949, oil exports in China are the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, oil exports in China are the figure of China (PRC), the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1901 to 1912, oil imports in China are the figure of China (1895-1913), the territory of that stretch.
+- In 1913, oil imports in China are the sum of its parts; here only China (1913-1914) enters.
+- From 1914 to 1917, oil imports in China are the sum of its parts; here only China (1914-1921) enters.
+- In 1920, oil imports in China are the sum of its parts; here only China (1914-1921) enters.
+- From 1921 to 1931, oil imports in China are the sum of 2 historical territories: China (1921-1932) + Kwantung Leased Territory.
+- From 1932 to 1944, oil imports in China are the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, oil imports in China are the sum of its parts; here only China (1945-1947) enters.
+- In 1946, oil imports in China are the figure of China (1945-1947), the territory of that stretch.
+- From 1947 to 1948, oil imports in China are the figure of China (1947-1949), the territory of that stretch.
+- From 1950 to 2024, oil imports in China are the figure of China (PRC), the territory of that stretch.
+
+**Oil · Production**
+
+- From 1926 to 1931, oil production in China is the sum of its parts; here only China (1921-1932) enters.
+- From 1932 to 1944, oil production in China is the sum of 2 historical territories: China (1932-1945) + Manchukuo (1932-1945).
+- In 1945, oil production in China is the sum of its parts; here only China (1945-1947) enters.
+- In 1946, oil production in China is between 100.0 % and 100.0 % of that of China (1945-1947), with the share interpolated between 1945-1946. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1947, oil production in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1945-1947. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1948, oil production in China is between 100.0 % and 100.0 % of that of China (1947-1949), with the share interpolated between 1947-1948. Source of the share: own data of 1 of 2 successors.
+- In 1949, oil production in China is the sum of its parts; here only China (1949-1950) enters.
+- From 1950 to 2024, oil production in China is the figure of China (PRC), the territory of that stretch.
+
+## Coal · Production
+
+In China, coal production comes from Mohr and colleagues, projection of fossil fuels in 1896-1902, from Etemad and Luciani, World Energy Production in 1903-1907, from USGS, Mineral Resources of the United States in 1908-1911, from Mitchell, International Historical Statistics in 1913-1919, 1924, and 1949, from BGS, World Mineral Statistics in 1920-1923, 1925-1929, 1931-1932, 1934-1936, and 1938-1944, from USBM, Minerals Yearbook in 1945-1948, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 129 years in the series, 125 have a source figure; the rest are 2 years estimated, 1 year observed and rescaled, and 1 year of a partly estimated sum.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mohr and colleagues, projection of fossil fuels | 1896 | 1902 | 7 | 124.1 | Licence not yet decided. |
+| Etemad and Luciani, World Energy Production | 1903 | 1907 | 5 | 515.2 | The figures may be published citing the source. |
+| USGS, Mineral Resources of the United States | 1908 | 1911 | 4 | 1,130.4 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1913 | 1949 | 9 | 3,484.3 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1944 | 21 | 15,851.8 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1945 | 1948 | 4 | 1,251.5 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 2,193,227.9 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 94,482.1 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1942: printed figure 25,807 [In thousands of metric tons], page 40 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1941: printed figure 24,763 [In thousands of metric tons], page 40 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1943: printed figure 22,613 [In thousands of metric tons], page 40 (automatic reading of the PDF table).
+- Etemad and Luciani, World Energy Production, 1906: printed figure 9,033 (thousand metric tons), page 92 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1907: printed figure 8,890 (thousand metric tons), page 92 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1905: printed figure 1,213 (thousand metric tons), page 92 (transcription checked against the original). The original image is for internal use.
+- USBM, Minerals Yearbook, 1947: printed figure 18,700 thousands of metric tons, page 414 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1945: printed figure 16,576 thousands of metric tons, page 355 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1948: printed figure 18,000 thousands of metric tons, page 414 (automatic reading of the PDF table).
+- USGS, Mineral Resources of the United States, 1910: printed figure 15,000,000 metric tons, page 77 (automatic reading of the PDF table).
+- USGS, Mineral Resources of the United States, 1911: printed figure 15,000,000 metric tons, page 85 (automatic reading of the PDF table).
+- USGS, Mineral Resources of the United States, 1908: printed figure 12,000,000 metric tons, page 61 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 100 years (77.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (1.6 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 8 years (6.2 % of the years in the series).
+- Apportioned among today's countries with a share: 18 years (14.0 % of the years in the series).
+
+### Gap filling
+
+- 1924-1931: Extension after the last figure with the rate of the regional index. Anchor year: 1923. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1933: Trend of the same variable in another source, anchored on two figures. Anchor years: 1932-1934. Guide series: USBM, Minerals Yearbook. The figure is within a sum of parts or an apportioning.
+- 1933: Trend of the regional index, anchored on two figures. Anchor years: 1932-1934. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1937: Trend of the same variable in another source, anchored on two figures. Anchor years: 1936-1938. Guide series: Etemad and Luciani, World Energy Production. The figure is within a sum of parts or an apportioning.
+- 1937: Trend of the regional index, anchored on two figures. Anchor years: 1936-1938. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Imports
+
+In China, coal imports come from BGS, World Mineral Statistics in 1913-1940 and 1944-1948, from UN Energy Statistics (from 1950) in 1950-1969 and 1977-2023, and from EIA, International Energy Statistics in 2024. Of the 165 years in the series, 101 have a source figure; the rest are 47 years estimated, 12 years lower bound, and 5 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1913 | 1948 | 33 | 1,075.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 67 | 81,211.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 9,860.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1926: printed figure 2,897,572 Long ton, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 2,752,927 Long ton, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 2,467,042 Long ton, page 104 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 82 years (49.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.6 % of the years in the series).
+- Lower bound: sum of what is known: 12 years (7.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 47 years (28.5 % of the years in the series).
+- Zero printed in the source: 14 years (8.5 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (3.0 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 4 years (2.4 % of the years in the series).
+
+### Gap filling
+
+- 1860-1861: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1862-1866: Trend of the world index, anchored on two figures. Anchor years: 1861-1867. Guide series: the world index (source figures, matched sample).
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868-1869: Trend of the world index, anchored on two figures. Anchor years: 1867-1870. Guide series: the world index (source figures, matched sample).
+- 1870-1872: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1873: Trend of the world index, anchored on two figures. Anchor years: 1872-1874. Guide series: the world index (source figures, matched sample).
+- 1874: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1875-1876: Trend of the world index, anchored on two figures. Anchor years: 1874-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Trend of the world index, anchored on two figures. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample).
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1894: Extension after the last figure with the rate of the world index. Anchor year: 1879. Guide series: the world index (source figures, matched sample).
+- 1895-1901: Backcast before the first figure with the rate of the world index. Anchor year: 1902. Guide series: the world index (source figures, matched sample).
+- 1902-1903: Lower bound: what the trading partners declare. Guide series: United States.
+- 1904-1912: Trend of the world index, anchored on two figures. Anchor years: 1903-1913. Guide series: the world index (source figures, matched sample).
+- 1934-1935: Trend of the regional index, anchored on two figures. Anchor years: 1933-1936. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1939-1943: Trend of the regional index, anchored on two figures. Anchor years: 1938-1944. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1949: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1975-1976: Straight line between two known figures, one of which is zero. Anchor years: 1974-1977.
+
+## Coal · Exports
+
+In China, coal exports come from BGS, World Mineral Statistics in 1920-1930, 1932-1940, and 1944-1945 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 121 years in the series, 95 have a source figure; the rest are 21 years estimated, 3 years lower bound, and 2 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1945 | 22 | 1,476.2 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 25,736.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1933: printed figure 3,940,920 Long tons, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 4,761,599 Long tons, page 85 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1932: printed figure 3,345,743 Long tons, page 101 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 90 years (72.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (1.6 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (2.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 21 years (16.9 % of the years in the series).
+- Zero printed in the source: 1 year (0.8 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 4 years (3.2 % of the years in the series).
+- No data: 3 years (2.4 % of the years in the series).
+
+### Gap filling
+
+- 1901: Lower bound: what the trading partners declare. Guide series: United States.
+- 1902-1903: Trend of the world index, anchored on two figures. Anchor years: 1901-1905. Guide series: the world index (source figures, matched sample).
+- 1904: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1901-1905. Guide series: the territory's production.
+- 1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906: Extension after the last figure with the rate of the world index. Anchor year: 1905. Guide series: the world index (source figures, matched sample).
+- 1907-1908: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1905. Guide series: the territory's production.
+- 1909: Extension after the last figure with the rate of the world index. Anchor year: 1905. Guide series: the world index (source figures, matched sample).
+- 1910: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1905. Guide series: the territory's production.
+- 1911-1912: Extension after the last figure with the rate of the world index. Anchor year: 1905. Guide series: the world index (source figures, matched sample).
+- 1913: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1914-1919: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1920. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1931: Trend of the regional index, anchored on two figures. Anchor years: 1930-1932. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1934: Trend of the regional index, anchored on two figures. Anchor years: 1933-1936. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1935: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1933-1936. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1939-1943: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1938-1944. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1941-1943: Straight line between two known figures, one of which is zero. Anchor years: 1940-1944. The figure is within a sum of parts or an apportioning.
+- 1949: Trend of the world index, anchored on two figures. Anchor years: 1948-1950. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Apparent consumption
+
+In China, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 111 years (86.0 % of the years in the series).
+- Apportioned among today's countries with a share: 18 years (14.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In China, oil production comes from Mitchell, International Historical Statistics in 1926-1930, from BGS, World Mineral Statistics in 1931, 1934, and 1945-1949, from Etemad and Luciani, World Energy Production in 1932-1933 and 1935-1944, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 99 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1926 | 1930 | 5 | 2.4 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1931 | 1949 | 8 | 24.0 | Licence not yet decided. |
+| Etemad and Luciani, World Energy Production | 1932 | 1944 | 13 | 166.8 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 339,940.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8,926.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 100,000 Long tons, page 218 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1934: printed figure 96,410 Long tons, page 273 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 80,000 Long tons, page 218 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1942: printed figure 817 (thousand metric tons), page 158 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1941: printed figure 663 (thousand metric tons), page 158 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1940: printed figure 585 (thousand metric tons), page 158 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 84 years (84.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.0 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 11 years (11.1 % of the years in the series).
+- Apportioned among today's countries with a share: 3 years (3.0 % of the years in the series).
+
+### Gap filling
+
+- 1932-1933: Backcast before the first figure with the rate of the regional index. Anchor year: 1934. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1936-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1935. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Oil · Imports
+
+In China, oil imports come from BGS, World Mineral Statistics in 1920-1940 and 1944-1947, from UN Energy Statistics (from 1950) in 1954-1985 and 1990-2023, and from EIA, International Energy Statistics in 1986-1989. Of the 121 years in the series, 95 have a source figure; the rest are 11 years estimated, 10 years lower bound, 4 years with a zero by rule, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 25 | 862.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1954 | 2023 | 66 | 351,204.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1986 | 1989 | 4 | 212.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 1,609,002 , page 252 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1928: printed figure - Gallon + Long ton, page 268 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1929: printed figure - Gallon + Long ton, page 268 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 79 years (63.7 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.8 % of the years in the series).
+- Lower bound: sum of what is known: 10 years (8.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 11 years (8.9 % of the years in the series).
+- Zero printed in the source: 1 year (0.8 % of the years in the series).
+- Zero set by a rule, not printed: 4 years (3.2 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 15 years (12.1 % of the years in the series).
+- No data: 3 years (2.4 % of the years in the series).
+
+### Gap filling
+
+- 1901-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1910: Trend of the world index, anchored on two figures. Anchor years: 1905-1911. Guide series: the world index (source figures, matched sample).
+- 1911-1912: Lower bound: what the trading partners declare. Guide series: United States.
+- 1913-1915: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1916-1917: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1921-1923: Backcast before the first figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1924: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1925-1931: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1938-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1941: Trend of the regional index, anchored on two figures. Anchor years: 1940-1944. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1942: Extension after the last figure with the rate of the world index. Anchor year: 1937. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1942: Trend of the world index, anchored on two figures. Anchor years: 1940-1944. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1943-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1943: Trend of the regional index, anchored on two figures. Anchor years: 1940-1944. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1948: Extension after the last figure with the rate of the regional index. Anchor year: 1947. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In China, oil exports come from Mitchell, International Historical Statistics in 1945-1949, from UN Energy Statistics (from 1950) in 1950-1985 and 1990-2022, and from EIA, International Energy Statistics in 1986-1989. Of the 88 years in the series, 78 have a source figure; the rest are 7 years estimated, 2 years mirror, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1945 | 1949 | 5 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 69 | 56,706.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1986 | 1989 | 4 | 4,447.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 61 years (60.4 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.0 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 7 years (6.9 % of the years in the series).
+- Zero printed in the source: 17 years (16.8 % of the years in the series).
+- No data: 13 years (12.9 % of the years in the series).
+
+### Gap filling
+
+- 1924: Lower bound: what the trading partners declare. Guide series: United States. The figure is within a sum of parts or an apportioning.
+- 1925: Extension after the last figure with the rate of the world index. Anchor year: 1924. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1926: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1927: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1924. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1928: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1929: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1924. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 1930: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1931: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1924. Guide series: the territory's production. The figure is within a sum of parts or an apportioning.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In China, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 108 years (87.1 % of the years in the series).
+- Apportioned among today's countries with a share: 13 years (10.5 % of the years in the series).
+- No data: 3 years (2.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In China, gas production comes from BGS, World Mineral Statistics in 1944-1947, from Mitchell, International Historical Statistics in 1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 81 years in the series, 80 have a source figure; the rest is 1 year apportioned.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1947 | 4 | 2.4 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1949 | 1949 | 1 | 0.3 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 116,453.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 10,141.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 1,928 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1946: printed figure 2,157 Million cubic feet, page 219 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 5 Million cubic feet, page 219 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 77 years (95.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.2 % of the years in the series).
+- Apportioned among today's countries with a share: 3 years (3.7 % of the years in the series).
+
+### Gap filling
+
+- 1948: Trend of the world index, anchored on two figures. Anchor years: 1947-1949. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Gas · Imports
+
+In China, gas imports come from UN Energy Statistics (from 1950) in 2006-2022, from IEA, World Energy Balances Highlights in 2023, and from EIA, International Energy Statistics in 2024. Of the 59 years in the series, 19 have a source figure; the rest are 40 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2006 | 2022 | 17 | 40,643.8 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2023 | 2023 | 1 | 5,426.2 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 6,479.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 19 years (25.3 % of the years in the series).
+- Zero set by a rule, not printed: 40 years (53.3 % of the years in the series).
+- No data: 16 years (21.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In China, gas exports come from IEA, World Energy Balances Highlights in 1990-1992 and 2023, from UN Energy Statistics (from 1950) in 1993-2022, and from EIA, International Energy Statistics in 2024. Of the 75 years in the series, 35 have a source figure; the rest are 40 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 1990 | 2023 | 4 | 222.1 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1993 | 2022 | 30 | 2,951.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 199.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 29 years (38.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 5 years (6.7 % of the years in the series).
+- Zero set by a rule, not printed: 40 years (53.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In China, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U. S. Geological Survey (1882-1923) y U. S. Bureau of Mines (1924-1931), Washington (1882-1883). Mineral Resources of the United States (U. S. Geological Survey, 1882-1923; U. S. Bureau of Mines, 1924-1931). U. S. Geological Survey (1882-1923) y U. S. Bureau of Mines (1924-1931), Washington.

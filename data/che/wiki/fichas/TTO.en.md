@@ -1,0 +1,444 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Trinidad and Tobago: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Trinidad and Tobago: 12 series (fuel by flow) between 1860 and 2024; 46.1 % of the values are observed in the source, 26.0 % derived, 6.7 % estimated, 12.8 % zero (published or by rule) and 1.2 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), Mitchell, International Historical Statistics, and Energy Institute, Statistical Review of World Energy.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1860 to 1866, apparent coal consumption in Trinidad and Tobago is 34.4 % of that of British West Indies (colonial aggregate), with the 1962 share applied to all years. The share lies up to 102 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1884 to 1970, apparent coal consumption in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+- In 1972, apparent coal consumption in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1975 to 2024, apparent coal consumption in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1892 to 1925, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- In 1929, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- In 1933, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1937 to 1968, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- In 1970, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- In 1972, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1975 to 1979, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- In 1981, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1984 to 1985, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1988 to 2024, coal exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1884 to 2024, coal imports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1979, coal production in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 2024, apparent gas consumption in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1967, gas exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1986 to 1989, gas exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1999 to 2024, gas exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1967, gas imports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1986 to 1989, gas imports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1925 to 2024, gas production in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1893 to 1943, apparent oil consumption in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1944 to 1950, apparent oil consumption in Trinidad and Tobago is 68.2 % of that of British West Indies (colonial aggregate), with the 1950 share applied to all years. Source of the share: own data of 1 of 15 successors.
+- In 1951, apparent oil consumption in Trinidad and Tobago is between 68.2 % and 68.2 % of that of British West Indies (colonial aggregate), with the share interpolated between 1950-1951. Source of the share: own data of 1 of 15 successors.
+- From 1952 to 2024, apparent oil consumption in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1870 to 1908, oil exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1910 to 2024, oil exports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1893 to 1943, oil imports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+- From 1952 to 2024, oil imports in Trinidad and Tobago are the figure of Trinidad and Tobago, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1909 to 2024, oil production in Trinidad and Tobago is the figure of Trinidad and Tobago, the territory of that stretch.
+
+## Coal · Production
+
+In Trinidad and Tobago, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 30 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Trinidad and Tobago, coal imports come from UK Statistical Abstract, colonies in 1884-1900, 1903-1904, and 1906-1908, from Imperial Institute, Statistical Summary (earlier reading) in 1923-1925, from Darmstadter and others, Energy in the World Economy in 1929, from BGS, World Mineral Statistics in 1931-1938, from UN Energy Statistics (from 1950) in 1950-1955 and 1957-1979, and from EIA, International Energy Statistics from 1991. Of the 141 years in the series, 97 have a source figure; the rest are 30 years estimated, 7 years mirror, 6 years observed and rescaled, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1884 | 1908 | 22 | 9.3 | The figures may be published citing the source. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1925 | 3 | 0.9 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1929 | 1929 | 1 | 2.5 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1931 | 1938 | 8 | 8.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1979 | 29 | 2.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1991 | 2024 | 34 | 2.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 14,414 Long ton, page 81 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 11,440 Long ton, page 81 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1925: printed figure 7,901 Long ton, page 81 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1937: printed figure 57,614 Long tons, page 109 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 46,536 Long tons, page 109 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 42,159 Long tons, page 104 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 87 10^3 m.t. coal equiv., page 348 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1908: printed figure 40,661 Tons, page 160 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1903: printed figure 30,244 Tons, page 160 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1907: printed figure 28,011 Tons, page 160 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 16 years (11.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (4.3 % of the years in the series).
+- Observed, no overlap year to splice: 68 years (48.2 % of the years in the series).
+- Estimated from the partner's report: 7 years (5.0 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 30 years (21.3 % of the years in the series).
+- Zero printed in the source: 13 years (9.2 % of the years in the series).
+
+### Gap filling
+
+- 1901-1902: Trend of the world index, anchored on two figures. Anchor years: 1900-1903. Guide series: the world index (source figures, matched sample).
+- 1905: Trend of the world index, anchored on two figures. Anchor years: 1904-1906. Guide series: the world index (source figures, matched sample).
+- 1909-1915: Extension after the last figure with the rate of the world index. Anchor year: 1908. Guide series: the world index (source figures, matched sample).
+- 1916-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1923. Guide series: the world index (source figures, matched sample).
+- 1920-1922: Backcast before the first figure with the rate of the regional index. Anchor year: 1923. Guide series: the index of North America (source figures, matched sample).
+- 1926-1927: Extension after the last figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of North America (source figures, matched sample).
+- 1928: Backcast before the first figure with the rate of the regional index. Anchor year: 1929. Guide series: the index of North America (source figures, matched sample).
+- 1930: Extension after the last figure with the rate of the regional index. Anchor year: 1929. Guide series: the index of North America (source figures, matched sample).
+- 1939-1943: Trend of the regional index, anchored on two figures. Anchor years: 1938-1944. Guide series: the index of North America (source figures, matched sample).
+- 1956: Imports raised to the level of exports (re-export) in a territory without production.
+- 1980: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 1981: Trend of the regional index, anchored on two figures. Anchor years: 1980-1982. Guide series: the index of North America (source figures, matched sample).
+- 1982-1987: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 1988-1989: Extension after the last figure with the rate of the regional index. Anchor year: 1987. Guide series: the index of North America (source figures, matched sample).
+- 1990: Backcast before the first figure with the rate of the regional index. Anchor year: 1991. Guide series: the index of North America (source figures, matched sample).
+
+## Coal · Exports
+
+In Trinidad and Tobago, coal exports come from UK Statistical Abstract, colonies in 1892-1896 and 1902-1908, from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, and 1937-1938, from UN Energy Statistics (from 1950) in 1950-1967, 1970, and 1975-1979, and from UN Comtrade in 1991-1992 and 1994-1998 and from 2000. Of the 115 years in the series, 73 have a source figure; the rest are 34 years estimated and 8 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1892 | 1908 | 12 | 2.1 | The figures may be published citing the source. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1938 | 5 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 1979 | 24 | 0.4 | The figures may be published citing the source. |
+| UN Comtrade | 1991 | 2024 | 32 | 0.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 0 10^3 m.t. coal equiv., page 348 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 0 10^3 m.t. coal equiv., page 348 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 0 10^3 m.t. coal equiv., page 348 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1908: printed figure 16,880 Tons, page 162 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1903: printed figure 16,258 Tons, page 162 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1907: printed figure 11,479 Tons, page 162 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 13 years (9.8 % of the years in the series).
+- Observed, no overlap year to splice: 44 years (33.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 34 years (25.6 % of the years in the series).
+- Zero printed in the source: 16 years (12.0 % of the years in the series).
+- Zero set by a rule, not printed: 8 years (6.0 % of the years in the series).
+- No data: 18 years (13.5 % of the years in the series).
+
+### Gap filling
+
+- 1897-1901: Trend of the world index, anchored on two figures. Anchor years: 1896-1902. Guide series: the world index (source figures, matched sample).
+- 1909-1924: Straight line between two known figures, one of which is zero. Anchor years: 1908-1925.
+- 1939-1949: Straight line between two known figures, one of which is zero. Anchor years: 1938-1950.
+- 1990: Straight line between two known figures, one of which is zero. Anchor years: 1989-1991.
+- 1993: Trend of the world index, anchored on two figures. Anchor years: 1992-1994. Guide series: the world index (source figures, matched sample).
+
+## Coal · Apparent consumption
+
+In Trinidad and Tobago, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 138 years (83.6 % of the years in the series).
+- Apportioned among today's countries with a share: 7 years (4.2 % of the years in the series).
+- No data: 20 years (12.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Trinidad and Tobago, oil production comes from Etemad and Luciani, World Energy Production in 1909, from Mitchell, International Historical Statistics in 1910-1948, from UN, World Energy Supplies 1929-1950 in 1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 116 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1909 | 1909 | 1 | 0.3 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1910 | 1948 | 39 | 2,239.3 | The source is cited; its data are not redistributed. |
+| UN, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 122.4 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 21,633.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 138.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1909: printed figure 8 (thousand metric tons), page 156 (transcription checked against the original). The original image is for internal use.
+- UN, World Energy Supplies 1929-1950, 1949: printed figure 3,142 Thousand metric tons; En milliers de tonnes métriques, page 84 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 74 years (63.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 41 years (35.3 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (0.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Trinidad and Tobago, oil imports come from UK Statistical Abstract, colonies in 1893-1900, 1903-1904, and 1906-1908, from Mitchell, International Historical Statistics in 1915-1932 and 1934-1943, from BGS, World Mineral Statistics in 1933, and from UN Energy Statistics (from 1950) in 1952-2022. Of the 124 years in the series, 113 have a source figure; the rest are 5 years estimated, 4 years lower bound, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1893 | 1908 | 13 | 1.0 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1915 | 1943 | 28 | 6.0 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1933 | 1933 | 1 | 2.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1952 | 2022 | 71 | 16,411.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1933: printed figure 58,225 Long tons, page 290 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1908: printed figure 666,676 Gallons, page 160 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1907: printed figure 588,573 Gallons, page 160 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1906: printed figure 552,389 Gallons, page 160 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 82 years (62.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 3 years (2.3 % of the years in the series).
+- Observed, no overlap year to splice: 13 years (9.8 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.5 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (3.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (3.8 % of the years in the series).
+- Zero printed in the source: 15 years (11.4 % of the years in the series).
+- No data: 8 years (6.1 % of the years in the series).
+
+### Gap filling
+
+- 1901-1902: Trend of the world index, anchored on two figures. Anchor years: 1900-1903. Guide series: the world index (source figures, matched sample).
+- 1905: Trend of the world index, anchored on two figures. Anchor years: 1904-1906. Guide series: the world index (source figures, matched sample).
+- 1909: Extension after the last figure with the rate of the world index. Anchor year: 1908. Guide series: the world index (source figures, matched sample).
+- 1910: Backcast before the first figure with the rate of the world index. Anchor year: 1911. Guide series: the world index (source figures, matched sample).
+- 1911-1914: Lower bound: what the trading partners declare. Guide series: United States.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Trinidad and Tobago, oil exports come from Mitchell, International Historical Statistics in 1870-1908, 1910-1924, 1928, 1930-1932, 1934-1939, and 1946-1949, from BGS, World Mineral Statistics in 1925-1927, 1929, 1933, and 1940-1944, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 154 years in the series, 152 have a source figure; the rest are 1 year estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1870 | 1949 | 68 | 957.4 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1925 | 1944 | 10 | 598.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 31,091.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1940: printed figure 2,190,529 Long tons, page 242 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 1,762,072 Long tons, page 229 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1942: printed figure 1,767,633 Long tons, page 242 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 88 years (56.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 10 years (6.5 % of the years in the series).
+- Observed, no overlap year to splice: 14 years (9.0 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (0.6 % of the years in the series).
+- Zero printed in the source: 40 years (25.8 % of the years in the series).
+- No data: 1 year (0.6 % of the years in the series).
+
+### Gap filling
+
+- 1945: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1944. Guide series: the territory's production.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Trinidad and Tobago, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 124 years (93.9 % of the years in the series).
+- Apportioned among today's countries with a share: 8 years (6.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Trinidad and Tobago, gas production comes from Etemad and Luciani, World Energy Production in 1925, 1928-1929, and 1937-1938, from Our World in Data, Energy in 1930-1936, from Mitchell, International Historical Statistics in 1939-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 100 years in the series, 98 have a source figure; the rest are 2 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1925 | 1938 | 5 | 30.3 | The figures may be published citing the source. |
+| Our World in Data, Energy | 1930 | 1936 | 7 | 57.7 | The source is cited; its data are not redistributed. |
+| Mitchell, International Historical Statistics | 1939 | 1949 | 11 | 155.3 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 32,915.7 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 907.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1938: printed figure 282 (millions cubic meters), page 136 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1937: printed figure 247 (millions cubic meters), page 126 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1928: printed figure 134 (millions cubic meters), page 126 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 97 years (97.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (2.0 % of the years in the series).
+
+### Gap filling
+
+- 1926-1927: Trend of the world index, anchored on two figures. Anchor years: 1925-1928. Guide series: the world index (source figures, matched sample).
+
+## Gas · Imports
+
+In Trinidad and Tobago, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 22 years (55.0 % of the years in the series).
+- No data: 18 years (45.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Trinidad and Tobago, gas exports come from UN Energy Statistics (from 1950) in 1999-2023 and from EIA, International Energy Statistics in 2024. Of the 48 years in the series, 26 have a source figure; the rest are 22 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1999 | 2023 | 25 | 12,625.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 354.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 25 years (33.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 22 years (29.3 % of the years in the series).
+- No data: 27 years (36.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Trinidad and Tobago, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 75 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- Board of Trade (Statistical Department), London: HMSO (to be completed). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

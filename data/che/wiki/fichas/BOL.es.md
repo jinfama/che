@@ -1,0 +1,425 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Bolivia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Bolivia: 12 series (combustible por flujo) entre 1862 y 2024; el 41,5 % de los valores es observado en la fuente, el 30,3 % derivado, el 10,1 % estimado, el 13,3 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Energy Institute, Statistical Review of World Energy y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1862 a 1902, el consumo aparente de carbón de Bolivia es la cifra de Bolivia (to 1903), el territorio de ese tramo.
+- De 1909 a 1937, el consumo aparente de carbón de Bolivia es la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1938 a 1975, el consumo aparente de carbón de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+- De 1977 a 2024, el consumo aparente de carbón de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1975, las exportaciones de carbón de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+- De 1977 a 1979, las exportaciones de carbón de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+- De 1993 a 2024, las exportaciones de carbón de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1867 a 1902, las importaciones de carbón de Bolivia son la cifra de Bolivia (to 1903), el territorio de ese tramo.
+- De 1909 a 1937, las importaciones de carbón de Bolivia son la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1938 a 2024, las importaciones de carbón de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1955 a 2024, el consumo aparente de gas de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de gas de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1961, las importaciones de gas de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+- En 1973, las importaciones de gas de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+- De 1981 a 1984, las importaciones de gas de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+- De 1988 a 1989, las importaciones de gas de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1955 a 2024, la producción de gas de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1901 a 1902, el consumo aparente de petróleo de Bolivia es la cifra de Bolivia (to 1903), el territorio de ese tramo.
+- De 1903 a 1908, el consumo aparente de petróleo de Bolivia es la cifra de Bolivia (1903-1909), el territorio de ese tramo.
+- De 1909 a 1916, el consumo aparente de petróleo de Bolivia es la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1920 a 1937, el consumo aparente de petróleo de Bolivia es la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1938 a 2023, el consumo aparente de petróleo de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1921 a 1937, las exportaciones de petróleo de Bolivia son la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1938 a 2024, las exportaciones de petróleo de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1901 a 1902, las importaciones de petróleo de Bolivia son la cifra de Bolivia (to 1903), el territorio de ese tramo.
+- De 1903 a 1908, las importaciones de petróleo de Bolivia son la cifra de Bolivia (1903-1909), el territorio de ese tramo.
+- De 1909 a 1916, las importaciones de petróleo de Bolivia son la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1920 a 1937, las importaciones de petróleo de Bolivia son la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1938 a 2024, las importaciones de petróleo de Bolivia son la cifra de Bolivia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1915 a 1937, la producción de petróleo de Bolivia es la cifra de Bolivia (1909-1938), el territorio de ese tramo.
+- De 1938 a 2023, la producción de petróleo de Bolivia es la cifra de Bolivia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Bolivia, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Bolivia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1921, 1925-1926, 1928-1929, 1931, 1937-1938, 1940-1944 y 1946-1948, de Imperial Institute, Statistical Summary (lectura anterior) en 1927, de ONU, Estadísticas de energía (desde 1950) en 1950-1983 y 2011-2023, de UN Comtrade en 1992-2005 y de EIA, International Energy Statistics en 2024. De los 152 años de la serie, 80 tienen cifra de fuente; el resto son 59 años estimados, 8 años de cota mínima, 3 años observados y reescalados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1948 | 17 | 9,6 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1927 | 1927 | 1 | 0,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 47 | 4,0 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1992 | 2005 | 14 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 29.839 Long ton, página 101 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1920: cifra impresa 39.487 Long ton, página 176 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 34.020 Long ton, página 103 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 30.581 Long tons, página 120 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 48 años (30,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 13 años (8,2 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 14 años (8,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,3 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 8 años (5,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 59 años (37,3 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (5,1 % de los años de la serie).
+- Sin dato: 6 años (3,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868-1869: Importación derivada del consumo publicado. Años de anclaje: 1867-1870. Serie guía: el consumo publicado del territorio.
+- 1870: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1871: Importación derivada del consumo publicado. Años de anclaje: 1870-1872. Serie guía: el consumo publicado del territorio.
+- 1872-1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Importación derivada del consumo publicado. Años de anclaje: 1874-1877. Serie guía: el consumo publicado del territorio.
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Importación derivada del consumo publicado. Años de anclaje: 1877-1879. Serie guía: el consumo publicado del territorio.
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1888: Importación derivada del consumo publicado. Años de anclaje: 1879-1901. Serie guía: el consumo publicado del territorio.
+- 1889-1900: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1879-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1902: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1909-1914: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1915-1919: Importación derivada del consumo publicado. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1922-1924: Importación derivada del consumo publicado. Años de anclaje: 1921-1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930: Importación derivada del consumo publicado. Años de anclaje: 1929-1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1932: Importación derivada del consumo publicado. Año de anclaje: 1931. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1934-1936: Importación derivada del consumo publicado. Años de anclaje: 1933-1937. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1939: Importación derivada del consumo publicado. Años de anclaje: 1938-1940. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1945: Importación derivada del consumo publicado. Años de anclaje: 1944-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1949: Importación derivada del consumo publicado. Año de anclaje: 1948. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1984-1987: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1983. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1988-1991: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1992. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 2008: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2007. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 2009-2010: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2011-2016. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Bolivia, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1993. De los 61 años de la serie, 32 tienen cifra de fuente; el resto son 29 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1993 | 2024 | 32 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 32 años (42,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 29 años (38,7 % de los años de la serie).
+- Sin dato: 14 años (18,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Bolivia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 156 años (95,7 % de los años de la serie).
+- Sin dato: 7 años (4,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Bolivia, la producción de petróleo sale de Mitchell, International Historical Statistics en 1915-1927, de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1929, de BGS, World Mineral Statistics en 1931-1932 y 1934-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 109 años de la serie, 106 tienen cifra de fuente; el resto son 3 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1915 | 1927 | 13 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1929 | 1929 | 1 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1931 | 1949 | 18 | 33,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.118,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 102.175 Long tons, página 217 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1948: cifra impresa 69.888 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 57.495 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1929: cifra impresa 3 10^3 m.t., página 217 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 80 años (73,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 16 años (14,7 % de los años de la serie).
+- Cero impreso en la fuente: 13 años (11,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Bolivia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1921, 1925-1926, 1931, 1935-1943 y 1945-1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 121 años de la serie, 91 tienen cifra de fuente; el resto son 19 años estimados, 7 años de cota mínima, 2 años observados y reescalados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1948 | 18 | 38,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 938,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 106.031 , página 250 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 96.972 , página 250 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 87.700 , página 250 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 89 años (71,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 7 años (5,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 19 años (15,3 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (1,6 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1908: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1909-1910: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1913-1916: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1912. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1922-1924: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1921-1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1926. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1929. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1929. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1932: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1931. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1934: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1933. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1944: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1943-1945. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1949: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1948. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Bolivia, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1921-1922 y 1938-1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 104 años de la serie, 86 tienen cifra de fuente; el resto son 16 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1921 | 1948 | 13 | 5,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 1.206,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 23.908 Long tons, página 234 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 19.803 Long tons, página 234 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 17.736 Long tons, página 234 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (71,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 9 años (8,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 16 años (15,4 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1923-1937: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1922-1938.
+- 1949: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1948. Serie guía: la producción del territorio.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Bolivia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 120 años (97,6 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Bolivia, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1955-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 70 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1955 | 2023 | 69 | 14.570,9 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 446,7 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 69 años (98,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Bolivia, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 19 años (47,5 % de los años de la serie).
+- Sin dato: 21 años (52,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Bolivia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1962-1967 y 1970-2023 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, 61 tienen cifra de fuente; el resto son 14 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1962 | 2023 | 60 | 11.263,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 218,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 59 años (78,7 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 14 años (18,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Bolivia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 70 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

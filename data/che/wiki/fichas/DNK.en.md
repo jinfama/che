@@ -1,0 +1,438 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Denmark: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Denmark: 12 series (fuel by flow) between 1843 and 2024; 53.2 % of the values are observed in the source, 29.1 % derived, 2.6 % estimated, 10.8 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Mitchell, International Historical Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 192 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1843 to 1863, apparent coal consumption in Denmark is the figure of Denmark (with Schleswig-Holstein): the historical territory does not match today's country and has not been apportioned.
+- From 1883 to 1919, apparent coal consumption in Denmark is the figure of Denmark (to 1920), the territory of that stretch.
+- From 1920 to 2022, apparent coal consumption in Denmark is the figure of Denmark, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1904 to 1919, coal exports in Denmark are the figure of Denmark (to 1920), the territory of that stretch.
+- In 1925, coal exports in Denmark are the figure of Denmark, the territory of that stretch.
+- In 1929, coal exports in Denmark are the figure of Denmark, the territory of that stretch.
+- In 1933, coal exports in Denmark are the figure of Denmark, the territory of that stretch.
+- From 1937 to 1944, coal exports in Denmark are the figure of Denmark, the territory of that stretch.
+- In 1950, coal exports in Denmark are the figure of Denmark, the territory of that stretch.
+- From 1953 to 2024, coal exports in Denmark are the figure of Denmark, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1843 to 1863, coal imports in Denmark are the figure of Denmark (with Schleswig-Holstein): the historical territory does not match today's country and has not been apportioned.
+- From 1864 to 1919, coal imports in Denmark are the figure of Denmark (to 1920), the territory of that stretch.
+- From 1920 to 2024, coal imports in Denmark are the figure of Denmark, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1914 to 1919, coal production in Denmark is the figure of Denmark (to 1920), the territory of that stretch.
+- From 1920 to 2022, coal production in Denmark is the figure of Denmark, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1972 to 2024, apparent gas consumption in Denmark is the figure of Denmark, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1984 to 2024, gas exports in Denmark are the figure of Denmark, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1982 to 2024, gas imports in Denmark are the figure of Denmark, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1972 to 2024, gas production in Denmark is the figure of Denmark, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- In 1863, apparent oil consumption in Denmark is the figure of Denmark (with Schleswig-Holstein): the historical territory does not match today's country and has not been apportioned.
+- From 1864 to 1919, apparent oil consumption in Denmark is the figure of Denmark (to 1920), the territory of that stretch.
+- From 1920 to 2024, apparent oil consumption in Denmark is the figure of Denmark, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1912 to 1915, oil exports in Denmark are the figure of Denmark (to 1920), the territory of that stretch.
+- From 1920 to 1944, oil exports in Denmark are the figure of Denmark, the territory of that stretch.
+- From 1950 to 2024, oil exports in Denmark are the figure of Denmark, the territory of that stretch.
+
+**Oil · Imports**
+
+- In 1863, oil imports in Denmark are the figure of Denmark (with Schleswig-Holstein): the historical territory does not match today's country and has not been apportioned.
+- From 1864 to 1919, oil imports in Denmark are the figure of Denmark (to 1920), the territory of that stretch.
+- From 1920 to 2024, oil imports in Denmark are the figure of Denmark, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1964, oil production in Denmark is the figure of Denmark, the territory of that stretch.
+- From 1972 to 2024, oil production in Denmark is the figure of Denmark, the territory of that stretch.
+
+## Coal · Production
+
+In Denmark, coal production comes from Etemad and Luciani, World Energy Production in 1914-1919, from Mohr and colleagues, projection of fossil fuels in 1920-1942, from USBM, Minerals Yearbook in 1943, from BGS, World Mineral Statistics in 1944-1949, and from UN Energy Statistics (from 1950) in 1950-1989. Of the 109 years in the series, 76 have a source figure; the rest are 33 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1914 | 1919 | 6 | 44.3 | The figures may be published citing the source. |
+| Mohr and colleagues, projection of fossil fuels | 1920 | 1942 | 23 | 29.0 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1943 | 1943 | 1 | 25.1 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1944 | 1949 | 6 | 131.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1989 | 40 | 326.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 2,758,000 Long tons, page 70 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 2,362,000 Long tons, page 70 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 2,283,000 Long tons, page 70 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1918: printed figure 2,001 (thousand metric tons), page 254 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1919: printed figure 1,500 (thousand metric tons), page 254 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1917: printed figure 1,300 (thousand metric tons), page 254 (transcription checked against the original). The original image is for internal use.
+- USBM, Minerals Yearbook, 1943: printed figure 2,600 thousands of metric tons, page 354 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 34 years (31.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 3 years (2.8 % of the years in the series).
+- Zero printed in the source: 39 years (35.8 % of the years in the series).
+- Zero set by a rule, not printed: 33 years (30.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Denmark, coal imports come from Mitchell, International Historical Statistics in 1843-1895 and 1897-1912, from BGS, World Mineral Statistics in 1913-1949, from UN Energy Statistics (from 1950) in 1950-2016 and 2018-2023, from IEA, World Energy Balances Highlights in 2017, and from EIA, International Energy Statistics in 2024. Of the 182 years in the series, 181 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1843 | 1912 | 69 | 1,500.7 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 3,198.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 73 | 11,665.5 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2017 | 2017 | 1 | 75.7 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 10.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1939: printed figure 4,209,770 , page 91 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 4,153,077 Long tons, page 112 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 4,042,710 Long tons, page 112 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 103 years (56.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 78 years (42.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (0.5 % of the years in the series).
+
+### Gap filling
+
+- 1896: Trend of the regional index, anchored on two figures. Anchor years: 1895-1897. Guide series: the index of Europe (source figures, matched sample).
+
+## Coal · Exports
+
+In Denmark, coal exports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, 1937, 1950, 1953, and 1955, from BGS, World Mineral Statistics in 1938-1944 and 1962, from UN Energy Statistics (from 1950) in 1965-2016 and 2018-2021, from IEA, World Energy Balances Highlights in 2017 and 2022-2023, and from EIA, International Energy Statistics in 2024. Of the 100 years in the series, 75 have a source figure; the rest are 24 years estimated and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1955 | 7 | 0.6 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1938 | 1962 | 8 | 0.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1965 | 2021 | 56 | 94.6 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2017 | 2023 | 3 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1939: printed figure 1,069 Long tons, page 82 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 992 Long tons, page 82 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1962: printed figure 234 Long tons, page 96 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 20 10^3 m.t. coal equiv., page 327 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 0 10^3 m.t. coal equiv., page 327 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 0 10^3 m.t. coal equiv., page 327 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 56 years (46.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Observed, no overlap year to splice: 5 years (4.1 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 24 years (19.8 % of the years in the series).
+- Zero printed in the source: 13 years (10.7 % of the years in the series).
+- No data: 21 years (17.4 % of the years in the series).
+
+### Gap filling
+
+- 1904: Lower bound: what the trading partners declare. Guide series: United States.
+- 1905-1914: Extension after the last figure with the rate of the regional index. Anchor year: 1904. Guide series: the index of Europe (source figures, matched sample).
+- 1915-1919: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1904. Guide series: the territory's production.
+- 1954: Straight line between two known figures, one of which is zero. Anchor years: 1953-1955.
+- 1956-1958: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1955. Guide series: the territory's production.
+- 1959: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1962. Guide series: the territory's production.
+- 1960: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1962. Guide series: Darmstadter and others, Energy in the World Economy.
+- 1961: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1962. Guide series: the territory's production.
+- 1963: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1962. Guide series: Darmstadter and others, Energy in the World Economy.
+- 1964: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1965. Guide series: Darmstadter and others, Energy in the World Economy.
+
+## Coal · Apparent consumption
+
+In Denmark, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 161 years (89.4 % of the years in the series).
+- No data: 19 years (10.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Denmark, oil production comes from UN Energy Statistics (from 1950) in 1972-2023 and from EIA, International Energy Statistics in 2024. Of the 68 years in the series, 53 have a source figure; the rest are 15 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1972 | 2023 | 52 | 16,634.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 127.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 52 years (69.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 15 years (20.0 % of the years in the series).
+- No data: 7 years (9.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Denmark, oil imports come from Mitchell, International Historical Statistics in 1863-1874, 1876-1891, 1893-1895, and 1897-1919, from UK Statistical Abstract, foreign countries in 1875, from BGS, World Mineral Statistics in 1920-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 162 years in the series, 159 have a source figure; the rest are 2 years mirror and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1863 | 1919 | 54 | 92.4 | The source is cited; its data are not redistributed. |
+| UK Statistical Abstract, foreign countries | 1875 | 1875 | 1 | 0.4 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 610.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 33,133.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 1,257,215 , page 243 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 1,131,785 , page 243 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 1,123,504 , page 243 (two independent automatic readers that agree).
+- UK Statistical Abstract, foreign countries, 1875: printed figure 16,669,688 Pund, page 64 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 159 years (98.1 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (0.6 % of the years in the series).
+
+### Gap filling
+
+- 1892: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1888-1893. Guide series: United States.
+- 1896: Straight line between two figures of the same source, over a short gap. Anchor years: 1895-1897.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Denmark, oil exports come from BGS, World Mineral Statistics in 1920-1944 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 104 years in the series, 99 have a source figure; the rest are 3 years estimated, 1 year lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1944 | 25 | 0.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 20,099.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1939: printed figure 6,065 Long tons, page 244 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 1,115 Long ton, page 234 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1926: printed figure 733 Long ton, page 234 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 65 years (57.5 % of the years in the series).
+- Observed, no overlap year to splice: 21 years (18.6 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.9 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (2.7 % of the years in the series).
+- Zero printed in the source: 13 years (11.5 % of the years in the series).
+- No data: 9 years (8.0 % of the years in the series).
+
+### Gap filling
+
+- 1912: Lower bound: what the trading partners declare. Guide series: United States.
+- 1913-1914: Extension after the last figure with the rate of the regional index. Anchor year: 1912. Guide series: the index of Europe (source figures, matched sample).
+- 1915: Extension after the last figure with the rate of the world index. Anchor year: 1912. Guide series: the world index (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Denmark, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 162 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Denmark, gas production comes from IEA, World Energy Balances Highlights in 1972-1981, from UN Energy Statistics (from 1950) in 1982-2023, and from Energy Institute, Statistical Review of World Energy in 2024. All 53 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 1972 | 1981 | 10 | 0.8 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1982 | 2023 | 42 | 8,012.9 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 66.6 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 40 years (75.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 11 years (20.8 % of the years in the series).
+- Zero printed in the source: 2 years (3.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Denmark, gas imports come from UN Energy Statistics (from 1950) in 1982-1989 and 2010-2023, from IEA, World Energy Balances Highlights in 1990-2009, and from EIA, International Energy Statistics in 2024. All 43 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1982 | 2023 | 22 | 858.7 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1990 | 2009 | 20 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 298.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 17 years (39.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (2.3 % of the years in the series).
+- Zero printed in the source: 25 years (58.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Denmark, gas exports come from UN Energy Statistics (from 1950) in 1984-2023 and from EIA, International Energy Statistics in 2024. All 41 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1984 | 2023 | 40 | 3,818.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 312.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 40 years (97.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (2.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Denmark, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 53 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical and Commercial Department), London: HMSO (to be completed). Statistical Abstract for the Principal and other Foreign Countries in each year. Board of Trade (Statistical and Commercial Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

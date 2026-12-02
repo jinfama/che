@@ -1,0 +1,471 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Perú: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Perú: 12 series (combustible por flujo) entre 1856 y 2024; el 52,0 % de los valores es observado en la fuente, el 26,6 % derivado, el 10,4 % estimado, el 6,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Energy Institute, Statistical Review of World Energy.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1856 a 1883, el consumo aparente de carbón de Perú es la cifra de Peru (to 1884), el territorio de ese tramo.
+- De 1884 a 1908, el consumo aparente de carbón de Perú es la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, el consumo aparente de carbón de Perú es la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, el consumo aparente de carbón de Perú es la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, el consumo aparente de carbón de Perú es la cifra de Peru, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1902 a 1908, las exportaciones de carbón de Perú son la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, las exportaciones de carbón de Perú son la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, las exportaciones de carbón de Perú son la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, las exportaciones de carbón de Perú son la cifra de Peru, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1883, las importaciones de carbón de Perú son la cifra de Peru (to 1884), el territorio de ese tramo.
+- De 1884 a 1908, las importaciones de carbón de Perú son la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, las importaciones de carbón de Perú son la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, las importaciones de carbón de Perú son la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, las importaciones de carbón de Perú son la cifra de Peru, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1898 a 1908, la producción de carbón de Perú es la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, la producción de carbón de Perú es la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, la producción de carbón de Perú es la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, la producción de carbón de Perú es la cifra de Peru, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Perú es la cifra de Peru, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- De 1963 a 1964, las exportaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- De 1966 a 1967, las exportaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- En 1974, las exportaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- De 1978 a 1989, las exportaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- De 2010 a 2024, las exportaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1964, las importaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- En 1966, las importaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- En 1981, las importaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+- De 1987 a 1989, las importaciones de gas de Perú son la cifra de Peru, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1925 a 1941, la producción de gas de Perú es la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1949 a 2024, la producción de gas de Perú es la cifra de Peru, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1900 a 1908, el consumo aparente de petróleo de Perú es la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, el consumo aparente de petróleo de Perú es la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, el consumo aparente de petróleo de Perú es la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, el consumo aparente de petróleo de Perú es la cifra de Peru, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1902 a 1908, las exportaciones de petróleo de Perú son la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, las exportaciones de petróleo de Perú son la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, las exportaciones de petróleo de Perú son la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, las exportaciones de petróleo de Perú son la cifra de Peru, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1901 a 1908, las importaciones de petróleo de Perú son la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1917, las importaciones de petróleo de Perú son la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1920 a 1921, las importaciones de petróleo de Perú son la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, las importaciones de petróleo de Perú son la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, las importaciones de petróleo de Perú son la cifra de Peru, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1884 a 1908, la producción de petróleo de Perú es la cifra de Peru (1884-1909), el territorio de ese tramo.
+- De 1909 a 1921, la producción de petróleo de Perú es la cifra de Peru (1909-1922), el territorio de ese tramo.
+- De 1922 a 1941, la producción de petróleo de Perú es la cifra de Peru (1922-1942), el territorio de ese tramo.
+- De 1942 a 2024, la producción de petróleo de Perú es la cifra de Peru, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Perú, la producción de carbón sale de Mitchell, International Historical Statistics en 1898, 1900-1901, 1904-1919, 1924, 1927 y 1930, de Mohr y colaboradores, proyección de combustibles fósiles en 1899 y 1902-1903, de BGS, World Mineral Statistics en 1920-1923, 1925-1926, 1928-1929, 1931-1949 y 2024, de ONU, Estadísticas de energía (desde 1950) en 1950-2008 y 2010-2023 y de Our World in Data, Energy en 2009. De los 127 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1898 | 1930 | 22 | 123,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1899 | 1903 | 3 | 3,5 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 2024 | 28 | 120,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 241,5 | Las cifras pueden publicarse citando la fuente. |
+| Our World in Data, Energy | 2009 | 2009 | 1 | 3,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1920: cifra impresa 372 Thousands of long tons, página 155 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 352 Thousands of long tons, página 155 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 298 Thousands of long tons, página 61 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 126 años (99,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Perú, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1923, 1925-1929 y 1931-1947, de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de ONU, Estadísticas de energía (desde 1950) en 1950-2019 y 2021-2022 y de EIA, International Energy Statistics en 2020 y desde 2023. De los 165 años de la serie, 102 tienen cifra de fuente; el resto son 51 años estimados y 12 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 26 | 16,0 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 1,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 507,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2020 | 2024 | 3 | 23,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 57.746 Long ton, página 90 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1921: cifra impresa 65.172 Long ton, página 177 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 63.513 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1920: cifra impresa 60.667 Long ton, página 177 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 81 años (49,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 6 años (3,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 12 años (7,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 51 años (30,9 % de los años de la serie).
+- Cero impreso en la fuente: 15 años (9,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el consumo publicado del territorio.
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868-1869: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1867-1870. Serie guía: el consumo publicado del territorio.
+- 1870: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1871: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1870-1872. Serie guía: el consumo publicado del territorio.
+- 1872-1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el consumo publicado del territorio.
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el consumo publicado del territorio.
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1883: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1879. Serie guía: el consumo publicado del territorio.
+- 1884-1900: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1901. Serie guía: el consumo publicado del territorio.
+- 1901-1902: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1903-1904: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1902-1905. Serie guía: el consumo publicado del territorio.
+- 1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1908: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1905. Serie guía: el consumo publicado del territorio.
+- 1909-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: el consumo publicado del territorio.
+- 1930: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el consumo publicado del territorio.
+- 1948-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1947-1950.
+
+## Carbón · Exportaciones
+
+En Perú, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1922 y 1938-1948, de ONU, Estadísticas de energía (desde 1950) en 1950-1985, 2005-2019 y 2021-2022, de UN Comtrade en 1992, 1994-2000 y 2003 y de EIA, International Energy Statistics en 2020 y desde 2023. De los 123 años de la serie, 79 tienen cifra de fuente; el resto son 41 años estimados, 2 años observados y reescalados y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1948 | 14 | 5,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 53 | 114,6 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1992 | 2003 | 9 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2020 | 2024 | 3 | 93,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1946: cifra impresa 55.398 Long tons, página 84 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 47.277 Long tons, página 84 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 24.820 Long tons, página 84 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 43 años (35,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 7 años (5,7 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 41 años (33,3 % de los años de la serie).
+- Cero impreso en la fuente: 29 años (23,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1902: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1903-1908: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1902. Serie guía: la producción del territorio.
+- 1909-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1923-1937: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1922-1938.
+- 1949: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1948. Serie guía: la producción del territorio.
+- 1986-1991: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1985-1992.
+- 1993: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1992-1994. Serie guía: la producción del territorio.
+- 2004: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2003-2005.
+
+## Carbón · Consumo aparente
+
+En Perú, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 169 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Perú, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1884-1895, de USGS, Mineral Resources of the United States en 1896-1912, de BGS, World Mineral Statistics en 1913-1949 y desde 2023 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 141 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1884 | 1895 | 12 | 3,9 | Las cifras pueden publicarse citando la fuente. |
+| USGS, Mineral Resources of the United States | 1896 | 1912 | 17 | 72,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 2024 | 39 | 2.601,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 16.443,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 2.286.977 Long tons, página 281 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 2.272.059 Long tons, página 281 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 2.217.424 Long tons, página 276 (lectura automática de la tabla del PDF).
+- Etemad y Luciani, World Energy Production, 1892: cifra impresa 22 (thousand metric tons), página 154 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1891: cifra impresa 15 (thousand metric tons), página 154 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1893: cifra impresa 15 (thousand metric tons), página 154 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USGS, Mineral Resources of the United States, 1908: cifra impresa - barrels of 42 gallons + Thousands of barrels of 42 U.S. gallons, página 957 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1912: cifra impresa 1.751.143 barrels of 42 gallons, página 957 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1911: cifra impresa 1.368.274 barrels of 42 gallons, página 957 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 115 años (81,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 14 años (9,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 12 años (8,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Perú, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923, 1925-1927 y 1931-1947, de Imperial Institute, Statistical Summary (lectura anterior) en 1924 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 122 años de la serie, 98 tienen cifra de fuente; el resto son 12 años estimados, 10 años de cota mínima y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 24 | 11,0 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 0,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 10.388,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 3.471 Long ton, página 234 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1923: cifra impresa 41.761 Long ton, página 226 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 31.222 Long tons, página 326 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 29.090 , página 251 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (74,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 6 años (4,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (8,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (9,7 % de los años de la serie).
+- Sin dato: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1908: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1909-1910: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928-1930: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1927-1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Perú, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1902-1919, 1924 y 1948-1949, de BGS, World Mineral Statistics en 1920-1923 y 1925-1947 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 123 años de la serie, 121 tienen cifra de fuente; el resto son 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1902 | 1949 | 21 | 199,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1947 | 27 | 1.414,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 7.103,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1936: cifra impresa 1.987.683 Long tons, página 302 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 1.983.820 Long tons, página 302 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 1.946.155 Long tons, página 297 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 101 años (82,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 20 años (16,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Perú, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 125 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Perú, la producción de gas sale de Etemad y Luciani, World Energy Production en 1925, 1929, 1933 y 1937-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-1962 y 1964-2022, de Mitchell, International Historical Statistics en 1963 y de Energy Institute, Statistical Review of World Energy desde 2023. De los 93 años de la serie, 80 tienen cifra de fuente; el resto son 13 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1925 | 1938 | 5 | 115,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 7.335,3 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1963 | 1963 | 1 | 15,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 1.127,8 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1937: cifra impresa 810 (millions cubic meters), página 126 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1938: cifra impresa 744 (millions cubic meters), página 136 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1933: cifra impresa 654 (millions cubic meters), página 136 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 78 años (78,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (13,0 % de los años de la serie).
+- Sin dato: 7 años (7,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926-1928: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1925-1929.
+- 1930-1932: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1929-1933. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1934-1936: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1933-1937.
+- 1939-1941: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1938. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Gas · Importaciones
+
+En Perú, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 20 años (50,0 % de los años de la serie).
+- Sin dato: 20 años (50,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Perú, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2010-2022 y de EIA, International Energy Statistics desde 2023. De los 44 años de la serie, 15 tienen cifra de fuente; el resto son 29 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2010 | 2022 | 13 | 2.431,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 335,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 13 años (17,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 29 años (38,7 % de los años de la serie).
+- Sin dato: 31 años (41,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Perú, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

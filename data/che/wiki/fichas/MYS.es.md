@@ -1,0 +1,468 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Malasia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Malasia: 12 series (combustible por flujo) entre 1912 y 2024; el 53,2 % de los valores es observado en la fuente, el 22,8 % derivado, el 4,2 % estimado, el 6,8 % cero (publicado o por regla) y el 3,8 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1946 a 1949, el consumo aparente de carbón de Malasia es la suma de sus partes; aquí solo entra Malayan Union / Federation of Malaya (1946-1957).
+- De 1950 a 1956, el consumo aparente de carbón de Malasia es la suma de 2 territorios históricos: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, el consumo aparente de carbón de Malasia es la suma de 2 territorios históricos: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1970 a 2024, el consumo aparente de carbón de Malasia es la cifra de Malaysia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1946 a 1949, las exportaciones de carbón de Malasia son la suma de sus partes; aquí solo entra Malayan Union / Federation of Malaya (1946-1957).
+- En 1950, las exportaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1951 a 1952, las exportaciones de carbón de Malasia son la suma de 2 territorios históricos: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- En 1953, las exportaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- En 1954, las exportaciones de carbón de Malasia son la suma de 2 territorios históricos: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- En 1955, las exportaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- En 1956, las exportaciones de carbón de Malasia son la suma de 2 territorios históricos: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- En 1957, las exportaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1958 a 1959, las exportaciones de carbón de Malasia son la suma de 2 territorios históricos: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1960 a 1962, las exportaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1965 a 2024, las exportaciones de carbón de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1946 a 1956, las importaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, las importaciones de carbón de Malasia son la suma de 3 territorios históricos: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1965 a 2024, las importaciones de carbón de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1920 a 1923, la producción de carbón de Malasia es la suma de sus partes; aquí solo entra Sarawak (Brooke Raj / Crown Colony).
+- De 1924 a 1933, la producción de carbón de Malasia es la suma de 2 territorios históricos: British North Borneo + Sarawak (Brooke Raj / Crown Colony).
+- De 1946 a 1949, la producción de carbón de Malasia es la suma de sus partes; aquí solo entra Malayan Union / Federation of Malaya (1946-1957).
+- De 1950 a 1956, la producción de carbón de Malasia es la suma de 2 territorios históricos: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, la producción de carbón de Malasia es la suma de 2 territorios históricos: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1963 a 1964, la producción de carbón de Malasia es entre el 100,0 % y el 100,0 % del de Malaysia (1963-1965), con la cuota interpolada entre los años 1960-1988. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1970 a 2024, la producción de carbón de Malasia es la cifra de Malaysia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1934 a 1962, el consumo aparente de gas de Malasia es la suma de sus partes; aquí solo entra Sarawak (Brooke Raj / Crown Colony).
+- De 1970 a 2024, el consumo aparente de gas de Malasia es la cifra de Malaysia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1962, las exportaciones de gas de Malasia son la suma de sus partes; aquí solo entra Sarawak (Brooke Raj / Crown Colony).
+- De 1978 a 2024, las exportaciones de gas de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1934 a 1962, las importaciones de gas de Malasia son la suma de sus partes; aquí solo entra Sarawak (Brooke Raj / Crown Colony).
+- De 1970 a 1977, las importaciones de gas de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+- De 2003 a 2024, las importaciones de gas de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1950 a 1962, la producción de gas de Malasia es la suma de sus partes; aquí solo entra Sarawak (Brooke Raj / Crown Colony).
+- De 1969 a 2024, la producción de gas de Malasia es la cifra de Malaysia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1946 a 1956, el consumo aparente de petróleo de Malasia es la suma de 3 territorios históricos: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, el consumo aparente de petróleo de Malasia es la suma de 3 territorios históricos: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1965 a 2024, el consumo aparente de petróleo de Malasia es la cifra de Malaysia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1946 a 1956, las exportaciones de petróleo de Malasia son la suma de 2 territorios históricos: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, las exportaciones de petróleo de Malasia son la suma de 3 territorios históricos: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1965 a 2024, las exportaciones de petróleo de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1946 a 1956, las importaciones de petróleo de Malasia son la suma de 3 territorios históricos: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, las importaciones de petróleo de Malasia son la suma de 3 territorios históricos: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- De 1965 a 2024, las importaciones de petróleo de Malasia son la cifra de Malaysia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1912 a 1956, la producción de petróleo de Malasia es la suma de sus partes; aquí solo entra Sarawak (Brooke Raj / Crown Colony).
+- De 1957 a 1962, la producción de petróleo de Malasia es la suma de 2 territorios históricos: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- En 1963, la producción de petróleo de Malasia es entre el 100,0 % y el 100,0 % del de Malaysia (1963-1965), con la cuota interpolada entre los años 1962-1963. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1964, la producción de petróleo de Malasia es entre el 100,0 % y el 100,0 % del de Malaysia (1963-1965), con la cuota interpolada entre los años 1963-1964. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 1965 a 2024, la producción de petróleo de Malasia es la cifra de Malaysia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Malasia, la producción de carbón sale de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de BGS, World Mineral Statistics en 1925-1926, 1928-1933 y 1946-1962, de Mitchell, International Historical Statistics en 1963-1964, de EIA, International Energy Statistics en 1980-1983 y 2024 y de ONU, Estadísticas de energía (desde 1950) en 1984-2023. De los 88 años de la serie, 73 tienen cifra de fuente; el resto son 10 años con cero por regla y 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 2,4 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1962 | 25 | 70,6 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1963 | 1964 | 2 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1980 | 2024 | 5 | 86,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1984 | 2023 | 40 | 1.336,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 90.000 (Long tons.), página 61 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1950: cifra impresa 415.777 Long tons, página 76 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1955: cifra impresa 206.118 Long tons, página 80 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 386.898 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 46 años (43,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,8 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (11,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (11,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 12 años (11,4 % de los años de la serie).
+- Sin dato: 17 años (16,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En Malasia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1946-1956, 1958-1960 y 1962, de ONU, Estadísticas de energía (desde 1950) en 1957, 1961, 1970-1995, 1997-2006, 2009-2015 y 2017-2023 y de EIA, International Energy Statistics en 1996, 2007-2008, 2016 y 2024. De los 77 años de la serie, 72 tienen cifra de fuente; el resto son 5 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1962 | 17 | 27,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2023 | 52 | 11.842,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1996 | 2024 | 5 | 2.227,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 211.165 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 135.648 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 125.820 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 63 años (79,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 5 años (6,3 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 8 años (10,1 % de los años de la serie).
+- Sin dato: 2 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1946-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1939-1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1951-1952: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1950-1953. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1961-1962: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1960. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1965-1969: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1970-1974. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Malasia, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1946-1956, 1958-1960 y 1962, de Darmstadter y otros, Energy in the World Economy en 1957 y 1961, de EIA, International Energy Statistics en 1980-1983, 1996, 2007-2008 y 2016 y desde 2020 y de ONU, Estadísticas de energía (desde 1950) en 1984-1995, 1997-2006, 2009-2015 y 2017-2019. De los 77 años de la serie, 62 tienen cifra de fuente; el resto son 13 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1962 | 17 | 0,2 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1950 | 1962 | 7 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 13 | 37,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1984 | 2019 | 32 | 87,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1946: cifra impresa 2.002 Long tons, página 80 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.581 Long tons, página 80 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1951: cifra impresa 1.209 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 0 10^3 m.t. coal equiv., página 368 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1953: cifra impresa 0 10^3 m.t. coal equiv., página 368 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1955: cifra impresa 0 10^3 m.t. coal equiv., página 368 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 40 años (50,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (16,5 % de los años de la serie).
+- Cero impreso en la fuente: 9 años (11,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,5 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 11 años (13,9 % de los años de la serie).
+- Sin dato: 2 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1965-1977: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1978. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1978-1979: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1988-1989. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Malasia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 72 años (91,1 % de los años de la serie).
+- Sin dato: 7 años (8,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Malasia, la producción de petróleo sale de Mitchell, International Historical Statistics en 1912, de BGS, World Mineral Statistics en 1913-1941, 1944 y 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1956 y 1970-2023, de Etemad y Luciani, World Energy Production en 1957-1969 y de EIA, International Energy Statistics en 2024. De los 113 años de la serie, 110 tienen cifra de fuente; el resto son 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1912 | 1912 | 1 | 0,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 34 | 405,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 67 | 58.693,4 | Las cifras pueden publicarse citando la fuente. |
+| Etemad y Luciani, World Energy Production | 1957 | 1969 | 13 | 53,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.015,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 748.405 Long tons, página 238 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1928: cifra impresa 739.227 Long tons, página 238 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1926: cifra impresa 701.429 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1969: cifra impresa 447 (thousand metric tons), página 146 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1968: cifra impresa 202 (thousand metric tons), página 146 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1957: cifra impresa 67 (thousand metric tons), página 146 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 107 años (94,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 2 años (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1942-1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1941-1944. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Petróleo · Importaciones
+
+En Malasia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1946-1949 y 1953-1956 y de ONU, Estadísticas de energía (desde 1950) en 1950-1952, 1957-1962 y 1970-2022. De los 77 años de la serie, 70 tienen cifra de fuente; el resto son 7 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1959 | 13 | 2.117,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 66 | 35.215,1 | Las cifras pueden publicarse citando la fuente. |
+| Darmstadter y otros, Energy in the World Economy | 1957 | 1960 | 2 | 4,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1956: cifra impresa 6.585.055 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1955: cifra impresa 6.120.430 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1954: cifra impresa 5.455.443 Long tons, página 255 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1960: cifra impresa 62 10^3 m.t., página 368 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1957: cifra impresa 35 10^3 m.t., página 368 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 66 años (83,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 7 años (8,9 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 4 años (5,1 % de los años de la serie).
+- Sin dato: 2 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1946-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1939-1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1965-1969: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1970-1974. Serie guía: lo que declaran los socios comerciales.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Malasia, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1962 y 1970-2022 y de Mitchell, International Historical Statistics en 1965-1969. De los 77 años de la serie, 75 tienen cifra de fuente; el resto son 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1956 | 11 | 1.202,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 66 | 49.859,5 | Las cifras pueden publicarse citando la fuente. |
+| Darmstadter y otros, Energy in the World Economy | 1957 | 1962 | 4 | 1,0 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1965 | 1969 | 5 | 951,7 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1956: cifra impresa 3.198.841 Long tons, página 252 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 3.269.145 Long tons, página 230 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1955: cifra impresa 2.801.028 Long tons, página 252 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1960: cifra impresa 8 10^3 m.t., página 368 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 6 10^3 m.t., página 368 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1962: cifra impresa 6 10^3 m.t., página 368 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 68 años (86,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 5 años (6,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,5 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 2 años (2,5 % de los años de la serie).
+- Sin dato: 2 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1958-1959: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1957-1960. La cifra está dentro de una suma de partes o de un reparto.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Malasia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 77 años (97,5 % de los años de la serie).
+- Sin dato: 2 años (2,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Malasia, la producción de gas sale de Our World in Data, Energy en 1969, de ONU, Estadísticas de energía (desde 1950) en 1970-1981 y 1983-2023, de EIA, International Energy Statistics en 1982 y de Energy Institute, Statistical Review of World Energy en 2024. De los 69 años de la serie, 56 tienen cifra de fuente; el resto son 13 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Our World in Data, Energy | 1969 | 1969 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 53 | 62.806,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1982 | 1982 | 1 | 55,5 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 2.630,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 54 años (72,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 13 años (17,3 % de los años de la serie).
+- Sin dato: 6 años (8,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Malasia, las importaciones de gas salen de BGS, World Mineral Statistics en 1934-1940 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-1962 y 2003-2023. De los 59 años de la serie, 45 tienen cifra de fuente; el resto son 8 años con cero por regla y 6 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1934 | 1949 | 11 | 10,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 34 | 5.164,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.663.614 1,000 cu. ft., página 242 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 1.510.077 1,000 cu. ft., página 256 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 1.260.123 1,000 cu. ft., página 242 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 45 años (49,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (6,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (8,8 % de los años de la serie).
+- Sin dato: 32 años (35,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1941-1945: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1940-1946. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exportaciones
+
+En Malasia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1978-2023 y de EIA, International Energy Statistics en 2024. De los 60 años de la serie, 47 tienen cifra de fuente; el resto son 13 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1978 | 2023 | 46 | 30.339,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.276,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 46 años (61,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 13 años (17,3 % de los años de la serie).
+- Sin dato: 15 años (20,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Malasia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 84 años (92,3 % de los años de la serie).
+- Sin dato: 7 años (7,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

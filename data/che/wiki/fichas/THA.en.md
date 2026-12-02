@@ -1,0 +1,396 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Thailand: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Thailand: 12 series (fuel by flow) between 1867 and 2024; 43.9 % of the values are observed in the source, 26.9 % derived, 9.9 % estimated, 7.1 % zero (published or by rule) and 2.5 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), Energy Institute, Statistical Review of World Energy, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1867 to 1892, apparent coal consumption in Thailand is 100.0 % of that of Thailand (to 1893), with the 1909 share applied to all years. The share lies up to 42 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1909 to 2024, apparent coal consumption in Thailand is the figure of Thailand, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1962 to 2024, coal exports in Thailand are the figure of Thailand, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1867 to 1892, coal imports in Thailand are the figure of Thailand (to 1893), the territory of that stretch.
+- From 1909 to 2024, coal imports in Thailand are the figure of Thailand, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1952 to 2024, coal production in Thailand is the figure of Thailand, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1981 to 2024, apparent gas consumption in Thailand is the figure of Thailand, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1961, gas exports in Thailand are the figure of Thailand, the territory of that stretch.
+- In 1988, gas exports in Thailand are the figure of Thailand, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1961, gas imports in Thailand are the figure of Thailand, the territory of that stretch.
+- From 1998 to 2024, gas imports in Thailand are the figure of Thailand, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1981 to 2024, gas production in Thailand is the figure of Thailand, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1905 to 1906, apparent oil consumption in Thailand is the figure of Thailand (1904-1907), the territory of that stretch.
+- From 1909 to 1918, apparent oil consumption in Thailand is the figure of Thailand, the territory of that stretch.
+- From 1920 to 2024, apparent oil consumption in Thailand is the figure of Thailand, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1954 to 2024, oil exports in Thailand are the figure of Thailand, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1905 to 1906, oil imports in Thailand are the figure of Thailand (1904-1907), the territory of that stretch.
+- From 1909 to 1918, oil imports in Thailand are the figure of Thailand, the territory of that stretch.
+- From 1920 to 2024, oil imports in Thailand are the figure of Thailand, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1960 to 2024, oil production in Thailand is the figure of Thailand, the territory of that stretch.
+
+## Coal · Production
+
+In Thailand, coal production comes from UN Energy Statistics (from 1950) in 1952-2023 and from Energy Institute, Statistical Review of World Energy in 2024. All 73 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1952 | 2023 | 72 | 6,860.0 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 130.5 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 72 years (98.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Thailand, coal imports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, and 1937-1938 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 142 years in the series, 79 have a source figure; the rest are 56 years estimated, 6 years lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1938 | 5 | 6.3 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 9,840.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 56 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 52 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 50 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 65 years (41.1 % of the years in the series).
+- Observed, no overlap year to splice: 5 years (3.2 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.6 % of the years in the series).
+- Lower bound: sum of what is known: 6 years (3.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 56 years (35.4 % of the years in the series).
+- Zero printed in the source: 9 years (5.7 % of the years in the series).
+- No data: 16 years (10.1 % of the years in the series).
+
+### Gap filling
+
+- 1867: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1868-1869: Trend of the world index, anchored on two figures. Anchor years: 1867-1870. Guide series: the world index (source figures, matched sample).
+- 1870-1872: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1873-1876: Trend of the world index, anchored on two figures. Anchor years: 1872-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Trend of the world index, anchored on two figures. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample).
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1892: Extension after the last figure with the rate of the world index. Anchor year: 1879. Guide series: the world index (source figures, matched sample).
+- 1909-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1926-1928: Trend of the regional index, anchored on two figures. Anchor years: 1925-1929. Guide series: the index of Asia (source figures, matched sample).
+- 1930-1932: Trend of the regional index, anchored on two figures. Anchor years: 1929-1933. Guide series: the index of Asia (source figures, matched sample).
+- 1934-1936: Trend of the regional index, anchored on two figures. Anchor years: 1933-1937. Guide series: the index of Asia (source figures, matched sample).
+- 1939-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Asia (source figures, matched sample).
+- 1945-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Coal · Exports
+
+In Thailand, coal exports come from UN Energy Statistics (from 1950) in 1962-2000 and 2008-2023, from IEA, World Energy Balances Highlights in 2001-2007, and from EIA, International Energy Statistics in 2024. All 63 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1962 | 2023 | 55 | 22.3 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2001 | 2007 | 7 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 23 years (36.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.6 % of the years in the series).
+- Zero printed in the source: 39 years (61.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Apparent consumption
+
+In Thailand, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 116 years (73.4 % of the years in the series).
+- Apportioned among today's countries with a share: 26 years (16.5 % of the years in the series).
+- No data: 16 years (10.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Thailand, oil production comes from UN Energy Statistics (from 1950) in 1960-1980 and 1982-2023, from EIA, International Energy Statistics in 1981, and from BGS, World Mineral Statistics in 2024. All 65 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1960 | 2023 | 63 | 17,804.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1981 | 1981 | 1 | 0.7 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 2024 | 2024 | 1 | 591.9 | Licence not yet decided. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 64 years (98.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Thailand, oil imports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, and 1937-1938 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 117 years in the series, 79 have a source figure; the rest are 35 years estimated, 2 years lower bound, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1938 | 5 | 18.8 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 68,915.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 117 10^3 m.t., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 112 10^3 m.t., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 96 10^3 m.t., page 377 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 74 years (61.7 % of the years in the series).
+- Observed, no overlap year to splice: 5 years (4.2 % of the years in the series).
+- Estimated from the partner's report: 1 year (0.8 % of the years in the series).
+- Lower bound: sum of what is known: 2 years (1.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 35 years (29.2 % of the years in the series).
+- No data: 3 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906: Extension after the last figure with the rate of the world index. Anchor year: 1905. Guide series: the world index (source figures, matched sample).
+- 1909-1911: Backcast before the first figure with the rate of the world index. Anchor year: 1912. Guide series: the world index (source figures, matched sample).
+- 1912: Lower bound: what the trading partners declare. Guide series: United States.
+- 1913-1918: Extension after the last figure with the rate of the world index. Anchor year: 1912. Guide series: the world index (source figures, matched sample).
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1926-1928: Trend of the regional index, anchored on two figures. Anchor years: 1925-1929. Guide series: the index of Asia (source figures, matched sample).
+- 1930-1932: Trend of the regional index, anchored on two figures. Anchor years: 1929-1933. Guide series: the index of Asia (source figures, matched sample).
+- 1934-1936: Trend of the regional index, anchored on two figures. Anchor years: 1933-1937. Guide series: the index of Asia (source figures, matched sample).
+- 1939-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Extension after the last figure with the rate of the world index. Anchor year: 1938. Guide series: the world index (source figures, matched sample).
+- 1943-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Asia (source figures, matched sample).
+- 1945-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Thailand, oil exports come from UN Energy Statistics (from 1950) in 1954-2023. Of the 71 years in the series, 70 have a source figure; the rest is 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1954 | 2023 | 70 | 12,650.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 70 years (98.6 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.4 % of the years in the series).
+
+### Gap filling
+
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Thailand, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 117 years (97.5 % of the years in the series).
+- No data: 3 years (2.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Thailand, gas production comes from UN Energy Statistics (from 1950) in 1981-2023 and from Energy Institute, Statistical Review of World Energy in 2024. All 44 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1981 | 2023 | 43 | 27,022.6 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1,058.1 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 43 years (97.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (2.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Thailand, gas imports come from UN Energy Statistics (from 1950) in 1998-2023 and from EIA, International Energy Statistics in 2024. Of the 39 years in the series, 27 have a source figure; the rest are 12 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1998 | 2023 | 26 | 9,792.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 703.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 26 years (34.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 12 years (16.0 % of the years in the series).
+- No data: 36 years (48.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Thailand, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 13 years (33.3 % of the years in the series).
+- No data: 26 years (66.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Thailand, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 44 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

@@ -1,0 +1,309 @@
+// CHE · página de países: selector (globo + buscador + lista) y ficha por país.
+import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, filas, tip } from './comun.js';
+import { globo } from './globo.js';
+import { lineas, apiladas, tiras, prepararCodigos, leyendaProcedencia } from './graficas.js';
+
+arrancar('pais.html');
+const C = await prepararCodigos();
+const indice = await cargar('indice.json');
+const porIso = new Map(indice.map((p) => [p.iso3, p]));
+await avisoProvisional(document.getElementById('ficha'));
+
+export const COLOR = {
+  co2_carbon: '#2a2a2a', co2_petroleo: '#ee5a24', co2_gas: '#4b92dc', co2_otros: '#9a948a', co2_fosil: '#15181e',
+  co2_cemento: '#b9b2a4', co2_antorcha: '#e3a92f', co2_suelo: '#6f8f3a',
+  ch4_ganado: '#a0572f', ch4_agri: '#d0915c', ch4_energia: '#575d68', ch4_ippu: '#9aa0a8', ch4_residuos: '#8c7aa8', ch4_otros: '#c8ccd2',
+  n2o_ganado: '#7a5230', n2o_agri: '#9bb35a', n2o_energia: '#3f454f', n2o_ippu: '#b3b8bf', n2o_residuos: '#6d5c8a', n2o_otros: '#d9dce0',
+  carbon: '#2a2a2a', petroleo: '#ee5a24', gas: '#4b92dc',
+};
+const FLUJOS = [['prod', 'producción (extracción)', 'production (extraction)'], ['imp', 'importaciones', 'imports'],
+  ['exp', 'exportaciones', 'exports'], ['cons', 'consumo aparente', 'apparent consumption']];
+const COMBS = [['carbon', 'carbón', 'coal'], ['petroleo', 'petróleo', 'oil'], ['gas', 'gas', 'gas']];
+const GWP_FOSIL = new Set(['ch4_energia', 'ch4_ippu']);
+
+// ───────── selector ─────────
+const valorCO2 = (p) => p.r?.co2_fosil_acum_mt ?? null;
+const maxCO2 = d3.max(indice, valorCO2);
+const escala = d3.scaleSequentialLog([30, maxCO2], (k) => d3.interpolateRgb('#fbf8f2', '#2b3340')(Math.pow(k, 1.35))).clamp(true);
+const colorPais = (iso) => { const p = porIso.get(iso); const v = p && valorCO2(p); return v > 0 ? escala(v) : '#e7e2d7'; };
+document.getElementById('sel-ley').innerHTML = `<span>${t('CO2 fósil acumulado', 'Cumulative fossil CO2')}</span>
+  <span class="grad" style="background:linear-gradient(90deg,#fbf8f2,#c9c7c1,#2b3340)"></span><span>${t('poco', 'low')} → ${fmt(maxCO2 / 1000, 0)} Gt</span>`;
+
+const G = await globo(document.getElementById('globo'), {
+  alSeleccionar: (iso) => porIso.has(iso) && elegir(iso, true),
+  alPasar: (iso, ev) => {
+    const p = iso && porIso.get(iso);
+    if (!p) return tip(null);
+    tip(`<b>${nombre(p)}</b><br>${t('CO2 fósil acumulado', 'Cumulative fossil CO2')}: ${p.r?.co2_fosil_acum_mt != null ? fmt(p.r.co2_fosil_acum_mt / 1000, 2) + ' Gt' : '—'}
+      ${p.r?.co2_fosil_che_pct != null ? `<br><span class="t-est">${fmt(p.r.co2_fosil_che_pct, 1)} % ${t('reestimado por CHE', 're-estimated by CHE')}</span>` : ''}`, ev);
+  },
+});
+G.colorear(colorPais);
+
+let orden = 'co2';
+const lista = document.getElementById('lista');
+const buscar = document.getElementById('buscar');
+function pintarLista() {
+  const q = sinTildes(buscar.value.trim());
+  let ps = indice.filter((p) => !q || sinTildes(p.es).includes(q) || sinTildes(p.en).includes(q) || p.iso3.toLowerCase() === q);
+  if (orden === 'co2') ps.sort((a, b) => (valorCO2(b) ?? -1) - (valorCO2(a) ?? -1));
+  else if (orden === 'che') ps.sort((a, b) => (b.r?.co2_fosil_che_pct ?? -1) - (a.r?.co2_fosil_che_pct ?? -1));
+  else ps.sort((a, b) => nombre(a).localeCompare(nombre(b)));
+  lista.innerHTML = ps.map((p) => {
+    const v = orden === 'che' ? p.r?.co2_fosil_che_pct : valorCO2(p);
+    const max = orden === 'che' ? 100 : maxCO2;
+    const w = v ? Math.sqrt(v / max) * 100 : 0;
+    const cifra = orden === 'che' ? (v != null ? fmt(v, 1) + ' %' : '—') : (v != null ? fmt(v / 1000, 2) + ' Gt' : '—');
+    return `<button type="button" data-iso="${p.iso3}">${nombre(p)} <span class="cifra">${cifra}</span><span class="barra"><i style="width:${w}%"></i></span></button>`;
+  }).join('');
+  return ps;
+}
+lista.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) elegir(b.dataset.iso, true); });
+buscar.addEventListener('input', pintarLista);
+buscar.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { const ps = pintarLista(); if (ps[0]) elegir(ps[0].iso3, true); } });
+document.getElementById('orden').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  orden = b.dataset.o;
+  document.querySelectorAll('#orden button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  pintarLista();
+});
+pintarLista();
+
+async function elegir(iso, desplazar) {
+  history.replaceState(null, '', `?iso=${iso}`);
+  G.elegir(iso);
+  lista.querySelectorAll('button').forEach((b) => b.classList.toggle('activo', b.dataset.iso === iso));
+  await pintarFicha(iso);
+  if (desplazar) document.getElementById('ficha').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ───────── ficha ─────────
+function suma(fs, filtro = () => true) { return fs.reduce((a, f) => a + (f.v != null && filtro(f) ? f.v : 0), 0); }
+function rango(fs) { const c = fs.filter((f) => f.v != null); return c.length ? [c[0].y, c[c.length - 1].y] : null; }
+function ultimo(fs, soloObs) { for (let i = fs.length - 1; i >= 0; i--) if (fs[i].v != null && (!soloObs || fs[i].e === 'obs')) return fs[i]; return null; }
+
+async function pintarFicha(iso) {
+  const caja = document.getElementById('ficha');
+  caja.querySelectorAll(':scope > :not(.caja-aviso)').forEach((n) => n.remove());
+  const cargando = document.createElement('p'); cargando.className = 'cargando envoltura'; cargando.textContent = t('Cargando la ficha…', 'Loading…');
+  caja.append(cargando);
+  const [core, det] = await Promise.all([cargar(`paises/${iso}.json`), cargar(`paises/${iso}.det.json`).catch(() => null)]);
+  const F = { ...core, notas: det?.notas || [], unidades: det?.unidades || [], ediciones: det?.ediciones || [] };
+  const S = {};
+  for (const [k, s] of Object.entries(core.series)) S[k] = filas({ ...s, imp: det?.imp?.[k] });
+  const lab = (k) => (core.series[k] ? t(core.series[k].es, core.series[k].en) : k);
+  cargando.remove();
+
+  // cifras de cabecera
+  const fos = S.co2_fosil || [];
+  const acum = suma(fos), acumChe = suma(fos, (f) => f.e === 'est');
+  const rf = rango(fos);
+  const pubMismos = fos.filter((f) => f.e === 'est' && f.p != null);
+  const nuestroMismos = suma(pubMismos), gcpMismos = pubMismos.reduce((a, f) => a + f.p, 0);
+  const suelo = S.co2_suelo || [];
+  const pib = S.pib_pc && ultimo(S.pib_pc, true), idh = S.idh && ultimo(S.idh);
+  const pob = S.pob && ultimo(S.pob);
+  const prodIni = ['carbon', 'petroleo', 'gas'].map((c) => S[`ene_${c}_prod`]).filter(Boolean)
+    .map((fs) => fs.find((f) => f.v > 0 && (f.e === 'obs' || f.e === 'obs_reesc'))).filter(Boolean);
+  const primerObs = prodIni.length ? d3.min(prodIni, (f) => f.y) : null;
+
+  const cab = document.createElement('div');
+  cab.innerHTML = `
+  <section class="f-cab grano"><div class="envoltura">
+    <p class="etiqueta">${t('Ficha de país', 'Country sheet')} · ${core.iso3}</p>
+    <h2>${nombre(core)}</h2>
+    <div class="f-reg">${core.regm || core.reg || ''}</div>
+    <div class="kpis">
+      <div class="kpi"><div class="k-t">${t('CO2 fósil acumulado', 'Cumulative fossil CO2')}</div><div class="k-n">${acum ? fmt(acum / 1000, 2) : '—'}</div><div class="k-u">Gt CO2${rf ? ` · ${rf[0]}–${rf[1]}` : ''}</div></div>
+      <div class="kpi che"><div class="k-t">${t('Reestimado por CHE', 'Re-estimated by CHE')}</div><div class="k-n">${acum ? fmt(100 * acumChe / acum, 1) + ' %' : '—'}</div><div class="k-u">${t('de ese acumulado', 'of that total')}</div></div>
+      <div class="kpi"><div class="k-t">${t('CO2 de usos del suelo', 'Land-use CO2')}</div><div class="k-n">${suelo.length ? fmt(suma(suelo) / 1000, 2) : '—'}</div><div class="k-u">Gt CO2 ${t('acumulado', 'cumulative')}</div></div>
+      <div class="kpi"><div class="k-t">${t('Primera extracción observada', 'First observed extraction')}</div><div class="k-n">${primerObs ?? '—'}</div><div class="k-u">${t('carbón, petróleo o gas', 'coal, oil or gas')}</div></div>
+      <div class="kpi"><div class="k-t">${t('PIB por habitante', 'GDP per capita')}</div><div class="k-n">${pib ? fmt(pib.v, 0) : '—'}</div><div class="k-u">int$ 2011${pib ? ' · ' + pib.y : ''}</div></div>
+      <div class="kpi"><div class="k-t">${t('IDH reestimado', 'Re-estimated HDI')}</div><div class="k-n">${idh ? fmt(idh.v, 3) : '—'}</div><div class="k-u">${idh ? idh.y : ''}</div></div>
+      <div class="kpi"><div class="k-t">${t('Población', 'Population')}</div><div class="k-n">${pob ? fmt(pob.v / 1e6, 1) : '—'}</div><div class="k-u">${t('millones', 'million')}${pob ? ' · ' + pob.y : ''}</div></div>
+    </div>
+  </div></section>
+  <nav class="f-nav"><div class="envoltura">
+    <a href="#f-emi"><span class="num">01</span>${t('emisiones', 'emissions')}</a>
+    <a href="#f-ene"><span class="num">02</span>${t('energía fósil', 'fossil energy')}</a>
+    <a href="#f-pib"><span class="num">03</span>${t('PIB y población', 'GDP and population')}</a>
+    <a href="#f-idh"><span class="num">04</span>${t('IDH', 'HDI')}</a>
+    <a href="#f-cal"><span class="num">05</span>${t('calidad del dato', 'data quality')}</a>
+    <a href="#f-fue"><span class="num">06</span>${t('fuentes', 'sources')}</a>
+    <a href="metodologia.html?pais=${core.iso3}#pais"><span class="num">→</span>${t('metodología del país', 'country methods')}</a>
+  </div></nav>`;
+  caja.append(...cab.children);
+
+  const env = document.createElement('div');
+  env.className = 'envoltura ancha';
+  caja.append(env);
+  const sec = (id, num, tit, lede) => {
+    const s = document.createElement('section');
+    s.className = 'f-sec'; s.id = id;
+    s.innerHTML = `<h2 class="seccion"><span class="num">${num}</span>${tit}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}`;
+    env.append(s);
+    return s;
+  };
+  const graf = (padre, tit, sub, extra = '') => {
+    const g = document.createElement('div');
+    g.className = 'grafica';
+    g.innerHTML = `<p class="g-titulo">${tit}</p>${sub ? `<p class="g-sub">${sub}</p>` : ''}${extra}<div class="lienzo"></div>`;
+    padre.append(g);
+    return g.querySelector('.lienzo');
+  };
+
+  // ── 01 emisiones ──
+  const tieneEmi = Object.values(core.series).some((s) => s.b === 'emi');
+  let ledeEmi = t('Sin cifras de emisiones para este territorio.', 'No emission figures for this territory.');
+  if (acum) {
+    ledeEmi = t(
+      `De ${rf[0]} a ${rf[1]}, ${nombre(core)} emitió <b>${fmt(acum / 1000, 2)} Gt de CO2</b> al quemar carbón, petróleo y gas. <b>${fmt(100 * acumChe / acum, 1)} %</b> son cifras nuevas que estima CHE desde la energía fósil del país.`,
+      `From ${rf[0]} to ${rf[1]}, ${nombre(core)} emitted <b>${fmt(acum / 1000, 2)} Gt of CO2</b> from coal, oil and gas. <b>${fmt(100 * acumChe / acum, 1)} %</b> are new figures estimated by CHE from the country's fossil energy.`);
+    if (pubMismos.length) ledeEmi += ' ' + t(
+      `En los ${pubMismos.length} años en que el Global Carbon Project también da cifra, la nuestra suma ${fmt(nuestroMismos / 1000, 2)} Gt y la suya ${fmt(gcpMismos / 1000, 2)} Gt (${fmt(100 * (nuestroMismos / gcpMismos - 1), 1)} %).`,
+      `In the ${pubMismos.length} years for which the Global Carbon Project also has a figure, ours adds up to ${fmt(nuestroMismos / 1000, 2)} Gt and theirs to ${fmt(gcpMismos / 1000, 2)} Gt (${fmt(100 * (nuestroMismos / gcpMismos - 1), 1)} %).`);
+  }
+  const s1 = sec('f-emi', '01', t('emisiones', 'emissions'), ledeEmi);
+  if (tieneEmi) {
+    s1.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'pub_est', 'est']) + `<p class="nota">${t('Rayado blanco en las áreas: años estimados por CHE. Línea gris: lo que publica la base de referencia para el mismo año.', 'White hatching in areas: years estimated by CHE. Grey line: what the reference dataset publishes for the same year.')}</p>`);
+    const ctr = document.createElement('div'); ctr.className = 'controles';
+    ctr.innerHTML = `<div class="pastillas" id="gases"><button type="button" data-g="co2e" aria-pressed="true">${t('todos los gases (CO2e)', 'all gases (CO2e)')}</button><button type="button" data-g="co2" aria-pressed="false">${t('solo CO2', 'CO2 only')}</button></div>`;
+    s1.append(ctr);
+    // CO2e: el que publica la base (co2e_long, prototipo de la capataz, regla EH-SECT-GWP A); el visor ya no lo calcula.
+    const CE = {};
+    const co2e = await cargar(`paises/${iso}.co2e.json`).catch(() => null);
+    if (co2e) for (const [k, s] of Object.entries(co2e.series)) CE[k] = filas(s);
+    const COL_CE = { co2e_fossil_co2: '#15181e', co2e_lulucf: '#6f8f3a', co2e_energy: '#575d68', co2e_ippu: '#9aa0a8', co2e_agriculture_livestock: '#a0572f', co2e_agriculture_other: '#d0915c', co2e_waste: '#8c7aa8', co2e_other: '#c8ccd2' };
+    const labCE = (k) => t(co2e.series[k].es, co2e.series[k].en);
+    const cA = graf(s1, t('Todas las emisiones, por gas y sector', 'All emissions, by gas and sector'),
+      t('CO2 equivalente publicado por la base (GWP100 del IPCC AR6: CH4 de energía e industria 29,8, resto 27,0, N2O 273). Prototipo sin sello. «Solo CO2»: el CO2 por combustible y sector.', 'CO2-equivalent published by the dataset (IPCC AR6 GWP100). Unsealed prototype. "CO2 only": CO2 by fuel and sector.'));
+    const pintaA = (modo) => {
+      if (modo === 'co2e' && co2e) {
+        const capas = Object.keys(COL_CE).filter((k) => CE[k]).map((k) => ({ id: k, label: labCE(k), color: COL_CE[k], filas: CE[k] }));
+        apiladas(cA, { capas, unidad: 'Mt CO2e', ficha: F, alto: 300 });
+        return;
+      }
+      const capas = ['co2_carbon', 'co2_petroleo', 'co2_gas', 'co2_otros', 'co2_cemento', 'co2_antorcha', 'co2_suelo'].filter((k) => S[k]).map((k) => ({ id: k, label: lab(k), color: COLOR[k], filas: S[k] }));
+      apiladas(cA, { capas, unidad: 'Mt CO2', ficha: F, alto: 300 });
+    };
+    pintaA('co2e');
+    ctr.querySelector('#gases').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return;
+      ctr.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      pintaA(b.dataset.g);
+    });
+    const par1 = document.createElement('div'); par1.className = 'par'; s1.append(par1);
+    if (S.co2_fosil) {
+      const c = graf(par1, t('CO2 fósil: nuestra serie y la del Global Carbon Project', 'Fossil CO2: our series and the Global Carbon Project'),
+        t('Discontinuo: estimado por CHE desde la energía fósil (antes de 1950). Gris: cifra del GCP para ese año.', 'Dashed: estimated by CHE from fossil energy (before 1950). Grey: GCP figure for that year.'));
+      lineas(c, {
+        series: ['co2_fosil', 'co2_carbon', 'co2_petroleo', 'co2_gas'].filter((k) => S[k]).map((k) => ({ id: k, label: lab(k), color: COLOR[k], filas: S[k] })),
+        referencia: [{ label: t('Global Carbon Project (publicado)', 'Global Carbon Project (published)'), filas: S.co2_fosil, color: '#8a8f98', dash: '4 2' }],
+        etiquetaP: t('Global Carbon Project', 'Global Carbon Project'), unidad: 'Mt CO2', ficha: F, alto: 260,
+      });
+    }
+    if (S.ch4_ganado) {
+      const c = graf(par1, t('CH4 del ganado: nuestra serie y PRIMAP-hist', 'Livestock CH4: our series and PRIMAP-hist'),
+        t('Discontinuo: estimado por CHE con cabezas de ganado y factores del IPCC (1850-1960). Punteado: PRIMAP-hist, que lo reconstruye con su método. Gris: lo que publica PRIMAP-hist esos años.', 'Dashed: estimated by CHE from livestock heads and IPCC factors (1850-1960). Dotted: PRIMAP-hist reconstruction. Grey: what PRIMAP-hist publishes for those years.'));
+      lineas(c, {
+        series: [{ id: 'ch4_ganado', label: lab('ch4_ganado'), color: COLOR.ch4_ganado, filas: S.ch4_ganado }],
+        referencia: [{ label: 'PRIMAP-hist', filas: S.ch4_ganado, color: '#8a8f98', dash: '4 2' }],
+        etiquetaP: 'PRIMAP-hist', unidad: 'Mt CH4', ficha: F, alto: 260,
+      });
+    }
+    const par2 = document.createElement('div'); par2.className = 'par'; par2.style.marginTop = '18px'; s1.append(par2);
+    if (S.co2_suelo) {
+      const c = graf(par2, t('CO2 de usos del suelo', 'Land-use CO2'),
+        t('Desde 1850, Jones et al. (media de tres modelos de contabilidad). Antes, estimado por CHE con la tendencia del carbono de la vegetación de LUH2, con la banda entre los tres modelos.', 'From 1850, Jones et al. (mean of three bookkeeping models). Before, estimated by CHE from the LUH2 vegetation carbon trend, with the range across the three models.'));
+      lineas(c, { series: [{ id: 'co2_suelo', label: lab('co2_suelo'), color: COLOR.co2_suelo, filas: S.co2_suelo }], unidad: 'Mt CO2', ficha: F, alto: 240 });
+    }
+    if (co2e) {
+      const c = graf(par2, t('CH4 y N2O por sector (CO2e de la base)', 'CH4 and N2O by sector (dataset CO2e)'),
+        t('Sin usos del suelo. Rayado: años con algún componente estimado.', 'Excluding land use. Hatched: years with an estimated component.'));
+      const ks = ['co2e_agriculture_livestock', 'co2e_agriculture_other', 'co2e_energy', 'co2e_waste', 'co2e_ippu', 'co2e_other'].filter((k) => CE[k]);
+      apiladas(c, { capas: ks.map((k) => ({ id: k, label: labCE(k), color: COL_CE[k], filas: CE[k] })), unidad: 'Mt CO2e', ficha: F, alto: 240 });
+    }
+  } else s1.insertAdjacentHTML('beforeend', '<div class="vacio">—</div>');
+
+  // ── 02 energía fósil ──
+  const s2 = sec('f-ene', '02', t('energía fósil', 'fossil energy'),
+    t('Producción (extracción), importaciones, exportaciones y consumo aparente de carbón, petróleo y gas, en petajulios (PJ, poder calorífico inferior). Al pasar el ratón sale la cifra tal como la imprimió la fuente, con su unidad original.',
+      'Production (extraction), imports, exports and apparent consumption of coal, oil and gas, in petajoules (PJ, net calorific value). Hovering shows the figure as printed by the source, in its original unit.'));
+  s2.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'der', 'est']) +
+    `<div class="leyenda">${COMBS.map(([c, es, en]) => `<span><i class="cuad" style="background:${COLOR[c]}"></i>${t(es, en)}</span>`).join('')}</div>`);
+  const cuatro = document.createElement('div'); cuatro.className = 'cuatro'; s2.append(cuatro);
+  let hayEne = false;
+  FLUJOS.forEach(([f, es, en]) => {
+    const series = COMBS.filter(([c]) => S[`ene_${c}_${f}`]).map(([c, ces, cen]) => ({ id: c, label: t(ces, cen), color: COLOR[c], filas: S[`ene_${c}_${f}`] }));
+    if (!series.length) return;
+    hayEne = true;
+    const c = graf(cuatro, t(es, en), '');
+    lineas(c, { series, unidad: 'PJ', ficha: F, alto: 210 });
+  });
+  if (!hayEne) cuatro.innerHTML = `<div class="vacio">${t('Sin cifras de energía fósil para este territorio en la v2.1.0.', 'No fossil energy figures for this territory in v2.1.0.')}</div>`;
+
+  // ── 03 PIB y población ──
+  const s3 = sec('f-pib', '03', t('PIB y población', 'GDP and population'),
+    t('PIB por habitante del panel equilibrado sobre Maddison Project 2023 (dólares internacionales de 2011). Continuo: cifra de Maddison; discontinuo: hueco rellenado, con su método. Como en el visor de Maddison, lo observado y lo no observado se distinguen año a año.',
+      'GDP per capita from the balanced panel built on the Maddison Project 2023 (2011 international dollars). Solid: Maddison figure; dashed: filled gap, with its method.'));
+  s3.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'der', 'est']));
+  const par3 = document.createElement('div'); par3.className = 'par'; s3.append(par3);
+  if (S.pib_pc) lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011'), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], unidad: 'int$', ficha: F, alto: 240 });
+  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base sellada population v0.2.0', 'Sealed population v0.2.0')), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
+
+  // ── 04 IDH ──
+  const s4 = sec('f-idh', '04', t('índice de desarrollo humano', 'human development index'),
+    t('IDH reestimado: fórmula del PNUD aplicada a los componentes históricos de Prados de la Escosura (renta, esperanza de vida, escolarización), con los huecos rellenados y marcados. Al lado, el IDH aumentado de Prados y, como referencia, el IDH del PNUD desde 1990.',
+      'Re-estimated HDI: UNDP formula applied to Prados de la Escosura\'s historical components, gaps filled and flagged. Alongside, Prados\' augmented HDI and, for reference, UNDP\'s HDI since 1990.'));
+  const par4 = document.createElement('div'); par4.className = 'par'; s4.append(par4);
+  const sIdh = [['idh', '#ee5a24'], ['idha', '#2d6ab0'], ['idh_pnud', '#8a8f98']].filter(([k]) => S[k]).map(([k, c]) => ({ id: k, label: lab(k), color: c, filas: S[k] }));
+  if (sIdh.length) lineas(graf(par4, t('IDH', 'HDI'), t('Índice 0-1', 'Index 0-1')), { series: sIdh, unidad: '', ficha: F, alto: 250 });
+  const sComp = [['vida', '#15181e'], ['escuela', '#6f8f3a']].filter(([k]) => S[k]);
+  if (sComp.length) {
+    const g = document.createElement('div'); g.style.display = 'grid'; g.style.gap = '14px'; par4.append(g);
+    sComp.forEach(([k, c]) => lineas(graf(g, lab(k), core.series[k].u), { series: [{ id: k, label: lab(k), color: c, filas: S[k] }], unidad: core.series[k].u, ficha: F, alto: 105 }));
+  }
+
+  // ── 05 calidad ──
+  const s5 = sec('f-cal', '05', t('calidad del dato', 'data quality'),
+    t('Una tira por serie y una marca por año: negro, observado o tomado de fuente; azul, empalmado o derivado; gris, estimado por la base publicada; naranja, estimado aquí; beige, cero publicado o con prueba; vacío, sin dato.',
+      'One strip per series, one mark per year: black, observed or taken from source; blue, spliced or derived; grey, estimated by the published dataset; orange, estimated here; beige, published or evidenced zero; blank, no data.'));
+  const cajaT = document.createElement('div'); cajaT.className = 'grafica'; s5.append(cajaT);
+  const filasT = [];
+  ['co2_fosil', 'co2_suelo', 'ch4_ganado', 'ch4_total', 'n2o_total'].forEach((k) => S[k] && filasT.push({ label: lab(k), filas: S[k] }));
+  COMBS.forEach(([c, ces, cen]) => FLUJOS.forEach(([f, fes, fen]) => S[`ene_${c}_${f}`] && filasT.push({ label: `${t(ces, cen)} · ${t(fes, fen).replace(' (extracción)', '').replace(' (extraction)', '')}`, filas: S[`ene_${c}_${f}`] })));
+  ['pib_pc', 'pob', 'idh', 'idha'].forEach((k) => S[k] && filasT.push({ label: lab(k), filas: S[k] }));
+  if (filasT.length) tiras(cajaT, filasT, { ficha: F });
+
+  // ── 06 fuentes ──
+  const s6 = sec('f-fue', '06', t('fuentes', 'sources'),
+    t('Todas las fuentes que dan alguna cifra de esta ficha, con los años en que la dan. La metodología del país explica el orden entre fuentes y cada relleno.',
+      'Every source behind a figure in this sheet, with the years it covers. The country methods page explains the ranking between sources and every gap-filling step.'));
+  const uso = new Map();
+  for (const [k, fs] of Object.entries(S)) {
+    fs.forEach((f) => {
+      const ids = new Set([f.s]);
+      if (f.imp) { const ed = F.ediciones[f.imp[3]]; if (ed) ids.add(ed[0]); }
+      ids.forEach((id) => {
+        if (!id || !C.fuentes[id]) return;
+        const u = uso.get(id) || { años: new Set(), series: new Set() };
+        u.años.add(f.y); u.series.add(core.series[k].b);
+        uso.set(id, u);
+      });
+    });
+  }
+  const BL = { emi: t('emisiones', 'emissions'), ene: t('energía', 'energy'), soc: t('PIB e IDH', 'GDP and HDI') };
+  const LIC = { redistribuible_citando: t('redistribuible', 'redistributable'), citar_sin_redistribuir: t('citar, no redistribuir', 'cite only'), sin_decidir: t('sin decidir', 'undecided'), propia_sin_sello: t('propia, sin sello', 'own, unsealed'), solo_interno: t('solo interno', 'internal only') };
+  const filasF = [...uso.entries()].sort((a, b) => b[1].años.size - a[1].años.size).map(([id, u]) => {
+    const f = C.fuentes[id]; const a = [...u.años].sort((x, y) => x - y);
+    return `<tr><td><b>${f.corta}</b><br><span class="nota">${f.cita}${f.url ? ` · <a href="${f.url}" target="_blank" rel="noopener">${t('enlace', 'link')}</a>` : ''}</span></td>
+      <td>${[...u.series].map((b) => BL[b]).join(', ')}</td><td class="n">${a[0]}–${a[a.length - 1]}</td><td class="n">${a.length}</td>
+      <td><span class="lic ${f.licencia}">${LIC[f.licencia] || f.licencia}</span></td></tr>`;
+  }).join('');
+  s6.insertAdjacentHTML('beforeend', `<table class="che"><thead><tr><th>${t('Fuente', 'Source')}</th><th>${t('Bloque', 'Block')}</th><th>${t('Años', 'Years')}</th><th>${t('N.º de años', 'No. of years')}</th><th>${t('Licencia', 'Licence')}</th></tr></thead><tbody>${filasF}</tbody></table>
+    <p style="margin-top:18px"><a class="boton naranja" href="metodologia.html?pais=${core.iso3}#pais">${t('Metodología de', 'Methods for')} ${nombre(core)} →</a></p>`);
+}
+
+const inicial = new URLSearchParams(location.search).get('iso');
+if (inicial && porIso.has(inicial)) await elegir(inicial, false);
+window.__che = { listo: true };

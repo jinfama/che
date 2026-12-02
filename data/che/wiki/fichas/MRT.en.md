@@ -1,0 +1,317 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Mauritania: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Mauritania: 8 series (fuel by flow) between 1922 and 2024; 23.8 % of the values are observed in the source, 22.9 % derived, 6.5 % estimated, 23.5 % zero (published or by rule) and 7.7 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), UN Comtrade, and EIA, International Energy Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1922 to 1924, apparent coal consumption in Mauritania is 123.0 % of that of French West Africa (AOF), with the 1928 share applied to all years. Source of the share: own data of 2 of 8 successors.
+- In 1928, apparent coal consumption in Mauritania is 85.4 % of that of French West Africa (AOF), with the 1928 share applied to all years. Source of the share: own data of 2 of 8 successors.
+- In 1929, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1928-1929. Source of the share: own data of 2 of 8 successors.
+- In 1930, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1929-1930. Source of the share: own data of 2 of 8 successors.
+- In 1931, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1930-1931. Source of the share: own data of 2 of 8 successors; own data of 1 of 8 successors.
+- In 1932, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1931-1932. Source of the share: own data of 1 of 8 successors.
+- In 1933, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1932-1933. Source of the share: own data of 1 of 8 successors.
+- In 1934, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1933-1934. Source of the share: own data of 1 of 8 successors.
+- In 1935, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1934-1935. Source of the share: own data of 1 of 8 successors.
+- In 1937, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1935-1937. Source of the share: own data of 1 of 8 successors.
+- In 1938, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1937-1938. Source of the share: own data of 1 of 8 successors.
+- In 1939, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1938-1939. Source of the share: own data of 1 of 8 successors.
+- In 1941, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1939-1941. Source of the share: own data of 1 of 8 successors.
+- In 1942, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1941-1942. Source of the share: own data of 1 of 8 successors.
+- In 1943, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1942-1943. Source of the share: own data of 1 of 8 successors.
+- In 1944, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1943-1944. Source of the share: own data of 1 of 8 successors.
+- In 1945, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1944-1945. Source of the share: own data of 1 of 8 successors.
+- In 1946, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1945-1946. Source of the share: own data of 1 of 8 successors.
+- In 1947, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1946-1947. Source of the share: own data of 1 of 8 successors.
+- In 1948, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1947-1948. Source of the share: own data of 1 of 8 successors.
+- In 1949, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1948-1949. Source of the share: own data of 1 of 8 successors.
+- In 1950, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1949-1950. Source of the share: own data of 1 of 8 successors.
+- In 1951, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1950-1951. Source of the share: own data of 1 of 8 successors.
+- In 1952, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1951-1952. Source of the share: own data of 1 of 8 successors.
+- In 1953, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1952-1953. Source of the share: own data of 1 of 8 successors.
+- In 1954, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1953-1954. Source of the share: own data of 1 of 8 successors.
+- In 1955, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1954-1955. Source of the share: own data of 1 of 8 successors.
+- In 1956, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1955-1956. Source of the share: own data of 1 of 8 successors.
+- In 1957, apparent coal consumption in Mauritania is between 85.4 % and 85.4 % of that of French West Africa (AOF), with the share interpolated between 1956-1957. Source of the share: own data of 1 of 8 successors.
+- From 1962 to 1974, apparent coal consumption in Mauritania is the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, apparent coal consumption in Mauritania is the figure of Mauritania (1975-1979), the territory of that stretch.
+- From 1979 to 2024, apparent coal consumption in Mauritania is the figure of Mauritania, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1962 to 1974, coal exports in Mauritania are the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, coal exports in Mauritania are the figure of Mauritania (1975-1979), the territory of that stretch.
+- In 1979, coal exports in Mauritania are the figure of Mauritania, the territory of that stretch.
+- From 2006 to 2024, coal exports in Mauritania are the figure of Mauritania, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1962 to 1974, coal imports in Mauritania are the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, coal imports in Mauritania are the figure of Mauritania (1975-1979), the territory of that stretch.
+- From 1979 to 2024, coal imports in Mauritania are the figure of Mauritania, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1957, coal production in Mauritania is 0.0 % of that of French West Africa (AOF), with the 1980 share applied to all years. The share lies up to 30 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1962 to 1974, coal production in Mauritania is the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, coal production in Mauritania is the figure of Mauritania (1975-1979), the territory of that stretch.
+- In 1979, coal production in Mauritania is the figure of Mauritania, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- In 1931, apparent oil consumption in Mauritania is 4.3 % of that of French West Africa (AOF), with the 1931 share applied to all years. Source of the share: own data of 2 of 8 successors.
+- In 1945, apparent oil consumption in Mauritania is between 4.3 % and 4.3 % of that of French West Africa (AOF), with the share interpolated between 1931-1945. Source of the share: own data of 2 of 8 successors.
+- In 1950, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1945-1950. Source of the share: own data of 2 of 8 successors; own data of 3 of 8 successors.
+- In 1951, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1950-1951. Source of the share: own data of 3 of 8 successors.
+- In 1952, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1951-1952. Source of the share: own data of 3 of 8 successors.
+- In 1953, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1952-1953. Source of the share: own data of 3 of 8 successors.
+- In 1954, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1953-1954. Source of the share: own data of 3 of 8 successors.
+- In 1955, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1954-1955. Source of the share: own data of 3 of 8 successors.
+- In 1956, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1955-1956. Source of the share: own data of 3 of 8 successors.
+- In 1957, apparent oil consumption in Mauritania is between 5.0 % and 5.0 % of that of French West Africa (AOF), with the share interpolated between 1956-1957. Source of the share: own data of 3 of 8 successors.
+- In 1958, apparent oil consumption in Mauritania is between 100.0 % and 100.0 % of that of French West Africa (AOF), with the share interpolated between 1957-1958. Source of the share: own data of 3 of 8 successors; own data of 7 of 8 successors.
+- In 1959, apparent oil consumption in Mauritania is between 100.0 % and 100.0 % of that of French West Africa (AOF), with the share interpolated between 1958-1959. Source of the share: own data of 7 of 8 successors.
+- From 1960 to 1974, apparent oil consumption in Mauritania is the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, apparent oil consumption in Mauritania is the figure of Mauritania (1975-1979), the territory of that stretch.
+- From 1979 to 2024, apparent oil consumption in Mauritania is the figure of Mauritania, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1960 to 1974, oil exports in Mauritania are the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1977, oil exports in Mauritania are the figure of Mauritania (1975-1979), the territory of that stretch.
+- From 1980 to 2024, oil exports in Mauritania are the figure of Mauritania, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1960 to 1974, oil imports in Mauritania are the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, oil imports in Mauritania are the figure of Mauritania (1975-1979), the territory of that stretch.
+- From 1979 to 2024, oil imports in Mauritania are the figure of Mauritania, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1951, oil production in Mauritania is 0.0 % of that of French West Africa (AOF), with the 1960 share applied to all years. Source of the share: own data of all the successors.
+- From 1953 to 1957, oil production in Mauritania is 0.0 % of that of French West Africa (AOF), with the 1960 share applied to all years. Source of the share: own data of all the successors.
+- From 1960 to 1974, oil production in Mauritania is the figure of Mauritania (1960-1975), the territory of that stretch.
+- From 1975 to 1978, oil production in Mauritania is the figure of Mauritania (1975-1979), the territory of that stretch.
+- In 1979, oil production in Mauritania is the figure of Mauritania, the territory of that stretch.
+- From 2006 to 2024, oil production in Mauritania is the figure of Mauritania, the territory of that stretch.
+
+## Coal · Production
+
+In Mauritania, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 26 years (86.7 % of the years in the series).
+- No data: 4 years (13.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Mauritania, coal imports come from UN Energy Statistics (from 1950) in 1969-2000, from UN Comtrade in 2001-2002, 2005, 2007, 2009-2011, 2014-2016, 2020-2021, and 2024, and from EIA, International Energy Statistics in 2022-2023. Of the 63 years in the series, 47 have a source figure; the rest are 13 years estimated and 3 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1969 | 2000 | 32 | 4.4 | The figures may be published citing the source. |
+| UN Comtrade | 2001 | 2024 | 13 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2022 | 2023 | 2 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 30 years (47.6 % of the years in the series).
+- Observed, no overlap year to splice: 15 years (23.8 % of the years in the series).
+- Estimated from the partner's report: 3 years (4.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (20.6 % of the years in the series).
+- Zero printed in the source: 2 years (3.2 % of the years in the series).
+
+### Gap filling
+
+- 1962-1967: Backcast before the first figure with the rate of the regional index. Anchor year: 1968. Guide series: the index of Africa (source figures, matched sample).
+- 1968: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1970-1974. Guide series: what the trading partners declare.
+- 2003-2004: Trend of the regional index, anchored on two figures. Anchor years: 2002-2005. Guide series: the index of Africa (source figures, matched sample).
+- 2006: Mirror figure: what the partners declare, spliced with the series. Anchor year: 1998. Guide series: what the trading partners declare.
+- 2008: Mirror figure: what the partners declare, spliced with the series. Anchor year: 1998. Guide series: what the trading partners declare.
+- 2012-2013: Trend of the regional index, anchored on two figures. Anchor years: 2011-2014. Guide series: the index of Africa (source figures, matched sample).
+- 2017: Trend of the regional index, anchored on two figures. Anchor years: 2016-2020. Guide series: the index of Africa (source figures, matched sample).
+- 2018: Trend of the regional index, anchored on two figures. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor years: 2016-2020. Guide series: the index of Africa (source figures, matched sample).
+- 2019: Trend of the regional index, anchored on two figures. Anchor years: 2016-2020. Guide series: the index of Africa (source figures, matched sample).
+
+## Coal · Exports
+
+In Mauritania, coal exports come from EIA, International Energy Statistics from 2006. Of the 37 years in the series, 19 have a source figure; the rest are 18 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2006 | 2024 | 19 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero printed in the source: 19 years (30.2 % of the years in the series).
+- Zero set by a rule, not printed: 18 years (28.6 % of the years in the series).
+- No data: 26 years (41.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Apparent consumption
+
+In Mauritania, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 63 years (61.2 % of the years in the series).
+- Apportioned among today's countries with a share: 31 years (30.1 % of the years in the series).
+- No data: 9 years (8.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Mauritania, oil production comes from UN Energy Statistics (from 1950) in 2006-2018 and from EIA, International Energy Statistics from 2019. Of the 46 years in the series, 19 have a source figure; the rest are 27 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2006 | 2018 | 13 | 244.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2019 | 2024 | 6 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 12 years (16.0 % of the years in the series).
+- Zero printed in the source: 7 years (9.3 % of the years in the series).
+- Zero set by a rule, not printed: 27 years (36.0 % of the years in the series).
+- No data: 29 years (38.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Mauritania, oil imports come from UN Energy Statistics (from 1950) in 1960-2023. Of the 65 years in the series, 64 have a source figure; the rest is 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1960 | 2023 | 64 | 1,418.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 64 years (98.5 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.5 % of the years in the series).
+
+### Gap filling
+
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Mauritania, oil exports come from EIA, International Energy Statistics in 1980-2004 and from UN Energy Statistics (from 1950) in 2005-2018. Of the 63 years in the series, 39 have a source figure; the rest are 9 years lower bound, 5 years with a zero by rule, 5 years estimated, and 5 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2004 | 25 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 2005 | 2018 | 14 | 213.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 12 years (18.5 % of the years in the series).
+- Estimated from the partner's report: 5 years (7.7 % of the years in the series).
+- Lower bound: sum of what is known: 9 years (13.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (7.7 % of the years in the series).
+- Zero printed in the source: 27 years (41.5 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (7.7 % of the years in the series).
+- No data: 2 years (3.1 % of the years in the series).
+
+### Gap filling
+
+- 1962-1968: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1970: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1971-1973: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1970-1974.
+- 1975: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1976: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1975-1977.
+- 2019: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 2018-2020.
+- 2020-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2013-2017. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Mauritania, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 65 years (69.1 % of the years in the series).
+- Apportioned among today's countries with a share: 12 years (12.8 % of the years in the series).
+- No data: 17 years (18.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

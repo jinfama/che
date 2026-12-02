@@ -1,0 +1,541 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Indonesia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Indonesia: 12 series (combustible por flujo) entre 1860 y 2024; el 48,8 % de los valores es observado en la fuente, el 20,8 % derivado, el 13,2 % estimado, el 4,8 % cero (publicado o por regla) y el 9,8 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), AIE, World Energy Balances Highlights y BGS, World Mineral Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 16.008 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1944, el consumo aparente de carbón de Indonesia es la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, el consumo aparente de carbón de Indonesia es la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1962, el consumo aparente de carbón de Indonesia es la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, el consumo aparente de carbón de Indonesia es la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 1986, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con las cuotas de 1986. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1987, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1986-1987. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1988, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1987-1988. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1989, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1988-1989. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1990, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1989-1990. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1991, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1990-1991. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1992, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1991-1992. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1993, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1992-1993. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1994, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1993-1994. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1995, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1994-1995. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1996, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1995-1996. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1997, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1996-1997. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1998, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1997-1998. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1999, el consumo aparente de carbón de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1998-1999. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 2000 a 2001, el consumo aparente de carbón de Indonesia es la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, el consumo aparente de carbón de Indonesia es la cifra de Indonesia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1860 a 1944, las exportaciones de carbón de Indonesia son la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1946 a 1948, las exportaciones de carbón de Indonesia son la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1962, las exportaciones de carbón de Indonesia son la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, las exportaciones de carbón de Indonesia son la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 2001, las exportaciones de carbón de Indonesia son la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, las exportaciones de carbón de Indonesia son la cifra de Indonesia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1944, las importaciones de carbón de Indonesia son la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, las importaciones de carbón de Indonesia son la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1962, las importaciones de carbón de Indonesia son la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, las importaciones de carbón de Indonesia son la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 2001, las importaciones de carbón de Indonesia son la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, las importaciones de carbón de Indonesia son la cifra de Indonesia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1890 a 1944, la producción de carbón de Indonesia es la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, la producción de carbón de Indonesia es la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1962, la producción de carbón de Indonesia es la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, la producción de carbón de Indonesia es la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 1999, la producción de carbón de Indonesia es el 100,0 % del de Indonesia (1976-2002), con la cuota de 2002 aplicada a todos los años. La cuota queda a una distancia de hasta 26 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 2000 a 2001, la producción de carbón de Indonesia es la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, la producción de carbón de Indonesia es la cifra de Indonesia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 1962, el consumo aparente de gas de Indonesia es la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, el consumo aparente de gas de Indonesia es la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 1999, el consumo aparente de gas de Indonesia es el 100,0 % del de Indonesia (1976-2002), con la cuota de 2002 aplicada a todos los años. La cuota queda a una distancia de hasta 26 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 2000 a 2001, el consumo aparente de gas de Indonesia es la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, el consumo aparente de gas de Indonesia es la cifra de Indonesia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1977 a 2001, las exportaciones de gas de Indonesia son la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, las exportaciones de gas de Indonesia son la cifra de Indonesia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1962, las importaciones de gas de Indonesia son la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1972, las importaciones de gas de Indonesia son la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 1989, las importaciones de gas de Indonesia son la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2021 a 2024, las importaciones de gas de Indonesia son la cifra de Indonesia, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1921 a 1944, la producción de gas de Indonesia es la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, la producción de gas de Indonesia es la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1962, la producción de gas de Indonesia es la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, la producción de gas de Indonesia es la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 1999, la producción de gas de Indonesia es el 100,0 % del de Indonesia (1976-2002), con la cuota de 2000 aplicada a todos los años. La cuota queda a una distancia de hasta 24 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 2000 a 2001, la producción de gas de Indonesia es la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, la producción de gas de Indonesia es la cifra de Indonesia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1884 a 1944, el consumo aparente de petróleo de Indonesia es la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, el consumo aparente de petróleo de Indonesia es la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1961, el consumo aparente de petróleo de Indonesia es la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- En 1962, el consumo aparente de petróleo de Indonesia es la suma de 2 territorios históricos: Indonesia (1949-1963) + Netherlands New Guinea (1949-1963).
+- De 1963 a 1975, el consumo aparente de petróleo de Indonesia es la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- En 1976, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1975-1976. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1977, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1976-1977. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1978, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1977-1978. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1979, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1978-1979. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1980, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1979-1980. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1981, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1980-1981. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1982, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1981-1982. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1983, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1982-1983. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1984, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1983-1984. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1985, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1984-1985. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1986, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1985-1986. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1987, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1986-1987. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1988, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1987-1988. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1989, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1988-1989. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1990, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1989-1990. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1991, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1990-1991. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1992, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1991-1992. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1993, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1992-1993. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1994, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1993-1994. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1995, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1994-1995. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1996, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1995-1996. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1997, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1996-1997. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1998, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1997-1998. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1999, el consumo aparente de petróleo de Indonesia es entre el 100,0 % y el 100,0 % del de Indonesia (1976-2002), con la cuota interpolada entre los años 1998-1999. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 2000 a 2001, el consumo aparente de petróleo de Indonesia es la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, el consumo aparente de petróleo de Indonesia es la cifra de Indonesia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1884 a 1944, las exportaciones de petróleo de Indonesia son la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, las exportaciones de petróleo de Indonesia son la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1950, las exportaciones de petróleo de Indonesia son la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1951 a 1962, las exportaciones de petróleo de Indonesia son la suma de 2 territorios históricos: Indonesia (1949-1963) + Netherlands New Guinea (1949-1963).
+- De 1963 a 1975, las exportaciones de petróleo de Indonesia son la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 2001, las exportaciones de petróleo de Indonesia son la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, las exportaciones de petróleo de Indonesia son la cifra de Indonesia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1884 a 1917, las importaciones de petróleo de Indonesia son la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1920 a 1944, las importaciones de petróleo de Indonesia son la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, las importaciones de petróleo de Indonesia son la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1962, las importaciones de petróleo de Indonesia son la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1963 a 1975, las importaciones de petróleo de Indonesia son la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 2001, las importaciones de petróleo de Indonesia son la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, las importaciones de petróleo de Indonesia son la cifra de Indonesia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1893 a 1944, la producción de petróleo de Indonesia es la cifra de Dutch East Indies (1800-1945): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1948, la producción de petróleo de Indonesia es la cifra de Indonesia (1945-1949), el territorio de ese tramo.
+- De 1949 a 1950, la producción de petróleo de Indonesia es la suma de sus partes; aquí solo entra Indonesia (1949-1963).
+- De 1951 a 1962, la producción de petróleo de Indonesia es la suma de 2 territorios históricos: Indonesia (1949-1963) + Netherlands New Guinea (1949-1963).
+- De 1963 a 1975, la producción de petróleo de Indonesia es la cifra de Indonesia (1963-1976), el territorio de ese tramo.
+- De 1976 a 1999, la producción de petróleo de Indonesia es el 100,0 % del de Indonesia (1976-2002), con la cuota de 2000 aplicada a todos los años. La cuota queda a una distancia de hasta 24 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 2000 a 2001, la producción de petróleo de Indonesia es la cifra de Indonesia (1976-2002), el territorio de ese tramo.
+- De 2002 a 2024, la producción de petróleo de Indonesia es la cifra de Indonesia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Indonesia, la producción de carbón sale de Mitchell, International Historical Statistics en 1890-1919, 1924 y 1947-1948, de BGS, World Mineral Statistics en 1920-1923, 1925-1941, 1949 y 2024, de Mohr y colaboradores, proyección de combustibles fósiles en 1942-1944, de USBM, Minerals Yearbook en 1945-1946, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de AIE, World Energy Balances Highlights en 2023. De los 135 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1890 | 1948 | 33 | 338,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 2024 | 23 | 22.162,5 | Licencia sin decidir. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1942 | 1944 | 3 | 88,9 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1945 | 1946 | 2 | 12,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 218.186,6 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2023 | 2023 | 1 | 19.611,7 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 1.977.686 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 1.959.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 1.802.737 Long tons, página 73 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1945: cifra impresa 307 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1946: cifra impresa 157 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 78 años (57,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 33 años (24,4 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 24 años (17,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Indonesia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1922-1924, 1926-1929 y 1931-1940, de Darmstadter y otros, Energy in the World Economy en 1925, de ONU, Estadísticas de energía (desde 1950) en 1950-1989 y 1991-2022, de AIE, World Energy Balances Highlights en 1990 y 2023 y de EIA, International Energy Statistics en 2024. De los 165 años de la serie, 93 tienen cifra de fuente; el resto son 65 años estimados y 7 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1940 | 17 | 48,4 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 4,9 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 1.943,3 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 2 | 411,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 483,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1922: cifra impresa 306.475 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1923: cifra impresa 181.342 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 150.972 Long ton, página 105 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 171 10^3 m.t. coal equiv., página 373 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 86 años (52,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 7 años (4,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 65 años (39,4 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (3,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1869: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1870. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1870-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1900: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1922. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1941-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1940. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1946: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1947: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Exportaciones
+
+En Indonesia, las exportaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, de BGS, World Mineral Statistics en 1926-1929, 1931-1941 y 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1989 y 1991-2022, de AIE, World Energy Balances Highlights en 1990 y 2023 y de EIA, International Energy Statistics en 2024. De los 164 años de la serie, 95 tienen cifra de fuente; el resto son 69 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 10,7 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1926 | 1949 | 19 | 134,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 170.625,0 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 2 | 13.091,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 10.075,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 718.274 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 635.969 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 543.221 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 373 10^3 m.t. coal equiv., página 373 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 76 años (46,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 69 años (41,8 % de los años de la serie).
+- Cero impreso en la fuente: 18 años (10,9 % de los años de la serie).
+- Sin dato: 1 año (0,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1889: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1890: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1891: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1892-1924: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1930: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: la producción del territorio.
+- 1942-1944: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1941. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Indonesia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 141 años (85,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 24 años (14,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Indonesia, la producción de petróleo sale de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919 y 1921-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2022, de AIE, World Energy Balances Highlights en 2023 y de EIA, International Energy Statistics en 2024. De los 132 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 762,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1961 | 47 | 6.252,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 153.663,8 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2023 | 2023 | 1 | 1.553,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.429,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1939: cifra impresa 7.823.155 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 7.813.608 Long tons, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 7.280.936 Long tons, página 281 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 104 años (78,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (2,3 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 1 año (0,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 24 años (18,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1961. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Petróleo · Importaciones
+
+En Indonesia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1929, 1931-1941 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 139 años de la serie, 98 tienen cifra de fuente; el resto son 24 años estimados, 15 años de cota mínima y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 25 | 199,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 52.995,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.669.422 , página 252 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 977.244 , página 252 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 209.431 Long ton, página 269 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 96 años (68,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,4 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 15 años (10,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 24 años (17,0 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (1,4 % de los años de la serie).
+- Sin dato: 2 años (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1884-1893: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1894-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1893-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1941. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1941. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1946. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Indonesia, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1892-1919, 1923-1924 y 1930, de BGS, World Mineral Statistics en 1920-1922, 1925-1929, 1931-1941 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 141 años de la serie, 127 tienen cifra de fuente; el resto son 12 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1892 | 1930 | 31 | 868,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1961 | 34 | 3.534,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 101.061,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1939: cifra impresa 5.775.464 Long tons, página 250 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 5.602.367 Long tons, página 235 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1940: cifra impresa 5.668.670 Long tons, página 250 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 95 años (67,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 31 años (22,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (8,5 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 1 año (0,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1884-1891: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1892. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1942-1944: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1941. Serie guía: la producción del territorio.
+- 1945: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1946. Serie guía: la producción del territorio.
+- 1962: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1961. Serie guía: el índice de Oceanía (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Indonesia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 117 años (83,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 24 años (17,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Indonesia, la producción de gas sale de Mitchell, International Historical Statistics en 1921-1940 y 1947-1949, de Mohr y colaboradores, proyección de combustibles fósiles en 1941-1946, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de Energy Institute, Statistical Review of World Energy desde 2023. De los 104 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1921 | 1949 | 23 | 444,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1941 | 1946 | 6 | 0,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 92.267,3 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 4.330,9 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 72 años (69,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,9 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (5,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 24 años (23,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Indonesia, las importaciones de gas salen de AIE, World Energy Balances Highlights en 2021-2023 y de EIA, International Energy Statistics en 2024. De los 41 años de la serie, 4 tienen cifra de fuente; el resto son 37 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2021 | 2023 | 3 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 30,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (4,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 37 años (49,3 % de los años de la serie).
+- Sin dato: 34 años (45,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Indonesia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1977-2022 y de AIE, World Energy Balances Highlights en 2023. De los 48 años de la serie, 47 tienen cifra de fuente; el resto es 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1977 | 2022 | 46 | 43.969,7 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2023 | 2023 | 1 | 583,2 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 46 años (95,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (2,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (2,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Consumo aparente
+
+En Indonesia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 51 años (68,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 24 años (32,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

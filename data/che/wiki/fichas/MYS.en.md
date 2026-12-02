@@ -1,0 +1,468 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Malaysia: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Malaysia: 12 series (fuel by flow) between 1912 and 2024; 53.2 % of the values are observed in the source, 22.8 % derived, 4.2 % estimated, 6.8 % zero (published or by rule) and 3.8 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1946 to 1949, apparent coal consumption in Malaysia is the sum of its parts; here only Malayan Union / Federation of Malaya (1946-1957) enters.
+- From 1950 to 1956, apparent coal consumption in Malaysia is the sum of 2 historical territories: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1957 to 1962, apparent coal consumption in Malaysia is the sum of 2 historical territories: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1970 to 2024, apparent coal consumption in Malaysia is the figure of Malaysia, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1946 to 1949, coal exports in Malaysia are the sum of its parts; here only Malayan Union / Federation of Malaya (1946-1957) enters.
+- In 1950, coal exports in Malaysia are the sum of 3 historical territories: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1951 to 1952, coal exports in Malaysia are the sum of 2 historical territories: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- In 1953, coal exports in Malaysia are the sum of 3 historical territories: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- In 1954, coal exports in Malaysia are the sum of 2 historical territories: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- In 1955, coal exports in Malaysia are the sum of 3 historical territories: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- In 1956, coal exports in Malaysia are the sum of 2 historical territories: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- In 1957, coal exports in Malaysia are the sum of 3 historical territories: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1958 to 1959, coal exports in Malaysia are the sum of 2 historical territories: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1960 to 1962, coal exports in Malaysia are the sum of 3 historical territories: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1965 to 2024, coal exports in Malaysia are the figure of Malaysia, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1946 to 1956, coal imports in Malaysia are the sum of 3 historical territories: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1957 to 1962, coal imports in Malaysia are the sum of 3 historical territories: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1965 to 2024, coal imports in Malaysia are the figure of Malaysia, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1920 to 1923, coal production in Malaysia is the sum of its parts; here only Sarawak (Brooke Raj / Crown Colony) enters.
+- From 1924 to 1933, coal production in Malaysia is the sum of 2 historical territories: British North Borneo + Sarawak (Brooke Raj / Crown Colony).
+- From 1946 to 1949, coal production in Malaysia is the sum of its parts; here only Malayan Union / Federation of Malaya (1946-1957) enters.
+- From 1950 to 1956, coal production in Malaysia is the sum of 2 historical territories: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1957 to 1962, coal production in Malaysia is the sum of 2 historical territories: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1963 to 1964, coal production in Malaysia is between 100.0 % and 100.0 % of that of Malaysia (1963-1965), with the share interpolated between 1960-1988. Source of the share: own data of all the successors.
+- From 1970 to 2024, coal production in Malaysia is the figure of Malaysia, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1934 to 1962, apparent gas consumption in Malaysia is the sum of its parts; here only Sarawak (Brooke Raj / Crown Colony) enters.
+- From 1970 to 2024, apparent gas consumption in Malaysia is the figure of Malaysia, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1950 to 1962, gas exports in Malaysia are the sum of its parts; here only Sarawak (Brooke Raj / Crown Colony) enters.
+- From 1978 to 2024, gas exports in Malaysia are the figure of Malaysia, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1934 to 1962, gas imports in Malaysia are the sum of its parts; here only Sarawak (Brooke Raj / Crown Colony) enters.
+- From 1970 to 1977, gas imports in Malaysia are the figure of Malaysia, the territory of that stretch.
+- From 2003 to 2024, gas imports in Malaysia are the figure of Malaysia, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1950 to 1962, gas production in Malaysia is the sum of its parts; here only Sarawak (Brooke Raj / Crown Colony) enters.
+- From 1969 to 2024, gas production in Malaysia is the figure of Malaysia, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1946 to 1956, apparent oil consumption in Malaysia is the sum of 3 historical territories: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1957 to 1962, apparent oil consumption in Malaysia is the sum of 3 historical territories: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1965 to 2024, apparent oil consumption in Malaysia is the figure of Malaysia, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1946 to 1956, oil exports in Malaysia are the sum of 2 historical territories: Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1957 to 1962, oil exports in Malaysia are the sum of 3 historical territories: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1965 to 2024, oil exports in Malaysia are the figure of Malaysia, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1946 to 1956, oil imports in Malaysia are the sum of 3 historical territories: British North Borneo + Malayan Union / Federation of Malaya (1946-1957) + Sarawak (Brooke Raj / Crown Colony).
+- From 1957 to 1962, oil imports in Malaysia are the sum of 3 historical territories: British North Borneo + Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- From 1965 to 2024, oil imports in Malaysia are the figure of Malaysia, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1912 to 1956, oil production in Malaysia is the sum of its parts; here only Sarawak (Brooke Raj / Crown Colony) enters.
+- From 1957 to 1962, oil production in Malaysia is the sum of 2 historical territories: Malaysia (1957-1963) + Sarawak (Brooke Raj / Crown Colony).
+- In 1963, oil production in Malaysia is between 100.0 % and 100.0 % of that of Malaysia (1963-1965), with the share interpolated between 1962-1963. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1964, oil production in Malaysia is between 100.0 % and 100.0 % of that of Malaysia (1963-1965), with the share interpolated between 1963-1964. Source of the share: own data of 1 of 2 successors.
+- From 1965 to 2024, oil production in Malaysia is the figure of Malaysia, the territory of that stretch.
+
+## Coal · Production
+
+In Malaysia, coal production comes from Imperial Institute, Statistical Summary (earlier reading) in 1924, from BGS, World Mineral Statistics in 1925-1926, 1928-1933, and 1946-1962, from Mitchell, International Historical Statistics in 1963-1964, from EIA, International Energy Statistics in 1980-1983 and 2024, and from UN Energy Statistics (from 1950) in 1984-2023. Of the 88 years in the series, 73 have a source figure; the rest are 10 years with a zero by rule and 5 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (earlier reading) | 1924 | 1924 | 1 | 2.4 | Licence not yet decided. |
+| BGS, World Mineral Statistics | 1925 | 1962 | 25 | 70.6 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1963 | 1964 | 2 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 1980 | 2024 | 5 | 86.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1984 | 2023 | 40 | 1,336.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 90,000 (Long tons.), page 61 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1950: printed figure 415,777 Long tons, page 76 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1955: printed figure 206,118 Long tons, page 80 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 386,898 Long tons, page 69 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 46 years (43.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (4.8 % of the years in the series).
+- Zero printed in the source: 12 years (11.4 % of the years in the series).
+- Zero set by a rule, not printed: 12 years (11.4 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 12 years (11.4 % of the years in the series).
+- No data: 17 years (16.2 % of the years in the series).
+
+### Gap filling
+
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Imports
+
+In Malaysia, coal imports come from BGS, World Mineral Statistics in 1946-1956, 1958-1960, and 1962, from UN Energy Statistics (from 1950) in 1957, 1961, 1970-1995, 1997-2006, 2009-2015, and 2017-2023, and from EIA, International Energy Statistics in 1996, 2007-2008, 2016, and 2024. Of the 77 years in the series, 72 have a source figure; the rest are 5 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1962 | 17 | 27.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1957 | 2023 | 52 | 11,842.4 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1996 | 2024 | 5 | 2,227.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1947: printed figure 211,165 Long tons, page 87 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 135,648 Long tons, page 87 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 125,820 Long tons, page 87 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 63 years (79.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Estimated from the partner's report: 5 years (6.3 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 8 years (10.1 % of the years in the series).
+- No data: 2 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1946-1949: Trend of the regional index, anchored on two figures. Anchor years: 1939-1950. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1951-1952: Trend of the regional index, anchored on two figures. Anchor years: 1950-1953. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1961-1962: Extension after the last figure with the rate of the regional index. Anchor year: 1960. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1965-1969: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1970-1974. Guide series: what the trading partners declare.
+
+## Coal · Exports
+
+In Malaysia, coal exports come from BGS, World Mineral Statistics in 1946-1956, 1958-1960, and 1962, from Darmstadter and others, Energy in the World Economy in 1957 and 1961, from EIA, International Energy Statistics in 1980-1983, 1996, 2007-2008, and 2016 and from 2020, and from UN Energy Statistics (from 1950) in 1984-1995, 1997-2006, 2009-2015, and 2017-2019. Of the 77 years in the series, 62 have a source figure; the rest are 13 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1962 | 17 | 0.2 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1950 | 1962 | 7 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 13 | 37.1 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1984 | 2019 | 32 | 87.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1946: printed figure 2,002 Long tons, page 80 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 1,581 Long tons, page 80 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1951: printed figure 1,209 Long tons, page 87 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t. coal equiv., page 368 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1953: printed figure 0 10^3 m.t. coal equiv., page 368 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 0 10^3 m.t. coal equiv., page 368 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 40 years (50.6 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (16.5 % of the years in the series).
+- Zero printed in the source: 9 years (11.4 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (2.5 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 11 years (13.9 % of the years in the series).
+- No data: 2 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1965-1977: Backcast before the first figure with the rate of the regional index. Anchor year: 1978. Guide series: the index of Asia (source figures, matched sample).
+- 1978-1979: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1988-1989. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Malaysia, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 72 years (91.1 % of the years in the series).
+- No data: 7 years (8.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Malaysia, oil production comes from Mitchell, International Historical Statistics in 1912, from BGS, World Mineral Statistics in 1913-1941, 1944, and 1946-1949, from UN Energy Statistics (from 1950) in 1950-1956 and 1970-2023, from Etemad and Luciani, World Energy Production in 1957-1969, and from EIA, International Energy Statistics in 2024. Of the 113 years in the series, 110 have a source figure; the rest are 3 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1912 | 1912 | 1 | 0.3 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 34 | 405.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 67 | 58,693.4 | The figures may be published citing the source. |
+| Etemad and Luciani, World Energy Production | 1957 | 1969 | 13 | 53.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,015.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1929: printed figure 748,405 Long tons, page 238 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1928: printed figure 739,227 Long tons, page 238 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1926: printed figure 701,429 Long tons, page 229 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1969: printed figure 447 (thousand metric tons), page 146 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1968: printed figure 202 (thousand metric tons), page 146 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1957: printed figure 67 (thousand metric tons), page 146 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 107 years (94.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (2.7 % of the years in the series).
+- Apportioned among today's countries with a share: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+- 1942-1943: Trend of the regional index, anchored on two figures. Anchor years: 1941-1944. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1945: Trend of the regional index, anchored on two figures. Anchor years: 1944-1946. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Oil · Imports
+
+In Malaysia, oil imports come from BGS, World Mineral Statistics in 1946-1949 and 1953-1956 and from UN Energy Statistics (from 1950) in 1950-1952, 1957-1962, and 1970-2022. Of the 77 years in the series, 70 have a source figure; the rest are 7 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1959 | 13 | 2,117.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 66 | 35,215.1 | The figures may be published citing the source. |
+| Darmstadter and others, Energy in the World Economy | 1957 | 1960 | 2 | 4.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1956: printed figure 6,585,055 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1955: printed figure 6,120,430 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1954: printed figure 5,455,443 Long tons, page 255 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1960: printed figure 62 10^3 m.t., page 368 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1957: printed figure 35 10^3 m.t., page 368 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 66 years (83.5 % of the years in the series).
+- Estimated from the partner's report: 7 years (8.9 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 4 years (5.1 % of the years in the series).
+- No data: 2 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1946-1949: Trend of the regional index, anchored on two figures. Anchor years: 1939-1950. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 1965-1969: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1970-1974. Guide series: what the trading partners declare.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Malaysia, oil exports come from BGS, World Mineral Statistics in 1946-1949, from UN Energy Statistics (from 1950) in 1950-1962 and 1970-2022, and from Mitchell, International Historical Statistics in 1965-1969. Of the 77 years in the series, 75 have a source figure; the rest are 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1946 | 1956 | 11 | 1,202.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 66 | 49,859.5 | The figures may be published citing the source. |
+| Darmstadter and others, Energy in the World Economy | 1957 | 1962 | 4 | 1.0 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1965 | 1969 | 5 | 951.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1956: printed figure 3,198,841 Long tons, page 252 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 3,269,145 Long tons, page 230 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1955: printed figure 2,801,028 Long tons, page 252 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1960: printed figure 8 10^3 m.t., page 368 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1961: printed figure 6 10^3 m.t., page 368 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1962: printed figure 6 10^3 m.t., page 368 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 68 years (86.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 5 years (6.3 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.5 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 2 years (2.5 % of the years in the series).
+- No data: 2 years (2.5 % of the years in the series).
+
+### Gap filling
+
+- 1958-1959: Straight line between two figures of the same source, over a short gap. Anchor years: 1957-1960. The figure is within a sum of parts or an apportioning.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Malaysia, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 77 years (97.5 % of the years in the series).
+- No data: 2 years (2.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Malaysia, gas production comes from Our World in Data, Energy in 1969, from UN Energy Statistics (from 1950) in 1970-1981 and 1983-2023, from EIA, International Energy Statistics in 1982, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 69 years in the series, 56 have a source figure; the rest are 13 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Our World in Data, Energy | 1969 | 1969 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1970 | 2023 | 53 | 62,806.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1982 | 1982 | 1 | 55.5 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 2,630.5 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 54 years (72.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 13 years (17.3 % of the years in the series).
+- No data: 6 years (8.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Malaysia, gas imports come from BGS, World Mineral Statistics in 1934-1940 and 1946-1949 and from UN Energy Statistics (from 1950) in 1950-1962 and 2003-2023. Of the 59 years in the series, 45 have a source figure; the rest are 8 years with a zero by rule and 6 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1934 | 1949 | 11 | 10.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 34 | 5,164.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 1,663,614 1,000 cu. ft., page 242 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 1,510,077 1,000 cu. ft., page 256 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 1,260,123 1,000 cu. ft., page 242 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 45 years (49.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (6.6 % of the years in the series).
+- Zero set by a rule, not printed: 8 years (8.8 % of the years in the series).
+- No data: 32 years (35.2 % of the years in the series).
+
+### Gap filling
+
+- 1941-1945: Straight line between two known figures, one of which is zero. Anchor years: 1940-1946. The figure is within a sum of parts or an apportioning.
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exports
+
+In Malaysia, gas exports come from UN Energy Statistics (from 1950) in 1978-2023 and from EIA, International Energy Statistics in 2024. Of the 60 years in the series, 47 have a source figure; the rest are 13 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1978 | 2023 | 46 | 30,339.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,276.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 46 years (61.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 13 years (17.3 % of the years in the series).
+- No data: 15 years (20.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Malaysia, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 84 years (92.3 % of the years in the series).
+- No data: 7 years (7.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

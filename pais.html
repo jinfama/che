@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Países · CHE data · Comparative Historical Emissions</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/pais.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body>
+<main>
+  <section class="selector grano">
+    <div class="sel-globo"><canvas id="globo" aria-label="Globo: pulsa un país"></canvas>
+      <div class="sel-ley" id="sel-ley"></div></div>
+    <div class="sel-lado">
+      <p class="etiqueta" data-en="Country sheet">Ficha por país</p>
+      <h1 class="sel-titulo"><span data-en="pick a">elige un</span> <b data-en="country">país</b></h1>
+      <p class="sel-txt" data-en="Fossil energy by flow, emissions by gas and sector, GDP and HDI. Every year says whether the figure is observed (and in which source) or estimated (and how).">Energía fósil por flujo, emisiones por gas y sector, PIB e IDH. Cada año dice si la cifra es observada (y en qué fuente) o estimada (y cómo).</p>
+      <div class="buscador"><span class="lupa" data-en="SEARCH">BUSCAR</span><input id="buscar" type="search" autocomplete="off" placeholder="España, India, Chile…" aria-label="Buscar país"></div>
+      <div class="sel-orden pastillas" id="orden">
+        <button type="button" data-o="co2" aria-pressed="true" data-en="by fossil CO2">por CO2 fósil</button>
+        <button type="button" data-o="che" aria-pressed="false" data-en="by share re-estimated">por parte reestimada</button>
+        <button type="button" data-o="az" aria-pressed="false">A–Z</button>
+      </div>
+      <div class="sel-lista" id="lista"></div>
+    </div>
+  </section>
+  <div id="ficha"></div>
+</main>
+<script type="module" src="js/che/pais.js"></script>
+</body>
+</html>

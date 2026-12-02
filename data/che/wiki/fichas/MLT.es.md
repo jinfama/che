@@ -1,0 +1,318 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Malta: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Malta: 10 series (combustible por flujo) entre 1860 y 2024; el 26,0 % de los valores es observado en la fuente, el 32,9 % derivado, el 15,2 % estimado, el 22,8 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1974, el consumo aparente de carbón de Malta es la cifra de Malta, el territorio de ese tramo.
+- En 1976, el consumo aparente de carbón de Malta es la cifra de Malta, el territorio de ese tramo.
+- De 1978 a 2024, el consumo aparente de carbón de Malta es la cifra de Malta, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1964, las exportaciones de carbón de Malta son la cifra de Malta, el territorio de ese tramo.
+- De 1966 a 1967, las exportaciones de carbón de Malta son la cifra de Malta, el territorio de ese tramo.
+- De 1971 a 1973, las exportaciones de carbón de Malta son la cifra de Malta, el territorio de ese tramo.
+- De 1975 a 1976, las exportaciones de carbón de Malta son la cifra de Malta, el territorio de ese tramo.
+- De 1978 a 2024, las exportaciones de carbón de Malta son la cifra de Malta, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 2024, las importaciones de carbón de Malta son la cifra de Malta, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Malta es la cifra de Malta, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 2017 a 2024, el consumo aparente de gas de Malta es la cifra de Malta, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 2017 a 2024, las importaciones de gas de Malta son la cifra de Malta, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 2023, el consumo aparente de petróleo de Malta es la cifra de Malta, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1990, las exportaciones de petróleo de Malta son la cifra de Malta, el territorio de ese tramo.
+- De 2007 a 2023, las exportaciones de petróleo de Malta son la cifra de Malta, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1901 a 1917, las importaciones de petróleo de Malta son la cifra de Malta, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Malta son la cifra de Malta, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 2003, la producción de petróleo de Malta es la cifra de Malta, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Malta, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Malta, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1939 y 1946-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1995 y de UN Comtrade en 1996-2016 y desde 2019. De los 165 años de la serie, 97 tienen cifra de fuente; el resto son 59 años estimados y 9 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 24 | 70,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1995 | 46 | 67,8 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1996 | 2024 | 27 | 0,8 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1925: cifra impresa 252.287 Long ton, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1924: cifra impresa 241.418 Long ton, página 76 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1927: cifra impresa 239.724 Long ton, página 86 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 39 años (23,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 51 años (30,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 9 años (5,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 59 años (35,8 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (4,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1869-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873-1876: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1872-1877. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1899: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1879. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1900-1918: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1940-1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1939-1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2017: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 2016-2019. Serie guía: EIA, International Energy Statistics.
+- 2018: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2016-2019. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Malta, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 69 años de la serie, 45 tienen cifra de fuente; el resto son 24 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 44 años (58,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 24 años (32,0 % de los años de la serie).
+- Sin dato: 6 años (8,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Malta, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 163 años (98,8 % de los años de la serie).
+- Sin dato: 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Malta, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Malta, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920, 1922-1924, 1928-1938 y 1947-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 122 años de la serie, 92 tienen cifra de fuente; el resto son 25 años estimados, 3 años de cota mínima, 1 año observado y reescalado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 18 | 33,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 3.097,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 76.284 Long tons, página 236 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 72.741 Long tons, página 236 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 71.340 Long tons, página 286 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (59,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 19 años (15,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 25 años (20,2 % de los años de la serie).
+- Sin dato: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1910: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1911. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1911-1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1913-1914: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1912-1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1921: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1920-1922. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1927: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1928. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1939-1944: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1946: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Malta, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1950-1990 y desde 2007. De los 88 años de la serie, 58 tienen cifra de fuente; el resto son 30 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 58 | 108,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 26 años (25,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 30 años (28,8 % de los años de la serie).
+- Cero impreso en la fuente: 32 años (30,8 % de los años de la serie).
+- Sin dato: 16 años (15,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1943: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1946-1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Petróleo · Consumo aparente
+
+En Malta, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 104 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Malta, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2017-2023 y de EIA, International Energy Statistics en 2024. De los 8 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2017 | 2023 | 7 | 90,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 13,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 7 años (87,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (12,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Malta, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 8 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

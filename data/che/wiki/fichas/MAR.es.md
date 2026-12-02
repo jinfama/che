@@ -1,0 +1,482 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Marruecos: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Marruecos: 12 series (combustible por flujo) entre 1867 y 2024; el 46,4 % de los valores es observado en la fuente, el 27,1 % derivado, el 6,0 % estimado, el 8,5 % cero (publicado o por regla) y el 3,2 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1867 a 1903, el consumo aparente de carbón de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1904).
+- De 1925 a 1935, el consumo aparente de carbón de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1936 a 1955, el consumo aparente de carbón de Marruecos es la suma de 2 territorios históricos: Morocco (to 1958) + Spanish Morocco (1912-1956).
+- De 1956 a 1957, el consumo aparente de carbón de Marruecos es la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, el consumo aparente de carbón de Marruecos es la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, el consumo aparente de carbón de Marruecos es la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2023, el consumo aparente de carbón de Marruecos es la cifra de Morocco, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- En 1925, las exportaciones de carbón de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- En 1929, las exportaciones de carbón de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1931 a 1933, las exportaciones de carbón de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1934 a 1955, las exportaciones de carbón de Marruecos son la suma de 2 territorios históricos: Morocco (to 1958) + Spanish Morocco (1912-1956).
+- De 1956 a 1957, las exportaciones de carbón de Marruecos son la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, las exportaciones de carbón de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, las exportaciones de carbón de Marruecos son la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, las exportaciones de carbón de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1867 a 1903, las importaciones de carbón de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1904).
+- De 1925 a 1933, las importaciones de carbón de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1934 a 1955, las importaciones de carbón de Marruecos son la suma de 2 territorios históricos: Morocco (to 1958) + Spanish Morocco (1912-1956).
+- De 1956 a 1957, las importaciones de carbón de Marruecos son la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, las importaciones de carbón de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, las importaciones de carbón de Marruecos son la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, las importaciones de carbón de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1930 a 1955, la producción de carbón de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1956 a 1957, la producción de carbón de Marruecos es la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, la producción de carbón de Marruecos es la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, la producción de carbón de Marruecos es la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2023, la producción de carbón de Marruecos es la cifra de Morocco, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1952 a 1955, el consumo aparente de gas de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1956 a 1957, el consumo aparente de gas de Marruecos es la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, el consumo aparente de gas de Marruecos es la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, el consumo aparente de gas de Marruecos es la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, el consumo aparente de gas de Marruecos es la cifra de Morocco, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1952 a 1955, las exportaciones de gas de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1956 a 1957, las exportaciones de gas de Marruecos son la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1961, las exportaciones de gas de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1963 a 1965, las exportaciones de gas de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- En 1969, las exportaciones de gas de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- En 1974, las exportaciones de gas de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1976 a 1978, las exportaciones de gas de Marruecos son la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1985 a 1989, las exportaciones de gas de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1952 a 1955, las importaciones de gas de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1956 a 1957, las importaciones de gas de Marruecos son la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1961, las importaciones de gas de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1988 a 1989, las importaciones de gas de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+- De 2005 a 2024, las importaciones de gas de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1952 a 1955, la producción de gas de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1956 a 1957, la producción de gas de Marruecos es la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, la producción de gas de Marruecos es la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, la producción de gas de Marruecos es la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, la producción de gas de Marruecos es la cifra de Morocco, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1933, el consumo aparente de petróleo de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1934 a 1955, el consumo aparente de petróleo de Marruecos es la suma de 2 territorios históricos: Morocco (to 1958) + Spanish Morocco (1912-1956).
+- De 1956 a 1957, el consumo aparente de petróleo de Marruecos es la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, el consumo aparente de petróleo de Marruecos es la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, el consumo aparente de petróleo de Marruecos es la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, el consumo aparente de petróleo de Marruecos es la cifra de Morocco, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- En 1934, las exportaciones de petróleo de Marruecos son la suma de sus partes; aquí solo entra Spanish Morocco (1912-1956).
+- De 1935 a 1955, las exportaciones de petróleo de Marruecos son la suma de 2 territorios históricos: Morocco (to 1958) + Spanish Morocco (1912-1956).
+- De 1956 a 1957, las exportaciones de petróleo de Marruecos son la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, las exportaciones de petróleo de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, las exportaciones de petróleo de Marruecos son la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, las exportaciones de petróleo de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 1933, las importaciones de petróleo de Marruecos son la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1934 a 1955, las importaciones de petróleo de Marruecos son la suma de 2 territorios históricos: Morocco (to 1958) + Spanish Morocco (1912-1956).
+- De 1956 a 1957, las importaciones de petróleo de Marruecos son la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, las importaciones de petróleo de Marruecos son la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, las importaciones de petróleo de Marruecos son la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, las importaciones de petróleo de Marruecos son la cifra de Morocco, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1933 a 1955, la producción de petróleo de Marruecos es la suma de sus partes; aquí solo entra Morocco (to 1958).
+- De 1956 a 1957, la producción de petróleo de Marruecos es la cifra de Morocco (to 1958), el territorio de ese tramo.
+- De 1958 a 1974, la producción de petróleo de Marruecos es la cifra de Morocco (1958-1975), el territorio de ese tramo.
+- De 1975 a 1978, la producción de petróleo de Marruecos es la cifra de Morocco (1975-1979), el territorio de ese tramo.
+- De 1979 a 2024, la producción de petróleo de Marruecos es la cifra de Morocco, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Marruecos, la producción de carbón sale de Mitchell, International Historical Statistics en 1930, de BGS, World Mineral Statistics en 1931-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2002 y de AIE, World Energy Balances Highlights desde 2003. De los 94 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1930 | 1930 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1931 | 1949 | 19 | 58,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2002 | 53 | 630,1 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2003 | 2023 | 21 | 0,9 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 336.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 285.700 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 264.300 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 75 años (79,8 % de los años de la serie).
+- Cero impreso en la fuente: 19 años (20,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Marruecos, las importaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, de Imperial Institute, Statistical Summary (lectura anterior) en 1926-1927, de BGS, World Mineral Statistics en 1928-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 137 años de la serie, 100 tienen cifra de fuente; el resto son 30 años estimados y 7 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 2,8 | Las cifras pueden publicarse citando la fuente. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1926 | 1927 | 2 | 9,6 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1928 | 1955 | 28 | 82,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 4.872,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 544,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 180.972 Long ton, página 99 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1926: cifra impresa 162.548 Long ton, página 99 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1943: cifra impresa 182.000 Long tons (heredada de la tabla madre), página 95 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 179.500 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 173.203 Long ton, página 102 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 121 10^3 m.t. coal equiv., página 381 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 90 años (57,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 7 años (4,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 30 años (19,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 9 años (5,7 % de los años de la serie).
+- Sin dato: 21 años (13,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1868: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1869-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1873-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1880-1886: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1887-1889: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1879. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1890-1893: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1894: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1879. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1895-1896: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1897: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1879. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1898-1903: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1934-1935: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1936. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1947-1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Exportaciones
+
+En Marruecos, las exportaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925 y 1929, de BGS, World Mineral Statistics en 1931-1938 y 1946, de ONU, Estadísticas de energía (desde 1950) en 1950-1997 y de EIA, International Energy Statistics desde 1998. De los 96 años de la serie, 86 tienen cifra de fuente; el resto son 10 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1929 | 2 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1931 | 1946 | 9 | 3,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1997 | 48 | 98,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1998 | 2024 | 27 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 98.973 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 50.377 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 4.765 Long tons, página 99 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t. coal equiv., página 381 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t. coal equiv., página 381 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 39 años (39,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (10,0 % de los años de la serie).
+- Cero impreso en la fuente: 35 años (35,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 11 años (11,0 % de los años de la serie).
+- Sin dato: 4 años (4,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1935-1955: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1945: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1938-1946. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1947-1948: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1946. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Consumo aparente
+
+En Marruecos, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 136 años (86,6 % de los años de la serie).
+- Sin dato: 21 años (13,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Marruecos, la producción de petróleo sale de Mitchell, International Historical Statistics en 1933, de BGS, World Mineral Statistics en 1934-1949 y 2024 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 92 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1933 | 1933 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1934 | 2024 | 17 | 3,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 110,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 17.203 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 12.715 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 5.842 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 92 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Marruecos, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1926, 1928-1949 y 1953 y de ONU, Estadísticas de energía (desde 1950) en 1950-1952 y 1954-2023. De los 105 años de la serie, 98 tienen cifra de fuente; el resto son 5 años estimados, 1 año de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1955 | 30 | 206,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 19.289,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1953: cifra impresa 746.326 Long tons, página 261 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 461.200 , página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 396.733 , página 247 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 90 años (85,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,8 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 8 años (7,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1923: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1935: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1934-1936. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1947-1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Marruecos, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1934, 1937-1938, 1947 y 1952-1954, de Darmstadter y otros, Energy in the World Economy en 1950, de ONU, Estadísticas de energía (desde 1950) en 1955-1972, 1974-1976 y 1978-2016 y de AIE, World Energy Balances Highlights en 2017-2023. De los 91 años de la serie, 75 tienen cifra de fuente; el resto son 14 años estimados, 1 año de suma parcialmente estimada y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1934 | 1954 | 7 | 3,4 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1950 | 1950 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1955 | 2016 | 60 | 1.085,4 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2017 | 2023 | 7 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1952: cifra impresa 33.214 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1953: cifra impresa 29.092 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1954: cifra impresa 11.598 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 0 10^3 m.t., página 381 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 57 años (62,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (15,4 % de los años de la serie).
+- Cero impreso en la fuente: 10 años (11,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 9 años (9,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1935: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1937. Serie guía: BGS, World Mineral Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1935-1945: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1934. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1936: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1937. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1944: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1945-1946: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1938-1947. Serie guía: BGS, World Mineral Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1946-1947: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948-1950: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1934. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1947-1950. La cifra está dentro de una suma de partes o de un reparto.
+- 1951-1955: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1973: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1972-1974.
+- 1977: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1976-1978.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2014-2016. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Marruecos, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Marruecos, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1952-2023 y de EIA, International Energy Statistics en 2024. De los 73 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1952 | 2023 | 72 | 122,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 72 años (98,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Marruecos, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2005-2023 y de EIA, International Energy Statistics en 2024. De los 32 años de la serie, 20 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2005 | 2023 | 19 | 537,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 31,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 19 años (26,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,4 % de los años de la serie).
+- Sin dato: 41 años (56,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Marruecos, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 23 años (60,5 % de los años de la serie).
+- Sin dato: 15 años (39,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Marruecos, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 73 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

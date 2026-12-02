@@ -1,0 +1,565 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en China: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+China: 12 series (combustible por flujo) entre 1860 y 2024; el 48,3 % de los valores es observado en la fuente, el 22,6 % derivado, el 9,0 % estimado, el 9,8 % cero (publicado o por regla) y el 7,5 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Energy Institute, Statistical Review of World Energy y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1896 a 1910, el consumo aparente de carbón de China es el 100,0 % del de China (1895-1913), con la cuota de 1913 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1911 a 1912, el consumo aparente de carbón de China es la cifra de China (1895-1913), el territorio de ese tramo.
+- En 1913, el consumo aparente de carbón de China es la suma de sus partes; aquí solo entra China (1913-1914).
+- De 1914 a 1920, el consumo aparente de carbón de China es la suma de sus partes; aquí solo entra China (1914-1921).
+- De 1921 a 1931, el consumo aparente de carbón de China es la suma de sus partes; aquí solo entra China (1921-1932).
+- De 1932 a 1944, el consumo aparente de carbón de China es la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, el consumo aparente de carbón de China es la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, el consumo aparente de carbón de China es entre el 100,0 % y el 100,0 % del de China (1945-1947), con la cuota interpolada entre los años 1945-1946. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1947, el consumo aparente de carbón de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1945-1947. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1948, el consumo aparente de carbón de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1947-1948. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1949, el consumo aparente de carbón de China es la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, el consumo aparente de carbón de China es la cifra de China (PRC), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1901 a 1912, las exportaciones de carbón de China son la cifra de China (1895-1913), el territorio de ese tramo.
+- En 1913, las exportaciones de carbón de China son la suma de sus partes; aquí solo entra China (1913-1914).
+- De 1914 a 1920, las exportaciones de carbón de China son la suma de sus partes; aquí solo entra China (1914-1921).
+- De 1921 a 1931, las exportaciones de carbón de China son la suma de sus partes; aquí solo entra China (1921-1932).
+- De 1932 a 1944, las exportaciones de carbón de China son la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, las exportaciones de carbón de China son la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1949, las exportaciones de carbón de China son la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, las exportaciones de carbón de China son la cifra de China (PRC), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1894, las importaciones de carbón de China son la cifra de China (to 1895), el territorio de ese tramo.
+- De 1895 a 1912, las importaciones de carbón de China son la cifra de China (1895-1913), el territorio de ese tramo.
+- En 1913, las importaciones de carbón de China son la suma de sus partes; aquí solo entra China (1913-1914).
+- De 1914 a 1920, las importaciones de carbón de China son la suma de sus partes; aquí solo entra China (1914-1921).
+- De 1921 a 1931, las importaciones de carbón de China son la suma de sus partes; aquí solo entra China (1921-1932).
+- De 1932 a 1944, las importaciones de carbón de China son la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, las importaciones de carbón de China son la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, las importaciones de carbón de China son la cifra de China (1945-1947), el territorio de ese tramo.
+- De 1947 a 1948, las importaciones de carbón de China son la cifra de China (1947-1949), el territorio de ese tramo.
+- En 1949, las importaciones de carbón de China son la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, las importaciones de carbón de China son la cifra de China (PRC), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1896 a 1910, la producción de carbón de China es el 100,0 % del de China (1895-1913), con la cuota de 1913 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1911 a 1912, la producción de carbón de China es la cifra de China (1895-1913), el territorio de ese tramo.
+- En 1913, la producción de carbón de China es la suma de sus partes; aquí solo entra China (1913-1914).
+- De 1914 a 1920, la producción de carbón de China es la suma de sus partes; aquí solo entra China (1914-1921).
+- De 1921 a 1931, la producción de carbón de China es la suma de 2 territorios históricos: China (1921-1932) + Kwantung Leased Territory.
+- De 1932 a 1944, la producción de carbón de China es la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, la producción de carbón de China es la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, la producción de carbón de China es entre el 100,0 % y el 100,0 % del de China (1945-1947), con la cuota interpolada entre los años 1945-1946. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1947, la producción de carbón de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1945-1947. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1948, la producción de carbón de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1947-1948. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1949, la producción de carbón de China es la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, la producción de carbón de China es la cifra de China (PRC), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de China es la cifra de China (PRC), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de gas de China son la cifra de China (PRC), el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1989, las importaciones de gas de China son la cifra de China (PRC), el territorio de ese tramo.
+- De 2006 a 2024, las importaciones de gas de China son la cifra de China (PRC), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- En 1944, la producción de gas de China es la suma de sus partes; aquí solo entra China (1932-1945).
+- En 1945, la producción de gas de China es la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, la producción de gas de China es entre el 100,0 % y el 100,0 % del de China (1945-1947), con la cuota interpolada entre los años 1945-1946. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1947, la producción de gas de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1945-1947. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1948, la producción de gas de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1947-1948. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1949, la producción de gas de China es la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, la producción de gas de China es la cifra de China (PRC), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1901 a 1910, el consumo aparente de petróleo de China es el 100,0 % del de China (1895-1913), con la cuota de 1913 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1911 a 1912, el consumo aparente de petróleo de China es la cifra de China (1895-1913), el territorio de ese tramo.
+- En 1913, el consumo aparente de petróleo de China es la suma de sus partes; aquí solo entra China (1913-1914).
+- De 1914 a 1917, el consumo aparente de petróleo de China es la suma de sus partes; aquí solo entra China (1914-1921).
+- En 1920, el consumo aparente de petróleo de China es la suma de sus partes; aquí solo entra China (1914-1921).
+- De 1921 a 1931, el consumo aparente de petróleo de China es la suma de 2 territorios históricos: China (1921-1932) + Kwantung Leased Territory.
+- De 1932 a 1944, el consumo aparente de petróleo de China es la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, el consumo aparente de petróleo de China es la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, el consumo aparente de petróleo de China es entre el 100,0 % y el 100,0 % del de China (1945-1947), con la cuota interpolada entre los años 1945-1946. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1947, el consumo aparente de petróleo de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1945-1947. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1948, el consumo aparente de petróleo de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1947-1948. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 1950 a 2024, el consumo aparente de petróleo de China es la cifra de China (PRC), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1924 a 1931, las exportaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1921-1932).
+- En 1945, las exportaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, las exportaciones de petróleo de China son la cifra de China (1945-1947), el territorio de ese tramo.
+- De 1947 a 1948, las exportaciones de petróleo de China son la cifra de China (1947-1949), el territorio de ese tramo.
+- En 1949, las exportaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, las exportaciones de petróleo de China son la cifra de China (PRC), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1901 a 1912, las importaciones de petróleo de China son la cifra de China (1895-1913), el territorio de ese tramo.
+- En 1913, las importaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1913-1914).
+- De 1914 a 1917, las importaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1914-1921).
+- En 1920, las importaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1914-1921).
+- De 1921 a 1931, las importaciones de petróleo de China son la suma de 2 territorios históricos: China (1921-1932) + Kwantung Leased Territory.
+- De 1932 a 1944, las importaciones de petróleo de China son la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, las importaciones de petróleo de China son la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, las importaciones de petróleo de China son la cifra de China (1945-1947), el territorio de ese tramo.
+- De 1947 a 1948, las importaciones de petróleo de China son la cifra de China (1947-1949), el territorio de ese tramo.
+- De 1950 a 2024, las importaciones de petróleo de China son la cifra de China (PRC), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1926 a 1931, la producción de petróleo de China es la suma de sus partes; aquí solo entra China (1921-1932).
+- De 1932 a 1944, la producción de petróleo de China es la suma de 2 territorios históricos: China (1932-1945) + Manchukuo (1932-1945).
+- En 1945, la producción de petróleo de China es la suma de sus partes; aquí solo entra China (1945-1947).
+- En 1946, la producción de petróleo de China es entre el 100,0 % y el 100,0 % del de China (1945-1947), con la cuota interpolada entre los años 1945-1946. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1947, la producción de petróleo de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1945-1947. Fuente de la cuota: datos propios de todos los sucesores; datos propios de 1 de 2 sucesores.
+- En 1948, la producción de petróleo de China es entre el 100,0 % y el 100,0 % del de China (1947-1949), con la cuota interpolada entre los años 1947-1948. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- En 1949, la producción de petróleo de China es la suma de sus partes; aquí solo entra China (1949-1950).
+- De 1950 a 2024, la producción de petróleo de China es la cifra de China (PRC), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En China, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1896-1902, de Etemad y Luciani, World Energy Production en 1903-1907, de USGS, Mineral Resources of the United States en 1908-1911, de Mitchell, International Historical Statistics en 1913-1919, 1924 y 1949, de BGS, World Mineral Statistics en 1920-1923, 1925-1929, 1931-1932, 1934-1936 y 1938-1944, de USBM, Minerals Yearbook en 1945-1948, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 129 años de la serie, 125 tienen cifra de fuente; el resto son 2 años estimados, 1 año observado y reescalado y 1 año de suma parcialmente estimada.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1896 | 1902 | 7 | 124,1 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1903 | 1907 | 5 | 515,2 | Las cifras pueden publicarse citando la fuente. |
+| USGS, Mineral Resources of the United States | 1908 | 1911 | 4 | 1.130,4 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1913 | 1949 | 9 | 3.484,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1944 | 21 | 15.851,8 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1945 | 1948 | 4 | 1.251,5 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 2.193.227,9 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 94.482,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 25.807 [In thousands of metric tons], página 40 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1941: cifra impresa 24.763 [In thousands of metric tons], página 40 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1943: cifra impresa 22.613 [In thousands of metric tons], página 40 (lectura automática de la tabla del PDF).
+- Etemad y Luciani, World Energy Production, 1906: cifra impresa 9.033 (thousand metric tons), página 92 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1907: cifra impresa 8.890 (thousand metric tons), página 92 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1905: cifra impresa 1.213 (thousand metric tons), página 92 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1947: cifra impresa 18.700 thousands of metric tons, página 414 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1945: cifra impresa 16.576 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1948: cifra impresa 18.000 thousands of metric tons, página 414 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1910: cifra impresa 15.000.000 metric tons, página 77 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1911: cifra impresa 15.000.000 metric tons, página 85 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1908: cifra impresa 12.000.000 metric tons, página 61 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 100 años (77,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,6 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 8 años (6,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 18 años (14,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924-1931: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1933: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: USBM, Minerals Yearbook. La cifra está dentro de una suma de partes o de un reparto.
+- 1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1937: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1936-1938. Serie guía: Etemad y Luciani, World Energy Production. La cifra está dentro de una suma de partes o de un reparto.
+- 1937: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1936-1938. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En China, las importaciones de carbón salen de BGS, World Mineral Statistics en 1913-1940 y 1944-1948, de ONU, Estadísticas de energía (desde 1950) en 1950-1969 y 1977-2023 y de EIA, International Energy Statistics en 2024. De los 165 años de la serie, 101 tienen cifra de fuente; el resto son 47 años estimados, 12 años de cota mínima y 5 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1913 | 1948 | 33 | 1.075,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 67 | 81.211,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 9.860,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1926: cifra impresa 2.897.572 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 2.752.927 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 2.467.042 Long ton, página 104 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 82 años (49,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 12 años (7,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 47 años (28,5 % de los años de la serie).
+- Cero impreso en la fuente: 14 años (8,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (3,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 4 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868-1869: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1870. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1870-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1894: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1895-1901: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1902. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1902-1903: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1904-1912: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1903-1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1934-1935: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1933-1936. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1949: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1975-1976: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1974-1977.
+
+## Carbón · Exportaciones
+
+En China, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1930, 1932-1940 y 1944-1945 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 121 años de la serie, 95 tienen cifra de fuente; el resto son 21 años estimados, 3 años de cota mínima y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1945 | 22 | 1.476,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 25.736,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1933: cifra impresa 3.940.920 Long tons, página 101 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 4.761.599 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1932: cifra impresa 3.345.743 Long tons, página 101 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 90 años (72,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (2,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 21 años (16,9 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,8 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 4 años (3,2 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1902-1903: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1901-1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1904: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1901-1905. Serie guía: la producción del territorio.
+- 1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1907-1908: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1905. Serie guía: la producción del territorio.
+- 1909: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1910: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1905. Serie guía: la producción del territorio.
+- 1911-1912: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1905. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1913: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1914-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1931: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1930-1932. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1934: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1933-1936. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1935: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1933-1936. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1939-1943: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1941-1943: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1940-1944. La cifra está dentro de una suma de partes o de un reparto.
+- 1949: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1948-1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Consumo aparente
+
+En China, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 111 años (86,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 18 años (14,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En China, la producción de petróleo sale de Mitchell, International Historical Statistics en 1926-1930, de BGS, World Mineral Statistics en 1931, 1934 y 1945-1949, de Etemad y Luciani, World Energy Production en 1932-1933 y 1935-1944, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 99 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1926 | 1930 | 5 | 2,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1931 | 1949 | 8 | 24,0 | Licencia sin decidir. |
+| Etemad y Luciani, World Energy Production | 1932 | 1944 | 13 | 166,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 339.940,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8.926,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 100.000 Long tons, página 218 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 96.410 Long tons, página 273 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 80.000 Long tons, página 218 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1942: cifra impresa 817 (thousand metric tons), página 158 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1941: cifra impresa 663 (thousand metric tons), página 158 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1940: cifra impresa 585 (thousand metric tons), página 158 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 84 años (84,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 11 años (11,1 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 3 años (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1932-1933: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1936-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1935. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Petróleo · Importaciones
+
+En China, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1940 y 1944-1947, de ONU, Estadísticas de energía (desde 1950) en 1954-1985 y 1990-2023 y de EIA, International Energy Statistics en 1986-1989. De los 121 años de la serie, 95 tienen cifra de fuente; el resto son 11 años estimados, 10 años de cota mínima, 4 años con cero por regla y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1947 | 25 | 862,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1954 | 2023 | 66 | 351.204,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1986 | 1989 | 4 | 212,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.609.002 , página 252 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa - Gallon + Long ton, página 268 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa - Gallon + Long ton, página 268 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 79 años (63,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (8,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 11 años (8,9 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 4 años (3,2 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 15 años (12,1 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1905-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1913-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1921-1923: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1925-1931: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1938-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1941: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1944. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1942: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1937. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1942: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1940-1944. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1943-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1944. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En China, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1945-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1985 y 1990-2022 y de EIA, International Energy Statistics en 1986-1989. De los 88 años de la serie, 78 tienen cifra de fuente; el resto son 7 años estimados, 2 años de espejo y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1945 | 1949 | 5 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 69 | 56.706,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1986 | 1989 | 4 | 4.447,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 61 años (60,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (6,9 % de los años de la serie).
+- Cero impreso en la fuente: 17 años (16,8 % de los años de la serie).
+- Sin dato: 13 años (12,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1925: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1927: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1924. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1928: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1929: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1924. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1930: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1924. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1931: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1924. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En China, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 108 años (87,1 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 13 años (10,5 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En China, la producción de gas sale de BGS, World Mineral Statistics en 1944-1947, de Mitchell, International Historical Statistics en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 81 años de la serie, 80 tienen cifra de fuente; el resto es 1 año repartido.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1947 | 4 | 2,4 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1949 | 1949 | 1 | 0,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 116.453,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 10.141,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.928 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 2.157 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 5 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 77 años (95,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 3 años (3,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1948: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1947-1949. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Gas · Importaciones
+
+En China, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2006-2022, de AIE, World Energy Balances Highlights en 2023 y de EIA, International Energy Statistics en 2024. De los 59 años de la serie, 19 tienen cifra de fuente; el resto son 40 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2006 | 2022 | 17 | 40.643,8 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2023 | 2023 | 1 | 5.426,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 6.479,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 19 años (25,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 40 años (53,3 % de los años de la serie).
+- Sin dato: 16 años (21,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En China, las exportaciones de gas salen de AIE, World Energy Balances Highlights en 1990-1992 y 2023, de ONU, Estadísticas de energía (desde 1950) en 1993-2022 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, 35 tienen cifra de fuente; el resto son 40 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 4 | 222,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1993 | 2022 | 30 | 2.951,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 199,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 29 años (38,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (6,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 40 años (53,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En China, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U. S. Geological Survey (1882-1923) y U. S. Bureau of Mines (1924-1931), Washington (1882-1883). Mineral Resources of the United States (U. S. Geological Survey, 1882-1923; U. S. Bureau of Mines, 1924-1931). U. S. Geological Survey (1882-1923) y U. S. Bureau of Mines (1924-1931), Washington.

@@ -1,0 +1,475 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Taiwán: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Taiwán: 12 series (combustible por flujo) entre 1896 y 2024; el 47,9 % de los valores es observado en la fuente, el 25,3 % derivado, el 15,7 % estimado, el 10,0 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son EIA, International Energy Statistics, MOEA de Taiwán, Energy Supply Year Data y BGS, World Mineral Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 2.468 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1896 a 1944, el consumo aparente de carbón de Taiwán es la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, el consumo aparente de carbón de Taiwán es la cifra de Taiwan, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1896 a 1944, las exportaciones de carbón de Taiwán son la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, las exportaciones de carbón de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1896 a 1944, las importaciones de carbón de Taiwán son la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 1953, las importaciones de carbón de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+- En 1955, las importaciones de carbón de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+- En 1957, las importaciones de carbón de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+- De 1960 a 1961, las importaciones de carbón de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+- De 1964 a 2024, las importaciones de carbón de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1896 a 1944, la producción de carbón de Taiwán es la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, la producción de carbón de Taiwán es la cifra de Taiwan, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1965 a 2024, el consumo aparente de gas de Taiwán es la cifra de Taiwan, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 2001 a 2024, las exportaciones de gas de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1991 a 2024, las importaciones de gas de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1925 a 1944, la producción de gas de Taiwán es la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, la producción de gas de Taiwán es la cifra de Taiwan, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1944, el consumo aparente de petróleo de Taiwán es la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, el consumo aparente de petróleo de Taiwán es la cifra de Taiwan, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1944, las exportaciones de petróleo de Taiwán son la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- En 1950, las exportaciones de petróleo de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+- De 1953 a 2018, las exportaciones de petróleo de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 1944, las importaciones de petróleo de Taiwán son la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, las importaciones de petróleo de Taiwán son la cifra de Taiwan, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1907 a 1944, la producción de petróleo de Taiwán es la cifra de Formosa (Japanese Taiwan): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1945 a 2024, la producción de petróleo de Taiwán es la cifra de Taiwan, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Taiwán, la producción de carbón sale de Mitchell, International Historical Statistics en 1896-1919, 1924, 1927 y 1930, de BGS, World Mineral Statistics en 1920-1923, 1925-1926, 1928-1929, 1931-1932 y 1934-1979, de USBM, Minerals Yearbook en 1933 y de EIA, International Energy Statistics desde 1980. De los 129 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1896 | 1930 | 27 | 274,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1979 | 56 | 3.915,5 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1933 | 1933 | 1 | 39,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 542,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1967: cifra impresa 4.998.000 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1965: cifra impresa 4.974.635 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1964: cifra impresa 4.948.248 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1933: cifra impresa 1.533 thousands of metric tons, página 735 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 45 años (34,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 60 años (46,5 % de los años de la serie).
+- Cero impreso en la fuente: 24 años (18,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Taiwán, las importaciones de carbón salen de BGS, World Mineral Statistics en 1925-1926, 1928-1929, 1931-1932, 1934-1937 y 1972-1979, de Imperial Institute, Statistical Summary (lectura anterior) en 1927, de Darmstadter y otros, Energy in the World Economy en 1950, 1953, 1955, 1957, 1960-1961 y 1964-1965 y de EIA, International Energy Statistics desde 1980. De los 123 años de la serie, 72 tienen cifra de fuente; el resto son 45 años estimados y 6 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1979 | 18 | 139,6 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1927 | 1927 | 1 | 0,5 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1950 | 1965 | 8 | 0,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 44.761,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 20.077 Long ton, página 103 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1932: cifra impresa 56.870 Long tons, página 115 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 47.271 Long tons, página 115 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 37.803 Long tons, página 121 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1965: cifra impresa 20 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 1 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1953: cifra impresa 0 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 56 años (43,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 8 años (6,2 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (1,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 6 años (4,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 45 años (34,9 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (4,7 % de los años de la serie).
+- Sin dato: 6 años (4,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1896-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1938: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1937. Serie guía: Darmstadter y otros, Energy in the World Economy.
+- 1939-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1951-1952: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1950-1953.
+- 1966-1971: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1972-1976. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Taiwán, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1925-1926, 1928-1929, 1931-1932, 1934-1937 y 1950-1967, de Imperial Institute, Statistical Summary (lectura anterior) en 1927, de Darmstadter y otros, Energy in the World Economy en 1938 y de EIA, International Energy Statistics desde 1980. De los 129 años de la serie, 75 tienen cifra de fuente; el resto son 54 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1967 | 28 | 142,9 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1927 | 1927 | 1 | 14,5 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1938 | 1938 | 1 | 12,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1927: cifra impresa 551.540 Long ton, página 85 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1926: cifra impresa 741.357 Long ton, página 84 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1925: cifra impresa 689.334 Long ton, página 84 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 439.742 Long ton, página 89 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 500 10^3 m.t. coal equiv., página 377 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 33 años (25,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (14,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 54 años (41,9 % de los años de la serie).
+- Cero impreso en la fuente: 23 años (17,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1896: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1897-1924: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1930: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: la producción del territorio.
+- 1933: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: la producción del territorio.
+- 1939-1944: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1938. Serie guía: la producción del territorio.
+- 1945-1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: la producción del territorio.
+- 1968-1979: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1967-1980.
+
+## Carbón · Consumo aparente
+
+En Taiwán, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 129 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Taiwán, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1907, de BGS, World Mineral Statistics en 1920, 1922-1926, 1928-1929, 1931-1932, 1934-1947 y 1950-1979, de USBM, Minerals Yearbook en 1948, de ONU, World Energy Supplies 1929-1950 en 1949 y de EIA, International Energy Statistics desde 1980. De los 118 años de la serie, 102 tienen cifra de fuente; el resto son 9 años estimados, 6 años de cota mínima y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1907 | 1907 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1979 | 54 | 90,9 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1948 | 1948 | 1 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 114,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 76.700 Long tons, página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1968: cifra impresa 55.580 Long tons, página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1967: cifra impresa 32.357 Long tons, página 246 (dos lectores automáticos independientes que coinciden).
+- ONU, World Energy Supplies 1929-1950, 1949: cifra impresa 5 Thousand metric tons; En milliers de tonnes métriques, página 84 (transcripción cotejada con el original).
+- USBM, Minerals Yearbook, 1948: cifra impresa 23 thousands of barrels, página 1012 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1907: cifra impresa 7.631 Barrels of 42 gallons, página 1135 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 66 años (55,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 36 años (30,5 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 6 años (5,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (7,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1908-1913: Cota mínima de un total incompleto: suma de los productos que tienen PJ. Serie guía: USGS, Mineral Resources of the United States.
+- 1914-1916: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1913. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1917-1918: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1921: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1920-1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En Taiwán, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1926, 1928-1929, 1931-1936 y 1950-1979, de EIA, International Energy Statistics en 1980-2004 y de MOEA de Taiwán, Energy Supply Year Data desde 2005. De los 105 años de la serie, 85 tienen cifra de fuente; el resto son 20 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1979 | 40 | 5.289,6 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2004 | 25 | 27.774,2 | Las cifras pueden publicarse citando la fuente. |
+| MOEA de Taiwán, Energy Supply Year Data | 2005 | 2024 | 20 | 50.279,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 2.992.768 Long tons, página 291 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1966: cifra impresa 2.582.526 Long tons, página 291 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1963: cifra impresa 1.488.345 Long tons, página 299 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 30 años (28,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 55 años (52,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 20 años (19,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1937: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1936. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1938: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1936. Serie guía: Darmstadter y otros, Energy in the World Economy.
+- 1939-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1936. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1936. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1943-1944: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1936. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1945-1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Petróleo · Exportaciones
+
+En Taiwán, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1925-1926, 1928-1929, 1931-1932, 1934-1937 y 1960-1969, de Darmstadter y otros, Energy in the World Economy en 1950, 1953, 1955 y 1957 y de EIA, International Energy Statistics desde 1980. De los 92 años de la serie, 63 tienen cifra de fuente; el resto son 29 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1969 | 20 | 29,3 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1950 | 1957 | 4 | 1,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2018 | 39 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 201.305 Long tons, página 269 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1964: cifra impresa 81.681 Long tons, página 269 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1962: cifra impresa 68.606 Long tons, página 276 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1955: cifra impresa 30 10^3 m.t., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1957: cifra impresa 10 10^3 m.t., página 377 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 0 10^3 m.t., página 377 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 11 años (11,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 12 años (12,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 29 años (29,3 % de los años de la serie).
+- Cero impreso en la fuente: 40 años (40,4 % de los años de la serie).
+- Sin dato: 7 años (7,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1922-1924: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1938: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1937. Serie guía: la producción del territorio.
+- 1939-1940: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1941-1942: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1937. Serie guía: la producción del territorio.
+- 1943: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1937. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1944: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1937. Serie guía: la producción del territorio.
+- 1954: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1953-1955.
+- 1956: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1955-1957. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1958: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1957. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1959: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1960. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1970-1979: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1969-1980.
+
+## Petróleo · Consumo aparente
+
+En Taiwán, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Taiwán, la producción de gas sale de Etemad y Luciani, World Energy Production en 1925, de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1929, 1933 y 1937-1938, de BGS, World Mineral Statistics en 1934-1935 y 1950-1979, de Mitchell, International Historical Statistics en 1945-1949 y de EIA, International Energy Statistics desde 1980. De los 100 años de la serie, 87 tienen cifra de fuente; el resto son 13 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1925 | 1925 | 1 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1929 | 1938 | 4 | 6,8 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1934 | 1979 | 32 | 656,6 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1945 | 1949 | 5 | 4,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 1.125,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 31.554 Million cubic feet, página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1968: cifra impresa 24.878 Million cubic feet, página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1967: cifra impresa 18.616 Million cubic feet, página 248 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1929: cifra impresa 69 10^6 c.m., página 229 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1933: cifra impresa 67 10^6 c.m., página 229 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1937: cifra impresa 30 10^6 c.m., página 229 (transcripción cotejada con el original).
+- Etemad y Luciani, World Energy Production, 1925: cifra impresa 22 (millions cubic meters), página 137 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 77 años (77,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 10 años (10,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (13,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1926-1927: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1929. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930-1932: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1929-1933. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1936: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1935. Serie guía: Mitchell, International Historical Statistics.
+- 1939-1944: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1938. Serie guía: Mitchell, International Historical Statistics.
+
+## Gas · Importaciones
+
+En Taiwán, las importaciones de gas salen de EIA, International Energy Statistics desde 1991. De los 34 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1991 | 2024 | 34 | 16.294,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 34 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Taiwán, las exportaciones de gas salen de EIA, International Energy Statistics desde 2001. De los 24 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2001 | 2024 | 24 | 13,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (4,2 % de los años de la serie).
+- Cero impreso en la fuente: 23 años (95,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Taiwán, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 60 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Energy Administration, Ministry of Economic Affairs (MOEA), Taiwán (por completar). Energy Supply Year Data (能源供給年資料). Energy Administration, Ministry of Economic Affairs, Taiwán (antes Bureau of Energy). https://data.gov.tw/en/datasets/8309
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

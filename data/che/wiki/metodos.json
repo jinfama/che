@@ -1,0 +1,699 @@
+{
+ "schema": "fossil_fuels_historical/wiki_pais@1/metodos",
+ "generado": "2026-12-02T12:42:27+01:00",
+ "entradas": {
+  "fossil_fuels_v2_0_fronteras_actuales_long.parquet": "1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053",
+  "fossil_fuels_v2_0_long.parquet": "c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780",
+  "fossil_fuels_v2_0_fuentes_por_celda.parquet": "8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344",
+  "fossil_fuels_v2_0_capas_diccionario.csv": "33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e",
+  "fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv": "3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b"
+ },
+ "metodos": {
+  "benchmark_distribution": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Reparto de un total con una cuota de referencia",
+   "texto_en": "Apportioning of a total with a reference share"
+  },
+  "derived": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Calculada desde otras cifras de la serie",
+   "texto_en": "Calculated from other figures in the series"
+  },
+  "derived_from_originals": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Calculada solo con cifras de fuente",
+   "texto_en": "Calculated only from source figures"
+  },
+  "extrapolation_backward": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Extrapolación hacia atrás desde la primera cifra",
+   "texto_en": "Extrapolation backward from the first figure"
+  },
+  "extrapolation_forward": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Extrapolación hacia delante desde la última cifra",
+   "texto_en": "Extrapolation forward from the last figure"
+  },
+  "growth_proxy": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Estimada con la tendencia de otra serie (proxy)",
+   "texto_en": "Estimated with the trend of another series (proxy)"
+  },
+  "imputed_zero": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Cero puesto con una prueba o una regla",
+   "texto_en": "Zero set with evidence or a rule"
+  },
+  "linear_interpolation": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Interpolación lineal entre dos cifras",
+   "texto_en": "Linear interpolation between two figures"
+  },
+  "observed": {
+   "tipo": "estimation_method",
+   "tipo_es": "Procedencia de la cifra",
+   "tipo_en": "Provenance of the figure",
+   "texto_es": "Cifra observada en la fuente",
+   "texto_en": "Figure observed in the source"
+  },
+  "identidad": {
+   "tipo": "metodo_fronteras",
+   "tipo_es": "Paso a fronteras actuales",
+   "tipo_en": "Step to today's borders",
+   "texto_es": "El territorio es el país de hoy",
+   "texto_en": "The territory is today's country"
+  },
+  "reparto_cuota_interpolada": {
+   "tipo": "metodo_fronteras",
+   "tipo_es": "Paso a fronteras actuales",
+   "tipo_en": "Step to today's borders",
+   "texto_es": "Reparto con la cuota interpolada entre dos años",
+   "texto_en": "Apportioning with the share interpolated between two years"
+  },
+  "reparto_cuota_primer_dato": {
+   "tipo": "metodo_fronteras",
+   "tipo_es": "Paso a fronteras actuales",
+   "tipo_en": "Step to today's borders",
+   "texto_es": "Reparto con la cuota del primer dato de los sucesores",
+   "texto_en": "Apportioning with the share of the successors' first data"
+  },
+  "suma_de_partes": {
+   "tipo": "metodo_fronteras",
+   "tipo_es": "Paso a fronteras actuales",
+   "tipo_en": "Step to today's borders",
+   "texto_es": "Suma de territorios históricos",
+   "texto_en": "Sum of historical territories"
+  },
+  "F3:COMERCIO-COHERENTE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de comercio tomada de una misma fuente para la importación y la exportación, para que sean coherentes entre sí.",
+   "texto_en": "Trade figure taken from one source for both imports and exports, so that they are consistent with each other."
+  },
+  "F3:COMERCIO-COHERENTE+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de comercio tomada de una misma fuente para la importación y la exportación, para que sean coherentes entre sí. Además: la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Trade figure taken from one source for both imports and exports, so that they are consistent with each other. In addition: the source publishes a mixture of fuel types."
+  },
+  "F3:COMERCIO-PAR-CONSUMO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de comercio elegida junto con el consumo publicado de la misma fuente.",
+   "texto_en": "Trade figure chosen together with the published consumption of the same source."
+  },
+  "F3:DISCREPANCIA-3X": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de fuente que sustituye una cifra que se apartaba mucho de las demás fuentes, probablemente mal leída.",
+   "texto_en": "Source figure replacing one that departed greatly from the other sources, probably misread."
+  },
+  "F3:DISCREPANCIA-3X+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de fuente que sustituye una cifra que se apartaba mucho de las demás fuentes, probablemente mal leída. Además: la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Source figure replacing one that departed greatly from the other sources, probably misread. In addition: the source publishes a mixture of fuel types."
+  },
+  "F3:DISCREPANCIA-3X+ONU-CARBON-EQUIVALENTE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de fuente que sustituye una cifra que se apartaba mucho de las demás fuentes, probablemente mal leída. Además: cifra de la ONU en equivalente de carbón.",
+   "texto_en": "Source figure replacing one that departed greatly from the other sources, probably misread. In addition: UN figure in coal equivalent."
+  },
+  "F3:DISCREPANCIA-3X+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de fuente que sustituye una cifra que se apartaba mucho de las demás fuentes, probablemente mal leída. Además: pico de un año confirmado por otra fuente.",
+   "texto_en": "Source figure replacing one that departed greatly from the other sources, probably misread. In addition: one-year spike confirmed by another source."
+  },
+  "F3:EMPALME-CERO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero impreso en la fuente dentro de un tramo empalmado.",
+   "texto_en": "Zero printed in the source within a spliced stretch."
+  },
+  "F3:EMPALME-CERO+GAP-FILL-COMPAT": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero impreso en la fuente dentro de un tramo empalmado. Además: marca de compatibilidad con el relleno de huecos (véase la metodología).",
+   "texto_en": "Zero printed in the source within a spliced stretch. In addition: compatibility mark with gap filling (see the methodology)."
+  },
+  "F3:EMPALME-CERO+GAP-FILL-COMPAT+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero impreso en la fuente dentro de un tramo empalmado. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y pico de un año confirmado por otra fuente.",
+   "texto_en": "Zero printed in the source within a spliced stretch. In addition: compatibility mark with gap filling (see the methodology) and one-year spike confirmed by another source."
+  },
+  "F3:EMPALME-CERO+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero impreso en la fuente dentro de un tramo empalmado. Además: la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Zero printed in the source within a spliced stretch. In addition: the source publishes a mixture of fuel types."
+  },
+  "F3:EMPALME-CERO+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero impreso en la fuente dentro de un tramo empalmado. Además: pico de un año confirmado por otra fuente.",
+   "texto_en": "Zero printed in the source within a spliced stretch. In addition: one-year spike confirmed by another source."
+  },
+  "F3:EMPALME-IGUAL": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one."
+  },
+  "F3:EMPALME-IGUAL+GAP-FILL-COMPAT": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: marca de compatibilidad con el relleno de huecos (véase la metodología).",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: compatibility mark with gap filling (see the methodology)."
+  },
+  "F3:EMPALME-IGUAL+GAP-FILL-COMPAT+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: compatibility mark with gap filling (see the methodology) and the source publishes a mixture of fuel types."
+  },
+  "F3:EMPALME-IGUAL+GAP-FILL-COMPAT+SRC-SWITCH-1YR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y cambio de fuente de un solo año.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: compatibility mark with gap filling (see the methodology) and one-year change of source."
+  },
+  "F3:EMPALME-IGUAL+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: the source publishes a mixture of fuel types."
+  },
+  "F3:EMPALME-IGUAL+ONU-CARBON-EQUIVALENTE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: cifra de la ONU en equivalente de carbón.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: UN figure in coal equivalent."
+  },
+  "F3:EMPALME-IGUAL+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: pico de un año confirmado por otra fuente.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: one-year spike confirmed by another source."
+  },
+  "F3:EMPALME-IGUAL+SRC-SWITCH-1YR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente empalmada sin reescalar: su razón con la fuente siguiente en los años de solape es casi la unidad. Además: cambio de fuente de un solo año.",
+   "texto_en": "Figure from a source spliced without rescaling: its ratio to the next source over the overlap years is almost one. In addition: one-year change of source."
+  },
+  "F3:EMPALME-REESCALADO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump."
+  },
+  "F3:EMPALME-REESCALADO+COMPOSICION": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: con una composición propia del tramo (véase la metodología).",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: with a composition specific to the stretch (see the methodology)."
+  },
+  "F3:EMPALME-REESCALADO+GAP-FILL-COMPAT": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: marca de compatibilidad con el relleno de huecos (véase la metodología).",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: compatibility mark with gap filling (see the methodology)."
+  },
+  "F3:EMPALME-REESCALADO+GAP-FILL-COMPAT+COMPOSICION": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y con una composición propia del tramo (véase la metodología).",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: compatibility mark with gap filling (see the methodology) and with a composition specific to the stretch (see the methodology)."
+  },
+  "F3:EMPALME-REESCALADO+GAP-FILL-COMPAT+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: compatibility mark with gap filling (see the methodology) and the source publishes a mixture of fuel types."
+  },
+  "F3:EMPALME-REESCALADO+GAP-FILL-COMPAT+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y pico de un año confirmado por otra fuente.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: compatibility mark with gap filling (see the methodology) and one-year spike confirmed by another source."
+  },
+  "F3:EMPALME-REESCALADO+GAP-FILL-COMPAT+SRC-SWITCH-1YR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: marca de compatibilidad con el relleno de huecos (véase la metodología) y cambio de fuente de un solo año.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: compatibility mark with gap filling (see the methodology) and one-year change of source."
+  },
+  "F3:EMPALME-REESCALADO+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: the source publishes a mixture of fuel types."
+  },
+  "F3:EMPALME-REESCALADO+ONU-CARBON-EQUIVALENTE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: cifra de la ONU en equivalente de carbón.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: UN figure in coal equivalent."
+  },
+  "F3:EMPALME-REESCALADO+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: pico de un año confirmado por otra fuente.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: one-year spike confirmed by another source."
+  },
+  "F3:EMPALME-REESCALADO+SRC-SWITCH-1YR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de una fuente reescalada con la razón de los años de solape con la fuente siguiente, para empalmar sin salto. Además: cambio de fuente de un solo año.",
+   "texto_en": "Figure from a source rescaled by the ratio over the overlap years with the next source, to splice without a jump. In addition: one-year change of source."
+  },
+  "F3:ORDEN-ANCLA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de la primera fuente del orden de fuentes que la tiene ese año.",
+   "texto_en": "Figure from the first source in the source order that has it for that year."
+  },
+  "F3:ORDEN-ANCLA+MEZCLA-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de la primera fuente del orden de fuentes que la tiene ese año. Además: la fuente publica una mezcla de tipos de combustible.",
+   "texto_en": "Figure from the first source in the source order that has it for that year. In addition: the source publishes a mixture of fuel types."
+  },
+  "F3:ORDEN-ANCLA+ONU-CARBON-EQUIVALENTE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de la primera fuente del orden de fuentes que la tiene ese año. Además: cifra de la ONU en equivalente de carbón.",
+   "texto_en": "Figure from the first source in the source order that has it for that year. In addition: UN figure in coal equivalent."
+  },
+  "F3:ORDEN-ANCLA+SPIKE-1YR-CONFIRMED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de la primera fuente del orden de fuentes que la tiene ese año. Además: pico de un año confirmado por otra fuente.",
+   "texto_en": "Figure from the first source in the source order that has it for that year. In addition: one-year spike confirmed by another source."
+  },
+  "F3:ORDEN-ANCLA+SRC-SWITCH-1YR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de la primera fuente del orden de fuentes que la tiene ese año. Además: cambio de fuente de un solo año.",
+   "texto_en": "Figure from the first source in the source order that has it for that year. In addition: one-year change of source."
+  },
+  "F3:ORDEN-ANCLA+SUMA-PARTES": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de la primera fuente del orden de fuentes que la tiene ese año. Además: sumada de varias partes.",
+   "texto_en": "Figure from the first source in the source order that has it for that year. In addition: summed from several parts."
+  },
+  "F3:SPIKE-1YR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra que sustituye un pico aislado de un solo año.",
+   "texto_en": "Figure replacing an isolated one-year spike."
+  },
+  "F5:O-CERO-PUBLICADO-SIN-EMPALME": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero impreso en la fuente antes de la primera cifra positiva de la serie, aunque su tramo de ceros no se empalma.",
+   "texto_en": "Zero printed in the source before the first positive figure of the series, although its stretch of zeros is not spliced."
+  },
+  "F5:Z-HITO-INICIO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero porque la actividad empieza en una fecha documentada por escrito.",
+   "texto_en": "Zero because the activity starts on a documented date."
+  },
+  "F5:Z-NR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero por no reporte: la ONU publica ese año el balance del combustible del territorio y no imprime este flujo, y ninguna otra fuente da cifra.",
+   "texto_en": "Zero by non-reporting: the UN publishes that year's balance for the fuel in the territory and does not print this flow, and no other source gives a figure."
+  },
+  "F5:Z-NR-PAIS": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero por no reporte de un combustible entero: la ONU publica el balance del territorio y no imprime ningún flujo de este combustible.",
+   "texto_en": "Zero by non-reporting of a whole fuel: the UN publishes the territory's balance and prints no flow of this fuel."
+  },
+  "F5:Z-NR-PRE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero por no reporte antes de la primera noticia de actividad: la ONU publica el balance sin este flujo y ninguna fuente da cifra.",
+   "texto_en": "Zero by non-reporting before the first sign of activity: the UN publishes the balance without this flow and no source gives a figure."
+  },
+  "F5:Z-NR-SIN-NOTICIA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cero por no reporte de un flujo del que ninguna fuente da noticia en el territorio.",
+   "texto_en": "Zero by non-reporting of a flow of which no source gives any sign in the territory."
+  },
+  "F6:L6-LEAD-PROXY-A": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente.",
+   "texto_en": "Backcast before the first figure with the rate of the same variable in another source."
+  },
+  "F6:L6-LEAD-PROXY-B": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio.",
+   "texto_en": "Backcast before the first figure with the rate of a related flow of the same territory."
+  },
+  "F6:L6-LEAD-PROXY-D-MUNDO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Retropolación antes de la primera cifra con la tasa del índice del mundo.",
+   "texto_en": "Backcast before the first figure with the rate of the world index."
+  },
+  "F6:L6-LEAD-PROXY-D-REGION": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Retropolación antes de la primera cifra con la tasa del índice de la región.",
+   "texto_en": "Backcast before the first figure with the rate of the regional index."
+  },
+  "F6:L6-LEAD-PROXY-D-REGION+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Retropolación antes de la primera cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Backcast before the first figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6-R5-RATE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Último año prolongado con la tasa de la serie del Energy Institute o de la AIE, con confianza baja.",
+   "texto_en": "Last year extended with the rate of the Energy Institute or IEA series, with low confidence."
+  },
+  "F6:L6-R5-RATE-B": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja.",
+   "texto_en": "Last year extended with the rate of a related flow of the same territory, with low confidence."
+  },
+  "F6:L6-TRAIL-ANCLA-CERO+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Después de la última cifra, que es cero: la tasa de cualquier proxy sobre cero da cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "After the last figure, which is zero: the rate of any proxy applied to zero gives zero. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6-TRAIL-PROXY-A": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa de la misma variable en otra fuente.",
+   "texto_en": "Extension after the last figure with the rate of the same variable in another source."
+  },
+  "F6:L6-TRAIL-PROXY-A+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Extension after the last figure with the rate of the same variable in another source. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6-TRAIL-PROXY-B": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio.",
+   "texto_en": "Extension after the last figure with the rate of a related flow of the same territory."
+  },
+  "F6:L6-TRAIL-PROXY-B+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Extension after the last figure with the rate of a related flow of the same territory. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6-TRAIL-PROXY-D-MUNDO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa del índice del mundo.",
+   "texto_en": "Extension after the last figure with the rate of the world index."
+  },
+  "F6:L6-TRAIL-PROXY-D-REGION": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa del índice de la región.",
+   "texto_en": "Extension after the last figure with the rate of the regional index."
+  },
+  "F6:L6-TRAIL-PROXY-D-REGION+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Prolongación después de la última cifra con la tasa del índice de la región. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Extension after the last figure with the rate of the regional index. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6A-SAME": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de otra fuente tal cual, porque su razón con la serie en el solape es casi la unidad.",
+   "texto_en": "Figure from another source as it stands, because its ratio to the series over the overlap is almost one."
+  },
+  "F6:L6A-SCALED": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra de otra fuente reescalada con la razón media del solape.",
+   "texto_en": "Figure from another source rescaled by the mean ratio over the overlap."
+  },
+  "F6:L6B-D05": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Recta entre dos cifras de la misma fuente, en un hueco corto.",
+   "texto_en": "Straight line between two figures of the same source, over a short gap."
+  },
+  "F6:L6B-D05+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Recta entre dos cifras de la misma fuente, en un hueco corto. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Straight line between two figures of the same source, over a short gap. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6C-PROXY-A": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Tendencia de la misma variable en otra fuente, anclada en dos cifras.",
+   "texto_en": "Trend of the same variable in another source, anchored on two figures."
+  },
+  "F6:L6C-PROXY-B": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras.",
+   "texto_en": "Trend of a related flow of the same territory, anchored on two figures."
+  },
+  "F6:L6C-PROXY-D-MUNDO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Tendencia del índice del mundo, anclada en dos cifras.",
+   "texto_en": "Trend of the world index, anchored on two figures."
+  },
+  "F6:L6C-PROXY-D-REGION": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Tendencia del índice de la región, anclada en dos cifras.",
+   "texto_en": "Trend of the regional index, anchored on two figures."
+  },
+  "F6:L6C-PROXY-D-REGION+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Tendencia del índice de la región, anclada en dos cifras. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Trend of the regional index, anchored on two figures. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6D-LINE": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Recta entre dos cifras conocidas, una de las cuales es cero.",
+   "texto_en": "Straight line between two known figures, one of which is zero."
+  },
+  "F6:L6D-LINE+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Recta entre dos cifras conocidas, una de las cuales es cero. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Straight line between two known figures, one of which is zero. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:L6D-UN-ANCLA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima.",
+   "texto_en": "Straight line with a single source anchor: the other end is a mirror figure or a lower bound."
+  },
+  "F6:L6D-UN-ANCLA+COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo.",
+   "texto_en": "Straight line with a single source anchor: the other end is a mirror figure or a lower bound. In addition: raised to the lower bound declared by the partners when the estimate fell below it."
+  },
+  "F6:R2-COTA-ESPEJO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cota mínima: lo que declaran los socios comerciales.",
+   "texto_en": "Lower bound: what the trading partners declare."
+  },
+  "F6:R2-ESPEJO-EMPALMADO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra espejo: lo que declaran los socios, empalmada con la serie.",
+   "texto_en": "Mirror figure: what the partners declare, spliced with the series."
+  },
+  "F6:R2-ESPEJO-PUBLICADO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra espejo: lo que declaran los socios principales, tal cual.",
+   "texto_en": "Mirror figure: what the main partners declare, as it stands."
+  },
+  "F6:R3-COTA-PARCIAL": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cota mínima de un total incompleto: suma de los productos que tienen PJ.",
+   "texto_en": "Lower bound of an incomplete total: sum of the products that have PJ."
+  },
+  "F6:R3-PUBLICADA-NO-EMPALMA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra publicada tal cual antes de la primera cifra positiva de la serie: su empalme se aparta demasiado y no se reescala.",
+   "texto_en": "Published figure as it stands before the first positive figure of the series: its splice departs too much and is not rescaled."
+  },
+  "F6:SIN-SOLAPE-PUBLICADA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Cifra publicada tal cual, sin años de solape para empalmar.",
+   "texto_en": "Published figure as it stands, with no overlap years to splice."
+  },
+  "F7:AC-ID": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Consumo aparente por identidad: producción + importación − exportación − búnkeres − variación de existencias.",
+   "texto_en": "Apparent consumption by identity: production + imports − exports − bunkers − change in stocks."
+  },
+  "F7:AC-NT": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Consumo aparente con el comercio neto por identidad a partir del consumo publicado.",
+   "texto_en": "Apparent consumption with net trade by identity from published consumption."
+  },
+  "F7:EXPORTACION-CON-REFINADOS": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Exportación de crudo más refinados exportados.",
+   "texto_en": "Crude exports plus exported refined products."
+  },
+  "F7:IMPORTACION-DESDE-CONSUMO": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Importación derivada del consumo publicado.",
+   "texto_en": "Imports derived from published consumption."
+  },
+  "F7:REEXPORTACION-COTA": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Importación subida hasta la exportación (reexportación) en un territorio sin producción.",
+   "texto_en": "Imports raised to the level of exports (re-export) in a territory without production."
+  },
+  "F9:REPARTO-SUCESOR": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Reparto del total de un territorio histórico entre los países de hoy con una cuota de sucesión.",
+   "texto_en": "Apportioning of a historical territory's total among today's countries with a succession share."
+  },
+  "F9:SUMA-PARTES": {
+   "tipo": "regla",
+   "tipo_es": "Regla de la serie",
+   "tipo_en": "Series rule",
+   "texto_es": "Suma de los territorios históricos que hoy forman el país.",
+   "texto_en": "Sum of the historical territories that now form the country."
+  }
+ }
+}

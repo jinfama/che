@@ -1,0 +1,475 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Taiwan: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Taiwan: 12 series (fuel by flow) between 1896 and 2024; 47.9 % of the values are observed in the source, 25.3 % derived, 15.7 % estimated, 10.0 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are EIA, International Energy Statistics, Taiwan MOEA, Energy Supply Year Data, and BGS, World Mineral Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 2,468 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1896 to 1944, apparent coal consumption in Taiwan is the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, apparent coal consumption in Taiwan is the figure of Taiwan, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1896 to 1944, coal exports in Taiwan are the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, coal exports in Taiwan are the figure of Taiwan, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1896 to 1944, coal imports in Taiwan are the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1953, coal imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+- In 1955, coal imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+- In 1957, coal imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+- From 1960 to 1961, coal imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+- From 1964 to 2024, coal imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1896 to 1944, coal production in Taiwan is the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, coal production in Taiwan is the figure of Taiwan, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1965 to 2024, apparent gas consumption in Taiwan is the figure of Taiwan, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 2001 to 2024, gas exports in Taiwan are the figure of Taiwan, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1991 to 2024, gas imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1925 to 1944, gas production in Taiwan is the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, gas production in Taiwan is the figure of Taiwan, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1920 to 1944, apparent oil consumption in Taiwan is the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, apparent oil consumption in Taiwan is the figure of Taiwan, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1920 to 1944, oil exports in Taiwan are the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- In 1950, oil exports in Taiwan are the figure of Taiwan, the territory of that stretch.
+- From 1953 to 2018, oil exports in Taiwan are the figure of Taiwan, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1920 to 1944, oil imports in Taiwan are the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, oil imports in Taiwan are the figure of Taiwan, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1907 to 1944, oil production in Taiwan is the figure of Formosa (Japanese Taiwan): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 2024, oil production in Taiwan is the figure of Taiwan, the territory of that stretch.
+
+## Coal · Production
+
+In Taiwan, coal production comes from Mitchell, International Historical Statistics in 1896-1919, 1924, 1927, and 1930, from BGS, World Mineral Statistics in 1920-1923, 1925-1926, 1928-1929, 1931-1932, and 1934-1979, from USBM, Minerals Yearbook in 1933, and from EIA, International Energy Statistics from 1980. All 129 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1896 | 1930 | 27 | 274.5 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1979 | 56 | 3,915.5 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1933 | 1933 | 1 | 39.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 542.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1967: printed figure 4,998,000 Long tons, page 85 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1965: printed figure 4,974,635 Long tons, page 85 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1964: printed figure 4,948,248 Long tons, page 85 (two independent automatic readers that agree).
+- USBM, Minerals Yearbook, 1933: printed figure 1,533 thousands of metric tons, page 735 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 45 years (34.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 60 years (46.5 % of the years in the series).
+- Zero printed in the source: 24 years (18.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Taiwan, coal imports come from BGS, World Mineral Statistics in 1925-1926, 1928-1929, 1931-1932, 1934-1937, and 1972-1979, from Imperial Institute, Statistical Summary (earlier reading) in 1927, from Darmstadter and others, Energy in the World Economy in 1950, 1953, 1955, 1957, 1960-1961, and 1964-1965, and from EIA, International Energy Statistics from 1980. Of the 123 years in the series, 72 have a source figure; the rest are 45 years estimated and 6 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1979 | 18 | 139.6 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1927 | 1927 | 1 | 0.5 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1950 | 1965 | 8 | 0.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 44,761.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1927: printed figure 20,077 Long ton, page 103 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1932: printed figure 56,870 Long tons, page 115 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1931: printed figure 47,271 Long tons, page 115 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 37,803 Long tons, page 121 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1965: printed figure 20 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 1 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1953: printed figure 0 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 56 years (43.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 8 years (6.2 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (1.6 % of the years in the series).
+- Estimated from the partner's report: 6 years (4.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 45 years (34.9 % of the years in the series).
+- Zero printed in the source: 6 years (4.7 % of the years in the series).
+- No data: 6 years (4.7 % of the years in the series).
+
+### Gap filling
+
+- 1896-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of Asia (source figures, matched sample).
+- 1933: Trend of the regional index, anchored on two figures. Anchor years: 1932-1934. Guide series: the index of Asia (source figures, matched sample).
+- 1938: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1937. Guide series: Darmstadter and others, Energy in the World Economy.
+- 1939-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Asia (source figures, matched sample).
+- 1945-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+- 1951-1952: Straight line between two known figures, one of which is zero. Anchor years: 1950-1953.
+- 1966-1971: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1972-1976. Guide series: what the trading partners declare.
+
+## Coal · Exports
+
+In Taiwan, coal exports come from BGS, World Mineral Statistics in 1925-1926, 1928-1929, 1931-1932, 1934-1937, and 1950-1967, from Imperial Institute, Statistical Summary (earlier reading) in 1927, from Darmstadter and others, Energy in the World Economy in 1938, and from EIA, International Energy Statistics from 1980. Of the 129 years in the series, 75 have a source figure; the rest are 54 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1967 | 28 | 142.9 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1927 | 1927 | 1 | 14.5 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1938 | 1938 | 1 | 12.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1927: printed figure 551,540 Long ton, page 85 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1926: printed figure 741,357 Long ton, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 689,334 Long ton, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1928: printed figure 439,742 Long ton, page 89 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 500 10^3 m.t. coal equiv., page 377 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 33 years (25.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Observed, no overlap year to splice: 18 years (14.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 54 years (41.9 % of the years in the series).
+- Zero printed in the source: 23 years (17.8 % of the years in the series).
+
+### Gap filling
+
+- 1896: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1897-1924: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1925. Guide series: the territory's production.
+- 1930: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1929-1931. Guide series: the territory's production.
+- 1933: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1932-1934. Guide series: the territory's production.
+- 1939-1944: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1938. Guide series: the territory's production.
+- 1945-1949: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1950. Guide series: the territory's production.
+- 1968-1979: Straight line between two known figures, one of which is zero. Anchor years: 1967-1980.
+
+## Coal · Apparent consumption
+
+In Taiwan, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 129 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Taiwan, oil production comes from USGS, Mineral Resources of the United States in 1907, from BGS, World Mineral Statistics in 1920, 1922-1926, 1928-1929, 1931-1932, 1934-1947, and 1950-1979, from USBM, Minerals Yearbook in 1948, from UN, World Energy Supplies 1929-1950 in 1949, and from EIA, International Energy Statistics from 1980. Of the 118 years in the series, 102 have a source figure; the rest are 9 years estimated, 6 years lower bound, and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1907 | 1907 | 1 | 0.0 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1979 | 54 | 90.9 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1948 | 1948 | 1 | 0.1 | The figures may be published citing the source. |
+| UN, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 114.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1969: printed figure 76,700 Long tons, page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1968: printed figure 55,580 Long tons, page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1967: printed figure 32,357 Long tons, page 246 (two independent automatic readers that agree).
+- UN, World Energy Supplies 1929-1950, 1949: printed figure 5 Thousand metric tons; En milliers de tonnes métriques, page 84 (transcription checked against the original).
+- USBM, Minerals Yearbook, 1948: printed figure 23 thousands of barrels, page 1012 (automatic reading of the PDF table).
+- USGS, Mineral Resources of the United States, 1907: printed figure 7,631 Barrels of 42 gallons, page 1135 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 66 years (55.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Observed, no overlap year to splice: 36 years (30.5 % of the years in the series).
+- Lower bound: sum of what is known: 6 years (5.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 9 years (7.6 % of the years in the series).
+
+### Gap filling
+
+- 1908-1913: Lower bound of an incomplete total: sum of the products that have PJ. Guide series: USGS, Mineral Resources of the United States.
+- 1914-1916: Extension after the last figure with the rate of the regional index. Anchor year: 1913. Guide series: the index of Asia (source figures, matched sample).
+- 1917-1918: Backcast before the first figure with the rate of the regional index. Anchor year: 1920. Guide series: the index of Asia (source figures, matched sample).
+- 1919: Backcast before the first figure with the rate of the world index. Anchor year: 1920. Guide series: the world index (source figures, matched sample).
+- 1921: Trend of the world index, anchored on two figures. Anchor years: 1920-1922. Guide series: the world index (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Asia (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of Asia (source figures, matched sample).
+
+## Oil · Imports
+
+In Taiwan, oil imports come from BGS, World Mineral Statistics in 1925-1926, 1928-1929, 1931-1936, and 1950-1979, from EIA, International Energy Statistics in 1980-2004, and from Taiwan MOEA, Energy Supply Year Data from 2005. Of the 105 years in the series, 85 have a source figure; the rest are 20 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1979 | 40 | 5,289.6 | Licence not yet decided. |
+| EIA, International Energy Statistics | 1980 | 2004 | 25 | 27,774.2 | The figures may be published citing the source. |
+| Taiwan MOEA, Energy Supply Year Data | 2005 | 2024 | 20 | 50,279.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1969: printed figure 2,992,768 Long tons, page 291 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1966: printed figure 2,582,526 Long tons, page 291 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1963: printed figure 1,488,345 Long tons, page 299 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 30 years (28.6 % of the years in the series).
+- Observed, no overlap year to splice: 55 years (52.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 20 years (19.0 % of the years in the series).
+
+### Gap filling
+
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Asia (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of Asia (source figures, matched sample).
+- 1937: Extension after the last figure with the rate of the regional index. Anchor year: 1936. Guide series: the index of Asia (source figures, matched sample).
+- 1938: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1936. Guide series: Darmstadter and others, Energy in the World Economy.
+- 1939-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1936. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Extension after the last figure with the rate of the world index. Anchor year: 1936. Guide series: the world index (source figures, matched sample).
+- 1943-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1936. Guide series: the index of Asia (source figures, matched sample).
+- 1945-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+
+## Oil · Exports
+
+In Taiwan, oil exports come from BGS, World Mineral Statistics in 1925-1926, 1928-1929, 1931-1932, 1934-1937, and 1960-1969, from Darmstadter and others, Energy in the World Economy in 1950, 1953, 1955, and 1957, and from EIA, International Energy Statistics from 1980. Of the 92 years in the series, 63 have a source figure; the rest are 29 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1969 | 20 | 29.3 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1950 | 1957 | 4 | 1.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2018 | 39 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1969: printed figure 201,305 Long tons, page 269 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1964: printed figure 81,681 Long tons, page 269 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1962: printed figure 68,606 Long tons, page 276 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1955: printed figure 30 10^3 m.t., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1957: printed figure 10 10^3 m.t., page 377 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t., page 377 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 11 years (11.1 % of the years in the series).
+- Observed, no overlap year to splice: 12 years (12.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 29 years (29.3 % of the years in the series).
+- Zero printed in the source: 40 years (40.4 % of the years in the series).
+- No data: 7 years (7.1 % of the years in the series).
+
+### Gap filling
+
+- 1920-1921: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1922-1924: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1925. Guide series: the territory's production.
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Asia (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of Asia (source figures, matched sample).
+- 1933: Trend of the regional index, anchored on two figures. Anchor years: 1932-1934. Guide series: the index of Asia (source figures, matched sample).
+- 1938: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1937. Guide series: the territory's production.
+- 1939-1940: Extension after the last figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Asia (source figures, matched sample).
+- 1941-1942: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1937. Guide series: the territory's production.
+- 1943: Extension after the last figure with the rate of the world index. Anchor year: 1937. Guide series: the world index (source figures, matched sample).
+- 1944: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1937. Guide series: the territory's production.
+- 1954: Straight line between two known figures, one of which is zero. Anchor years: 1953-1955.
+- 1956: Trend of the regional index, anchored on two figures. Anchor years: 1955-1957. Guide series: the index of Asia (source figures, matched sample).
+- 1958: Extension after the last figure with the rate of the regional index. Anchor year: 1957. Guide series: the index of Asia (source figures, matched sample).
+- 1959: Backcast before the first figure with the rate of the regional index. Anchor year: 1960. Guide series: the index of Asia (source figures, matched sample).
+- 1970-1979: Straight line between two known figures, one of which is zero. Anchor years: 1969-1980.
+
+## Oil · Apparent consumption
+
+In Taiwan, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 105 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Taiwan, gas production comes from Etemad and Luciani, World Energy Production in 1925, from Darmstadter and others, Energy in the World Economy (earlier reading) in 1929, 1933, and 1937-1938, from BGS, World Mineral Statistics in 1934-1935 and 1950-1979, from Mitchell, International Historical Statistics in 1945-1949, and from EIA, International Energy Statistics from 1980. Of the 100 years in the series, 87 have a source figure; the rest are 13 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1925 | 1925 | 1 | 0.8 | The figures may be published citing the source. |
+| Darmstadter and others, Energy in the World Economy (earlier reading) | 1929 | 1938 | 4 | 6.8 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1934 | 1979 | 32 | 656.6 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1945 | 1949 | 5 | 4.7 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 1,125.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1969: printed figure 31,554 Million cubic feet, page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1968: printed figure 24,878 Million cubic feet, page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1967: printed figure 18,616 Million cubic feet, page 248 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1929: printed figure 69 10^6 c.m., page 229 (transcription checked against the original).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1933: printed figure 67 10^6 c.m., page 229 (transcription checked against the original).
+- Darmstadter and others, Energy in the World Economy (earlier reading), 1937: printed figure 30 10^6 c.m., page 229 (transcription checked against the original).
+- Etemad and Luciani, World Energy Production, 1925: printed figure 22 (millions cubic meters), page 137 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 77 years (77.0 % of the years in the series).
+- Observed, no overlap year to splice: 10 years (10.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (13.0 % of the years in the series).
+
+### Gap filling
+
+- 1926-1927: Extension after the last figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1928: Backcast before the first figure with the rate of the world index. Anchor year: 1929. Guide series: the world index (source figures, matched sample).
+- 1930-1932: Trend of the world index, anchored on two figures. Anchor years: 1929-1933. Guide series: the world index (source figures, matched sample).
+- 1936: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1935. Guide series: Mitchell, International Historical Statistics.
+- 1939-1944: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1938. Guide series: Mitchell, International Historical Statistics.
+
+## Gas · Imports
+
+In Taiwan, gas imports come from EIA, International Energy Statistics from 1991. All 34 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1991 | 2024 | 34 | 16,294.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 34 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Taiwan, gas exports come from EIA, International Energy Statistics from 2001. All 24 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2001 | 2024 | 24 | 13.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 1 year (4.2 % of the years in the series).
+- Zero printed in the source: 23 years (95.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Taiwan, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 60 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Energy Administration, Ministry of Economic Affairs (MOEA), Taiwán (to be completed). Energy Supply Year Data (能源供給年資料). Energy Administration, Ministry of Economic Affairs, Taiwán (antes Bureau of Energy). https://data.gov.tw/en/datasets/8309
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U.S. Geological Survey (to be completed). Mineral Resources of the United States, Part 2: Nonmetals.

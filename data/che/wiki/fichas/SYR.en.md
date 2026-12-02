@@ -1,0 +1,413 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Syria: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Syria: 12 series (fuel by flow) between 1913 and 2024; 35.8 % of the values are observed in the source, 27.5 % derived, 8.8 % estimated, 19.0 % zero (published or by rule) and 1.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Energy Institute, Statistical Review of World Energy.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1914 to 1917, apparent coal consumption in Syria is 5.5 % of that of Türkiye (1914-1918), with the 1925 share applied to all years. Source of the share: own data of all the successors.
+- From 1922 to 1945, apparent coal consumption in Syria is the figure of Syria (1922-1946), the territory of that stretch.
+- From 1950 to 1966, apparent coal consumption in Syria is the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1967 to 2024, apparent coal consumption in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1951 to 1952, coal exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- In 1954, coal exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- In 1956, coal exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1958 to 1959, coal exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1965 to 1966, coal exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- In 1967, coal exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- In 1971, coal exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- From 1973 to 2024, coal exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1922 to 1945, coal imports in Syria are the figure of Syria (1922-1946), the territory of that stretch.
+- From 1946 to 1966, coal imports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1967 to 2024, coal imports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1922 to 1945, coal production in Syria is the figure of Syria (1922-1946), the territory of that stretch.
+- From 1950 to 1966, coal production in Syria is the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1967 to 2024, coal production in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1969 to 1973, apparent gas consumption in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+- From 1976 to 2024, apparent gas consumption in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1968 to 1975, gas exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- In 1978, gas exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- From 1981 to 1982, gas exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- In 1985, gas exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- From 1988 to 1989, gas exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1968 to 1973, gas imports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- From 1988 to 1989, gas imports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+- From 2008 to 2024, gas imports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Gas · Production**
+
+- In 1967, gas production in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+- From 1969 to 2024, gas production in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- In 1913, apparent oil consumption in Syria is 20.5 % of that of Türkiye (1913-1914), with the 1925 share applied to all years. Source of the share: own data of all the successors.
+- From 1914 to 1917, apparent oil consumption in Syria is 20.5 % of that of Türkiye (1914-1918), with the 1925 share applied to all years. Source of the share: own data of all the successors.
+- From 1922 to 1945, apparent oil consumption in Syria is the figure of Syria (1922-1946), the territory of that stretch.
+- From 1946 to 1966, apparent oil consumption in Syria is the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1967 to 2022, apparent oil consumption in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1951 to 1957, oil exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1960 to 1966, oil exports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1967 to 2022, oil exports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1922 to 1945, oil imports in Syria are the figure of Syria (1922-1946), the territory of that stretch.
+- From 1946 to 1966, oil imports in Syria are the figure of Syrian Arab Republic (1946-1967), the territory of that stretch.
+- From 1967 to 2022, oil imports in Syria are the figure of Syrian Arab Republic, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1968 to 2024, oil production in Syria is the figure of Syrian Arab Republic, the territory of that stretch.
+
+## Coal · Production
+
+In Syria, coal production comes from UN, World Energy Supplies 1929-1950 in 1937 and from EIA, International Energy Statistics from 1980. Of the 99 years in the series, 46 have a source figure; the rest are 30 years with a zero by rule and 23 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN, World Energy Supplies 1929-1950 | 1937 | 1937 | 1 | 0.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- UN, World Energy Supplies 1929-1950, 1937: printed figure 2 Thousand metric tons coal equivalent, page 53 (transcription checked against the original).
+
+### Coverage
+
+- Observed in the source: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 23 years (22.3 % of the years in the series).
+- Zero printed in the source: 45 years (43.7 % of the years in the series).
+- Zero set by a rule, not printed: 30 years (29.1 % of the years in the series).
+- No data: 4 years (3.9 % of the years in the series).
+
+### Gap filling
+
+- 1922-1936: Backcast before the first figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Asia (source figures, matched sample).
+- 1938-1945: Extension after the last figure with the rate of the regional index. Anchor year: 1937. Guide series: the index of Asia (source figures, matched sample).
+
+## Coal · Imports
+
+In Syria, coal imports come from BGS, World Mineral Statistics in 1922-1927, from UN Energy Statistics (from 1950) in 1950-1988, and from EIA, International Energy Statistics from 1996. Of the 103 years in the series, 74 have a source figure; the rest are 29 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1927 | 6 | 3.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1988 | 39 | 1.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1996 | 2024 | 29 | 4.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1926: printed figure 61,924 Long ton, page 103 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 51,161 Long ton, page 103 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1927: printed figure 14,961 Long ton, page 103 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 41 years (39.8 % of the years in the series).
+- Observed, no overlap year to splice: 29 years (28.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 29 years (28.2 % of the years in the series).
+- Zero printed in the source: 4 years (3.9 % of the years in the series).
+
+### Gap filling
+
+- 1928-1945: Extension after the last figure with the rate of the regional index. Anchor year: 1927. Guide series: the index of Asia (source figures, matched sample).
+- 1946-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+- 1989-1990: Straight line between two known figures, one of which is zero. Anchor years: 1988-1996.
+- 1991-1992: Straight line between two known figures, one of which is zero. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor years: 1988-1996.
+- 1993-1994: Straight line between two known figures, one of which is zero. Anchor years: 1988-1996.
+- 1995: Straight line between two known figures, one of which is zero. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor years: 1988-1996.
+
+## Coal · Exports
+
+In Syria, coal exports come from Darmstadter and others, Energy in the World Economy in 1965 and from EIA, International Energy Statistics from 1980. Of the 62 years in the series, 46 have a source figure; the rest are 10 years with a zero by rule, 5 years estimated, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1965 | 1965 | 1 | 0.0 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Darmstadter and others, Energy in the World Economy, 1965: printed figure 0 10^3 m.t. coal equiv., page 365 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 3 years (4.1 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (1.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (6.8 % of the years in the series).
+- Zero printed in the source: 43 years (58.1 % of the years in the series).
+- Zero set by a rule, not printed: 10 years (13.5 % of the years in the series).
+- No data: 12 years (16.2 % of the years in the series).
+
+### Gap filling
+
+- 1974: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1975-1979: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1974-1980.
+
+## Coal · Apparent consumption
+
+In Syria, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 99 years (89.2 % of the years in the series).
+- Apportioned among today's countries with a share: 4 years (3.6 % of the years in the series).
+- No data: 8 years (7.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Syria, oil production comes from UN Energy Statistics (from 1950) in 1968-2023 and from BGS, World Mineral Statistics in 2024. All 57 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1968 | 2023 | 56 | 32,958.7 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 2024 | 2024 | 1 | 82.0 | Licence not yet decided. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 56 years (98.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Syria, oil imports come from BGS, World Mineral Statistics in 1922-1927 and 1953 and from UN Energy Statistics (from 1950) in 1950-1952 and from 1954. Of the 101 years in the series, 79 have a source figure; the rest are 22 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1953 | 7 | 24.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 9,616.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1953: printed figure 394,381 Long tons, page 268 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1927: printed figure 43,901 Long ton, page 263 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1926: printed figure 38,060 Long ton, page 263 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 79 years (78.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 22 years (21.8 % of the years in the series).
+
+### Gap filling
+
+- 1928-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1927. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Extension after the last figure with the rate of the world index. Anchor year: 1927. Guide series: the world index (source figures, matched sample).
+- 1943-1945: Extension after the last figure with the rate of the regional index. Anchor year: 1927. Guide series: the index of Asia (source figures, matched sample).
+- 1946-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+
+## Oil · Exports
+
+In Syria, oil exports come from BGS, World Mineral Statistics in 1951-1953, from UN Energy Statistics (from 1950) in 1954-1955 and from 1961, and from Darmstadter and others, Energy in the World Economy in 1957 and 1960. Of the 70 years in the series, 69 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1951 | 1953 | 3 | 0.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1954 | 2022 | 64 | 20,647.7 | The figures may be published citing the source. |
+| Darmstadter and others, Energy in the World Economy | 1957 | 1960 | 2 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1953: printed figure 7,688 Long tons, page 247 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1952: printed figure 6,472 Long tons, page 247 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1951: printed figure 1,954 Long tons, page 247 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1957: printed figure 0 10^3 m.t., page 365 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1960: printed figure 0 10^3 m.t., page 365 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 65 years (90.3 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (2.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (1.4 % of the years in the series).
+- Zero printed in the source: 2 years (2.8 % of the years in the series).
+- No data: 2 years (2.8 % of the years in the series).
+
+### Gap filling
+
+- 1956: Straight line between two known figures, one of which is zero. Anchor years: 1955-1957.
+
+## Oil · Apparent consumption
+
+In Syria, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 101 years (91.8 % of the years in the series).
+- Apportioned among today's countries with a share: 5 years (4.5 % of the years in the series).
+- No data: 4 years (3.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Syria, gas production comes from Mitchell, International Historical Statistics in 1967, from UN Energy Statistics (from 1950) in 1969-2023, and from Energy Institute, Statistical Review of World Energy in 2024. All 57 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1967 | 1967 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1969 | 2023 | 55 | 5,563.2 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 98.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 49 years (84.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.7 % of the years in the series).
+- Zero printed in the source: 7 years (12.1 % of the years in the series).
+- No data: 1 year (1.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Syria, gas imports come from UN Energy Statistics (from 1950) in 2008-2014 and from EIA, International Energy Statistics from 2015. Of the 25 years in the series, 17 have a source figure; the rest are 8 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2008 | 2014 | 7 | 67.5 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2015 | 2024 | 10 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 4 years (7.0 % of the years in the series).
+- Zero printed in the source: 13 years (22.8 % of the years in the series).
+- Zero set by a rule, not printed: 8 years (14.0 % of the years in the series).
+- No data: 32 years (56.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Syria, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 14 years (63.6 % of the years in the series).
+- No data: 8 years (36.4 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Syria, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 54 years (96.4 % of the years in the series).
+- No data: 2 years (3.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

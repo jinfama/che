@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CHE data · Comparative Historical Emissions</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/portada.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+</head>
+<body class="portada">
+<!-- Una sola pantalla. «Progreso y emisiones»: maqueta del mundo inclinada; el suelo se colorea por el IDH y cada país
+     levanta una chimenea con su CO2 fósil. Datos del proyecto (data/che/panel). -->
+<main class="pantalla">
+  <section class="maqueta grano" id="maqueta">
+    <canvas id="lienzo" aria-label="Mapa del mundo con el CO2 fósil y el desarrollo humano de cada país"></canvas>
+    <div class="cabeza">
+      <h1 class="titulo-cartel">comparative<br><b>historical</b><br>emissions</h1>
+      <p class="lema" id="lema"></p>
+    </div>
+    <div class="marcador"><div class="anio-cartel" id="anio">1870</div><div class="contador" id="contador"></div></div>
+    <div class="che-sello">CHE <span>data</span></div>
+    <div class="leyendas" id="leyendas"></div>
+    <div class="mandos">
+      <button class="boton" id="play" type="button" aria-label="Reproducir">▶</button>
+      <input type="range" id="regla" min="1870" max="2023" value="1870" step="1" aria-label="Año">
+      <div class="pastillas" id="altura"><button type="button" data-k="pc" aria-pressed="true" data-en="CO2 per person">CO2 por habitante</button><button type="button" data-k="total" aria-pressed="false" data-en="total CO2">CO2 total</button></div>
+      <div class="pastillas" id="color"><button type="button" data-k="idh" aria-pressed="true" data-en="HDI">IDH</button><button type="button" data-k="pib" aria-pressed="false" data-en="GDP">PIB</button></div>
+      <span class="sello-provisional" title="Cifras de trabajo: las emisiones aún no están revisadas ni publicadas.">provisional</span>
+    </div>
+  </section>
+  <nav class="puertas-tira" aria-label="Secciones">
+    <a href="pais.html"><b>01</b><span data-en="countries">países</span><i data-en="globe, search and sheet">globo, buscador y ficha</i></a>
+    <a href="series.html"><b>02</b><span data-en="series">series</span><i data-en="emissions, energy, GDP, HDI">emisiones, energía, PIB, IDH</i></a>
+    <a href="analisis.html"><b>03</b><span data-en="analysis">análisis</span><i data-en="decoupling, drivers, responsibility">desacople, factores, responsabilidad</i></a>
+    <a href="metodologia.html"><b>04</b><span data-en="methods">metodología</span><i data-en="how every figure is made">cómo se hace cada cifra</i></a>
+    <a href="acerca.html"><b>05</b><span data-en="about">acerca de</span><i data-en="purpose, team and papers">objeto, equipo y publicaciones</i></a>
+  </nav>
+</main>
+<script type="module" src="js/che/portada.js"></script>
+</body>
+</html>

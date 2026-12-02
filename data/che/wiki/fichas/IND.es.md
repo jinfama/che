@@ -1,0 +1,517 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en India: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+India: 12 series (combustible por flujo) entre 1860 y 2024; el 50,9 % de los valores es observado en la fuente, el 14,7 % derivado, el 3,7 % estimado, el 6,0 % cero (publicado o por regla) y el 22,1 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 538 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1885, el consumo aparente de carbón de India es el 99,7 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 111 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1886 a 1892, el consumo aparente de carbón de India es el 99,7 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, el consumo aparente de carbón de India es el 97,4 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de carbón de India es el 97,4 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de carbón de India es el 97,7 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, el consumo aparente de carbón de India es la suma de 3 territorios históricos: French India (Établissements français dans l'Inde) + India (1947-1949) + Portuguese India (Estado da India Portuguesa).
+- De 1949 a 1953, el consumo aparente de carbón de India es la suma de 3 territorios históricos: French India (Établissements français dans l'Inde) + India + Portuguese India (Estado da India Portuguesa).
+- De 1954 a 1960, el consumo aparente de carbón de India es la suma de 2 territorios históricos: India + Portuguese India (Estado da India Portuguesa).
+- De 1961 a 2024, el consumo aparente de carbón de India es la cifra de India, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1860 a 1885, las exportaciones de carbón de India son la cifra de British India (to 1886): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1886 a 1892, las exportaciones de carbón de India son la cifra de British India (1886-1893): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1893 a 1913, las exportaciones de carbón de India son la cifra de India (1893-1914), el territorio de ese tramo.
+- De 1914 a 1936, las exportaciones de carbón de India son la cifra de India (1914-1937), el territorio de ese tramo.
+- De 1937 a 1947, las exportaciones de carbón de India son la cifra de India (1937-1947), el territorio de ese tramo.
+- En 1948, las exportaciones de carbón de India son la suma de 2 territorios históricos: India (1947-1949) + Portuguese India (Estado da India Portuguesa).
+- De 1949 a 1960, las exportaciones de carbón de India son la suma de 2 territorios históricos: India + Portuguese India (Estado da India Portuguesa).
+- De 1961 a 2024, las exportaciones de carbón de India son la cifra de India, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1885, las importaciones de carbón de India son la cifra de British India (to 1886): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1886 a 1892, las importaciones de carbón de India son la cifra de British India (1886-1893): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1893 a 1913, las importaciones de carbón de India son la cifra de India (1893-1914), el territorio de ese tramo.
+- De 1914 a 1936, las importaciones de carbón de India son la cifra de India (1914-1937), el territorio de ese tramo.
+- De 1937 a 1947, las importaciones de carbón de India son la cifra de India (1937-1947), el territorio de ese tramo.
+- En 1948, las importaciones de carbón de India son la suma de 3 territorios históricos: French India (Établissements français dans l'Inde) + India (1947-1949) + Portuguese India (Estado da India Portuguesa).
+- De 1949 a 1953, las importaciones de carbón de India son la suma de 3 territorios históricos: French India (Établissements français dans l'Inde) + India + Portuguese India (Estado da India Portuguesa).
+- De 1954 a 1960, las importaciones de carbón de India son la suma de 2 territorios históricos: India + Portuguese India (Estado da India Portuguesa).
+- De 1961 a 2024, las importaciones de carbón de India son la cifra de India, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1860 a 1885, la producción de carbón de India es el 100,0 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 111 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1886 a 1892, la producción de carbón de India es el 100,0 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, la producción de carbón de India es el 98,3 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de carbón de India es el 98,3 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, la producción de carbón de India es el 98,3 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, la producción de carbón de India es la suma de sus partes; aquí solo entra India (1947-1949).
+- De 1949 a 1960, la producción de carbón de India es la suma de sus partes; aquí solo entra India.
+- De 1961 a 2024, la producción de carbón de India es la cifra de India, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1957 a 1960, el consumo aparente de gas de India es la suma de sus partes; aquí solo entra India.
+- De 1961 a 2024, el consumo aparente de gas de India es la cifra de India, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1957 a 1960, las exportaciones de gas de India son la suma de sus partes; aquí solo entra India.
+- De 1961 a 1989, las exportaciones de gas de India son la cifra de India, el territorio de ese tramo.
+- De 2015 a 2023, las exportaciones de gas de India son la cifra de India, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1957 a 1960, las importaciones de gas de India son la suma de sus partes; aquí solo entra India.
+- De 1961 a 1989, las importaciones de gas de India son la cifra de India, el territorio de ese tramo.
+- De 2003 a 2024, las importaciones de gas de India son la cifra de India, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1957 a 1960, la producción de gas de India es la suma de sus partes; aquí solo entra India.
+- De 1961 a 2024, la producción de gas de India es la cifra de India, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1879 a 1885, el consumo aparente de petróleo de India es el 96,1 % del de British India (to 1886), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 92 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1886 a 1892, el consumo aparente de petróleo de India es el 96,1 % del de British India (1886-1893), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 85 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, el consumo aparente de petróleo de India es el 78,2 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de petróleo de India es el 78,2 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de petróleo de India es el 82,1 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, el consumo aparente de petróleo de India es la suma de 2 territorios históricos: India (1947-1949) + Portuguese India (Estado da India Portuguesa).
+- De 1949 a 1960, el consumo aparente de petróleo de India es la suma de 2 territorios históricos: India + Portuguese India (Estado da India Portuguesa).
+- De 1961 a 2024, el consumo aparente de petróleo de India es la cifra de India, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1893 a 1913, las exportaciones de petróleo de India son la cifra de India (1893-1914), el territorio de ese tramo.
+- De 1914 a 1936, las exportaciones de petróleo de India son la cifra de India (1914-1937), el territorio de ese tramo.
+- De 1937 a 1947, las exportaciones de petróleo de India son la cifra de India (1937-1947), el territorio de ese tramo.
+- En 1948, las exportaciones de petróleo de India son la suma de sus partes; aquí solo entra India (1947-1949).
+- De 1949 a 1960, las exportaciones de petróleo de India son la suma de sus partes; aquí solo entra India.
+- De 1961 a 2024, las exportaciones de petróleo de India son la cifra de India, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1879 a 1885, las importaciones de petróleo de India son la cifra de British India (to 1886): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1886 a 1892, las importaciones de petróleo de India son la cifra de British India (1886-1893): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1893 a 1913, las importaciones de petróleo de India son la cifra de India (1893-1914), el territorio de ese tramo.
+- De 1914 a 1936, las importaciones de petróleo de India son la cifra de India (1914-1937), el territorio de ese tramo.
+- De 1937 a 1947, las importaciones de petróleo de India son la cifra de India (1937-1947), el territorio de ese tramo.
+- En 1948, las importaciones de petróleo de India son la suma de 2 territorios históricos: India (1947-1949) + Portuguese India (Estado da India Portuguesa).
+- De 1949 a 1960, las importaciones de petróleo de India son la suma de 2 territorios históricos: India + Portuguese India (Estado da India Portuguesa).
+- De 1961 a 2024, las importaciones de petróleo de India son la cifra de India, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1886 a 1892, la producción de petróleo de India es el 99,9 % del de British India (1886-1893), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 87 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1893 a 1913, la producción de petróleo de India es el 84,5 % del de India (1893-1914), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 80 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de petróleo de India es entre el 84,5 % y el 94,8 % del de India (1914-1937), con las cuotas de 1973. La cuota queda a una distancia de hasta 59 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, la producción de petróleo de India es el 94,8 % del de India (1937-1947), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 36 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, la producción de petróleo de India es la suma de sus partes; aquí solo entra India (1947-1949).
+- De 1949 a 1960, la producción de petróleo de India es la suma de sus partes; aquí solo entra India.
+- De 1961 a 2024, la producción de petróleo de India es la cifra de India, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En India, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1861-1866 y 1878-1889, de Mitchell, International Historical Statistics en 1890-1912, de BGS, World Mineral Statistics en 1913-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 165 años de la serie, 153 tienen cifra de fuente; el resto son 12 años repartidos.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1861 | 1889 | 18 | 376,0 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1890 | 1912 | 23 | 3.408,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 18.019,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 370.441,9 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 17.174,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 31.695.375 Long tons, página 69 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1948: cifra impresa 30.124.175 Long tons, página 69 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1947: cifra impresa 30.144.505 Long tons, página 69 (lectura automática de la tabla del PDF).
+- Etemad y Luciani, World Energy Production, 1889: cifra impresa 1.977 (thousand metric tons), página 91 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1888: cifra impresa 1.736 (thousand metric tons), página 91 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1887: cifra impresa 1.589 (thousand metric tons), página 91 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 76 años (46,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 88 años (53,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1861. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1867-1877: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1866-1878. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En India, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1869-1876 y 1878-1918, de BGS, World Mineral Statistics en 1920-1924 y 1928-1948, de Imperial Institute, Statistical Summary (lectura anterior) en 1925, de ONU, Estadísticas de energía (desde 1950) en 1950-1980 y 1982-2023 y de EIA, International Energy Statistics en 1981 y 2024. De los 165 años de la serie, 151 tienen cifra de fuente; el resto son 9 años estimados, 4 años de espejo y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1869 | 1918 | 49 | 624,7 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1960 | 33 | 143,9 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1925 | 1925 | 1 | 10,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 83.130,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1981 | 2024 | 2 | 6.114,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1925: cifra impresa 375.922 Long ton, página 81 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1921: cifra impresa 1.489.307 Long ton, página 170 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 1.207.362 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1923: cifra impresa 594.505 Long ton, página 79 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1889: cifra impresa 810.465 Tons, página 52 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1895: cifra impresa 806.983 Tons, página 61 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1888: cifra impresa 800.160 Tons, página 52 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 136 años (82,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,2 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 5 años (3,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 4 años (2,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (5,5 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (1,8 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 6 años (3,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1870-1871. Serie guía: Reino Unido.
+- 1862-1866: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1870-1874. Serie guía: Reino Unido.
+- 1868: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1870-1879. Serie guía: Reino Unido.
+- 1919: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1918. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1948-1950: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1951. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1947-1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1953: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1952. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1953-1954: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1952-1955. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1958-1959: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1957-1960. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Exportaciones
+
+En India, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1884-1899 y 1901-1913, de BGS, World Mineral Statistics en 1914-1916, 1918-1919 y 1921-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1980 y 1982-2023 y de EIA, International Energy Statistics en 1981. De los 165 años de la serie, 137 tienen cifra de fuente; el resto son 27 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1913 | 29 | 283,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1914 | 1949 | 34 | 426,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 1.508,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1981 | 1981 | 1 | 2,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1940: cifra impresa 2.089.224 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 1.693.233 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 1.671.097 Long tons, página 81 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa - Tons + Tons., página 81 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1911: cifra impresa - Tons + Tons., página 81 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa - Tons + Tons., página 81 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 105 años (63,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 19 años (11,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (16,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 13 años (7,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1861-1865: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1884. Serie guía: la producción del territorio.
+- 1866-1877: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1878-1883: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1884. Serie guía: la producción del territorio.
+- 1900: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1899-1901. Serie guía: Statistical Abstract relating to British India.
+- 1917: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1916-1918. Serie guía: Statistical Abstract del Reino Unido, colonias.
+- 1920: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1919-1921. Serie guía: la producción del territorio.
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1949-1950: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1947. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1951-1960: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En India, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 77 años (46,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 88 años (53,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En India, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1889-1892, de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919 y 1921-1979, de EIA, International Energy Statistics en 1980-1989 y 2024, de AIE, World Energy Balances Highlights en 1990-1999 y de ONU, Estadísticas de energía (desde 1950) en 2000-2023. De los 139 años de la serie, 136 tienen cifra de fuente; el resto son 3 años repartidos.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1889 | 1892 | 4 | 3,7 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 335,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1979 | 66 | 6.597,3 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 2024 | 11 | 12.916,1 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 1999 | 10 | 14.596,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 2000 | 2023 | 24 | 39.062,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 6.616.000 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1968: cifra impresa 5.761.000 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1967: cifra impresa 5.577.000 Long tons, página 245 (dos lectores automáticos independientes que coinciden).
+- USGS, Mineral Resources of the United States, 1892: cifra impresa 242 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1891: cifra impresa 190 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1890: cifra impresa 118 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 37 años (26,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 40 años (28,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 62 años (44,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1886-1888: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1889. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Petróleo · Importaciones
+
+En India, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1879-1893, 1898, 1900 y 1914-1919, de Statistical Abstract del Reino Unido, colonias en 1894-1897, 1899 y 1901-1913, de BGS, World Mineral Statistics en 1920-1938 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 146 años de la serie, 139 tienen cifra de fuente; el resto son 5 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1879 | 1919 | 23 | 201,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| Statistical Abstract del Reino Unido, colonias | 1894 | 1913 | 18 | 201,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1960 | 34 | 1.434,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 219.651,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1945: cifra impresa 4.068.536 , página 241 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 3.017.747 , página 241 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 2.852.691 Long tons (heredada de la tabla madre), página 241 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1902: cifra impresa 91.467.466 Galls., página 64 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1894: cifra impresa 83.611.938 Galls., página 55 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1909: cifra impresa 83.581.453 Galls., página 77 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 135 años (92,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (3,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 4 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1939: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: Mitchell, International Historical Statistics.
+- 1940-1941: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1942-1943: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: Mitchell, International Historical Statistics.
+- 1948-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1947-1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1953-1954: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1952-1955. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En India, las exportaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1894-1897, 1899 y 1901-1918, de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 132 años de la serie, 126 tienen cifra de fuente; el resto son 4 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1894 | 1918 | 23 | 8,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 33,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 49.713,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1924: cifra impresa - Gallon + Long ton, página 206 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa - Gallon + Long ton, página 276 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa - Gallon + Long ton, página 206 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1913: cifra impresa 266.073 Cwts., página 86 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1912: cifra impresa 237.282 Cwts., página 86 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1918: cifra impresa 230.361 Cwts., página 86 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 113 años (85,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 5 años (3,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,0 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1893: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1894. Serie guía: la producción del territorio.
+- 1898: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1897-1899.
+- 1900: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1899-1901.
+- 1919: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1918. Serie guía: la producción del territorio.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En India, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 77 años (52,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 69 años (47,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En India, la producción de gas sale de Etemad y Luciani, World Energy Production en 1957 y 1964, de ONU, Estadísticas de energía (desde 1950) en 1961-1963 y 1965-2023 y de EIA, International Energy Statistics en 2024. De los 68 años de la serie, 65 tienen cifra de fuente; el resto son 2 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1957 | 1964 | 2 | 17,4 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1961 | 2023 | 62 | 37.018,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.261,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1964: cifra impresa 322 (millions cubic meters), página 127 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1957: cifra impresa 128 (millions cubic meters), página 127 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 65 años (95,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1960: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1959-1961. La cifra está dentro de una suma de partes o de un reparto.
+
+## Gas · Importaciones
+
+En India, las importaciones de gas salen de AIE, World Energy Balances Highlights en 2003-2012, de ONU, Estadísticas de energía (desde 1950) en 2013-2023 y de EIA, International Energy Statistics en 2024. De los 55 años de la serie, 22 tienen cifra de fuente; el resto son 33 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2003 | 2012 | 10 | 3.053,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 2013 | 2023 | 11 | 10.042,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.395,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 11 años (16,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 11 años (16,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 33 años (48,5 % de los años de la serie).
+- Sin dato: 13 años (19,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En India, las exportaciones de gas salen de AIE, World Energy Balances Highlights desde 2015. De los 42 años de la serie, 9 tienen cifra de fuente; el resto son 33 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2015 | 2023 | 9 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 9 años (13,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 33 años (49,3 % de los años de la serie).
+- Sin dato: 25 años (37,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En India, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 66 años (97,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

@@ -1,0 +1,444 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in South Korea: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+South Korea: 12 series (fuel by flow) between 1905 and 2024; 47.7 % of the values are observed in the source, 19.6 % derived, 9.1 % estimated, 8.5 % zero (published or by rule) and 10.8 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 2,475 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1905 to 1944, apparent coal consumption in South Korea is 79.5 % of that of Korea (to 1945), with the 1950 share applied to all years. The share lies up to 45 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1948 to 2024, apparent coal consumption in South Korea is the figure of South Korea, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1905 to 1944, coal exports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1947, coal exports in South Korea are the figure of Korea (occupied): the historical territory does not match today's country and has not been apportioned.
+- From 1950 to 2024, coal exports in South Korea are the figure of South Korea, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1905 to 1944, coal imports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1947, coal imports in South Korea are the figure of Korea (occupied): the historical territory does not match today's country and has not been apportioned.
+- From 1948 to 2024, coal imports in South Korea are the figure of South Korea, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1905 to 1944, coal production in South Korea is 45.8 % of that of Korea (to 1945), with the 1948 share applied to all years. The share lies up to 43 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1945 to 1947, coal production in South Korea is the figure of Korea south of the 38th parallel (US Army Military Government): the historical territory does not match today's country and has not been apportioned.
+- From 1948 to 2024, coal production in South Korea is the figure of South Korea, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1986 to 2024, apparent gas consumption in South Korea is the figure of South Korea, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 2017 to 2024, gas exports in South Korea are the figure of South Korea, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1986 to 2024, gas imports in South Korea are the figure of South Korea, the territory of that stretch.
+
+**Gas · Production**
+
+- From 2004 to 2024, gas production in South Korea is the figure of South Korea, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1920 to 1944, apparent oil consumption in South Korea is 54.2 % of that of Korea (to 1945), with the 1950 share applied to all years. The share lies up to 30 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1950 to 2023, apparent oil consumption in South Korea is the figure of South Korea, the territory of that stretch.
+
+**Oil · Exports**
+
+- In 1925, oil exports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- In 1929, oil exports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- In 1933, oil exports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- From 1935 to 1944, oil exports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- From 1950 to 2024, oil exports in South Korea are the figure of South Korea, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1920 to 1944, oil imports in South Korea are the figure of Korea (to 1945): the historical territory does not match today's country and has not been apportioned.
+- From 1948 to 2024, oil imports in South Korea are the figure of South Korea, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1979, oil production in South Korea is the figure of South Korea, the territory of that stretch.
+- From 1997 to 2023, oil production in South Korea is the figure of South Korea, the territory of that stretch.
+
+## Coal · Production
+
+In South Korea, coal production comes from Mitchell, International Historical Statistics in 1905, 1909-1916, 1918-1921, 1923-1924, 1927, and 1930, from BGS, World Mineral Statistics in 1922, 1925-1926, 1928-1929, 1931-1932, and 1934-1944, from USBM, Minerals Yearbook in 1933 and 1945-1948, from Mohr and colleagues, projection of fossil fuels in 1949, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 120 years in the series, 116 have a source figure; the rest are 4 years apportioned.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1905 | 1930 | 17 | 43.6 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1922 | 1944 | 18 | 539.9 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1933 | 1948 | 5 | 66.8 | The figures may be published citing the source. |
+| Mohr and colleagues, projection of fossil fuels | 1949 | 1949 | 1 | 28.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 11,851.1 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 10.2 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1943: printed figure 8,000,000 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1942: printed figure 7,000,000 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 6,926,000 Long tons, page 71 (two independent automatic readers that agree).
+- USBM, Minerals Yearbook, 1948: printed figure 867 thousands of metric tons, page 414 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1945: printed figure 640 thousands of metric tons, page 355 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1933: printed figure 1,307 thousands of metric tons, page 735 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 77 years (64.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (1.7 % of the years in the series).
+- Apportioned among today's countries with a share: 40 years (33.3 % of the years in the series).
+
+### Gap filling
+
+- 1906-1908: Straight line between two figures of the same source, over a short gap. Anchor years: 1905-1909. The figure is within a sum of parts or an apportioning.
+- 1917: Trend of the regional index, anchored on two figures. Anchor years: 1916-1918. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Imports
+
+In South Korea, coal imports come from Darmstadter and others, Energy in the World Economy in 1925, from BGS, World Mineral Statistics in 1928-1938 and 1944, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 120 years in the series, 88 have a source figure; the rest are 32 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1925 | 1 | 19.4 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1928 | 1944 | 12 | 460.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 82,145.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2,776.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1944: printed figure 2,937,856 Long tons (heredada de la tabla madre), page 94 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 1,873,107 Long tons, page 121 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 1,623,038 Long tons, page 121 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 695 10^3 m.t. coal equiv., page 374 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 87 years (72.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 32 years (26.7 % of the years in the series).
+
+### Gap filling
+
+- 1905-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1926: Extension after the last figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1927: Backcast before the first figure with the rate of the regional index. Anchor year: 1928. Guide series: the index of Asia (source figures, matched sample).
+- 1939-1943: Trend of the regional index, anchored on two figures. Anchor years: 1938-1944. Guide series: the index of Asia (source figures, matched sample).
+- 1945-1947: Extension after the last figure with the rate of the regional index. Anchor year: 1944. Guide series: the index of Asia (source figures, matched sample).
+- 1948-1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample).
+
+## Coal · Exports
+
+In South Korea, coal exports come from BGS, World Mineral Statistics in 1922-1923, 1925, 1928-1938, and 1944, from Darmstadter and others, Energy in the World Economy in 1950, from UN Energy Statistics (from 1950) in 1952-1956 and 1958-1989, and from EIA, International Energy Statistics from 1990. Of the 118 years in the series, 88 have a source figure; the rest are 28 years estimated and 2 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1944 | 15 | 152.3 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1950 | 1950 | 1 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1952 | 1989 | 37 | 74.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 1990 | 2024 | 35 | 4.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1938: printed figure 966,521 Long tons, page 86 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 889,000 Long ton, page 85 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 671,940 Long tons, page 106 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1950: printed figure 0 10^3 m.t. coal equiv., page 374 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 36 years (30.0 % of the years in the series).
+- Observed, no overlap year to splice: 35 years (29.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 28 years (23.3 % of the years in the series).
+- Zero printed in the source: 17 years (14.2 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (1.7 % of the years in the series).
+- No data: 2 years (1.7 % of the years in the series).
+
+### Gap filling
+
+- 1905-1908: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1909-1915: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1922. Guide series: the territory's production.
+- 1916-1917: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1918-1921: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1922. Guide series: the territory's production.
+- 1924: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1923-1925. Guide series: the territory's production.
+- 1926-1927: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1925-1928. Guide series: the territory's production.
+- 1939-1943: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1938-1944. Guide series: the territory's production.
+- 1945: Extension after the last figure with the rate of the regional index. Anchor year: 1944. Guide series: the index of Asia (source figures, matched sample).
+- 1946: Extension after the last figure with the rate of the world index. Anchor year: 1944. Guide series: the world index (source figures, matched sample).
+- 1947: Extension after the last figure with the rate of the regional index. Anchor year: 1944. Guide series: the index of Asia (source figures, matched sample).
+
+## Coal · Apparent consumption
+
+In South Korea, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 77 years (64.2 % of the years in the series).
+- Apportioned among today's countries with a share: 40 years (33.3 % of the years in the series).
+- No data: 3 years (2.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In South Korea, oil production comes from IEA, World Energy Balances Highlights in 1997 and from UN Energy Statistics (from 1950) in 2005-2022. Of the 57 years in the series, 19 have a source figure; the rest are 30 years with a zero by rule and 8 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 1997 | 1997 | 1 | 19.7 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 2005 | 2022 | 18 | 22.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 18 years (24.3 % of the years in the series).
+- Observed, no overlap year to splice: 1 year (1.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 8 years (10.8 % of the years in the series).
+- Zero set by a rule, not printed: 30 years (40.5 % of the years in the series).
+- No data: 17 years (23.0 % of the years in the series).
+
+### Gap filling
+
+- 1998-2001: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1997. Guide series: IEA, World Energy Balances Highlights.
+- 2002-2004: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 2005. Guide series: IEA, World Energy Balances Highlights.
+- 2023: Last year extended with the rate of the Energy Institute or IEA series, with low confidence. Anchor year: 2022. Guide series: IEA, World Energy Balances Highlights.
+
+## Oil · Imports
+
+In South Korea, oil imports come from BGS, World Mineral Statistics in 1925-1926 and 1928-1936, from Darmstadter and others, Energy in the World Economy in 1937-1938, from Mitchell, International Historical Statistics in 1948-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 102 years in the series, 89 have a source figure; the rest are 12 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1936 | 11 | 95.8 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1937 | 1938 | 2 | 33.6 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1948 | 1949 | 2 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 232,025.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1925: printed figure 431,733 Long ton, page 262 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1926: printed figure 367,000 Long ton, page 262 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1936: printed figure 358,599 Long tons, page 328 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 404 10^3 m.t., page 374 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 384 10^3 m.t., page 374 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 87 years (82.9 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (11.4 % of the years in the series).
+- Zero printed in the source: 2 years (1.9 % of the years in the series).
+- No data: 3 years (2.9 % of the years in the series).
+
+### Gap filling
+
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Asia (source figures, matched sample).
+- 1939-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Extension after the last figure with the rate of the world index. Anchor year: 1938. Guide series: the world index (source figures, matched sample).
+- 1943-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In South Korea, oil exports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, and 1937-1938, from BGS, World Mineral Statistics in 1935-1936, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 88 years in the series, 81 have a source figure; the rest are 6 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1938 | 5 | 2.8 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1935 | 1936 | 2 | 0.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 61,573.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1936: printed figure 5,582 Long tons, page 303 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 3,161 Long tons, page 298 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 48 10^3 m.t., page 374 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 17 10^3 m.t., page 374 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 0 10^3 m.t., page 374 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 60 years (60.0 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 6 years (6.0 % of the years in the series).
+- Zero printed in the source: 21 years (21.0 % of the years in the series).
+- No data: 12 years (12.0 % of the years in the series).
+
+### Gap filling
+
+- 1939-1941: Extension after the last figure with the rate of the regional index. Anchor year: 1938. Guide series: the index of Asia (source figures, matched sample).
+- 1942-1944: Extension after the last figure with the rate of the world index. Anchor year: 1938. Guide series: the world index (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In South Korea, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 74 years (71.2 % of the years in the series).
+- Apportioned among today's countries with a share: 25 years (24.0 % of the years in the series).
+- No data: 5 years (4.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In South Korea, gas production comes from UN Energy Statistics (from 1950) in 2004-2021, from IEA, World Energy Balances Highlights in 2022-2023, and from EIA, International Energy Statistics in 2024. All 21 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2004 | 2021 | 18 | 225.3 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2022 | 2023 | 2 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 18 years (85.7 % of the years in the series).
+- Zero printed in the source: 3 years (14.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In South Korea, gas imports come from UN Energy Statistics (from 1950) in 1986-2023 and from EIA, International Energy Statistics in 2024. All 39 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1986 | 2023 | 38 | 41,170.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 2,287.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 38 years (97.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (2.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In South Korea, gas exports come from IEA, World Energy Balances Highlights in 2017-2023 and from EIA, International Energy Statistics in 2024. All 8 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 2017 | 2023 | 7 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 6.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed, no overlap year to splice: 1 year (12.5 % of the years in the series).
+- Zero printed in the source: 7 years (87.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In South Korea, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 39 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

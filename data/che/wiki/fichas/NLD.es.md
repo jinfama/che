@@ -1,0 +1,433 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Países Bajos: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Países Bajos: 12 series (combustible por flujo) entre 1800 y 2024; el 51,9 % de los valores es observado en la fuente, el 19,9 % derivado, el 1,4 % estimado, el 18,7 % cero (publicado o por regla) y el 1,4 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 132 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1802 a 1814, el consumo aparente de carbón de Países Bajos es la cifra de United Kingdom of the Netherlands: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1815 a 1829, el consumo aparente de carbón de Países Bajos es entre el 71,6 % y el 98,1 % del de United Kingdom of the Netherlands, con la cuota interpolada entre los años 1814-1860. Fuente de la cuota: datos propios de 1 de 3 sucesores; datos propios de todos los sucesores.
+- De 1830 a 2023, el consumo aparente de carbón de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1815 a 1829, las exportaciones de carbón de Países Bajos son la cifra de United Kingdom of the Netherlands: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1830 a 2024, las exportaciones de carbón de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1802 a 1829, las importaciones de carbón de Países Bajos son la cifra de United Kingdom of the Netherlands: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1830 a 2024, las importaciones de carbón de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1802 a 1814, la producción de carbón de Países Bajos es la cifra de United Kingdom of the Netherlands: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1815 a 1829, la producción de carbón de Países Bajos es entre el 67,4 % y el 97,8 % del de United Kingdom of the Netherlands, con la cuota interpolada entre los años 1814-1860. Fuente de la cuota: datos propios de 1 de 3 sucesores; datos propios de todos los sucesores.
+- De 1830 a 2023, la producción de carbón de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1930 a 1944, el consumo aparente de gas de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+- De 1947 a 2024, el consumo aparente de gas de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1800 a 1829, las exportaciones de gas de Países Bajos son la cifra de United Kingdom of the Netherlands: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1830 a 1949, las exportaciones de gas de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+- De 1963 a 2024, las exportaciones de gas de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1800 a 1829, las importaciones de gas de Países Bajos son la cifra de United Kingdom of the Netherlands: el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1830 a 1949, las importaciones de gas de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+- De 1977 a 2024, las importaciones de gas de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1930 a 2024, la producción de gas de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1863 a 1871, el consumo aparente de petróleo de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+- En 1914, el consumo aparente de petróleo de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+- De 1920 a 2024, el consumo aparente de petróleo de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1863 a 1871, las exportaciones de petróleo de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+- De 1920 a 2024, las exportaciones de petróleo de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1863 a 1917, las importaciones de petróleo de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Países Bajos son la cifra de Netherlands, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1943 a 2024, la producción de petróleo de Países Bajos es la cifra de Netherlands, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Países Bajos, la producción de carbón sale de CBS, carbón de los Países Bajos en 1802-1829, de Mohr y colaboradores, proyección de combustibles fósiles en 1830-1885, de Mitchell, International Historical Statistics en 1886-1919, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1989 y de AIE, World Energy Balances Highlights desde 1990. De los 222 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| CBS, carbón de los Países Bajos | 1802 | 1829 | 28 | 14,6 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1830 | 1885 | 56 | 18,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1886 | 1919 | 34 | 806,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 7.849,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1989 | 40 | 6.040,9 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 34 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1937: cifra impresa 14.235.882 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 13.442.450 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 13.343.794 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 71 años (32,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 50 años (22,5 % de los años de la serie).
+- Cero impreso en la fuente: 86 años (38,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 15 años (6,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Países Bajos, las importaciones de carbón salen de CBS, carbón de los Países Bajos en 1802-1809, 1814-1919, 1944-1945, 2013-2016 y 2024, de BGS, World Mineral Statistics en 1920-1943, 1946-1949, 2008-2009 y 2011-2012, de ONU, Estadísticas de energía (desde 1950) en 1950-1989, 2010 y 2017-2023, de AIE, World Energy Balances Highlights en 1990-1996 y de EIA, International Energy Statistics en 1997-2007. De los 223 años de la serie, 219 tienen cifra de fuente; el resto son 4 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| CBS, carbón de los Países Bajos | 1802 | 2024 | 121 | 9.372,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 2012 | 32 | 6.632,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 48 | 10.138,3 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 1996 | 7 | 2.683,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1997 | 2007 | 11 | 7.465,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1926: cifra impresa 9.905.878 Long ton, página 95 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 9.466.497 Long ton, página 99 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 8.969.363 Long ton, página 99 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 106 años (47,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 113 años (50,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1810-1813: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1809-1814.
+
+## Carbón · Exportaciones
+
+En Países Bajos, las exportaciones de carbón salen de CBS, carbón de los Países Bajos en 1815-1919, de BGS, World Mineral Statistics en 1920-1943, 1946-1949, 2008-2009 y 2011-2012, de ONU, Estadísticas de energía (desde 1950) en 1950-1989, de AIE, World Energy Balances Highlights en 1990-1996, 2013-2016 y 2023 y de EIA, International Energy Statistics en 1997-2007 y 2010. De los 210 años de la serie, 201 tienen cifra de fuente; el resto son 8 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| CBS, carbón de los Países Bajos | 1815 | 1919 | 105 | 693,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 2012 | 32 | 3.155,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1989 | 40 | 1.308,0 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 2023 | 12 | 255,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1997 | 2010 | 12 | 4.470,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1931: cifra impresa 4.028.443 Long tons, página 97 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 3.900.060 Long tons, página 102 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 3.861.610 Long ton, página 86 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 171 años (81,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 29 años (13,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (3,8 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1944-1945: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1943-1946. Serie guía: CBS, carbón de los Países Bajos.
+- 2017-2020: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 2016-2023. Serie guía: AIE, World Energy Balances Highlights.
+- 2021: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 2016-2023. Serie guía: UN Comtrade.
+- 2022: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 2016-2023. Serie guía: AIE, World Energy Balances Highlights.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2014-2016. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Países Bajos, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 207 años (93,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 15 años (6,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Países Bajos, la producción de petróleo sale de USBM, Minerals Yearbook en 1943, de BGS, World Mineral Statistics en 1944-1949 y 2024 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 82 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USBM, Minerals Yearbook | 1943 | 1943 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1944 | 2024 | 7 | 76,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 6.709,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 611.131 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 487.715 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 209.300 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1943: cifra impresa 1 thousands of barrels, página 1001 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 80 años (97,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Países Bajos, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1863-1874 y 1876-1909, de BGS, World Mineral Statistics en 1920-1943 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 160 años de la serie, 148 tienen cifra de fuente; el resto son 6 años de cota mínima, 5 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1863 | 1909 | 46 | 187,6 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 1.399,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 260.021,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 3.389.218 , página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 2.492.648 , página 245 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 2.359.345 , página 245 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (45,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 28 años (17,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 46 años (28,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 6 años (3,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (3,1 % de los años de la serie).
+- Sin dato: 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1875: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1910: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1909. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1943-1946. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1943-1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Países Bajos, las exportaciones de petróleo salen de Statistical Abstract del Reino Unido, países extranjeros en 1863-1871, de BGS, World Mineral Statistics en 1920-1942, 1944 y 1946-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 114 años de la serie, 111 tienen cifra de fuente; el resto son 2 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, países extranjeros | 1863 | 1871 | 9 | 5,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 79,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 162.786,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.042.763 Long tons, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 204.939 Long tons, página 232 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 43.786 Long ton, página 245 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, países extranjeros, 1871: cifra impresa 43.286.809 Pond, página 43 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, países extranjeros, 1870: cifra impresa 28.076.516 Pond, página 43 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, países extranjeros, 1869: cifra impresa 16.969.586 Pond, página 43 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (45,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 28 años (17,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 9 años (5,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,2 % de los años de la serie).
+- Sin dato: 48 años (29,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1942-1944. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: la producción del territorio.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Países Bajos, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 115 años (71,0 % de los años de la serie).
+- Sin dato: 47 años (29,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Países Bajos, la producción de gas sale de Mitchell, International Historical Statistics en 1930-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 95 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1930 | 1949 | 20 | 12,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 120.144,3 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 290,4 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 74 años (77,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 19 años (20,0 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Países Bajos, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1977-2023. De los 198 años de la serie, 47 tienen cifra de fuente; el resto son 150 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1977 | 2023 | 47 | 23.520,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 47 años (20,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 150 años (66,7 % de los años de la serie).
+- Sin dato: 27 años (12,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exportaciones
+
+En Países Bajos, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1963-2023. De los 212 años de la serie, 61 tienen cifra de fuente; el resto son 150 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1963 | 2023 | 61 | 70.124,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 61 años (27,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (0,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 150 años (66,7 % de los años de la serie).
+- Sin dato: 13 años (5,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Consumo aparente
+
+En Países Bajos, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 93 años (97,9 % de los años de la serie).
+- Sin dato: 2 años (2,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- CBS (por completar). Kolen en kolenproducten; winning, in- en uitvoer, productie; vanaf 1802 (71554ned).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical and Commercial Department), London: HMSO (por completar). Statistical Abstract for the Principal and other Foreign Countries in each year. Board of Trade (Statistical and Commercial Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

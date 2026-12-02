@@ -1,0 +1,489 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Sudáfrica: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Sudáfrica: 12 series (combustible por flujo) entre 1858 y 2024; el 49,4 % de los valores es observado en la fuente, el 23,5 % derivado, el 3,9 % estimado, el 12,3 % cero (publicado o por regla) y el 1,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 1.174 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1858 a 1871, el consumo aparente de carbón de Sudáfrica es la suma de sus partes; aquí solo entra Cape Colony (to 1895).
+- De 1884 a 1892, el consumo aparente de carbón de Sudáfrica es la suma de 2 territorios históricos: Cape Colony (to 1895) + Natal (to 1895).
+- De 1910 a 2024, el consumo aparente de carbón de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1858 a 1871, las exportaciones de carbón de Sudáfrica son la suma de sus partes; aquí solo entra Cape Colony (to 1895).
+- De 1884 a 1894, las exportaciones de carbón de Sudáfrica son la suma de 2 territorios históricos: Cape Colony (to 1895) + Natal (to 1895).
+- De 1895 a 1909, las exportaciones de carbón de Sudáfrica son la suma de 2 territorios históricos: Cape Colony (1895-1910) + Natal (1895-1910).
+- De 1910 a 2024, las exportaciones de carbón de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1858 a 1871, las importaciones de carbón de Sudáfrica son la suma de sus partes; aquí solo entra Cape Colony (to 1895).
+- De 1884 a 1894, las importaciones de carbón de Sudáfrica son la suma de 2 territorios históricos: Cape Colony (to 1895) + Natal (to 1895).
+- De 1895 a 1909, las importaciones de carbón de Sudáfrica son la suma de 2 territorios históricos: Cape Colony (1895-1910) + Natal (1895-1910).
+- De 1910 a 1985, las importaciones de carbón de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- De 1991 a 2024, las importaciones de carbón de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1858 a 1871, la producción de carbón de Sudáfrica es la suma de sus partes; aquí solo entra Cape Colony (to 1895).
+- De 1884 a 1892, la producción de carbón de Sudáfrica es la suma de 2 territorios históricos: Cape Colony (to 1895) + Natal (to 1895).
+- De 1893 a 1909, la producción de carbón de Sudáfrica es la cifra de South Africa (four colonies): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1910 a 2024, la producción de carbón de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1989, las exportaciones de gas de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- De 2010 a 2023, las exportaciones de gas de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1989, las importaciones de gas de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- De 2004 a 2024, las importaciones de gas de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1947 a 2024, la producción de gas de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1893 a 1894, el consumo aparente de petróleo de Sudáfrica es la suma de sus partes; aquí solo entra Natal (to 1895).
+- De 1895 a 1909, el consumo aparente de petróleo de Sudáfrica es la suma de sus partes; aquí solo entra Natal (1895-1910).
+- En 1917, el consumo aparente de petróleo de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- En 1921, el consumo aparente de petróleo de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- De 1923 a 2024, el consumo aparente de petróleo de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- En 1925, las exportaciones de petróleo de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- En 1929, las exportaciones de petróleo de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- En 1933, las exportaciones de petróleo de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- De 1937 a 1938, las exportaciones de petróleo de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+- De 1950 a 2024, las exportaciones de petróleo de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1893 a 1894, las importaciones de petróleo de Sudáfrica son la suma de sus partes; aquí solo entra Natal (to 1895).
+- De 1895 a 1909, las importaciones de petróleo de Sudáfrica son la suma de sus partes; aquí solo entra Natal (1895-1910).
+- De 1910 a 2024, las importaciones de petróleo de Sudáfrica son la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1938 a 2024, la producción de petróleo de Sudáfrica es la cifra de South Africa (Union and Republic), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Sudáfrica, la producción de carbón sale de Statistical Abstract del Reino Unido en 1884-1889, de Mitchell, International Historical Statistics en 1890-1892, 1894-1909 y 1920, de Etemad y Luciani, World Energy Production en 1893 y 1911-1912, de Mohr y colaboradores, proyección de combustibles fósiles en 1910, de BGS, World Mineral Statistics en 1913-1919, 1921-1937 y 1939-1949, de USBM, Minerals Yearbook en 1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 155 años de la serie, 141 tienen cifra de fuente; el resto son 14 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido | 1884 | 1892 | 9 | 5,3 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1889 | 1920 | 21 | 1.469,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| Etemad y Luciani, World Energy Production | 1893 | 1912 | 3 | 458,4 | Las cifras pueden publicarse citando la fuente. |
+| Mohr y colaboradores, proyección de combustibles fósiles | 1910 | 1910 | 1 | 187,1 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 35 | 13.373,8 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1938 | 1938 | 1 | 422,7 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 261.105,9 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 5.562,7 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 25.297.246 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 23.850.370 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 23.341.183 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1912: cifra impresa 7.383 (thousand metric tons), página 88 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1911: cifra impresa 6.955 (thousand metric tons), página 88 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1893: cifra impresa 765 (thousand metric tons), página 88 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Statistical Abstract del Reino Unido, 1892: cifra impresa 41.710 Tons of 2,000 lbs., página 227 (transcripción cotejada con el original).
+- Statistical Abstract del Reino Unido, 1890: cifra impresa 33.021 Tons of 2,000 lbs., página 227 (transcripción cotejada con el original).
+- Statistical Abstract del Reino Unido, 1888: cifra impresa 32.820 Tons of 2,000 lbs., página 226 (transcripción cotejada con el original).
+- USBM, Minerals Yearbook, 1938: cifra impresa 16.284 thousands of metric tons, página 922 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 131 años (78,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 5 años (3,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (8,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 5 años (3,0 % de los años de la serie).
+- Sin dato: 12 años (7,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1858-1871: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1884-1888: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1889. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En Sudáfrica, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1858-1871, 1884-1907 y 1910-1917, de BGS, World Mineral Statistics en 1920-1922, 1925-1949, 1954 y 1961, de ONU, Estadísticas de energía (desde 1950) en 1950-1953, 1955-1960, 1962-1984, 1991-2009, 2011-2014, 2016-2017 y 2019-2023 y de EIA, International Energy Statistics en 2010, 2015, 2018 y 2024. De los 150 años de la serie, 143 tienen cifra de fuente; el resto son 6 años estimados y 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1858 | 1917 | 46 | 200,6 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1961 | 30 | 20,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 63 | 1.302,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2010 | 2024 | 4 | 180,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 66.041 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 64.230 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 57.879 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1903: cifra impresa 726.117 Tons of 2,000 lbs., página 108 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1902: cifra impresa 703.297 Tons of 2,000 lbs., página 108 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1901: cifra impresa 601.770 Tons of 2,000 lbs., página 108 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 114 años (68,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 8 años (4,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (3,6 % de los años de la serie).
+- Cero impreso en la fuente: 10 años (6,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (0,6 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 10 años (6,0 % de los años de la serie).
+- Sin dato: 17 años (10,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1890-1892: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1889-1893. La cifra está dentro de una suma de partes o de un reparto.
+- 1895: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1894-1896. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1898: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1897-1899. La cifra está dentro de una suma de partes o de un reparto.
+- 1900-1902: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1899-1903. La cifra está dentro de una suma de partes o de un reparto.
+- 1904-1905: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1903-1906. La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1909: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1917. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1923-1924: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1922-1925. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Sudáfrica, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1884-1907 y 1910-1917, de BGS, World Mineral Statistics en 1920-1949, 1954 y 1961, de ONU, Estadísticas de energía (desde 1950) en 1950-1953, 1955-1960, 1962-2009, 2011-2014, 2016-2017 y 2019-2023 y de EIA, International Energy Statistics en 2010, 2015, 2018 y 2024. De los 155 años de la serie, 137 tienen cifra de fuente; el resto son 18 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1917 | 32 | 173,3 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1961 | 32 | 1.294,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 69 | 59.112,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2010 | 2024 | 4 | 7.585,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1945: cifra impresa 3.760.343 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 3.664.152 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 3.145.933 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1913: cifra impresa 856.397 Tons of 2,000 lbs., página 129 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1914: cifra impresa 651.211 Tons of 2,000 lbs., página 130 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1916: cifra impresa 565.663 Tons of 2,000 lbs., página 130 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 124 años (74,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 8 años (4,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (10,8 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 4 años (2,4 % de los años de la serie).
+- Sin dato: 12 años (7,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1858-1871: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1892: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1891-1893. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1899-1900: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1898-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1903: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1902-1904. La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1909: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1918: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1917. Serie guía: la producción del territorio.
+- 1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Sudáfrica, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 138 años (82,6 % de los años de la serie).
+- Sin dato: 29 años (17,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Sudáfrica, la producción de petróleo sale de BGS, World Mineral Statistics en 1938-1950, de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1953, 1955, 1957 y 1960-1961, de Our World in Data, Energy en 1980-1989, de ONU, Estadísticas de energía (desde 1950) en 1990-2003 y 2007-2023, de AIE, World Energy Balances Highlights en 2004-2006 y de EIA, International Energy Statistics en 2024. De los 87 años de la serie, 63 tienen cifra de fuente; el resto son 18 años con cero por regla y 6 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1938 | 1950 | 13 | 13,3 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1953 | 1961 | 5 | 5,5 | Las cifras pueden publicarse citando la fuente. |
+| Our World in Data, Energy | 1980 | 1989 | 10 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1990 | 2023 | 31 | 428,4 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2004 | 2006 | 3 | 137,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1950: cifra impresa 39.700 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 39.300 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 37.700 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1953: cifra impresa 37 10^3 m.t., página 235 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1955: cifra impresa 37 10^3 m.t., página 235 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1957: cifra impresa 25 10^3 m.t., página 235 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 29 años (33,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (20,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (6,9 % de los años de la serie).
+- Cero impreso en la fuente: 15 años (17,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 18 años (20,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1951: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: el consumo publicado del territorio.
+- 1952: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1953. Serie guía: el consumo publicado del territorio.
+- 1954: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1953-1955. Serie guía: el consumo publicado del territorio.
+- 1956: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1955-1957. Serie guía: el consumo publicado del territorio.
+- 1958-1959: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1957-1960. Serie guía: el consumo publicado del territorio.
+
+## Petróleo · Importaciones
+
+En Sudáfrica, las importaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1893-1899, 1901-1902 y 1904-1907, de Mitchell, International Historical Statistics en 1910-1919, de BGS, World Mineral Statistics en 1920-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 132 años de la serie, 126 tienen cifra de fuente; el resto son 4 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1893 | 1907 | 13 | 3,0 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1910 | 1919 | 10 | 30,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 1.074,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 50.200,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 2.251.802 Long tons, página 253 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 2.059.816 Long tons, página 253 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 1.930.254 Long tons, página 238 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1904: cifra impresa 2.530.218 Gallons, página 104 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 2.478.297 Gallons, página 104 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 2.166.641 Gallons, página 104 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 86 años (65,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 40 años (30,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1900: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1899-1901. La cifra está dentro de una suma de partes o de un reparto.
+- 1903: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1902-1904. La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1909: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Sudáfrica, las exportaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933 y 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-1983 y 1990-2022. De los 80 años de la serie, 72 tienen cifra de fuente; el resto son 3 años con cero por regla, 3 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1938 | 5 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 67 | 5.602,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t., página 388 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t., página 388 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 0 10^3 m.t., página 388 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 66 años (66,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (3,0 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (6,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 3 años (3,0 % de los años de la serie).
+- Sin dato: 20 años (20,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1987-1989: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1986-1990.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Sudáfrica, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 121 años (91,7 % de los años de la serie).
+- Sin dato: 11 años (8,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Sudáfrica, la producción de gas sale de BGS, World Mineral Statistics en 1947-1955, de EIA, International Energy Statistics en 1980-1989 y de ONU, Estadísticas de energía (desde 1950) en 1990-2023. De los 78 años de la serie, 53 tienen cifra de fuente; el resto son 24 años con cero por regla y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1947 | 1955 | 9 | 0,1 | Licencia sin decidir. |
+| EIA, International Energy Statistics | 1980 | 1989 | 10 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1990 | 2023 | 34 | 1.685,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1951: cifra impresa 13 Million cubic feet, página 231 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 12 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1950: cifra impresa 12 Million cubic feet, página 231 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 34 años (43,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 9 años (11,5 % de los años de la serie).
+- Cero impreso en la fuente: 10 años (12,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 24 años (30,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Sudáfrica, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2004-2023 y de EIA, International Energy Statistics en 2024. De los 61 años de la serie, 21 tienen cifra de fuente; el resto son 40 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2004 | 2023 | 20 | 2.182,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 131,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (26,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 40 años (53,3 % de los años de la serie).
+- Sin dato: 14 años (18,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Sudáfrica, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2010-2014 y 2016-2017 y de AIE, World Energy Balances Highlights desde 2018. De los 54 años de la serie, 13 tienen cifra de fuente; el resto son 40 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2010 | 2017 | 7 | 1,1 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2018 | 2023 | 6 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 5 años (6,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,4 % de los años de la serie).
+- Cero impreso en la fuente: 8 años (10,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 40 años (54,1 % de los años de la serie).
+- Sin dato: 20 años (27,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2015: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2014-2016.
+
+## Gas · Consumo aparente
+
+En Sudáfrica, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- HMSO; organismo responsable por volumen (por completar). Statistical Abstracts: Foreign Countries; Colonial and Other Possessions.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

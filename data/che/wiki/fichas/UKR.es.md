@@ -1,0 +1,428 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Ucrania: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Ucrania: 12 series (combustible por flujo) entre 1856 y 2024; el 46,0 % de los valores es observado en la fuente, el 11,7 % derivado, el 0,5 % estimado, el 1,8 % cero (publicado o por regla) y el 38,7 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1940 a 1944, el consumo aparente de carbón de Ucrania es el 27,3 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, el consumo aparente de carbón de Ucrania es entre el 27,3 % y el 27,3 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2013, el consumo aparente de carbón de Ucrania es la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, el consumo aparente de carbón de Ucrania es la cifra de Ukraine, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1992 a 2013, las exportaciones de carbón de Ucrania son la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2022, las exportaciones de carbón de Ucrania son la cifra de Ukraine, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1992 a 2013, las importaciones de carbón de Ucrania son la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, las importaciones de carbón de Ucrania son la cifra de Ukraine, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1856 a 1857, la producción de carbón de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russian Empire (1856-1905). Alguna parte entra solo como fracción de su territorio histórico (hasta 44 años de la fracción conocida más cercana).
+- En 1858, la producción de carbón de Ucrania es la suma de sus partes; aquí solo entra Russian Empire (1856-1905). Alguna parte entra solo como fracción de su territorio histórico (hasta 42 años de la fracción conocida más cercana).
+- De 1859 a 1904, la producción de carbón de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russian Empire (1856-1905). Alguna parte entra solo como fracción de su territorio histórico (hasta 41 años de la fracción conocida más cercana).
+- De 1905 a 1913, la producción de carbón de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russian Empire (1905-1914). Alguna parte entra solo como fracción de su territorio histórico (hasta 14 años de la fracción conocida más cercana).
+- De 1921 a 1938, la producción de carbón de Ucrania es la suma de 3 territorios históricos: Poland (1921-1945) + Romania (1920-1940) + RSFSR/USSR (1921-1940). Alguna parte entra solo como fracción de su territorio histórico (hasta 8 años de la fracción conocida más cercana).
+- De 1940 a 1944, la producción de carbón de Ucrania es el 25,3 % del de USSR (1940-1945), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 51 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, la producción de carbón de Ucrania es el 25,3 % del de USSR (1945-1991), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 47 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1992 a 2013, la producción de carbón de Ucrania es la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, la producción de carbón de Ucrania es la cifra de Ukraine, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1945 a 1991, el consumo aparente de gas de Ucrania es entre el 15,6 % y el 16,0 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2013, el consumo aparente de gas de Ucrania es la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, el consumo aparente de gas de Ucrania es la cifra de Ukraine, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1992 a 2013, las exportaciones de gas de Ucrania son la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, las exportaciones de gas de Ucrania son la cifra de Ukraine, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1992 a 2013, las importaciones de gas de Ucrania son la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, las importaciones de gas de Ucrania son la cifra de Ukraine, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1940 a 1944, la producción de gas de Ucrania es el 2,6 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1985, la producción de gas de Ucrania es el 6,8 % del de USSR (1945-1991), con la cuota de 1985 aplicada a todos los años. La cuota queda a una distancia de hasta 40 años del año que se reparte. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1986, la producción de gas de Ucrania es entre el 5,9 % y el 5,9 % del de USSR (1945-1991), con la cuota interpolada entre los años 1985-1986. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1987, la producción de gas de Ucrania es entre el 5,0 % y el 5,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1986-1987. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1988, la producción de gas de Ucrania es entre el 4,3 % y el 4,3 % del de USSR (1945-1991), con la cuota interpolada entre los años 1987-1988. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1989, la producción de gas de Ucrania es entre el 4,0 % y el 4,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1988-1989. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1990, la producción de gas de Ucrania es entre el 3,5 % y el 3,5 % del de USSR (1945-1991), con la cuota interpolada entre los años 1989-1990. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1991, la producción de gas de Ucrania es entre el 3,6 % y el 3,6 % del de USSR (1945-1991), con la cuota interpolada entre los años 1990-1991. Fuente de la cuota: Energy Institute para 6 de 15 sucesores; datos propios de 1 de 15 sucesores.
+- De 1992 a 2013, la producción de gas de Ucrania es la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, la producción de gas de Ucrania es la cifra de Ukraine, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1940 a 1944, el consumo aparente de petróleo de Ucrania es el 12,5 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, el consumo aparente de petróleo de Ucrania es entre el 12,6 % y el 12,9 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2013, el consumo aparente de petróleo de Ucrania es la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, el consumo aparente de petróleo de Ucrania es la cifra de Ukraine, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1992 a 2013, las exportaciones de petróleo de Ucrania son la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, las exportaciones de petróleo de Ucrania son la cifra de Ukraine, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1992 a 2013, las importaciones de petróleo de Ucrania son la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, las importaciones de petróleo de Ucrania son la cifra de Ukraine, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1879 a 1904, la producción de petróleo de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russian Empire (1856-1905). Alguna parte entra solo como fracción de su territorio histórico (hasta 34 años de la fracción conocida más cercana).
+- De 1905 a 1913, la producción de petróleo de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russian Empire (1905-1914). Alguna parte entra solo como fracción de su territorio histórico (hasta 8 años de la fracción conocida más cercana).
+- De 1914 a 1916, la producción de petróleo de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russian Empire (1914-1917). Alguna parte entra solo como fracción de su territorio histórico (hasta 3 años de la fracción conocida más cercana).
+- En 1917, la producción de petróleo de Ucrania es la suma de 2 territorios históricos: Austria (Cisleithania) + Russia (1917-1918). Alguna parte entra solo como fracción de su territorio histórico (hasta 4 años de la fracción conocida más cercana).
+- De 1921 a 1938, la producción de petróleo de Ucrania es la suma de 3 territorios históricos: Poland (1921-1945) + Romania (1920-1940) + RSFSR/USSR (1921-1940). Alguna parte entra solo como fracción de su territorio histórico (hasta 13 años de la fracción conocida más cercana).
+- De 1940 a 1944, la producción de petróleo de Ucrania es el 1,0 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1985, la producción de petróleo de Ucrania es el 1,0 % del de USSR (1945-1991), con la cuota de 1985 aplicada a todos los años. La cuota queda a una distancia de hasta 40 años del año que se reparte. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1986, la producción de petróleo de Ucrania es entre el 1,0 % y el 1,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1985-1986. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1987, la producción de petróleo de Ucrania es entre el 1,0 % y el 1,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1986-1987. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1988, la producción de petróleo de Ucrania es entre el 1,0 % y el 1,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1987-1988. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1989, la producción de petróleo de Ucrania es entre el 1,0 % y el 1,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1988-1989. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1990, la producción de petróleo de Ucrania es entre el 1,0 % y el 1,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1989-1990. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1991, la producción de petróleo de Ucrania es entre el 1,0 % y el 1,0 % del de USSR (1945-1991), con la cuota interpolada entre los años 1990-1991. Fuente de la cuota: OWID para 5 de 15 sucesores; datos propios de 1 de 15 sucesores.
+- De 1992 a 2013, la producción de petróleo de Ucrania es la cifra de Ukraine (1991-2014), el territorio de ese tramo.
+- De 2014 a 2024, la producción de petróleo de Ucrania es la cifra de Ukraine, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Ucrania, la producción de carbón sale de Mitchell, International Historical Statistics en 1856-1857, 1859-1912, 1930-1934 y 1937, de Etemad y Luciani, World Energy Production en 1858 y 1942, de BGS, World Mineral Statistics en 1913, 1921-1929, 1935-1936, 1938 y 1940-1941, de USBM, Minerals Yearbook en 1943-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 161 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1856 | 1937 | 64 | 11.258,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| Etemad y Luciani, World Energy Production | 1858 | 1942 | 4 | 896,4 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1910 | 1912 | 3 | 614,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1941 | 21 | 11.736,3 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1943 | 1949 | 7 | 6.978,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 180.367,1 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 330,9 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1938: cifra impresa 130.300.000 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 124.710.000 Long tons, página 88 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1935: cifra impresa 107.748.000 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1942: cifra impresa 90.000 (thousand metric tons), página 102 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1913: cifra impresa 36.376 (thousand metric tons), página 102 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1858: cifra impresa 218 (thousand metric tons), página 96 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USBM, Minerals Yearbook, 1949: cifra impresa 236.000 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1948: cifra impresa 205.000 thousands of metric tons, página 413 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1947: cifra impresa 184.000 thousands of metric tons, página 413 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 106 años (62,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 2 años (1,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (30,8 % de los años de la serie).
+- Sin dato: 8 años (4,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1856-1857: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1855-1858. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En Ucrania, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023 y de EIA, International Energy Statistics en 2024. De los 33 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 9.687,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 127,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (97,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Exportaciones
+
+En Ucrania, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) desde 1992. De los 31 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 31 | 2.365,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 31 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Ucrania, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (38,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (61,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Ucrania, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1879-1912, de BGS, World Mineral Statistics en 1913-1917, 1921-1930, 1935-1938 y 1940-1949 y desde 2023, de Mitchell, International Historical Statistics en 1931-1934 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 142 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1879 | 1912 | 34 | 569,2 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1895 | 1934 | 25 | 134,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 2024 | 35 | 784,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 11.036,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 8.976.337 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 9.574.360 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1916: cifra impresa 10.400.159 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1909: cifra impresa 9.176 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1910: cifra impresa 9.541 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1908: cifra impresa 8.627 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 70 años (47,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 18 años (12,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (35,6 % de los años de la serie).
+- Sin dato: 4 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1879: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1895. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1880-1881: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1895. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1882-1889: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1895. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1890: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1895. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1891-1894: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1895. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1916-1917: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1915. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Petróleo · Importaciones
+
+En Ucrania, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1992-2022. De los 33 años de la serie, 31 tienen cifra de fuente; el resto son 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 31 | 20.118,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 31 años (93,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Ucrania, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1992-2022. De los 33 años de la serie, 31 tienen cifra de fuente; el resto son 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 31 | 3.817,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 31 años (93,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Ucrania, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (38,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (61,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Ucrania, la producción de gas sale de Mitchell, International Historical Statistics en 1940-1941 y 1943-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 85 años de la serie, 84 tienen cifra de fuente; el resto es 1 año repartido.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1940 | 1949 | 9 | 59,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 42.625,8 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 603,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (37,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (61,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1942: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1941-1943. Serie guía: Our World in Data, Energy. La cifra está dentro de una suma de partes o de un reparto.
+
+## Gas · Importaciones
+
+En Ucrania, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 33 años de la serie, 32 tienen cifra de fuente; el resto es 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 46.167,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (97,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Ucrania, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-2013 y 2021 y de EIA, International Energy Statistics en 2014-2020 y desde 2022. De los 33 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2021 | 23 | 658,6 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2014 | 2024 | 10 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 18 años (54,5 % de los años de la serie).
+- Cero impreso en la fuente: 15 años (45,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Ucrania, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (41,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 47 años (58,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

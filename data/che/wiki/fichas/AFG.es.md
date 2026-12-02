@@ -1,0 +1,378 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Afganistán: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Afganistán: 12 series (combustible por flujo) entre 1941 y 2024; el 41,2 % de los valores es observado en la fuente, el 27,4 % derivado, el 5,8 % estimado, el 24,2 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de carbón de Afganistán es la cifra de Afghanistan, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1976 a 1992, las exportaciones de carbón de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- De 1994 a 2003, las exportaciones de carbón de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- De 2006 a 2024, las exportaciones de carbón de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1964 a 1999, las importaciones de carbón de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- De 2001 a 2023, las importaciones de carbón de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1941 a 2024, la producción de carbón de Afganistán es la cifra de Afghanistan, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1967 a 2023, el consumo aparente de gas de Afganistán es la cifra de Afghanistan, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1967 a 2022, las exportaciones de gas de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1989, las importaciones de gas de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1967 a 2023, la producción de gas de Afganistán es la cifra de Afghanistan, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1948 a 2023, el consumo aparente de petróleo de Afganistán es la cifra de Afghanistan, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- En 1964, las exportaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- En 1966, las exportaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- De 1968 a 1986, las exportaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- De 1988 a 1991, las exportaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+- De 1993 a 2024, las exportaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1948 a 2023, las importaciones de petróleo de Afganistán son la cifra de Afghanistan, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1971 a 2024, la producción de petróleo de Afganistán es la cifra de Afghanistan, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Afganistán, la producción de carbón sale de USBM, Minerals Yearbook en 1941-1942, 1945-1947 y 1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 84 años de la serie, 80 tienen cifra de fuente; el resto son 3 años estimados y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USBM, Minerals Yearbook | 1941 | 1949 | 6 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 801,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- USBM, Minerals Yearbook, 1945: cifra impresa 12 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1942: cifra impresa 5 thousands of metric tons, página 349 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1946: cifra impresa 5 thousands of metric tons, página 355 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (88,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 7 años (8,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (3,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1943-1944: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1942-1945. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1948: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1947-1949. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En Afganistán, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1964-1992 y desde 2019. De los 59 años de la serie, 34 tienen cifra de fuente; el resto son 16 años estimados, 8 años con cero por regla y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2023 | 34 | 0,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 6 años (10,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 16 años (26,7 % de los años de la serie).
+- Cero impreso en la fuente: 28 años (46,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 8 años (13,3 % de los años de la serie).
+- Sin dato: 1 año (1,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2002-2006: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 2001-2009.
+- 2007-2008: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 2001-2009.
+- 2009: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 2019. Serie guía: lo que declaran los socios comerciales.
+- 2010: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2009. Serie guía: el consumo publicado del territorio.
+- 2011-2014: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2009. Serie guía: EIA, International Energy Statistics.
+- 2015: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2019. Serie guía: EIA, International Energy Statistics.
+- 2016: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2019. Serie guía: UN Comtrade.
+- 2017-2018: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2019. Serie guía: EIA, International Energy Statistics.
+
+## Carbón · Exportaciones
+
+En Afganistán, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1976-1992 y 2009-2023 y de EIA, International Energy Statistics en 2024. De los 46 años de la serie, 33 tienen cifra de fuente; el resto son 11 años con cero por regla y 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1976 | 2023 | 32 | 212,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 23,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 16 años (32,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (4,1 % de los años de la serie).
+- Cero impreso en la fuente: 16 años (32,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 11 años (22,4 % de los años de la serie).
+- Sin dato: 3 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2007-2008: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2006-2009.
+
+## Carbón · Consumo aparente
+
+En Afganistán, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Afganistán, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1971-1992 y de BGS, World Mineral Statistics desde 2007. De los 54 años de la serie, 40 tienen cifra de fuente; el resto son 14 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1971 | 1992 | 22 | 3,7 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 2007 | 2024 | 18 | 1,7 | Licencia sin decidir. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 21 años (38,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (33,3 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 14 años (25,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Afganistán, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1948-1949 y de ONU, Estadísticas de energía (desde 1950) desde 1950. De los 76 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1948 | 1949 | 2 | 2,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 2.282,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 24.202 Long tons (heredada de la tabla madre), página 252 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 20.309 Long tons (heredada de la tabla madre), página 252 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (97,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (2,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Exportaciones
+
+En Afganistán, las exportaciones de petróleo salen de EIA, International Energy Statistics en 1996-2004 y 2008 y de ONU, Estadísticas de energía (desde 1950) en 2021-2023. De los 69 años de la serie, 13 tienen cifra de fuente; el resto son 34 años con cero por regla, 18 años estimados, 3 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1996 | 2008 | 10 | 25,5 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 2021 | 2023 | 3 | 9,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 3 años (4,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 10 años (13,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,3 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 3 años (4,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (24,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 34 años (45,3 % de los años de la serie).
+- Sin dato: 6 años (8,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1969-1970: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1971: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1970-1972. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1972: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1973: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1972-1974.
+- 1995: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1994-1996.
+- 2005-2007: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2004-2008. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2009-2014: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2008. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2015-2020: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2021. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2021-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Afganistán, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 76 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Afganistán, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) desde 1967. De los 57 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1967 | 2023 | 57 | 1.983,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 57 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Afganistán, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 40 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Afganistán, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1967-1989 y de EIA, International Energy Statistics en 1990. De los 56 años de la serie, 24 tienen cifra de fuente; el resto son 32 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1967 | 1989 | 23 | 1.610,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1990 | 1990 | 1 | 36,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 23 años (41,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (1,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 32 años (57,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Afganistán, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 57 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

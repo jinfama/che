@@ -1,0 +1,541 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Indonesia: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Indonesia: 12 series (fuel by flow) between 1860 and 2024; 48.8 % of the values are observed in the source, 20.8 % derived, 13.2 % estimated, 4.8 % zero (published or by rule) and 9.8 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), IEA, World Energy Balances Highlights, and BGS, World Mineral Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 16,008 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1860 to 1944, apparent coal consumption in Indonesia is the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, apparent coal consumption in Indonesia is the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1962, apparent coal consumption in Indonesia is the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, apparent coal consumption in Indonesia is the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 1986, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the shares of 1986. Source of the share: own data of 1 of 2 successors.
+- In 1987, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1986-1987. Source of the share: own data of 1 of 2 successors.
+- In 1988, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1987-1988. Source of the share: own data of 1 of 2 successors.
+- In 1989, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1988-1989. Source of the share: own data of 1 of 2 successors.
+- In 1990, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1989-1990. Source of the share: own data of 1 of 2 successors.
+- In 1991, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1990-1991. Source of the share: own data of 1 of 2 successors.
+- In 1992, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1991-1992. Source of the share: own data of 1 of 2 successors.
+- In 1993, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1992-1993. Source of the share: own data of 1 of 2 successors.
+- In 1994, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1993-1994. Source of the share: own data of 1 of 2 successors.
+- In 1995, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1994-1995. Source of the share: own data of 1 of 2 successors.
+- In 1996, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1995-1996. Source of the share: own data of 1 of 2 successors.
+- In 1997, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1996-1997. Source of the share: own data of 1 of 2 successors.
+- In 1998, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1997-1998. Source of the share: own data of 1 of 2 successors.
+- In 1999, apparent coal consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1998-1999. Source of the share: own data of 1 of 2 successors.
+- From 2000 to 2001, apparent coal consumption in Indonesia is the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, apparent coal consumption in Indonesia is the figure of Indonesia, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1860 to 1944, coal exports in Indonesia are the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1946 to 1948, coal exports in Indonesia are the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1962, coal exports in Indonesia are the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, coal exports in Indonesia are the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 2001, coal exports in Indonesia are the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, coal exports in Indonesia are the figure of Indonesia, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1860 to 1944, coal imports in Indonesia are the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, coal imports in Indonesia are the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1962, coal imports in Indonesia are the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, coal imports in Indonesia are the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 2001, coal imports in Indonesia are the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, coal imports in Indonesia are the figure of Indonesia, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1890 to 1944, coal production in Indonesia is the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, coal production in Indonesia is the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1962, coal production in Indonesia is the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, coal production in Indonesia is the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 1999, coal production in Indonesia is 100.0 % of that of Indonesia (1976-2002), with the 2002 share applied to all years. The share lies up to 26 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 2000 to 2001, coal production in Indonesia is the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, coal production in Indonesia is the figure of Indonesia, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1950 to 1962, apparent gas consumption in Indonesia is the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, apparent gas consumption in Indonesia is the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 1999, apparent gas consumption in Indonesia is 100.0 % of that of Indonesia (1976-2002), with the 2002 share applied to all years. The share lies up to 26 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 2000 to 2001, apparent gas consumption in Indonesia is the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, apparent gas consumption in Indonesia is the figure of Indonesia, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1977 to 2001, gas exports in Indonesia are the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, gas exports in Indonesia are the figure of Indonesia, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1950 to 1962, gas imports in Indonesia are the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1972, gas imports in Indonesia are the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 1989, gas imports in Indonesia are the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2021 to 2024, gas imports in Indonesia are the figure of Indonesia, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1921 to 1944, gas production in Indonesia is the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, gas production in Indonesia is the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1962, gas production in Indonesia is the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, gas production in Indonesia is the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 1999, gas production in Indonesia is 100.0 % of that of Indonesia (1976-2002), with the 2000 share applied to all years. The share lies up to 24 years from the year being apportioned. Source of the share: own data of 1 of 2 successors.
+- From 2000 to 2001, gas production in Indonesia is the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, gas production in Indonesia is the figure of Indonesia, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1884 to 1944, apparent oil consumption in Indonesia is the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, apparent oil consumption in Indonesia is the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1961, apparent oil consumption in Indonesia is the sum of its parts; here only Indonesia (1949-1963) enters.
+- In 1962, apparent oil consumption in Indonesia is the sum of 2 historical territories: Indonesia (1949-1963) + Netherlands New Guinea (1949-1963).
+- From 1963 to 1975, apparent oil consumption in Indonesia is the figure of Indonesia (1963-1976), the territory of that stretch.
+- In 1976, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1975-1976. Source of the share: own data of all the successors; own data of 1 of 2 successors.
+- In 1977, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1976-1977. Source of the share: own data of 1 of 2 successors.
+- In 1978, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1977-1978. Source of the share: own data of 1 of 2 successors.
+- In 1979, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1978-1979. Source of the share: own data of 1 of 2 successors.
+- In 1980, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1979-1980. Source of the share: own data of 1 of 2 successors.
+- In 1981, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1980-1981. Source of the share: own data of 1 of 2 successors.
+- In 1982, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1981-1982. Source of the share: own data of 1 of 2 successors.
+- In 1983, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1982-1983. Source of the share: own data of 1 of 2 successors.
+- In 1984, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1983-1984. Source of the share: own data of 1 of 2 successors.
+- In 1985, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1984-1985. Source of the share: own data of 1 of 2 successors.
+- In 1986, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1985-1986. Source of the share: own data of 1 of 2 successors.
+- In 1987, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1986-1987. Source of the share: own data of 1 of 2 successors.
+- In 1988, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1987-1988. Source of the share: own data of 1 of 2 successors.
+- In 1989, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1988-1989. Source of the share: own data of 1 of 2 successors.
+- In 1990, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1989-1990. Source of the share: own data of 1 of 2 successors.
+- In 1991, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1990-1991. Source of the share: own data of 1 of 2 successors.
+- In 1992, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1991-1992. Source of the share: own data of 1 of 2 successors.
+- In 1993, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1992-1993. Source of the share: own data of 1 of 2 successors.
+- In 1994, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1993-1994. Source of the share: own data of 1 of 2 successors.
+- In 1995, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1994-1995. Source of the share: own data of 1 of 2 successors.
+- In 1996, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1995-1996. Source of the share: own data of 1 of 2 successors.
+- In 1997, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1996-1997. Source of the share: own data of 1 of 2 successors.
+- In 1998, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1997-1998. Source of the share: own data of 1 of 2 successors.
+- In 1999, apparent oil consumption in Indonesia is between 100.0 % and 100.0 % of that of Indonesia (1976-2002), with the share interpolated between 1998-1999. Source of the share: own data of 1 of 2 successors.
+- From 2000 to 2001, apparent oil consumption in Indonesia is the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, apparent oil consumption in Indonesia is the figure of Indonesia, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1884 to 1944, oil exports in Indonesia are the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, oil exports in Indonesia are the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1950, oil exports in Indonesia are the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1951 to 1962, oil exports in Indonesia are the sum of 2 historical territories: Indonesia (1949-1963) + Netherlands New Guinea (1949-1963).
+- From 1963 to 1975, oil exports in Indonesia are the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 2001, oil exports in Indonesia are the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, oil exports in Indonesia are the figure of Indonesia, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1884 to 1917, oil imports in Indonesia are the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1920 to 1944, oil imports in Indonesia are the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, oil imports in Indonesia are the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1962, oil imports in Indonesia are the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1963 to 1975, oil imports in Indonesia are the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 2001, oil imports in Indonesia are the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, oil imports in Indonesia are the figure of Indonesia, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1893 to 1944, oil production in Indonesia is the figure of Dutch East Indies (1800-1945): the historical territory does not match today's country and has not been apportioned.
+- From 1945 to 1948, oil production in Indonesia is the figure of Indonesia (1945-1949), the territory of that stretch.
+- From 1949 to 1950, oil production in Indonesia is the sum of its parts; here only Indonesia (1949-1963) enters.
+- From 1951 to 1962, oil production in Indonesia is the sum of 2 historical territories: Indonesia (1949-1963) + Netherlands New Guinea (1949-1963).
+- From 1963 to 1975, oil production in Indonesia is the figure of Indonesia (1963-1976), the territory of that stretch.
+- From 1976 to 1999, oil production in Indonesia is 100.0 % of that of Indonesia (1976-2002), with the 2000 share applied to all years. The share lies up to 24 years from the year being apportioned. Source of the share: own data of 1 of 2 successors.
+- From 2000 to 2001, oil production in Indonesia is the figure of Indonesia (1976-2002), the territory of that stretch.
+- From 2002 to 2024, oil production in Indonesia is the figure of Indonesia, the territory of that stretch.
+
+## Coal · Production
+
+In Indonesia, coal production comes from Mitchell, International Historical Statistics in 1890-1919, 1924, and 1947-1948, from BGS, World Mineral Statistics in 1920-1923, 1925-1941, 1949, and 2024, from Mohr and colleagues, projection of fossil fuels in 1942-1944, from USBM, Minerals Yearbook in 1945-1946, from UN Energy Statistics (from 1950) in 1950-2022, and from IEA, World Energy Balances Highlights in 2023. All 135 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1890 | 1948 | 33 | 338.8 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 2024 | 23 | 22,162.5 | Licence not yet decided. |
+| Mohr and colleagues, projection of fossil fuels | 1942 | 1944 | 3 | 88.9 | Licence not yet decided. |
+| USBM, Minerals Yearbook | 1945 | 1946 | 2 | 12.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 218,186.6 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2023 | 2023 | 1 | 19,611.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1940: printed figure 1,977,686 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1941: printed figure 1,959,000 Long tons (heredada de la tabla madre), page 73 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1929: printed figure 1,802,737 Long tons, page 73 (two independent automatic readers that agree).
+- USBM, Minerals Yearbook, 1945: printed figure 307 thousands of metric tons, page 355 (automatic reading of the PDF table).
+- USBM, Minerals Yearbook, 1946: printed figure 157 thousands of metric tons, page 355 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 78 years (57.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 33 years (24.4 % of the years in the series).
+- Apportioned among today's countries with a share: 24 years (17.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Indonesia, coal imports come from BGS, World Mineral Statistics in 1922-1924, 1926-1929, and 1931-1940, from Darmstadter and others, Energy in the World Economy in 1925, from UN Energy Statistics (from 1950) in 1950-1989 and 1991-2022, from IEA, World Energy Balances Highlights in 1990 and 2023, and from EIA, International Energy Statistics in 2024. Of the 165 years in the series, 93 have a source figure; the rest are 65 years estimated and 7 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1940 | 17 | 48.4 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1925 | 1 | 4.9 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 1,943.3 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1990 | 2023 | 2 | 411.2 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 483.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1922: printed figure 306,475 Long ton, page 89 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1923: printed figure 181,342 Long ton, page 89 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1929: printed figure 150,972 Long ton, page 105 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 171 10^3 m.t. coal equiv., page 373 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 86 years (52.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.6 % of the years in the series).
+- Lower bound: sum of what is known: 7 years (4.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 65 years (39.4 % of the years in the series).
+- Zero printed in the source: 6 years (3.6 % of the years in the series).
+
+### Gap filling
+
+- 1860-1869: Backcast before the first figure with the rate of the world index. Anchor year: 1870. Guide series: the world index (source figures, matched sample).
+- 1870-1872: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1873: Trend of the world index, anchored on two figures. Anchor years: 1872-1874. Guide series: the world index (source figures, matched sample).
+- 1874: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1875-1876: Trend of the world index, anchored on two figures. Anchor years: 1874-1877. Guide series: the world index (source figures, matched sample).
+- 1877: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1878: Trend of the world index, anchored on two figures. Anchor years: 1877-1879. Guide series: the world index (source figures, matched sample).
+- 1879: Lower bound: what the trading partners declare. Guide series: United Kingdom.
+- 1880-1900: Extension after the last figure with the rate of the world index. Anchor year: 1879. Guide series: the world index (source figures, matched sample).
+- 1901-1919: Backcast before the first figure with the rate of the world index. Anchor year: 1922. Guide series: the world index (source figures, matched sample).
+- 1920-1921: Backcast before the first figure with the rate of the regional index. Anchor year: 1922. Guide series: the index of Asia (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of Asia (source figures, matched sample).
+- 1941-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1940. Guide series: the index of Asia (source figures, matched sample).
+- 1945-1946: Backcast before the first figure with the rate of the regional index. Anchor year: 1947. Guide series: the index of Asia (source figures, matched sample).
+- 1947: Lower bound: what the trading partners declare. Guide series: United States.
+- 1948: Extension after the last figure with the rate of the regional index. Anchor year: 1947. Guide series: the index of Asia (source figures, matched sample).
+- 1949: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of Asia (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Coal · Exports
+
+In Indonesia, coal exports come from Darmstadter and others, Energy in the World Economy in 1925, from BGS, World Mineral Statistics in 1926-1929, 1931-1941, and 1946-1949, from UN Energy Statistics (from 1950) in 1950-1989 and 1991-2022, from IEA, World Energy Balances Highlights in 1990 and 2023, and from EIA, International Energy Statistics in 2024. Of the 164 years in the series, 95 have a source figure; the rest are 69 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1925 | 1 | 10.7 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1926 | 1949 | 19 | 134.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 72 | 170,625.0 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1990 | 2023 | 2 | 13,091.8 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 10,075.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1940: printed figure 718,274 Long tons, page 86 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1941: printed figure 635,969 Long tons, page 86 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 543,221 Long tons, page 86 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 373 10^3 m.t. coal equiv., page 373 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 76 years (46.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 69 years (41.8 % of the years in the series).
+- Zero printed in the source: 18 years (10.9 % of the years in the series).
+- No data: 1 year (0.6 % of the years in the series).
+
+### Gap filling
+
+- 1860-1889: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1890: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1925. Guide series: the territory's production.
+- 1891: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1892-1924: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1925. Guide series: the territory's production.
+- 1930: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1929-1931. Guide series: the territory's production.
+- 1942-1944: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1941. Guide series: the territory's production.
+
+## Coal · Apparent consumption
+
+In Indonesia, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 141 years (85.5 % of the years in the series).
+- Apportioned among today's countries with a share: 24 years (14.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Indonesia, oil production comes from Mitchell, International Historical Statistics in 1893-1912 and 1920, from BGS, World Mineral Statistics in 1913-1919 and 1921-1949, from UN Energy Statistics (from 1950) in 1950-2022, from IEA, World Energy Balances Highlights in 2023, and from EIA, International Energy Statistics in 2024. All 132 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 762.1 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1961 | 47 | 6,252.5 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 153,663.8 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2023 | 2023 | 1 | 1,553.7 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,429.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1939: printed figure 7,823,155 Long tons, page 231 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 7,813,608 Long tons, page 231 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 7,280,936 Long tons, page 281 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 104 years (78.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 3 years (2.3 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 1 year (0.8 % of the years in the series).
+- Apportioned among today's countries with a share: 24 years (18.2 % of the years in the series).
+
+### Gap filling
+
+- 1962: Extension after the last figure with the rate of the world index. Anchor year: 1961. Guide series: the world index (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+
+## Oil · Imports
+
+In Indonesia, oil imports come from BGS, World Mineral Statistics in 1920-1929, 1931-1941, and 1946-1949 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 139 years in the series, 98 have a source figure; the rest are 24 years estimated, 15 years lower bound, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 25 | 199.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 52,995.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 1,669,422 , page 252 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 977,244 , page 252 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1929: printed figure 209,431 Long ton, page 269 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 96 years (68.1 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.4 % of the years in the series).
+- Lower bound: sum of what is known: 15 years (10.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 24 years (17.0 % of the years in the series).
+- Zero printed in the source: 2 years (1.4 % of the years in the series).
+- No data: 2 years (1.4 % of the years in the series).
+
+### Gap filling
+
+- 1884-1893: Lower bound: what the trading partners declare. Guide series: United States.
+- 1894-1910: Trend of the world index, anchored on two figures. Anchor years: 1893-1911. Guide series: the world index (source figures, matched sample).
+- 1911-1915: Lower bound: what the trading partners declare. Guide series: United States.
+- 1916-1917: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Extension after the last figure with the rate of the world index. Anchor year: 1941. Guide series: the world index (source figures, matched sample).
+- 1943-1944: Extension after the last figure with the rate of the regional index. Anchor year: 1941. Guide series: the index of Asia (source figures, matched sample).
+- 1945: Backcast before the first figure with the rate of the regional index. Anchor year: 1946. Guide series: the index of Asia (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Indonesia, oil exports come from Mitchell, International Historical Statistics in 1892-1919, 1923-1924, and 1930, from BGS, World Mineral Statistics in 1920-1922, 1925-1929, 1931-1941, and 1946-1949, and from UN Energy Statistics (from 1950) in 1950-2022. Of the 141 years in the series, 127 have a source figure; the rest are 12 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1892 | 1930 | 31 | 868.4 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1920 | 1961 | 34 | 3,534.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 101,061.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1939: printed figure 5,775,464 Long tons, page 250 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 5,602,367 Long tons, page 235 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1940: printed figure 5,668,670 Long tons, page 250 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 95 years (67.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 31 years (22.0 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (8.5 % of the years in the series).
+- Sum of territories: partly observed, partly estimated or derived: 1 year (0.7 % of the years in the series).
+
+### Gap filling
+
+- 1884-1891: Backcast before the first figure with the rate of the world index. Anchor year: 1892. Guide series: the world index (source figures, matched sample).
+- 1942-1944: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1941. Guide series: the territory's production.
+- 1945: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1946. Guide series: the territory's production.
+- 1962: Extension after the last figure with the rate of the regional index. Anchor year: 1961. Guide series: the index of Oceania (source figures, matched sample). The figure is within a sum of parts or an apportioning.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Indonesia, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 117 years (83.0 % of the years in the series).
+- Apportioned among today's countries with a share: 24 years (17.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Indonesia, gas production comes from Mitchell, International Historical Statistics in 1921-1940 and 1947-1949, from Mohr and colleagues, projection of fossil fuels in 1941-1946, from UN Energy Statistics (from 1950) in 1950-2022, and from Energy Institute, Statistical Review of World Energy from 2023. All 104 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1921 | 1949 | 23 | 444.6 | The source is cited; its data are not redistributed. |
+| Mohr and colleagues, projection of fossil fuels | 1941 | 1946 | 6 | 0.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 92,267.3 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 4,330.9 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 72 years (69.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (1.9 % of the years in the series).
+- Zero printed in the source: 6 years (5.8 % of the years in the series).
+- Apportioned among today's countries with a share: 24 years (23.1 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Indonesia, gas imports come from IEA, World Energy Balances Highlights in 2021-2023 and from EIA, International Energy Statistics in 2024. Of the 41 years in the series, 4 have a source figure; the rest are 37 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 2021 | 2023 | 3 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 30.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed, no overlap year to splice: 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 3 years (4.0 % of the years in the series).
+- Zero set by a rule, not printed: 37 years (49.3 % of the years in the series).
+- No data: 34 years (45.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Indonesia, gas exports come from UN Energy Statistics (from 1950) in 1977-2022 and from IEA, World Energy Balances Highlights in 2023. Of the 48 years in the series, 47 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1977 | 2022 | 46 | 43,969.7 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 2023 | 2023 | 1 | 583.2 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 46 years (95.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (2.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (2.1 % of the years in the series).
+
+### Gap filling
+
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Apparent consumption
+
+In Indonesia, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 51 years (68.0 % of the years in the series).
+- Apportioned among today's countries with a share: 24 years (32.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

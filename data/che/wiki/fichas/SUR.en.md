@@ -1,0 +1,364 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Suriname: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Suriname: 10 series (fuel by flow) between 1901 and 2024; 28.4 % of the values are observed in the source, 33.0 % derived, 13.5 % estimated, 21.1 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 573 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1901 to 1953, apparent coal consumption in Suriname is the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, apparent coal consumption in Suriname is the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1975 to 1987, apparent coal consumption in Suriname is the figure of Suriname, the territory of that stretch.
+- In 1990, apparent coal consumption in Suriname is the figure of Suriname, the territory of that stretch.
+- From 1998 to 2024, apparent coal consumption in Suriname is the figure of Suriname, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1950 to 1953, coal exports in Suriname are the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, coal exports in Suriname are the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1975 to 2024, coal exports in Suriname are the figure of Suriname, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1901 to 1953, coal imports in Suriname are the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, coal imports in Suriname are the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1975 to 1987, coal imports in Suriname are the figure of Suriname, the territory of that stretch.
+- In 1990, coal imports in Suriname are the figure of Suriname, the territory of that stretch.
+- From 1998 to 2024, coal imports in Suriname are the figure of Suriname, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1953, coal production in Suriname is the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, coal production in Suriname is the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1975 to 1979, coal production in Suriname is the figure of Suriname, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 2001 to 2024, apparent gas consumption in Suriname is the figure of Suriname, the territory of that stretch.
+
+**Gas · Production**
+
+- From 2001 to 2024, gas production in Suriname is the figure of Suriname, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1901 to 1953, apparent oil consumption in Suriname is the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, apparent oil consumption in Suriname is the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1975 to 2024, apparent oil consumption in Suriname is the figure of Suriname, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1950 to 1953, oil exports in Suriname are the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, oil exports in Suriname are the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1976 to 2024, oil exports in Suriname are the figure of Suriname, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1901 to 1953, oil imports in Suriname are the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1974, oil imports in Suriname are the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1975 to 2024, oil imports in Suriname are the figure of Suriname, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1951 to 1953, oil production in Suriname is the figure of Dutch Guiana: the historical territory does not match today's country and has not been apportioned.
+- From 1954 to 1959, oil production in Suriname is the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1961 to 1969, oil production in Suriname is the figure of Surinam (Autonomous): the historical territory does not match today's country and has not been apportioned.
+- From 1982 to 2024, oil production in Suriname is the figure of Suriname, the territory of that stretch.
+
+## Coal · Production
+
+In Suriname, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 30 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Suriname, coal imports come from BGS, World Mineral Statistics in 1931-1937 and 1939-1941, from UN Energy Statistics (from 1950) in 1950-1970, 1972-1984, and 2002-2009, from UN Comtrade in 2019-2022 and 2024, and from EIA, International Energy Statistics in 2023. Of the 115 years in the series, 58 have a source figure; the rest are 44 years estimated, 5 years with a zero by rule, 4 years lower bound, and 4 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1941 | 10 | 1.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2009 | 42 | 0.7 | The figures may be published citing the source. |
+| UN Comtrade | 2019 | 2024 | 5 | 0.0 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2023 | 2023 | 1 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1931: printed figure 4,616 Long tons, page 115 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1940: printed figure 4,509 Long tons (heredada de la tabla madre), page 97 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 4,334 Long tons, page 120 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 22 years (17.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 4 years (3.2 % of the years in the series).
+- Observed, no overlap year to splice: 16 years (12.9 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (3.2 % of the years in the series).
+- Gap-filled estimate (method given separately): 44 years (35.5 % of the years in the series).
+- Zero printed in the source: 20 years (16.1 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (4.0 % of the years in the series).
+- No data: 9 years (7.3 % of the years in the series).
+
+### Gap filling
+
+- 1901-1902: Lower bound: what the trading partners declare. Guide series: United States.
+- 1903-1920: Trend of the world index, anchored on two figures. Anchor years: 1902-1924. Guide series: the world index (source figures, matched sample).
+- 1921: Trend of the regional index, anchored on two figures. Anchor years: 1902-1924. Guide series: the index of South America (source figures, matched sample).
+- 1922-1923: Trend of the world index, anchored on two figures. Anchor years: 1902-1924. Guide series: the world index (source figures, matched sample).
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1925: Extension after the last figure with the rate of the world index. Anchor year: 1924. Guide series: the world index (source figures, matched sample).
+- 1926-1927: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of South America (source figures, matched sample).
+- 1928: Backcast before the first figure with the rate of the regional index. Anchor year: 1931. Guide series: the index of South America (source figures, matched sample).
+- 1929-1930: Backcast before the first figure with the rate of the world index. Anchor year: 1931. Guide series: the world index (source figures, matched sample).
+- 1938: Trend of the regional index, anchored on two figures. Anchor years: 1937-1939. Guide series: the index of South America (source figures, matched sample).
+- 1945: Trend of the world index, anchored on two figures. Anchor years: 1944-1946. Guide series: the world index (source figures, matched sample).
+- 1947-1948: Extension after the last figure with the rate of the world index. Anchor year: 1946. Guide series: the world index (source figures, matched sample).
+- 1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample).
+- 1971: Imports raised to the level of exports (re-export) in a territory without production.
+- 1999-2001: Straight line between two known figures, one of which is zero. Anchor years: 1998-2002.
+- 2010-2018: Straight line between two known figures, one of which is zero. Anchor years: 2009-2019.
+
+## Coal · Exports
+
+In Suriname, coal exports come from EIA, International Energy Statistics from 1980. Of the 75 years in the series, 45 have a source figure; the rest are 29 years with a zero by rule and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Lower bound: sum of what is known: 1 year (1.3 % of the years in the series).
+- Zero printed in the source: 45 years (60.0 % of the years in the series).
+- Zero set by a rule, not printed: 29 years (38.7 % of the years in the series).
+
+### Gap filling
+
+- 1971: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Suriname, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 115 years (92.7 % of the years in the series).
+- No data: 9 years (7.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Suriname, oil production comes from UN Energy Statistics (from 1950) in 1982-2023 and from EIA, International Energy Statistics in 2024. Of the 61 years in the series, 43 have a source figure; the rest are 18 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1982 | 2023 | 42 | 990.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 32.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 42 years (56.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.4 % of the years in the series).
+- Zero set by a rule, not printed: 18 years (24.3 % of the years in the series).
+- No data: 13 years (17.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Suriname, oil imports come from BGS, World Mineral Statistics in 1931-1937 and 1939-1940 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 124 years in the series, 82 have a source figure; the rest are 30 years estimated, 10 years lower bound, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1940 | 9 | 3.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 1,190.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1940: printed figure 16,196 Long tons, page 267 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 13,305 Long tons, page 267 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 10,401 Long tons, page 326 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 73 years (58.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 9 years (7.3 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.6 % of the years in the series).
+- Lower bound: sum of what is known: 10 years (8.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 30 years (24.2 % of the years in the series).
+
+### Gap filling
+
+- 1901-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1911: Trend of the world index, anchored on two figures. Anchor years: 1905-1912. Guide series: the world index (source figures, matched sample).
+- 1912-1915: Lower bound: what the trading partners declare. Guide series: United States.
+- 1916-1919: Trend of the world index, anchored on two figures. Anchor years: 1915-1924. Guide series: the world index (source figures, matched sample).
+- 1920: Trend of the world index, anchored on two figures. Anchor years: 1915-1924. Guide series: the world index (source figures, matched sample) (step without proxy: geometric adjustment).
+- 1921: Trend of the regional index, anchored on two figures. Anchor years: 1915-1924. Guide series: the index of South America (source figures, matched sample).
+- 1922-1923: Trend of the world index, anchored on two figures. Anchor years: 1915-1924. Guide series: the world index (source figures, matched sample).
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1925: Extension after the last figure with the rate of the world index. Anchor year: 1924. Guide series: the world index (source figures, matched sample).
+- 1926: Extension after the last figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of South America (source figures, matched sample).
+- 1927: Extension after the last figure with the rate of the world index. Anchor year: 1924. Guide series: the world index (source figures, matched sample).
+- 1928-1930: Backcast before the first figure with the rate of the world index. Anchor year: 1931. Guide series: the world index (source figures, matched sample).
+- 1938: Trend of the regional index, anchored on two figures. Anchor years: 1937-1939. Guide series: the index of South America (source figures, matched sample).
+- 1941-1943: Extension after the last figure with the rate of the regional index. Anchor year: 1940. Guide series: the index of South America (source figures, matched sample).
+- 1944: Extension after the last figure with the rate of the world index. Anchor year: 1940. Guide series: the world index (source figures, matched sample).
+- 1945: Extension after the last figure with the rate of the regional index. Anchor year: 1940. Guide series: the index of South America (source figures, matched sample).
+- 1946-1947: Backcast before the first figure with the rate of the regional index. Anchor year: 1950. Guide series: the index of South America (source figures, matched sample).
+- 1948-1949: Backcast before the first figure with the rate of the world index. Anchor year: 1950. Guide series: the world index (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Suriname, oil exports come from UN Energy Statistics (from 1950) in 1982-2022. Of the 74 years in the series, 41 have a source figure; the rest are 16 years with a zero by rule, 9 years lower bound, 5 years estimated, and 3 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1982 | 2022 | 41 | 375.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 36 years (48.0 % of the years in the series).
+- Estimated from the partner's report: 3 years (4.0 % of the years in the series).
+- Lower bound: sum of what is known: 9 years (12.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (6.7 % of the years in the series).
+- Zero printed in the source: 5 years (6.7 % of the years in the series).
+- Zero set by a rule, not printed: 16 years (21.3 % of the years in the series).
+- No data: 1 year (1.3 % of the years in the series).
+
+### Gap filling
+
+- 1962-1963: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1965: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1966: Trend of the regional index, anchored on two figures. Anchor years: 1965-1967. Guide series: the index of South America (source figures, matched sample).
+- 1967: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1968-1969: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1967-1970.
+- 1971-1974: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1977: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1978-1979: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1977-1980.
+- 1981: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1987-1991. Guide series: what the trading partners declare.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Suriname, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 124 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Suriname, gas production comes from UN Energy Statistics (from 1950) in 2001-2023 and from EIA, International Energy Statistics in 2024. All 24 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2001 | 2023 | 23 | 3.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 23 years (95.8 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (4.2 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Suriname, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 24 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

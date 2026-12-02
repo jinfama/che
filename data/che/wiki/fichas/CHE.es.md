@@ -1,0 +1,421 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Suiza: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Suiza: 12 series (combustible por flujo) entre 1858 y 2024; el 48,6 % de los valores es observado en la fuente, el 28,0 % derivado, el 2,4 % estimado, el 15,9 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1896 a 1916, el consumo aparente de carbón de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+- De 1918 a 2023, el consumo aparente de carbón de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1920 a 2024, las exportaciones de carbón de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1858 a 2024, las importaciones de carbón de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1918 a 2023, la producción de carbón de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1969 a 2023, el consumo aparente de gas de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1971 a 1989, las exportaciones de gas de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1969 a 2024, las importaciones de gas de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1950 a 1970, la producción de gas de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+- De 1985 a 2023, la producción de gas de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1870 a 2023, el consumo aparente de petróleo de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1925, las exportaciones de petróleo de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+- En 1929, las exportaciones de petróleo de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+- De 1933 a 2024, las exportaciones de petróleo de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1870 a 2024, las importaciones de petróleo de Suiza son la cifra de Switzerland, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1970, la producción de petróleo de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+- De 2010 a 2023, la producción de petróleo de Suiza es la cifra de Switzerland, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Suiza, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1918-1919, 1923-1924, 1926-1928 y 1930, de BGS, World Mineral Statistics en 1920-1922 y 1931-1947, de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1925, 1929, 1950, 1953, 1955, 1957 y 1960-1965 y de AIE, World Energy Balances Highlights desde 1971. De los 106 años de la serie, 93 tienen cifra de fuente; el resto son 12 años estimados y 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1918 | 1930 | 8 | 4,4 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1920 | 1947 | 20 | 33,7 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1925 | 1965 | 12 | 3,7 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1971 | 2023 | 53 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1945: cifra impresa 305.924 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 228.000 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1942: cifra impresa 208.000 Long tons, página 72 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1950: cifra impresa 30 10^3 m.t., página 206 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1953: cifra impresa 10 10^3 m.t., página 206 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1955: cifra impresa 10 10^3 m.t., página 206 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 40 años (37,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (11,3 % de los años de la serie).
+- Cero impreso en la fuente: 53 años (50,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1948: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1947. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1951-1952: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1950-1953. Serie guía: el consumo publicado del territorio.
+- 1954: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1953-1955. Serie guía: el consumo publicado del territorio.
+- 1956: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1955-1957. Serie guía: el consumo publicado del territorio.
+- 1958-1959: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1957-1960. Serie guía: el consumo publicado del territorio.
+- 1966-1969: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1965-1970.
+
+## Carbón · Importaciones
+
+En Suiza, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1858-1889 y 1891-1912, de BGS, World Mineral Statistics en 1913-1918 y 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 167 años de la serie, 165 tienen cifra de fuente; el resto son 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1858 | 1912 | 54 | 1.677,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 1.650,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.261,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1939: cifra impresa 2.301.749 , página 94 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 2.066.427 Long tons, página 116 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 2.033.363 Long ton, página 101 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 110 años (65,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 54 años (32,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1890: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1889-1891. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1919: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1918-1920.
+
+## Carbón · Exportaciones
+
+En Suiza, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1922 y 1925-1945, de Imperial Institute, Statistical Summary (lectura anterior) en 1923, de ONU, Estadísticas de energía (desde 1950) en 1950-2006, 2017-2021 y 2023, de UN Comtrade en 2007 y de EIA, International Energy Statistics en 2024. De los 105 años de la serie, 90 tienen cifra de fuente; el resto son 10 años observados y reescalados y 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1945 | 24 | 0,1 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1923 | 1 | 0,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 63 | 6,2 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2007 | 2007 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 175 Long ton, página 75 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1920: cifra impresa 1.450 Long ton, página 165 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 1.409 Long ton, página 165 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1932: cifra impresa 888 Long tons, página 98 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 37 años (35,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 10 años (9,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 19 años (18,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,8 % de los años de la serie).
+- Cero impreso en la fuente: 34 años (32,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2014-2015: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2013. Serie guía: UN Comtrade.
+- 2016: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2017. Serie guía: UN Comtrade.
+- 2022: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 2021-2023.
+
+## Carbón · Consumo aparente
+
+En Suiza, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 127 años (99,2 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Suiza, la producción de petróleo sale de AIE, World Energy Balances Highlights desde 2010. De los 35 años de la serie, 14 tienen cifra de fuente; el resto son 21 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| AIE, World Energy Balances Highlights | 2010 | 2023 | 14 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (1,4 % de los años de la serie).
+- Cero impreso en la fuente: 13 años (17,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 21 años (28,4 % de los años de la serie).
+- Sin dato: 39 años (52,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Suiza, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1870-1873, 1876-1912, 1915-1918 y 1920-1922, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1925-1939 y 1942-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 155 años de la serie, 147 tienen cifra de fuente; el resto son 5 años estimados, 2 años observados y reescalados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1870 | 1922 | 48 | 102,5 | Se cita la fuente; no se redistribuyen sus datos. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 10,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1949 | 23 | 309,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 32.630,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 119.113 Long ton, página 230 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 103.173 Long ton, página 230 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1949: cifra impresa 786.965 , página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 676.074 , página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 636.901 , página 246 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (47,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 27 años (17,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 48 años (31,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (3,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1874-1875: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1873-1876.
+- 1919: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1918-1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1940-1941: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1939-1942. Serie guía: Mitchell, International Historical Statistics.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Suiza, las exportaciones de petróleo salen de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de Darmstadter y otros, Energy in the World Economy en 1925, 1929 y 1933, de BGS, World Mineral Statistics en 1934-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 99 años de la serie, 95 tienen cifra de fuente; el resto son 3 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 0,0 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1933 | 3 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1934 | 1949 | 16 | 0,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 884,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 288 Long ton, página 215 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 263 Long ton, página 215 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1938: cifra impresa 1.524 Long tons, página 299 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1939: cifra impresa 1.350 Long tons, página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 1.025 Long tons, página 233 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t., página 330 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 0 10^3 m.t., página 330 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 0 10^3 m.t., página 330 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 64 años (61,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 13 años (12,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (1,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (2,9 % de los años de la serie).
+- Cero impreso en la fuente: 16 años (15,2 % de los años de la serie).
+- Sin dato: 6 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1922: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Suiza, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 154 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Suiza, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1985-1994 y de AIE, World Energy Balances Highlights desde 1995. De los 60 años de la serie, 39 tienen cifra de fuente; el resto son 21 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1985 | 1994 | 10 | 2,3 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1995 | 2023 | 29 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 10 años (13,5 % de los años de la serie).
+- Cero impreso en la fuente: 29 años (39,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 21 años (28,4 % de los años de la serie).
+- Sin dato: 14 años (18,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Suiza, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1969-2023 y de EIA, International Energy Statistics en 2024. De los 56 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1969 | 2023 | 55 | 4.323,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 100,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 56 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Suiza, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) desde 1971. De los 19 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1971 | 1989 | 19 | 11,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 16 años (84,2 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (15,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Suiza, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 55 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

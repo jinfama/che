@@ -1,0 +1,293 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Botswana: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Botswana: 10 series (fuel by flow) between 1950 and 2024; 41.4 % of the values are observed in the source, 25.3 % derived, 5.8 % estimated, 26.4 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950) and EIA, International Energy Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 0 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1972 to 2024, apparent coal consumption in Botswana is the figure of Botswana, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1950 to 1965, coal exports in Botswana are the figure of Bechuanaland Protectorate (1885-1966): the historical territory does not match today's country and has not been apportioned.
+- From 1966 to 1969, coal exports in Botswana are the figure of Botswana, the territory of that stretch.
+- From 1972 to 2024, coal exports in Botswana are the figure of Botswana, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1950 to 1965, coal imports in Botswana are the figure of Bechuanaland Protectorate (1885-1966): the historical territory does not match today's country and has not been apportioned.
+- From 1966 to 1969, coal imports in Botswana are the figure of Botswana, the territory of that stretch.
+- From 1972 to 2024, coal imports in Botswana are the figure of Botswana, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1972 to 2024, coal production in Botswana is the figure of Botswana, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 2015 to 2022, apparent gas consumption in Botswana is the figure of Botswana, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 2015 to 2022, gas imports in Botswana are the figure of Botswana, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1990 to 2024, apparent oil consumption in Botswana is the figure of Botswana, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 2000 to 2022, oil exports in Botswana are the figure of Botswana, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1990 to 2024, oil imports in Botswana are the figure of Botswana, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1990 to 2003, oil production in Botswana is the figure of Botswana, the territory of that stretch.
+
+## Coal · Production
+
+In Botswana, coal production comes from UN Energy Statistics (from 1950) in 1972-2023 and from EIA, International Energy Statistics in 2024. All 53 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1972 | 2023 | 52 | 1,181.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 62.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 52 years (98.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Botswana, coal imports come from EIA, International Energy Statistics in 1980-1988 and from 2019 and from UN Energy Statistics (from 1950) in 1989-2009. Of the 73 years in the series, 36 have a source figure; the rest are 28 years with a zero by rule, 5 years mirror, 2 years observed and rescaled, and 2 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 15 | 5.9 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1989 | 2009 | 21 | 8.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 20 years (26.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.7 % of the years in the series).
+- Observed, no overlap year to splice: 15 years (20.0 % of the years in the series).
+- Estimated from the partner's report: 5 years (6.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (2.7 % of the years in the series).
+- Zero printed in the source: 1 year (1.3 % of the years in the series).
+- Zero set by a rule, not printed: 28 years (37.3 % of the years in the series).
+- No data: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 2010-2014: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2004-2008. Guide series: what the trading partners declare.
+- 2017: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 2016-2019. Guide series: the territory's published consumption.
+- 2018: Trend of the same variable in another source, anchored on two figures. Anchor years: 2016-2019. Guide series: EIA, International Energy Statistics.
+
+## Coal · Exports
+
+In Botswana, coal exports come from EIA, International Energy Statistics in 2003-2009 and 2024 and from UN Energy Statistics (from 1950) in 2010-2023. Of the 73 years in the series, 22 have a source figure; the rest are 48 years with a zero by rule and 3 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2003 | 2024 | 8 | 23.7 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 2010 | 2023 | 14 | 96.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 14 years (18.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+- Observed, no overlap year to splice: 7 years (9.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (4.0 % of the years in the series).
+- Zero set by a rule, not printed: 48 years (64.0 % of the years in the series).
+- No data: 2 years (2.7 % of the years in the series).
+
+### Gap filling
+
+- 2000-2002: Straight line between two known figures, one of which is zero. Anchor years: 1999-2003.
+
+## Coal · Apparent consumption
+
+In Botswana, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 53 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Botswana, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 14 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Botswana, oil imports come from UN Energy Statistics (from 1950) in 1990-2023. Of the 35 years in the series, 34 have a source figure; the rest is 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1990 | 2023 | 34 | 1,061.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 34 years (97.1 % of the years in the series).
+- Estimated from the partner's report: 1 year (2.9 % of the years in the series).
+
+### Gap filling
+
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Botswana, oil exports come from EIA, International Energy Statistics in 2000-2018. Of the 23 years in the series, 19 have a source figure; the rest are 3 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2000 | 2018 | 19 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 10 years (43.5 % of the years in the series).
+- Estimated from the partner's report: 1 year (4.3 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (13.0 % of the years in the series).
+- Zero printed in the source: 9 years (39.1 % of the years in the series).
+
+### Gap filling
+
+- 2019: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2010-2015. Guide series: what the trading partners declare.
+- 2020-2022: Extension after the last figure with the rate of the regional index. Anchor year: 2019. Guide series: the index of Africa (source figures, matched sample).
+
+## Oil · Apparent consumption
+
+In Botswana, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 35 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Botswana, gas imports come from UN Energy Statistics (from 1950) in 2015. Of the 8 years in the series, 1 have a source figure; the rest are 7 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2015 | 2015 | 1 | 0.1 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 1 year (12.5 % of the years in the series).
+- Gap-filled estimate (method given separately): 7 years (87.5 % of the years in the series).
+
+### Gap filling
+
+- 2016-2022: Extension after the last figure with the rate of the regional index. Anchor year: 2015. Guide series: the index of Africa (source figures, matched sample).
+
+## Gas · Apparent consumption
+
+In Botswana, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 8 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

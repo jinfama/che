@@ -1,0 +1,408 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in New Zealand: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+New Zealand: 12 series (fuel by flow) between 1869 and 2024; 59.4 % of the values are observed in the source, 27.2 % derived, 5.9 % estimated, 6.4 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Mitchell, International Historical Statistics (earlier reading).
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1869 to 2024, apparent coal consumption in New Zealand is the figure of New Zealand, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1869 to 2024, coal exports in New Zealand are the figure of New Zealand, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1869 to 2024, coal imports in New Zealand are the figure of New Zealand, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1869 to 2024, coal production in New Zealand is the figure of New Zealand, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1953 to 2023, apparent gas consumption in New Zealand is the figure of New Zealand, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1953 to 1970, gas exports in New Zealand are the figure of New Zealand, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1953 to 1970, gas imports in New Zealand are the figure of New Zealand, the territory of that stretch.
+
+**Gas · Production**
+
+- From 1953 to 2024, gas production in New Zealand is the figure of New Zealand, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1911 to 1917, apparent oil consumption in New Zealand is the figure of New Zealand, the territory of that stretch.
+- From 1920 to 2024, apparent oil consumption in New Zealand is the figure of New Zealand, the territory of that stretch.
+
+**Oil · Exports**
+
+- In 1925, oil exports in New Zealand are the figure of New Zealand, the territory of that stretch.
+- In 1929, oil exports in New Zealand are the figure of New Zealand, the territory of that stretch.
+- In 1933, oil exports in New Zealand are the figure of New Zealand, the territory of that stretch.
+- From 1937 to 2024, oil exports in New Zealand are the figure of New Zealand, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1911 to 1917, oil imports in New Zealand are the figure of New Zealand, the territory of that stretch.
+- From 1920 to 2024, oil imports in New Zealand are the figure of New Zealand, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1911 to 2024, oil production in New Zealand is the figure of New Zealand, the territory of that stretch.
+
+## Coal · Production
+
+In New Zealand, coal production comes from Mitchell, International Historical Statistics (earlier reading) in 1878-1912, from BGS, World Mineral Statistics in 1913-1919 and 1921-1949, from Mohr and colleagues, projection of fossil fuels in 1920, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. Of the 156 years in the series, 147 have a source figure; the rest are 9 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics (earlier reading) | 1878 | 1912 | 35 | 764.2 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 36 | 1,804.7 | Licence not yet decided. |
+| Mohr and colleagues, projection of fossil fuels | 1920 | 1920 | 1 | 37.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 5,520.6 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 61.9 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1945: printed figure 2,833,576 Long tons, page 69 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1943: printed figure 2,787,868 Long tons, page 71 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1944: printed figure 2,805,970 Long tons, page 71 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 110 years (70.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 37 years (23.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 9 years (5.8 % of the years in the series).
+
+### Gap filling
+
+- 1869-1870: Backcast before the first figure with the rate of the world index. Anchor year: 1878. Guide series: the world index (source figures, matched sample).
+- 1871-1876: Backcast before the first figure with the rate of the regional index. Anchor year: 1878. Guide series: the index of Oceania (source figures, matched sample).
+- 1877: Backcast before the first figure with the rate of the world index. Anchor year: 1878. Guide series: the world index (source figures, matched sample).
+
+## Coal · Imports
+
+In New Zealand, coal imports come from UK Statistical Abstract, colonies in 1869 and 1871-1912, from BGS, World Mineral Statistics in 1913-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. Of the 156 years in the series, 155 have a source figure; the rest is 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1869 | 1912 | 43 | 154.6 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 220.8 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 312.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 21.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1921: printed figure 822,445 Long ton, page 171 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1924: printed figure 666,147 Long ton, page 80 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 565,946 Long ton, page 90 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1912: printed figure 364,359 Tons, page 116 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1908: printed figure 287,808 Tons, page 115 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1909: printed figure 258,185 Tons, page 115 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 51 years (32.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 79 years (50.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (0.6 % of the years in the series).
+- Zero printed in the source: 25 years (16.0 % of the years in the series).
+
+### Gap filling
+
+- 1870: Trend of the world index, anchored on two figures. Anchor years: 1869-1871. Guide series: the world index (source figures, matched sample).
+
+## Coal · Exports
+
+In New Zealand, coal exports come from UK Statistical Abstract, colonies in 1884-1898 and 1901-1912, from BGS, World Mineral Statistics in 1913-1919 and 1921-1939, from UN Energy Statistics (from 1950) in 1950-1964, 1970, and 1975-2023, and from EIA, International Energy Statistics in 2024. Of the 156 years in the series, 119 have a source figure; the rest are 32 years estimated and 5 years observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UK Statistical Abstract, colonies | 1884 | 1912 | 27 | 78.9 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1913 | 1939 | 26 | 47.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 65 | 1,661.6 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 32.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1916: printed figure 328,183 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1915: printed figure 323,992 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1914: printed figure 307,700 long tons)., page 21 (two independent automatic readers that agree).
+- UK Statistical Abstract, colonies, 1910: printed figure 277,164 Tons, page 119 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1912: printed figure 229,849 Tons, page 120 (automatic reading of the PDF table).
+- UK Statistical Abstract, colonies, 1911: printed figure 223,918 Tons, page 120 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 57 years (36.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 6 years (3.8 % of the years in the series).
+- Observed, no overlap year to splice: 53 years (34.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 32 years (20.5 % of the years in the series).
+- Zero printed in the source: 8 years (5.1 % of the years in the series).
+
+### Gap filling
+
+- 1869-1877: Backcast before the first figure with the rate of the world index. Anchor year: 1884. Guide series: the world index (source figures, matched sample).
+- 1878-1883: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1884. Guide series: the territory's production.
+- 1899-1900: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1898-1901. Guide series: the territory's production.
+- 1920: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1919-1921. Guide series: the territory's production.
+- 1940: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1939. Guide series: the territory's production.
+- 1941: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1939. Guide series: BGS, World Mineral Statistics.
+- 1942-1944: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1939. Guide series: the territory's production.
+- 1945: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1950. Guide series: the territory's production.
+- 1946-1949: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1950. Guide series: BGS, World Mineral Statistics.
+- 1971-1974: Straight line between two known figures, one of which is zero. Anchor years: 1970-1975.
+
+## Coal · Apparent consumption
+
+In New Zealand, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 156 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In New Zealand, oil production comes from BGS, World Mineral Statistics in 1913-1921, 1925-1926, 1931-1949, and 2024 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 114 years in the series, 105 have a source figure; the rest are 9 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1913 | 2024 | 31 | 36.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 3,280.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 965 Long tons, page 217 (automatic reading of the PDF table).
+- BGS, World Mineral Statistics, 1932: printed figure 931 Long tons, page 266 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 760 Long tons, page 275 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 101 years (88.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (0.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 9 years (7.9 % of the years in the series).
+- Zero printed in the source: 3 years (2.6 % of the years in the series).
+
+### Gap filling
+
+- 1911-1912: Backcast before the first figure with the rate of the world index. Anchor year: 1913. Guide series: the world index (source figures, matched sample).
+- 1922-1924: Trend of the world index, anchored on two figures. Anchor years: 1921-1925. Guide series: the world index (source figures, matched sample).
+- 1927-1930: Trend of the world index, anchored on two figures. Anchor years: 1926-1931. Guide series: the world index (source figures, matched sample).
+
+## Oil · Imports
+
+In New Zealand, oil imports come from BGS, World Mineral Statistics in 1920-1949, from UN Energy Statistics (from 1950) in 1950-1985 and 1987-2023, and from IEA, World Energy Balances Highlights in 1986. Of the 112 years in the series, 104 have a source figure; the rest are 3 years lower bound, 3 years mirror, and 2 years estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 574.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 73 | 14,074.2 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1986 | 1986 | 1 | 99.1 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 837,430 , page 242 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 757,214 , page 242 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 664,760 , page 242 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (64.9 % of the years in the series).
+- Observed, rescaled to splice with the next source: 30 years (26.3 % of the years in the series).
+- Estimated from the partner's report: 3 years (2.6 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (2.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 2 years (1.8 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+- 1911-1913: Lower bound: what the trading partners declare. Guide series: United States.
+- 1914-1915: Mirror figure: what the partners declare, spliced with the series. Anchor year: 1924. Guide series: United States.
+- 1916-1917: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In New Zealand, oil exports come from Darmstadter and others, Energy in the World Economy in 1925, 1929, 1933, 1937-1938, and 1957, from BGS, World Mineral Statistics in 1950, 1952, and 1954-1955, from UN Energy Statistics (from 1950) in 1958-1985 and 1987-2023, and from IEA, World Energy Balances Highlights in 1986. Of the 91 years in the series, 76 have a source figure; the rest are 13 years estimated, 1 year with a zero by rule, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1957 | 6 | 0.0 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1950 | 1955 | 4 | 7.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1958 | 2023 | 65 | 2,332.0 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1986 | 1986 | 1 | 12.6 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1952: printed figure 61,474 Long tons, page 242 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1950: printed figure 41,070 Long tons, page 242 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1954: printed figure 34,434 Long tons, page 242 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 0 10^3 m.t., page 336 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 0 10^3 m.t., page 336 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 0 10^3 m.t., page 336 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 65 years (65.0 % of the years in the series).
+- Observed, no overlap year to splice: 4 years (4.0 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (13.0 % of the years in the series).
+- Zero printed in the source: 7 years (7.0 % of the years in the series).
+- Zero set by a rule, not printed: 1 year (1.0 % of the years in the series).
+- No data: 9 years (9.0 % of the years in the series).
+
+### Gap filling
+
+- 1939-1949: Straight line between two known figures, one of which is zero. Anchor years: 1938-1950.
+- 1951: Trend of the same variable in another source, anchored on two figures. Anchor years: 1950-1952. Guide series: BGS, World Mineral Statistics.
+- 1953: Trend of the same variable in another source, anchored on two figures. Anchor years: 1952-1954. Guide series: BGS, World Mineral Statistics.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In New Zealand, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 112 years (98.2 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In New Zealand, gas production comes from BGS, World Mineral Statistics in 1953-1969, from UN Energy Statistics (from 1950) in 1970-2023, and from EIA, International Energy Statistics in 2024. All 72 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1953 | 1969 | 17 | 0.1 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1970 | 2023 | 54 | 6,976.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 114.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1956: printed figure 8 Million cubic feet, page 239 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1957: printed figure 7 Million cubic feet, page 239 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1953: printed figure 6 Million cubic feet, page 231 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 55 years (76.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 17 years (23.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In New Zealand, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 18 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In New Zealand, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 18 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In New Zealand, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 71 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (to be completed). International Historical Statistics.
+- Board of Trade (Statistical Department), London: HMSO (to be completed). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

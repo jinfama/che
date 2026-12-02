@@ -1,0 +1,414 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Azerbaiyán: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Azerbaiyán: 12 series (combustible por flujo) entre 1860 y 2024; el 29,6 % de los valores es observado en la fuente, el 14,6 % derivado, el 2,6 % estimado, el 6,1 % cero (publicado o por regla) y el 46,7 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Etemad y Luciani, World Energy Production.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1940 a 1944, el consumo aparente de carbón de Azerbaiyán es el 0,0 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1990, el consumo aparente de carbón de Azerbaiyán es el 0,0 % del de USSR (1945-1991), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1991 a 2024, el consumo aparente de carbón de Azerbaiyán es la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1996 a 2024, las exportaciones de carbón de Azerbaiyán son la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1991 a 2024, las importaciones de carbón de Azerbaiyán son la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- En 1913, la producción de carbón de Azerbaiyán es el 0,0 % del de Russian Empire (1905-1914), con la cuota de 1913 aplicada a todos los años. Fuente de la cuota: Narodnoe khozyaistvo SSSR, carbón por república de 1913 (1961, p. 206).
+
+**Gas · Consumo aparente**
+
+- De 1945 a 1990, el consumo aparente de gas de Azerbaiyán es el 2,0 % del de USSR (1945-1991), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1991 a 2024, el consumo aparente de gas de Azerbaiyán es la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1991 a 2024, las exportaciones de gas de Azerbaiyán son la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1991 a 2024, las importaciones de gas de Azerbaiyán son la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1940 a 1944, la producción de gas de Azerbaiyán es el 1,0 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1985, la producción de gas de Azerbaiyán es el 2,3 % del de USSR (1945-1991), con la cuota de 1985 aplicada a todos los años. La cuota queda a una distancia de hasta 40 años del año que se reparte. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1986, la producción de gas de Azerbaiyán es entre el 2,1 % y el 2,1 % del de USSR (1945-1991), con la cuota interpolada entre los años 1985-1986. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1987, la producción de gas de Azerbaiyán es entre el 1,8 % y el 1,8 % del de USSR (1945-1991), con la cuota interpolada entre los años 1986-1987. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1988, la producción de gas de Azerbaiyán es entre el 1,6 % y el 1,6 % del de USSR (1945-1991), con la cuota interpolada entre los años 1987-1988. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1989, la producción de gas de Azerbaiyán es entre el 1,5 % y el 1,5 % del de USSR (1945-1991), con la cuota interpolada entre los años 1988-1989. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- En 1990, la producción de gas de Azerbaiyán es entre el 1,3 % y el 1,3 % del de USSR (1945-1991), con la cuota interpolada entre los años 1989-1990. Fuente de la cuota: Energy Institute para 6 de 15 sucesores.
+- De 1991 a 2024, la producción de gas de Azerbaiyán es la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1940 a 1944, el consumo aparente de petróleo de Azerbaiyán es el 3,2 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1990, el consumo aparente de petróleo de Azerbaiyán es el 2,9 % del de USSR (1945-1991), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1991 a 2024, el consumo aparente de petróleo de Azerbaiyán es la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1991 a 2024, las exportaciones de petróleo de Azerbaiyán son la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1991 a 2024, las importaciones de petróleo de Azerbaiyán son la cifra de Azerbaijan, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1860 a 1901, la producción de petróleo de Azerbaiyán es el 95,0 % del de Russian Empire (1856-1905), con la cuota de 1901 aplicada a todos los años. La cuota queda a una distancia de hasta 41 años del año que se reparte. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901.
+- De 1902 a 1904, la producción de petróleo de Azerbaiyán es entre el 93,1 % y el 94,4 % del de Russian Empire (1856-1905), con la cuota interpolada entre los años 1901-1909. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909.
+- De 1905 a 1909, la producción de petróleo de Azerbaiyán es entre el 89,8 % y el 92,4 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1901-1909. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909.
+- En 1910, la producción de petróleo de Azerbaiyán es entre el 87,0 % y el 87,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1909-1910. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1910.
+- En 1911, la producción de petróleo de Azerbaiyán es entre el 84,7 % y el 84,7 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1910-1911. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1910; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1911.
+- En 1912, la producción de petróleo de Azerbaiyán es entre el 86,2 % y el 86,2 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1911-1912. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1911; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1912.
+- En 1913, la producción de petróleo de Azerbaiyán es entre el 84,3 % y el 84,3 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1912-1913. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1912; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1913.
+- En 1914, la producción de petróleo de Azerbaiyán es entre el 77,8 % y el 77,8 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1913-1914. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1913; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1914.
+- En 1915, la producción de petróleo de Azerbaiyán es entre el 79,8 % y el 79,8 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1914-1915. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1914; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915.
+- En 1916, la producción de petróleo de Azerbaiyán es entre el 79,1 % y el 79,1 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1915-1917. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915; The Statesman's Year-Book, ediciones 1921, campos de petróleo de 1917.
+- En 1917, la producción de petróleo de Azerbaiyán es entre el 78,4 % y el 78,4 % del de Russia (1917-1918), con la cuota interpolada entre los años 1915-1917. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915; The Statesman's Year-Book, ediciones 1921, campos de petróleo de 1917.
+- De 1921 a 1939, la producción de petróleo de Azerbaiyán es entre el 72,7 % y el 79,9 % del de RSFSR/USSR (1921-1940), con la cuota interpolada entre los años 1913-1940. Fuente de la cuota: Narodnoe khozyaistvo SSSR, petróleo por república de 1913 (1961, p. 209); Narodnoe khozyaistvo SSSR, petróleo por república de 1940 (1961, p. 209).
+- De 1940 a 1944, la producción de petróleo de Azerbaiyán es el 2,7 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1985, la producción de petróleo de Azerbaiyán es el 2,2 % del de USSR (1945-1991), con la cuota de 1985 aplicada a todos los años. La cuota queda a una distancia de hasta 40 años del año que se reparte. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1986, la producción de petróleo de Azerbaiyán es entre el 2,1 % y el 2,1 % del de USSR (1945-1991), con la cuota interpolada entre los años 1985-1986. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1987, la producción de petróleo de Azerbaiyán es entre el 2,2 % y el 2,2 % del de USSR (1945-1991), con la cuota interpolada entre los años 1986-1987. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1988, la producción de petróleo de Azerbaiyán es entre el 2,2 % y el 2,2 % del de USSR (1945-1991), con la cuota interpolada entre los años 1987-1988. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1989, la producción de petróleo de Azerbaiyán es entre el 2,2 % y el 2,2 % del de USSR (1945-1991), con la cuota interpolada entre los años 1988-1989. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- En 1990, la producción de petróleo de Azerbaiyán es entre el 2,2 % y el 2,2 % del de USSR (1945-1991), con la cuota interpolada entre los años 1989-1990. Fuente de la cuota: OWID para 5 de 15 sucesores.
+- De 1991 a 2024, la producción de petróleo de Azerbaiyán es la cifra de Azerbaijan, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Azerbaiyán, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1913. De los 1 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1913 | 1913 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1913: cifra impresa 36.376 (thousand metric tons), página 102 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 1 año (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Azerbaiyán, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1992-1998, 2007-2019 y 2022 y de EIA, International Energy Statistics en 2020-2021. De los 34 años de la serie, 23 tienen cifra de fuente; el resto son 9 años observados y reescalados, 1 año estimado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 21 | 3,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2020 | 2021 | 2 | 1,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 23 años (67,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 9 años (26,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (2,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1991: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1992. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1999: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1994-1998. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Azerbaiyán, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1996. De los 29 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1996 | 2024 | 29 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero impreso en la fuente: 29 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Azerbaiyán, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 34 años (40,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 51 años (60,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Azerbaiyán, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1860-1862, 1871 y 1876-1912, de USGS, Mineral Resources of the United States en 1863-1870 y 1872-1875, de BGS, World Mineral Statistics en 1913-1917, 1921-1930 y 1935-1949, de Mitchell, International Historical Statistics en 1931-1934, de ONU, Estadísticas de energía (desde 1950) en 1950-1990 y 1992-2022, de Our World in Data, Energy en 1991 y de EIA, International Energy Statistics desde 2023. De los 162 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1860 | 1912 | 41 | 7.709,7 | Las cifras pueden publicarse citando la fuente. |
+| USGS, Mineral Resources of the United States | 1863 | 1875 | 12 | 15,4 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 30 | 9.126,9 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1931 | 1934 | 4 | 2.806,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 51.296,4 | Las cifras pueden publicarse citando la fuente. |
+| Our World in Data, Energy | 1991 | 1991 | 1 | 523,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 2.528,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1939: cifra impresa 29.404.000 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 29.092.000 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 27.380.000 Long tons, página 280 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1901: cifra impresa 11.564 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1902: cifra impresa 10.984 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1904: cifra impresa 10.724 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- USGS, Mineral Resources of the United States, 1875: cifra impresa 697 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1874: cifra impresa 583 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1873: cifra impresa 475 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 31 años (18,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (1,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 128 años (77,6 % de los años de la serie).
+- Sin dato: 3 años (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Azerbaiyán, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1992-2022. De los 34 años de la serie, 31 tienen cifra de fuente; el resto son 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 31 | 423,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 31 años (91,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (5,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1991: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1992. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Azerbaiyán, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1992-2022. De los 34 años de la serie, 31 tienen cifra de fuente; el resto son 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 31 | 30.455,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 31 años (91,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (5,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1991: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1992. Serie guía: la producción del territorio.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Azerbaiyán, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 34 años (40,0 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 51 años (60,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Azerbaiyán, la producción de gas sale de Mitchell, International Historical Statistics en 1940-1941 y 1943-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1990 y 1992-2022 y de Energy Institute, Statistical Review of World Energy en 1991 y desde 2023. De los 85 años de la serie, 84 tienen cifra de fuente; el resto es 1 año repartido.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1940 | 1949 | 9 | 20,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 21.753,2 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 1991 | 2024 | 3 | 2.935,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 31 años (36,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (3,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 51 años (60,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1942: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1941-1943. Serie guía: Our World in Data, Energy. La cifra está dentro de una suma de partes o de un reparto.
+
+## Gas · Importaciones
+
+En Azerbaiyán, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-2006, 2015-2019 y 2022 y de EIA, International Energy Statistics en 2020-2021 y desde 2023. De los 34 años de la serie, 25 tienen cifra de fuente; el resto son 6 años estimados y 3 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 21 | 1.469,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2020 | 2024 | 4 | 113,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 18 años (52,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 5 años (14,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (17,6 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (14,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1991: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1992. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 2007-2009: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2006. Serie guía: el consumo publicado del territorio.
+- 2010: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2012. Serie guía: el consumo publicado del territorio.
+- 2011: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2012. Serie guía: EIA, International Energy Statistics.
+
+## Gas · Exportaciones
+
+En Azerbaiyán, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1992-1995, 2001-2019 y 2022 y de EIA, International Energy Statistics en 2020-2021 y desde 2023. De los 34 años de la serie, 28 tienen cifra de fuente; el resto son 4 años estimados y 2 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2022 | 24 | 4.178,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2020 | 2024 | 4 | 2.904,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (58,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (5,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (11,8 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (17,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (5,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1991: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1992. Serie guía: la producción del territorio.
+- 1996-1998: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1995-1999.
+
+## Gas · Consumo aparente
+
+En Azerbaiyán, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 34 años (42,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 46 años (57,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú (por completar). Narodnoe khozyaistvo SSSR (Народное хозяйство СССР), anuario estadístico de la URSS. Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- Macmillan and Co., Londres (portadas de 1873 y 1875: editor Frederick Martin) (1867-1869). The Statesman's Year-Book: Statistical and Historical Annual of the States of the Civilised World (Macmillan, Londres). Macmillan and Co., Londres (portadas de 1873 y 1875: editor Frederick Martin).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

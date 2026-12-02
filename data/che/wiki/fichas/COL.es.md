@@ -1,0 +1,473 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Colombia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Colombia: 12 series (combustible por flujo) entre 1856 y 2024; el 44,2 % de los valores es observado en la fuente, el 23,1 % derivado, el 11,5 % estimado, el 10,0 % cero (publicado o por regla) y el 4,8 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1856 a 1902, el consumo aparente de carbón de Colombia es el 96,9 % del de Colombia (to 1903), con la cuota de 1904 aplicada a todos los años. La cuota queda a una distancia de hasta 48 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1903 a 1921, el consumo aparente de carbón de Colombia es la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- De 1922 a 2024, el consumo aparente de carbón de Colombia es la cifra de Colombia, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- En 1902, las exportaciones de carbón de Colombia son la cifra de Colombia (to 1903), el territorio de ese tramo.
+- De 1903 a 1921, las exportaciones de carbón de Colombia son la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- En 1925, las exportaciones de carbón de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- En 1929, las exportaciones de carbón de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- En 1933, las exportaciones de carbón de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- De 1937 a 2024, las exportaciones de carbón de Colombia son la cifra de Colombia, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1902, las importaciones de carbón de Colombia son la cifra de Colombia (to 1903), el territorio de ese tramo.
+- De 1903 a 1921, las importaciones de carbón de Colombia son la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- De 1922 a 2024, las importaciones de carbón de Colombia son la cifra de Colombia, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1925 a 2024, la producción de carbón de Colombia es la cifra de Colombia, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 2024, el consumo aparente de gas de Colombia es la cifra de Colombia, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1970, las exportaciones de gas de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- En 1972, las exportaciones de gas de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- De 1975 a 1994, las exportaciones de gas de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- De 2007 a 2024, las exportaciones de gas de Colombia son la cifra de Colombia, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1968, las importaciones de gas de Colombia son la cifra de Colombia, el territorio de ese tramo.
+- De 2016 a 2024, las importaciones de gas de Colombia son la cifra de Colombia, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1935 a 2024, la producción de gas de Colombia es la cifra de Colombia, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1884 a 1902, el consumo aparente de petróleo de Colombia es el 100,0 % del de Colombia (to 1903), con la cuota de 1903 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1903 a 1919, el consumo aparente de petróleo de Colombia es la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- De 1922 a 2024, el consumo aparente de petróleo de Colombia es la cifra de Colombia, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1911 a 1915, las exportaciones de petróleo de Colombia son la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- De 1925 a 2024, las exportaciones de petróleo de Colombia son la cifra de Colombia, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1884 a 1902, las importaciones de petróleo de Colombia son la cifra de Colombia (to 1903), el territorio de ese tramo.
+- De 1903 a 1919, las importaciones de petróleo de Colombia son la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- De 1922 a 2024, las importaciones de petróleo de Colombia son la cifra de Colombia, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- En 1921, la producción de petróleo de Colombia es la cifra de Colombia (1903-1922), el territorio de ese tramo.
+- De 1922 a 2024, la producción de petróleo de Colombia es la cifra de Colombia, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Colombia, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1925-1927, de BGS, World Mineral Statistics en 1928-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 100 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1925 | 1927 | 3 | 2,6 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 22 | 210,5 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 57.603,6 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1.413,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1946: cifra impresa 542.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 526.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 513.217 Long tons (heredada de la tabla madre), página 73 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (74,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 24 años (24,0 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Colombia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1925, 1928-1929, 1931-1932, 1934-1946, 1951-1961, 1963-1965 y 1968, de Imperial Institute, Statistical Summary (lectura anterior) en 1926, de Darmstadter y otros, Energy in the World Economy en 1933 y 1950, de ONU, Estadísticas de energía (desde 1950) en 1970-1989, 2000-2010, 2014-2020 y 2022-2023 y de AIE, World Energy Balances Highlights en 1990-1999 y 2021. De los 165 años de la serie, 87 tienen cifra de fuente; el resto son 64 años estimados y 14 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1968 | 33 | 0,6 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1926 | 1926 | 1 | 0,1 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1933 | 1950 | 2 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 40 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 1990 | 2021 | 11 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1926: cifra impresa 3.744 Long ton, página 101 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1925: cifra impresa 3.211 Long ton, página 100 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 3.022 Long tons (heredada de la tabla madre), página 115 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1928: cifra impresa 2.879 Long ton, página 104 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1933: cifra impresa 2 10^3 m.t. coal equiv., página 346 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1950: cifra impresa 0 10^3 m.t. coal equiv., página 346 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 10 años (6,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 33 años (20,0 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 14 años (8,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 64 años (38,8 % de los años de la serie).
+- Cero impreso en la fuente: 44 años (26,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1861-1865: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1860-1867. Serie guía: el consumo publicado del territorio.
+- 1866: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1860-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868-1869: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1867-1870. Serie guía: el consumo publicado del territorio.
+- 1870: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1871: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1870-1872. Serie guía: el consumo publicado del territorio.
+- 1872-1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el consumo publicado del territorio.
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el consumo publicado del territorio.
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1900: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1879-1901. Serie guía: el consumo publicado del territorio.
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1921: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1905. Serie guía: el consumo publicado del territorio.
+- 1922-1923: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1927: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1926. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1930: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1929-1931. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1947-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1946-1950.
+- 1962: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1961-1963. Serie guía: el consumo publicado del territorio.
+- 1966-1967: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1965-1968. Serie guía: el consumo publicado del territorio.
+- 1969: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1968-1970.
+- 2011-2013: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2010-2014.
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Carbón · Exportaciones
+
+En Colombia, las exportaciones de carbón salen de Darmstadter y otros, Energy in the World Economy en 1925, 1929, 1933, 1937, 1950, 1953, 1955, 1957, 1960-1961 y 1964-1965, de BGS, World Mineral Statistics en 1938-1946, de ONU, Estadísticas de energía (desde 1950) en 1970-2023 y de EIA, International Energy Statistics en 2024. De los 111 años de la serie, 76 tienen cifra de fuente; el resto son 27 años estimados, 6 años con cero por regla y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1965 | 12 | 0,4 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1938 | 1946 | 9 | 0,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 54 | 49.576,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.326,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 6.505 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 2.872 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 765 Long tons, página 84 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1957: cifra impresa 10 10^3 m.t. coal equiv., página 347 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1964: cifra impresa 2 10^3 m.t. coal equiv., página 347 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1965: cifra impresa 2 10^3 m.t. coal equiv., página 347 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 53 años (43,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 10 años (8,1 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 27 años (22,0 % de los años de la serie).
+- Cero impreso en la fuente: 12 años (9,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (4,9 % de los años de la serie).
+- Sin dato: 12 años (9,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1902: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1903-1910: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1912-1921: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1947-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1946-1950.
+- 1962-1963: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1961-1964.
+- 1966-1967: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1965. Serie guía: la producción del territorio.
+- 1968-1969: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1970. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Colombia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 122 años (72,2 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 47 años (27,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Colombia, la producción de petróleo sale de Mitchell, International Historical Statistics en 1921, de BGS, World Mineral Statistics en 1922-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 104 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1921 | 1921 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1922 | 1949 | 28 | 2.796,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 67.079,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.733,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 4.186.200 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 3.604.632 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 3.518.310 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (71,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 29 años (27,9 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Colombia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1925, 1931-1932 y 1934-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 139 años de la serie, 93 tienen cifra de fuente; el resto son 22 años estimados, 21 años de cota mínima, 2 años observados y reescalados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 19 | 46,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 5.822,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 242.098 , página 251 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 156.436 , página 251 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 132.079 , página 251 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (51,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 21 años (14,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 21 años (14,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 22 años (15,6 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,7 % de los años de la serie).
+- Sin dato: 2 años (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1884-1893: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1894-1900: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1893-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1901-1905: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1906-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1905-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1919: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1922-1923: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1924. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1926: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de América del Sur (cifras de fuente, muestra emparejada).
+- 1927: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1928: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1929. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1930: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1929. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Colombia, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1925-1927, de BGS, World Mineral Statistics en 1928-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 105 años de la serie, 99 tienen cifra de fuente; el resto son 4 años estimados, 1 año de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1925 | 1927 | 3 | 94,3 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 22 | 2.076,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 43.265,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 3.452.000 Long tons, página 234 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1940: cifra impresa 3.106.729 Long tons, página 248 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 3.072.998 Long tons, página 248 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (64,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 24 años (21,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (0,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (3,5 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (0,9 % de los años de la serie).
+- Sin dato: 9 años (7,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1912-1915: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Colombia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 120 años (85,1 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 19 años (13,5 % de los años de la serie).
+- Sin dato: 2 años (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Colombia, la producción de gas sale de Mitchell, International Historical Statistics en 1935-1958, de ONU, Estadísticas de energía (desde 1950) en 1959-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 90 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1935 | 1958 | 24 | 425,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1959 | 2023 | 65 | 12.981,6 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 399,4 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 66 años (73,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 24 años (26,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Colombia, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2016-2023. De los 28 años de la serie, 8 tienen cifra de fuente; el resto son 19 años con cero por regla y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2016 | 2023 | 8 | 33,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 8 años (10,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 19 años (25,3 % de los años de la serie).
+- Sin dato: 47 años (62,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Último año prolongado con la tasa de un flujo emparentado del mismo territorio, con confianza baja. Año de anclaje: 2023. Serie guía: Energy Institute, Statistical Review of World Energy.
+
+## Gas · Exportaciones
+
+En Colombia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2007-2016, de AIE, World Energy Balances Highlights en 2017-2023 y de EIA, International Energy Statistics en 2024. De los 60 años de la serie, 18 tienen cifra de fuente; el resto son 42 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2007 | 2016 | 10 | 345,7 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2017 | 2023 | 7 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 9 años (12,0 % de los años de la serie).
+- Cero impreso en la fuente: 9 años (12,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 42 años (56,0 % de los años de la serie).
+- Sin dato: 15 años (20,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Colombia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

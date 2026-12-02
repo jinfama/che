@@ -1,0 +1,262 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Costa Rica: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Costa Rica: 8 series (fuel by flow) between 1870 and 2024; 30.6 % of the values are observed in the source, 36.4 % derived, 13.8 % estimated, 19.2 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and IEA, World Energy Balances Highlights.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1870 to 2023, apparent coal consumption in Costa Rica is the figure of Costa Rica, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1913 to 2024, coal exports in Costa Rica are the figure of Costa Rica, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1901 to 2023, coal imports in Costa Rica are the figure of Costa Rica, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1970, coal production in Costa Rica is the figure of Costa Rica, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1920 to 2024, apparent oil consumption in Costa Rica is the figure of Costa Rica, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1950 to 2020, oil exports in Costa Rica are the figure of Costa Rica, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1920 to 2024, oil imports in Costa Rica are the figure of Costa Rica, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1970, oil production in Costa Rica is the figure of Costa Rica, the territory of that stretch.
+
+## Coal · Production
+
+In Costa Rica, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 21 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Costa Rica, coal imports come from BGS, World Mineral Statistics in 1928-1929, 1931-1935, 1938-1950, 1953-1955, 1960-1964, 1966, and 1968-1969, from IEA, World Energy Balances Highlights in 1971-1988, from UN Comtrade in 1995-1996, and from UN Energy Statistics (from 1950) from 2000. Of the 123 years in the series, 75 have a source figure; the rest are 31 years estimated, 10 years lower bound, 5 years with a zero by rule, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1928 | 1969 | 31 | 0.7 | Licence not yet decided. |
+| IEA, World Energy Balances Highlights | 1971 | 1988 | 18 | 0.5 | The source is cited; its data are not redistributed. |
+| UN Comtrade | 1995 | 1996 | 2 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 2000 | 2023 | 24 | 9.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1929: printed figure 7,761 Long ton, page 103 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1938: printed figure 3,046 Long tons, page 118 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 2,951 Long tons (heredada de la tabla madre), page 92 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 24 years (19.5 % of the years in the series).
+- Observed, no overlap year to splice: 51 years (41.5 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.6 % of the years in the series).
+- Lower bound: sum of what is known: 10 years (8.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 31 years (25.2 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (4.1 % of the years in the series).
+
+### Gap filling
+
+- 1901-1905: Lower bound: what the trading partners declare. Guide series: United States.
+- 1906-1912: Imports derived from published consumption. Anchor years: 1905-1924. Guide series: the world index (source figures, matched sample).
+- 1913: Trend of the world index, anchored on two figures. Anchor years: 1905-1924. Guide series: the world index (source figures, matched sample).
+- 1914-1920: Imports derived from published consumption. Anchor years: 1905-1924. Guide series: the world index (source figures, matched sample).
+- 1921-1923: Imports derived from published consumption. Anchor years: 1905-1924. Guide series: the index of North America (source figures, matched sample).
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1925-1927: Imports derived from published consumption. Anchor years: 1924-1928. Guide series: the index of North America (source figures, matched sample).
+- 1930: Imports derived from published consumption. Anchor years: 1929-1931. Guide series: the index of North America (source figures, matched sample).
+- 1936-1937: Imports derived from published consumption. Anchor years: 1935-1938. Guide series: the index of North America (source figures, matched sample).
+- 1951: Lower bound: what the trading partners declare. Guide series: United States.
+- 1965: Imports raised to the level of exports (re-export) in a territory without production. Guide series: BGS, World Mineral Statistics.
+- 1967: Imports raised to the level of exports (re-export) in a territory without production. Guide series: BGS, World Mineral Statistics.
+- 1970: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1989: Extension after the last figure with the rate of the regional index. Anchor year: 1988. Guide series: the index of North America (source figures, matched sample).
+- 1990: Backcast before the first figure with the rate of the regional index. Anchor year: 1991. Guide series: the index of North America (source figures, matched sample).
+- 1991-1992: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2000-2002. Guide series: what the trading partners declare.
+- 1993: Extension after the last figure with the rate of the regional index. Anchor year: 1992. Guide series: the index of North America (source figures, matched sample).
+- 1994: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1995. Guide series: EIA, International Energy Statistics.
+- 1997-1998: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1996. Guide series: EIA, International Energy Statistics.
+- 1999: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 2000. Guide series: EIA, International Energy Statistics.
+
+## Coal · Exports
+
+In Costa Rica, coal exports come from IEA, World Energy Balances Highlights in 1971-2023 and from UN Comtrade in 2024. Of the 112 years in the series, 54 have a source figure; the rest are 37 years estimated, 18 years with a zero by rule, and 3 years lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 1971 | 2023 | 53 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Comtrade | 2024 | 2024 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed, no overlap year to splice: 1 year (0.9 % of the years in the series).
+- Lower bound: sum of what is known: 3 years (2.7 % of the years in the series).
+- Gap-filled estimate (method given separately): 37 years (33.0 % of the years in the series).
+- Zero printed in the source: 53 years (47.3 % of the years in the series).
+- Zero set by a rule, not printed: 18 years (16.1 % of the years in the series).
+
+### Gap filling
+
+- 1913: Lower bound: what the trading partners declare. Guide series: United States.
+- 1914-1949: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1913-1950.
+- 1965: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1966: Trend of the world index, anchored on two figures. Anchor years: 1965-1967. Guide series: the world index (source figures, matched sample).
+- 1967: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Costa Rica, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 154 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Costa Rica, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 21 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Costa Rica, oil imports come from BGS, World Mineral Statistics in 1925, 1928-1929, and 1931-1949 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 105 years in the series, 96 have a source figure; the rest are 8 years estimated and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 22 | 45.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 3,889.9 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 90,893 , page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 82,344 , page 248 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 81,065 , page 248 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (70.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 22 years (21.0 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 8 years (7.6 % of the years in the series).
+
+### Gap filling
+
+- 1920-1921: Backcast before the first figure with the rate of the world index. Anchor year: 1925. Guide series: the world index (source figures, matched sample).
+- 1922-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of North America (source figures, matched sample).
+- 1926-1927: Trend of the regional index, anchored on two figures. Anchor years: 1925-1928. Guide series: the index of North America (source figures, matched sample).
+- 1930: Trend of the regional index, anchored on two figures. Anchor years: 1929-1931. Guide series: the index of North America (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Costa Rica, oil exports come from UN Energy Statistics (from 1950) from 1968. Of the 71 years in the series, 53 have a source figure; the rest are 12 years with a zero by rule, 5 years estimated, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1968 | 2020 | 53 | 137.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 46 years (64.8 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (1.4 % of the years in the series).
+- Gap-filled estimate (method given separately): 5 years (7.0 % of the years in the series).
+- Zero printed in the source: 7 years (9.9 % of the years in the series).
+- Zero set by a rule, not printed: 12 years (16.9 % of the years in the series).
+
+### Gap filling
+
+- 1962-1966: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1961-1967.
+- 1967: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Costa Rica, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 105 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

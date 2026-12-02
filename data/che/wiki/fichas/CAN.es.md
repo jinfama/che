@@ -1,0 +1,510 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Canadá: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Canadá: 12 series (combustible por flujo) entre 1800 y 2024; el 66,7 % de los valores es observado en la fuente, el 25,0 % derivado, el 2,4 % estimado, el 0,9 % cero (publicado o por regla) y el 4,9 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 342 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1865, el consumo aparente de carbón de Canadá es la cifra de Canada (pre-Confederation): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1866 a 1869, el consumo aparente de carbón de Canadá es la suma de sus partes; aquí solo entra Canada (original four provinces, 1866–1870).
+- De 1870 a 1883, el consumo aparente de carbón de Canadá es la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1884 a 1885, el consumo aparente de carbón de Canadá es la suma de 2 territorios históricos: Canada (post-Rupert's Land 1870-1886) + Colony of Newfoundland.
+- De 1886 a 1906, el consumo aparente de carbón de Canadá es la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- De 1907 a 1948, el consumo aparente de carbón de Canadá es la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- De 1949 a 2024, el consumo aparente de carbón de Canadá es la cifra de Canada, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1866 a 1869, las exportaciones de carbón de Canadá son la suma de sus partes; aquí solo entra Canada (original four provinces, 1866–1870).
+- De 1870 a 1883, las exportaciones de carbón de Canadá son la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1884 a 1885, las exportaciones de carbón de Canadá son la suma de 2 territorios históricos: Canada (post-Rupert's Land 1870-1886) + Colony of Newfoundland.
+- De 1886 a 1906, las exportaciones de carbón de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- De 1907 a 1948, las exportaciones de carbón de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- De 1949 a 2024, las exportaciones de carbón de Canadá son la cifra de Canada, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1865, las importaciones de carbón de Canadá son la cifra de Canada (pre-Confederation): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1866 a 1869, las importaciones de carbón de Canadá son la suma de sus partes; aquí solo entra Canada (original four provinces, 1866–1870).
+- De 1870 a 1883, las importaciones de carbón de Canadá son la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1884 a 1885, las importaciones de carbón de Canadá son la suma de 2 territorios históricos: Canada (post-Rupert's Land 1870-1886) + Colony of Newfoundland.
+- De 1886 a 1906, las importaciones de carbón de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- De 1907 a 1948, las importaciones de carbón de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- De 1949 a 2024, las importaciones de carbón de Canadá son la cifra de Canada, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1800 a 1865, la producción de carbón de Canadá es la cifra de Canada (pre-Confederation): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1866 a 1869, la producción de carbón de Canadá es la suma de sus partes; aquí solo entra Canada (original four provinces, 1866–1870).
+- De 1870 a 1885, la producción de carbón de Canadá es la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1886 a 1948, la producción de carbón de Canadá es la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1949 a 2024, la producción de carbón de Canadá es la cifra de Canada, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1911 a 1948, el consumo aparente de gas de Canadá es la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1949 a 2024, el consumo aparente de gas de Canadá es la cifra de Canada, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de gas de Canadá son la cifra de Canada, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 2024, las importaciones de gas de Canadá son la cifra de Canada, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1892 a 1948, la producción de gas de Canadá es la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1949 a 2024, la producción de gas de Canadá es la cifra de Canada, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- En 1873, el consumo aparente de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1876 a 1885, el consumo aparente de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1886 a 1892, el consumo aparente de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1893 a 1906, el consumo aparente de petróleo de Canadá es la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- De 1907 a 1918, el consumo aparente de petróleo de Canadá es la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- En 1919, el consumo aparente de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1920 a 1948, el consumo aparente de petróleo de Canadá es la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- De 1949 a 2024, el consumo aparente de petróleo de Canadá es la cifra de Canada, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1883 a 1885, las exportaciones de petróleo de Canadá son la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1886 a 1948, las exportaciones de petróleo de Canadá son la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1949 a 2024, las exportaciones de petróleo de Canadá son la cifra de Canada, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1876 a 1885, las importaciones de petróleo de Canadá son la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1886 a 1892, las importaciones de petróleo de Canadá son la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1893 a 1906, las importaciones de petróleo de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Colony of Newfoundland.
+- De 1907 a 1918, las importaciones de petróleo de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- En 1919, las importaciones de petróleo de Canadá son la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1920 a 1948, las importaciones de petróleo de Canadá son la suma de 2 territorios históricos: Canada (to the Newfoundland accession) + Dominion of Newfoundland.
+- De 1949 a 2024, las importaciones de petróleo de Canadá son la cifra de Canada, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1862 a 1865, la producción de petróleo de Canadá es la cifra de Canada (pre-Confederation): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1866 a 1869, la producción de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (original four provinces, 1866–1870).
+- De 1870 a 1885, la producción de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (post-Rupert's Land 1870-1886).
+- De 1886 a 1948, la producción de petróleo de Canadá es la suma de sus partes; aquí solo entra Canada (to the Newfoundland accession).
+- De 1949 a 2024, la producción de petróleo de Canadá es la cifra de Canada, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Canadá, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1800-1857, 1861, 1866 y 1871-1873, de Mitchell, International Historical Statistics en 1858-1860, 1862-1865, 1867-1870 y 1874-1885, de Mitchell, International Historical Statistics (lectura anterior) en 1886-1919, de BGS, World Mineral Statistics en 1920-1937 y 1939-1949, de USBM, Minerals Yearbook en 1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 225 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1800 | 1873 | 63 | 231,3 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1858 | 1885 | 23 | 604,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| Mitchell, International Historical Statistics (lectura anterior) | 1886 | 1919 | 34 | 7.228,1 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 11.443,1 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1938 | 1938 | 1 | 344,4 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 72.034,6 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1.026,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1942: cifra impresa 16.843.777 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 16.472.937 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 16.274.037 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1938: cifra impresa 12.968 in thousands of metric tons 1, página 921 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 164 años (72,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 61 años (27,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Canadá, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1880-1912, 1920, 1931-1934 y 1939-1949, de BGS, World Mineral Statistics en 1913-1919, 1921-1930 y 1935-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 165 años de la serie, 145 tienen cifra de fuente; el resto son 11 años estimados y 9 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1880 | 1949 | 49 | 11.575,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1907 | 22 | 61,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1948 | 36 | 8.216,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 28.403,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 140,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1918: cifra impresa 19.355.881 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1917: cifra impresa 18.622.732 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1923: cifra impresa 18.299.429 Long ton, página 78 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 179.542 Tons, página 148 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 173.429 Tons, página 148 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1904: cifra impresa 168.823 Tons, página 148 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 130 años (78,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 9 años (5,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 11 años (6,7 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 14 años (8,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1865: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1861. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1866: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1868-1869: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1870-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1873: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1875-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1892: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1891-1893. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1900: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1899-1901. La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1910: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1911-1912: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1913. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1913-1914: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1915-1917: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1914. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1918-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Exportaciones
+
+En Canadá, las exportaciones de carbón salen de Mitchell, International Historical Statistics en 1868-1875, 1877-1912, 1920, 1931-1934 y 1939-1949, de Statistical Abstract del Reino Unido, colonias en 1876, de BGS, World Mineral Statistics en 1913-1919, 1921-1930 y 1935-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 159 años de la serie, 157 tienen cifra de fuente; el resto son 2 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1868 | 1949 | 60 | 1.450,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Statistical Abstract del Reino Unido, colonias | 1876 | 1907 | 13 | 7,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1938 | 21 | 670,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 38.085,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 952,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1916: cifra impresa 1.906.571 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1922: cifra impresa 1.865.570 Long ton, página 68 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1919: cifra impresa 1.848.259 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1876: cifra impresa 284.279 Tons, página 86 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1898: cifra impresa 185 Tons, página 149 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 160 Tons, página 150 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 103 años (64,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 2 años (1,3 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 53 años (33,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1866-1867: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1868. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1885-1889: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1884-1890. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1892-1895: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1891-1896. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1899: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1898-1900. La cifra está dentro de una suma de partes o de un reparto.
+- 1901: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1900-1902. La cifra está dentro de una suma de partes o de un reparto.
+- 1905: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1904-1906. La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1936: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1937: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1907. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1938-1948: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Consumo aparente
+
+En Canadá, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 165 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Canadá, la producción de petróleo sale de USGS, Mineral Resources of the United States en 1862-1912, de BGS, World Mineral Statistics en 1913-1944, 1947 y 1949, de USBM, Minerals Yearbook en 1945-1946 y 1948, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 163 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| USGS, Mineral Resources of the United States | 1862 | 1912 | 51 | 141,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 34 | 619,5 | Licencia sin decidir. |
+| USBM, Minerals Yearbook | 1945 | 1948 | 3 | 156,1 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 288.968,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 9.724,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 2.696.879 Long tons, página 217 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1942: cifra impresa 1.311.999 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1941: cifra impresa 1.282.764 Long tons, página 230 (dos lectores automáticos independientes que coinciden).
+- USBM, Minerals Yearbook, 1948: cifra impresa 12.287 thousands of barrels, página 1062 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1945: cifra impresa 8.483 thousands of barrels, página 1001 (lectura automática de la tabla del PDF).
+- USBM, Minerals Yearbook, 1946: cifra impresa 7.586 thousands of barrels, página 1001 (lectura automática de la tabla del PDF).
+- USGS, Mineral Resources of the United States, 1900: cifra impresa 913 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1894: cifra impresa 829 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+- USGS, Mineral Resources of the United States, 1899: cifra impresa 808 Thousands of barrels of 42 U.S. gallons, página 350 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 161 años (98,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Canadá, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1880-1898, 1900, 1903-1908, 1910-1924 y 1949, de Statistical Abstract del Reino Unido, colonias en 1899 y 1901-1902, de Darmstadter y otros, Energy in the World Economy en 1925, de BGS, World Mineral Statistics en 1926-1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 149 años de la serie, 143 tienen cifra de fuente; el resto son 5 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1880 | 1949 | 45 | 1.146,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| Statistical Abstract del Reino Unido, colonias | 1893 | 1907 | 13 | 1,5 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1922 | 1948 | 27 | 5.572,1 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 108,7 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 119.669,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 12.899.736 Long tons, página 238 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 10.468.095 Long tons, página 238 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 9.007.414 Long tons, página 238 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 2.733 10^3 m.t., página 319 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 945.014 Gallons, página 148 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 907.356 Gallons, página 148 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 844.400 Gallons, página 148 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 125 años (83,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (0,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (3,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 17 años (11,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1876-1879: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1880. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1895: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1894-1896. La cifra está dentro de una suma de partes o de un reparto.
+- 1900: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1899-1901. La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1909: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1909: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1908-1910. Serie guía: el consumo publicado del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1910: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1916-1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1926: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1925. Serie guía: Mitchell, International Historical Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1927: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1928. Serie guía: Mitchell, International Historical Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1948: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1943-1947. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Canadá, las exportaciones de petróleo salen de Mitchell, International Historical Statistics en 1883-1900, 1906-1910, 1912, 1915-1917 y 1920-1922, de Darmstadter y otros, Energy in the World Economy en 1925, de BGS, World Mineral Statistics en 1928-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 142 años de la serie, 127 tienen cifra de fuente; el resto son 6 años de cota mínima, 6 años estimados, 2 años observados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1883 | 1922 | 30 | 3,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1925 | 1 | 1,9 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 22 | 136,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 204.894,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1945: cifra impresa 369.888 Long tons, página 228 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1943: cifra impresa 344.414 Long tons, página 241 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 327.753 Long tons, página 228 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 43 10^3 m.t., página 320 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 115 años (81,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,7 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 6 años (4,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (4,2 % de los años de la serie).
+- Cero impreso en la fuente: 13 años (9,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901-1904: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1905: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1904-1906. La cifra está dentro de una suma de partes o de un reparto.
+- 1911: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1910-1912. La cifra está dentro de una suma de partes o de un reparto.
+- 1913-1914: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU.. La cifra está dentro de una suma de partes o de un reparto.
+- 1918-1919: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1917-1920. La cifra está dentro de una suma de partes o de un reparto.
+- 1926: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1925. Serie guía: Mitchell, International Historical Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1927: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1928. Serie guía: Mitchell, International Historical Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Canadá, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 150 años (98,7 % de los años de la serie).
+- Sin dato: 2 años (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Canadá, la producción de gas sale de Mohr y colaboradores, proyección de combustibles fósiles en 1892-1910, de Mitchell, International Historical Statistics en 1911-1919, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 133 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1892 | 1910 | 19 | 55,2 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1911 | 1919 | 9 | 175,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 915,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 269.615,9 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 7.620,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 58.603 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 60.457 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 52.657 Million cubic feet, página 219 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 131 años (98,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Canadá, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 16.573,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 913,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 74 años (98,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Canadá, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1952-2023 y de EIA, International Energy Statistics en 2024. De los 75 años de la serie, 73 tienen cifra de fuente; el resto son 2 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1952 | 2023 | 72 | 122.440,2 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 3.128,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 73 años (97,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Canadá, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 114 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- B. R. Mitchell (por completar). International Historical Statistics.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (por completar). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.
+- U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.

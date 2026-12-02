@@ -1,0 +1,442 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Nigeria: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Nigeria: 12 series (combustible por flujo) entre 1899 y 2024; el 55,7 % de los valores es observado en la fuente, el 27,4 % derivado, el 6,4 % estimado, el 7,6 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y Energy Institute, Statistical Review of World Energy.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1900 a 1905, el consumo aparente de carbón de Nigeria es la suma de sus partes; aquí solo entra Southern Nigeria (1899-1906).
+- De 1906 a 1912, el consumo aparente de carbón de Nigeria es la suma de sus partes; aquí solo entra Southern Nigeria (1906-1913).
+- De 1915 a 1959, el consumo aparente de carbón de Nigeria es la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, el consumo aparente de carbón de Nigeria es la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2023, el consumo aparente de carbón de Nigeria es la cifra de Nigeria, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1899 a 1905, las exportaciones de carbón de Nigeria son la suma de sus partes; aquí solo entra Southern Nigeria (1899-1906).
+- De 1906 a 1912, las exportaciones de carbón de Nigeria son la suma de sus partes; aquí solo entra Southern Nigeria (1906-1913).
+- De 1915 a 1959, las exportaciones de carbón de Nigeria son la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, las exportaciones de carbón de Nigeria son la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 1969, las exportaciones de carbón de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+- De 1971 a 2024, las exportaciones de carbón de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1899 a 1905, las importaciones de carbón de Nigeria son la suma de sus partes; aquí solo entra Southern Nigeria (1899-1906).
+- De 1906 a 1912, las importaciones de carbón de Nigeria son la suma de sus partes; aquí solo entra Southern Nigeria (1906-1913).
+- De 1915 a 1959, las importaciones de carbón de Nigeria son la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, las importaciones de carbón de Nigeria son la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2024, las importaciones de carbón de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1915 a 1959, la producción de carbón de Nigeria es la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, la producción de carbón de Nigeria es la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2023, la producción de carbón de Nigeria es la cifra de Nigeria, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1962 a 2024, el consumo aparente de gas de Nigeria es la cifra de Nigeria, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- En 1960, las exportaciones de gas de Nigeria son la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 1988, las exportaciones de gas de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+- De 1999 a 2024, las exportaciones de gas de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- En 1960, las importaciones de gas de Nigeria son la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 1989, las importaciones de gas de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1962 a 2024, la producción de gas de Nigeria es la cifra de Nigeria, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1900 a 1905, el consumo aparente de petróleo de Nigeria es la suma de sus partes; aquí solo entra Southern Nigeria (1899-1906).
+- De 1906 a 1912, el consumo aparente de petróleo de Nigeria es la suma de sus partes; aquí solo entra Southern Nigeria (1906-1913).
+- De 1920 a 1959, el consumo aparente de petróleo de Nigeria es la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, el consumo aparente de petróleo de Nigeria es la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2024, el consumo aparente de petróleo de Nigeria es la cifra de Nigeria, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1944 a 1959, las exportaciones de petróleo de Nigeria son la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, las exportaciones de petróleo de Nigeria son la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2024, las exportaciones de petróleo de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1900 a 1905, las importaciones de petróleo de Nigeria son la suma de sus partes; aquí solo entra Southern Nigeria (1899-1906).
+- De 1906 a 1912, las importaciones de petróleo de Nigeria son la suma de sus partes; aquí solo entra Southern Nigeria (1906-1913).
+- De 1920 a 1959, las importaciones de petróleo de Nigeria son la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, las importaciones de petróleo de Nigeria son la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2024, las importaciones de petróleo de Nigeria son la cifra de Nigeria, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1957 a 1959, la producción de petróleo de Nigeria es la cifra de Nigeria (1914-1960), el territorio de ese tramo.
+- En 1960, la producción de petróleo de Nigeria es la cifra de Nigeria (1960-1961), el territorio de ese tramo.
+- De 1961 a 2024, la producción de petróleo de Nigeria es la cifra de Nigeria, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Nigeria, la producción de carbón sale de BGS, World Mineral Statistics en 1915-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1967 y 1969-2022, de Mitchell, International Historical Statistics en 1968 y de World Mining Data en 2023. De los 109 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1915 | 1949 | 35 | 288,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 634,3 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1968 | 1968 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| World Mining Data | 2023 | 2023 | 1 | 11,4 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 613.926 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 607.757 Long tons, página 69 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 607.652 Long tons, página 69 (lectura automática de la tabla del PDF).
+- World Mining Data, 2023: cifra impresa 481.692 metr. t, página 148 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 106 años (97,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Nigeria, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1900, 1902 y 1906-1907, de BGS, World Mineral Statistics en 1920-1944, de ONU, Estadísticas de energía (desde 1950) en 1950-1986, de UN Comtrade en 1996-1999 y de EIA, International Energy Statistics desde 2000. De los 124 años de la serie, 95 tienen cifra de fuente; el resto son 29 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1900 | 1907 | 4 | 2,4 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1944 | 25 | 12,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1986 | 37 | 6,6 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1996 | 1999 | 4 | 1,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2000 | 2024 | 25 | 8,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1937: cifra impresa 38.143 Long tons, página 108 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 37.118 Long tons, página 87 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 32.596 Long tons, página 108 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 32.988 Tons, página 128 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 27.608 Tons, página 128 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1902: cifra impresa 17.497 Tons., página 124 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 56 años (44,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 29 años (23,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 29 años (23,0 % de los años de la serie).
+- Cero impreso en la fuente: 10 años (7,9 % de los años de la serie).
+- Sin dato: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1899: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1900. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1901: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1900-1902. La cifra está dentro de una suma de partes o de un reparto.
+- 1903-1905: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1902-1906. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1912: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1915-1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945-1947: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1944. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1948: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1949: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1950. Serie guía: el consumo publicado del territorio.
+- 1987-1995: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1986-1996.
+
+## Carbón · Exportaciones
+
+En Nigeria, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1899, 1903 y 1905-1906, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1967 y 1972-1993, de UN Comtrade en 2003, 2007 y 2011 y desde 2021 y de EIA, International Energy Statistics en 2013-2020. De los 123 años de la serie, 89 tienen cifra de fuente; el resto son 28 años estimados y 6 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1899 | 1906 | 4 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 45,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1993 | 40 | 32,7 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2003 | 2024 | 7 | 4,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2013 | 2020 | 8 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 187.627 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 184.797 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 177.528 Long tons, página 79 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1899: cifra impresa 76 Tons, página 129 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1903: cifra impresa 64 Tons., página 126 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 60 Tons., página 126 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 39 años (31,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 30 años (23,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 15 años (11,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 28 años (22,2 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (4,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (4,8 % de los años de la serie).
+- Sin dato: 3 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1900-1902: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1899-1903. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1904: Recta entre dos cifras de la misma fuente, en un hueco corto. Años de anclaje: 1903-1905. La cifra está dentro de una suma de partes o de un reparto.
+- 1907: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1906. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1908-1912: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1906. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1915: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1916-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1994-1998: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1993-1999.
+- 2000-2002: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1999-2003.
+- 2004-2005: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2003-2006.
+- 2009-2010: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2008-2011.
+- 2012: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2011. Serie guía: la producción del territorio.
+
+## Carbón · Consumo aparente
+
+En Nigeria, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 122 años (98,4 % de los años de la serie).
+- Sin dato: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Nigeria, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1957-2022 y de EIA, International Energy Statistics desde 2023. De los 68 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2022 | 66 | 221.893,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 5.952,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 66 años (97,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Nigeria, las importaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1900-1907, de BGS, World Mineral Statistics en 1920-1946 y 1948-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 118 años de la serie, 110 tienen cifra de fuente; el resto son 6 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1900 | 1907 | 8 | 0,8 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 29 | 51,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 15.832,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 163.338 Long tons, página 237 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 150.917 Long tons, página 237 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1942: cifra impresa 67.832 Long tons, página 252 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1907: cifra impresa 1.442.850 Galls., página 128 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1906: cifra impresa 1.067.007 Galls., página 128 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1903: cifra impresa 531.773 Galls., página 128 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 81 años (64,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 29 años (23,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (4,8 % de los años de la serie).
+- Sin dato: 7 años (5,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1908-1912: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1907. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1947: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1946-1948. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Nigeria, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1944 y 1947 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 81 años de la serie, 75 tienen cifra de fuente; el resto son 4 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1944 | 1947 | 2 | 0,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 208.822,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 2.470 Long tons, página 228 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 0 Long tons, página 228 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (90,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (1,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (4,9 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1945-1946: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1944-1947.
+- 1948: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1947. Serie guía: BGS, World Mineral Statistics.
+- 1949: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1950. Serie guía: BGS, World Mineral Statistics.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Nigeria, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 118 años (94,4 % de los años de la serie).
+- Sin dato: 7 años (5,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Nigeria, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1962-1976 y 1979-2022 y de Energy Institute, Statistical Review of World Energy en 1977-1978 y desde 2023. De los 63 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1962 | 2022 | 59 | 29.814,5 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 1977 | 2024 | 4 | 2.867,1 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 60 años (95,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,2 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Nigeria, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Nigeria, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1999-2022 y de EIA, International Energy Statistics desde 2023. De los 55 años de la serie, 26 tienen cifra de fuente; el resto son 29 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1999 | 2022 | 24 | 15.690,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 1.229,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 24 años (36,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (3,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 29 años (44,6 % de los años de la serie).
+- Sin dato: 10 años (15,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Nigeria, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 63 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- Reichl, Christian; Schatz, Michael (2025). World Mining Data 2025, Volume 40 / World Mining Data 2026, Volume 41: Minerals Production (Iron and Ferro-Alloy Metals, Non-Ferrous Metals, Precious Metals, Industrial Minerals, Mineral Fuels). https://www.bmf.gv.at/en/topics/mining/mineral-resources-policy/wmd.html

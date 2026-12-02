@@ -1,0 +1,272 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Madagascar: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Madagascar: 8 series (combustible por flujo) entre 1911 y 2024; el 37,6 % de los valores es observado en la fuente, el 29,9 % derivado, el 6,1 % estimado, el 24,7 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1925 a 1959, el consumo aparente de carbón de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+- De 1961 a 2024, el consumo aparente de carbón de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+- En 1963, las exportaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+- En 1965, las exportaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+- De 1967 a 1968, las exportaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+- De 1970 a 1972, las exportaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+- De 1977 a 2024, las exportaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1925 a 2024, las importaciones de carbón de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1929 a 1959, la producción de carbón de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+- De 1961 a 2024, la producción de carbón de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1911 a 1918, el consumo aparente de petróleo de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+- De 1920 a 2024, el consumo aparente de petróleo de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2022, las exportaciones de petróleo de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1911 a 1918, las importaciones de petróleo de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Madagascar son la cifra de Madagascar, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1985, la producción de petróleo de Madagascar es la cifra de Madagascar, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Madagascar, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1929, de BGS, World Mineral Statistics en 1941-1946 y 1949-1955, de Our World in Data, Energy en 1957, 1963, 1965 y 1967 y de EIA, International Energy Statistics desde 1980. De los 95 años de la serie, 63 tienen cifra de fuente; el resto son 17 años con cero por regla y 15 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1929 | 1929 | 1 | 0,0 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1941 | 1955 | 13 | 0,7 | Licencia sin decidir. |
+| Our World in Data, Energy | 1957 | 1967 | 4 | 0,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1951: cifra impresa 5.380 Long tons, página 78 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1953: cifra impresa 4.493 Long tons, página 78 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1952: cifra impresa 3.504 Long tons, página 78 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 18 años (18,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 15 años (15,6 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (46,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 17 años (17,7 % de los años de la serie).
+- Sin dato: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1930-1935: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1936-1940: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1941. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1947-1948: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1946-1949. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1956: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1955. Serie guía: el consumo publicado del territorio.
+- 1964: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1963-1965. Serie guía: el consumo publicado del territorio.
+
+## Carbón · Importaciones
+
+En Madagascar, las importaciones de carbón salen de BGS, World Mineral Statistics en 1925-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2021 y de EIA, International Energy Statistics en 2022-2023. De los 100 años de la serie, 99 tienen cifra de fuente; el resto es 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 25 | 18,2 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2021 | 72 | 140,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2022 | 2023 | 2 | 23,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1926: cifra impresa 54.339 Long ton, página 98 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1930: cifra impresa 45.010 Long ton, página 102 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 43.712 Long ton, página 102 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (74,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 26 años (26,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Exportaciones
+
+En Madagascar, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 67 años de la serie, 45 tienen cifra de fuente; el resto son 22 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 2 años (2,7 % de los años de la serie).
+- Cero impreso en la fuente: 43 años (57,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 22 años (29,3 % de los años de la serie).
+- Sin dato: 8 años (10,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Consumo aparente
+
+En Madagascar, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 99 años (99,0 % de los años de la serie).
+- Sin dato: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Madagascar, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 36 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Madagascar, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1921-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 113 años de la serie, 103 tienen cifra de fuente; el resto son 5 años estimados, 3 años de espejo y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1921 | 1949 | 29 | 13,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.586,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1948: cifra impresa 31.162 , página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 31.000 , página 247 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 30.562 , página 247 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (64,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 29 años (25,4 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (2,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (1,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,4 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1912: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1913: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1912-1914. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1914-1915: Cifra espejo: lo que declaran los socios, empalmada con la serie. Año de anclaje: 1924. Serie guía: EE. UU..
+- 1916-1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1921. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Madagascar, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1966-2005 y 2018-2020. De los 73 años de la serie, 43 tienen cifra de fuente; el resto son 16 años estimados, 12 años con cero por regla y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1966 | 2020 | 43 | 167,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 43 años (58,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 16 años (21,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (16,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962-1965: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1961-1966.
+- 2006: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2005. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2007: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2001-2005. Serie guía: lo que declaran los socios comerciales.
+- 2008-2012: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2007. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2013-2017: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 2018. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2021: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2020. Serie guía: lo que declaran los socios comerciales.
+- 2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2021. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Petróleo · Consumo aparente
+
+En Madagascar, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 113 años (99,1 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

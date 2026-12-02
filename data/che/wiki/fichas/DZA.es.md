@@ -1,0 +1,449 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Argelia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Argelia: 12 series (combustible por flujo) entre 1860 y 2024; el 51,5 % de los valores es observado en la fuente, el 25,1 % derivado, el 6,8 % estimado, el 9,6 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y Energy Institute, Statistical Review of World Energy.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1885, el consumo aparente de carbón de Argelia es la cifra de Algeria, el territorio de ese tramo.
+- De 1919 a 1961, el consumo aparente de carbón de Argelia es la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2022, el consumo aparente de carbón de Argelia es la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1919 a 1961, las exportaciones de carbón de Argelia son la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 1977, las exportaciones de carbón de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+- De 1979 a 2024, las exportaciones de carbón de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 1885, las importaciones de carbón de Argelia son la cifra de Algeria, el territorio de ese tramo.
+- De 1919 a 1961, las importaciones de carbón de Argelia son la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, las importaciones de carbón de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- En 1918, la producción de carbón de Argelia es la cifra de Algeria (1902-1919), el territorio de ese tramo.
+- De 1919 a 1961, la producción de carbón de Argelia es la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2022, la producción de carbón de Argelia es la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1950 a 1961, el consumo aparente de gas de Argelia es la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, el consumo aparente de gas de Argelia es la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1950 a 1961, las exportaciones de gas de Argelia son la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, las exportaciones de gas de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1961, las importaciones de gas de Argelia son la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 1967, las importaciones de gas de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+- En 1972, las importaciones de gas de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+- De 1988 a 1989, las importaciones de gas de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1939 a 1961, la producción de gas de Argelia es la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, la producción de gas de Argelia es la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1920 a 1961, el consumo aparente de petróleo de Argelia es la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, el consumo aparente de petróleo de Argelia es la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1923 a 1961, las exportaciones de petróleo de Argelia son la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, las exportaciones de petróleo de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1920 a 1961, las importaciones de petróleo de Argelia son la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, las importaciones de petróleo de Argelia son la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1916 a 1918, la producción de petróleo de Argelia es la cifra de Algeria (1902-1919), el territorio de ese tramo.
+- De 1919 a 1961, la producción de petróleo de Argelia es la cifra de Algeria (1919-1962), el territorio de ese tramo.
+- De 1962 a 2024, la producción de petróleo de Argelia es la cifra de Algeria (1962-2025), el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Argelia, la producción de carbón sale de Mitchell, International Historical Statistics en 1918-1919, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1999 y de Our World in Data, Energy en 2000-2016. De los 105 años de la serie, 99 tienen cifra de fuente; el resto son 6 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1918 | 1919 | 2 | 0,4 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 54,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 1999 | 50 | 93,1 | Las cifras pueden publicarse citando la fuente. |
+| Our World in Data, Energy | 2000 | 2016 | 17 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 261.000 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 219.070 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 211.496 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 81 años (77,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,0 % de los años de la serie).
+- Cero impreso en la fuente: 17 años (16,2 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Argelia, las importaciones de carbón salen de BGS, World Mineral Statistics en 1920-1944 y 1950-1959 y de ONU, Estadísticas de energía (desde 1950) en 1960-2022. De los 132 años de la serie, 98 tienen cifra de fuente; el resto son 22 años estimados, 10 años de cota mínima y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1959 | 35 | 526,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1960 | 2022 | 63 | 733,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1944: cifra impresa 870.000 Long tons (heredada de la tabla madre), página 94 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1933: cifra impresa 644.458 Long tons, página 111 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1943: cifra impresa 630.000 Long tons (heredada de la tabla madre), página 94 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 66 años (40,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 25 años (15,2 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,2 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (6,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 22 años (13,3 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (4,2 % de los años de la serie).
+- Sin dato: 33 años (20,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1869-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1885: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945-1946: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1947: Tendencia del índice de la región, anclada en dos cifras. Además: elevada a la cota que declaran los socios cuando la estimación quedaba por debajo. Años de anclaje: 1944-1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1948-1949: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1950. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Argelia, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1922-1923, 1931-1932, 1934-1938, 1944 y 1947-1960, de Darmstadter y otros, Energy in the World Economy en 1925 y 1961 y de EIA, International Energy Statistics desde 1980. De los 105 años de la serie, 71 tienen cifra de fuente; el resto son 20 años estimados, 9 años de cota mínima y 5 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1960 | 24 | 103,5 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1961 | 2 | 0,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1935: cifra impresa 914.176 Long tons, página 99 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 809.009 Long tons, página 104 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 723.085 Long tons, página 104 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 15 10^3 m.t. coal equiv., página 379 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1961: cifra impresa 0 10^3 m.t. coal equiv., página 380 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 22 años (20,8 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 9 años (8,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 20 años (18,9 % de los años de la serie).
+- Cero impreso en la fuente: 48 años (45,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (4,7 % de los años de la serie).
+- Sin dato: 1 año (0,9 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1919-1920: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1922. Serie guía: la producción del territorio.
+- 1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1924: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1923. Serie guía: la producción del territorio.
+- 1926-1928: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1925. Serie guía: la producción del territorio.
+- 1929-1930: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1931. Serie guía: la producción del territorio.
+- 1933: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: la producción del territorio.
+- 1939-1943: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1938-1944.
+- 1945-1946: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1944-1947.
+- 1962: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1964-1968: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1969-1970: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1968-1971. Serie guía: la producción del territorio.
+- 1971-1972: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1973: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1972-1974.
+- 1976: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Argelia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 130 años (79,8 % de los años de la serie).
+- Sin dato: 33 años (20,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Argelia, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1916-1920, de BGS, World Mineral Statistics en 1921-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 109 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1916 | 1920 | 5 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1921 | 1949 | 29 | 0,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 155.433,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 5.109,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1929: cifra impresa 3.000 Long tons, página 238 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1930: cifra impresa 2.376 Long tons, página 238 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1925: cifra impresa 1.793 Long tons, página 229 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1919: cifra impresa 1 (thousand metric tons), página 153 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1920: cifra impresa 1 (thousand metric tons), página 153 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1916: cifra impresa 1 (thousand metric tons), página 153 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 76 años (69,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 33 años (30,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Argelia, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1922-1931, 1933-1940 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 105 años de la serie, 97 tienen cifra de fuente; el resto son 6 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1949 | 24 | 204,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 3.358,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 483.819 Long tons (heredada de la tabla madre), página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 457.550 Long tons (heredada de la tabla madre), página 246 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 380.121 Long tons (heredada de la tabla madre), página 246 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (69,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 24 años (22,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 6 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1922. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1932: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1931-1933. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1941-1942: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1940-1944. Serie guía: BGS, World Mineral Statistics.
+- 1943: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1940-1944. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Argelia, las exportaciones de petróleo salen de Imperial Institute, Statistical Summary (lectura anterior) en 1923, de Darmstadter y otros, Energy in the World Economy en 1925 y 1929, de BGS, World Mineral Statistics en 1931-1932, 1934-1938 y 1944-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 102 años de la serie, 89 tienen cifra de fuente; el resto son 11 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1923 | 1 | 0,0 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1925 | 1929 | 2 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1931 | 1949 | 13 | 0,4 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 132.830,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 206.712 Gallon, página 215 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1932: cifra impresa 2.138 Long tons, página 282 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 1.044 Long tons, página 282 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 743 Long tons, página 299 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1929: cifra impresa 4 10^3 m.t., página 379 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1925: cifra impresa 0 10^3 m.t., página 379 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (71,6 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 13 años (12,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (2,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 11 años (10,8 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1924: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1923-1925.
+- 1926-1928: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1925-1929.
+- 1930: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1929. Serie guía: la producción del territorio.
+- 1933: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1932-1934. Serie guía: la producción del territorio.
+- 1939-1943: Tendencia de un flujo emparentado del mismo territorio, anclada en dos cifras. Años de anclaje: 1938-1944. Serie guía: la producción del territorio.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Argelia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 105 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Argelia, la producción de gas sale de Etemad y Luciani, World Energy Production en 1939-1960, de ONU, Estadísticas de energía (desde 1950) en 1961-2022 y de Energy Institute, Statistical Review of World Energy desde 2023. De los 86 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1939 | 1960 | 22 | 64,7 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1961 | 2022 | 62 | 107.569,9 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2023 | 2024 | 2 | 7.193,2 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1959: cifra impresa 120 (millions cubic meters), página 123 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1960: cifra impresa 5.143 TERAJOULES, página 298 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1958: cifra impresa 110 (millions cubic meters), página 123 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 62 años (72,1 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 24 años (27,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Argelia, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 21 años (52,5 % de los años de la serie).
+- Sin dato: 19 años (47,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Argelia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1964-2022 y de EIA, International Energy Statistics desde 2023. De los 75 años de la serie, 61 tienen cifra de fuente; el resto son 14 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 59 | 66.263,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 3.587,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 61 años (81,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 14 años (18,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Argelia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 75 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Our World in Data (OWID) (2025). Data on Energy by Our World in Data. Our World in Data (OWID). https://github.com/owid/energy-data
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

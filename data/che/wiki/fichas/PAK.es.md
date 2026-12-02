@@ -1,0 +1,406 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Pakistán: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Pakistán: 12 series (combustible por flujo) entre 1893 y 2024; el 39,3 % de los valores es observado en la fuente, el 15,5 % derivado, el 2,5 % estimado, el 5,7 % cero (publicado o por regla) y el 32,9 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), Energy Institute, Statistical Review of World Energy y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1893 a 1913, el consumo aparente de carbón de Pakistán es el 2,0 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de carbón de Pakistán es el 2,0 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de carbón de Pakistán es el 2,0 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1949 a 1970, el consumo aparente de carbón de Pakistán es el 89,1 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 22 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, el consumo aparente de carbón de Pakistán es la cifra de Pakistan, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1964 a 1970, las exportaciones de carbón de Pakistán son la cifra de Pakistan (1949-1971), el territorio de ese tramo.
+- De 1971 a 2024, las exportaciones de carbón de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1949 a 1970, las importaciones de carbón de Pakistán son la cifra de Pakistan (1949-1971), el territorio de ese tramo.
+- De 1971 a 2024, las importaciones de carbón de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1893 a 1913, la producción de carbón de Pakistán es el 1,7 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de carbón de Pakistán es el 1,7 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, la producción de carbón de Pakistán es el 1,7 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, la producción de carbón de Pakistán es el 100,0 % del de Pakistan (1947-1949), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 23 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1949 a 1970, la producción de carbón de Pakistán es el 100,0 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 22 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, la producción de carbón de Pakistán es la cifra de Pakistan, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1955 a 1970, el consumo aparente de gas de Pakistán es el 88,4 % del de Pakistan (1949-1971), con la cuota de 1972 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1972 a 2024, el consumo aparente de gas de Pakistán es la cifra de Pakistan, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1972 a 1975, las exportaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- En 1982, las exportaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- En 1985, las exportaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- De 1987 a 1989, las exportaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1950 a 1970, las importaciones de gas de Pakistán son la cifra de Pakistan (1949-1971), el territorio de ese tramo.
+- De 1972 a 1975, las importaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- De 1979 a 1981, las importaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- En 1984, las importaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- De 1988 a 1989, las importaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+- De 2013 a 2024, las importaciones de gas de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1955 a 1970, la producción de gas de Pakistán es el 85,7 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, la producción de gas de Pakistán es la cifra de Pakistan, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1893 a 1913, el consumo aparente de petróleo de Pakistán es el 13,9 % del de India (1893-1914), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 78 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, el consumo aparente de petróleo de Pakistán es el 13,9 % del de India (1914-1937), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 57 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, el consumo aparente de petróleo de Pakistán es el 14,6 % del de India (1937-1947), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 34 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, el consumo aparente de petróleo de Pakistán es el 81,5 % del de Pakistan (1947-1949), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 23 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1950 a 1970, el consumo aparente de petróleo de Pakistán es el 81,5 % del de Pakistan (1949-1971), con la cuota de 1971 aplicada a todos los años. La cuota queda a una distancia de hasta 21 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, el consumo aparente de petróleo de Pakistán es la cifra de Pakistan, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1957 a 1970, las exportaciones de petróleo de Pakistán son la cifra de Pakistan (1949-1971), el territorio de ese tramo.
+- De 1971 a 2024, las exportaciones de petróleo de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1950 a 1970, las importaciones de petróleo de Pakistán son la cifra de Pakistan (1949-1971), el territorio de ese tramo.
+- De 1971 a 2024, las importaciones de petróleo de Pakistán son la cifra de Pakistan, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1893 a 1913, la producción de petróleo de Pakistán es el 4,6 % del de India (1893-1914), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 80 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1914 a 1936, la producción de petróleo de Pakistán es entre el 4,6 % y el 5,1 % del de India (1914-1937), con las cuotas de 1973. La cuota queda a una distancia de hasta 59 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1937 a 1947, la producción de petróleo de Pakistán es el 5,1 % del de India (1937-1947), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 36 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- En 1948, la producción de petróleo de Pakistán es el 98,8 % del de Pakistan (1947-1949), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 25 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1949 a 1970, la producción de petróleo de Pakistán es el 98,8 % del de Pakistan (1949-1971), con la cuota de 1973 aplicada a todos los años. La cuota queda a una distancia de hasta 24 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1971 a 2024, la producción de petróleo de Pakistán es la cifra de Pakistan, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Pakistán, la producción de carbón sale de Mitchell, International Historical Statistics en 1893-1912 y 1971, de BGS, World Mineral Statistics en 1913-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-1970 y 1972-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 132 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1893 | 1971 | 21 | 82,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 37 | 297,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 73 | 3.881,3 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 305,2 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 30.144.505 Long tons, página 69 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1946: cifra impresa 29.709.346 Long tons, página 69 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1941: cifra impresa 29.463.742 Long tons, página 71 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 52 años (39,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 78 años (59,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Pakistán, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1950-1970, 1972-2006, 2008-2012 y 2014-2022 y de EIA, International Energy Statistics en 2007 y 2013 y desde 2023. De los 76 años de la serie, 74 tienen cifra de fuente; el resto son 1 año estimado y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 70 | 4.441,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2007 | 2024 | 4 | 789,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 73 años (96,1 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (1,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1949: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1950. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada).
+- 1971: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1972-1976. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Exportaciones
+
+En Pakistán, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1964-1970, 2002-2006, 2008-2012 y 2014-2022 y de EIA, International Energy Statistics en 2007 y 2013 y desde 2023. De los 61 años de la serie, 30 tienen cifra de fuente; el resto son 14 años estimados, 12 años con cero por regla, 3 años de espejo y 2 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2022 | 26 | 1,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2007 | 2024 | 4 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 24 años (39,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (4,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (3,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 14 años (23,0 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (9,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (19,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1971: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1970-1972.
+- 1972: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1973-1974: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1972-1975.
+- 1978-1987: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1977-1988.
+- 1988: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1989: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1988-1990.
+- 1994: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2002-2004. Serie guía: lo que declaran los socios comerciales.
+- 1996: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2002-2006. Serie guía: lo que declaran los socios comerciales.
+- 1999: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2002-2006. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Pakistán, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 54 años (40,9 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 77 años (58,3 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Pakistán, la producción de petróleo sale de Mitchell, International Historical Statistics en 1893-1912 y 1920, de BGS, World Mineral Statistics en 1913-1919, 1921-1949 y 1971, de ONU, Estadísticas de energía (desde 1950) en 1950-1970 y 1972-2022 y de EIA, International Energy Statistics desde 2023. De los 132 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1893 | 1920 | 21 | 18,2 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1971 | 37 | 90,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 5.984,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 274,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 127.190 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 65.721 Long tons, página 217 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1921: cifra impresa 1.247.687 Long tons, página 272 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 52 años (39,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 78 años (59,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Pakistán, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1950-1970 y 1972-2022 y de Mitchell, International Historical Statistics en 1971. De los 75 años de la serie, 73 tienen cifra de fuente; el resto son 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 72 | 29.338,4 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1971 | 1971 | 1 | 172,5 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 72 años (96,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Pakistán, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1957-1970 y 1972-2022. De los 68 años de la serie, 65 tienen cifra de fuente; el resto son 3 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1957 | 2022 | 65 | 1.528,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 65 años (95,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 3 años (4,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1971: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1972-1976. Serie guía: lo que declaran los socios comerciales.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Pakistán, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 54 años (40,9 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 77 años (58,3 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Pakistán, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1955-1970 y 1972-2022 y de Energy Institute, Statistical Review of World Energy en 1971 y desde 2023. De los 70 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1955 | 2022 | 67 | 33.840,3 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 1971 | 2024 | 3 | 1.640,2 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 51 años (72,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 3 años (4,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 16 años (22,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Pakistán, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2013-2022. De los 43 años de la serie, 10 tienen cifra de fuente; el resto son 31 años con cero por regla y 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2013 | 2022 | 10 | 2.010,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 10 años (13,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (2,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 31 años (41,3 % de los años de la serie).
+- Sin dato: 32 años (42,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Pakistán, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 9 años (50,0 % de los años de la serie).
+- Sin dato: 9 años (50,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Pakistán, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 53 años (75,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 16 años (22,9 % de los años de la serie).
+- Sin dato: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

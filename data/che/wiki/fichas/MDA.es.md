@@ -1,0 +1,392 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Moldavia: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Moldavia: 12 series (combustible por flujo) entre 1901 y 2024; el 25,8 % de los valores es observado en la fuente, el 13,7 % derivado, el 2,5 % estimado, el 12,3 % cero (publicado o por regla) y el 21,3 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y UN Comtrade.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1940 a 1944, el consumo aparente de carbón de Moldavia es el 0,4 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, el consumo aparente de carbón de Moldavia es el 0,4 % del de USSR (1945-1991), con la cuota de 1991 aplicada a todos los años. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2024, el consumo aparente de carbón de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1992 a 2024, las exportaciones de carbón de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1992 a 2024, las importaciones de carbón de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- En 1913, la producción de carbón de Moldavia es el 0,0 % del de Russian Empire (1905-1914), con la cuota de 1913 aplicada a todos los años. Fuente de la cuota: Narodnoe khozyaistvo SSSR, carbón por república de 1913 (1961, p. 206).
+- De 1992 a 2024, la producción de carbón de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1945 a 1991, el consumo aparente de gas de Moldavia es entre el 0,6 % y el 0,6 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2023, el consumo aparente de gas de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1992 a 1998, las exportaciones de gas de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+- De 2000 a 2008, las exportaciones de gas de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+- De 2016 a 2018, las exportaciones de gas de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+- En 2021, las exportaciones de gas de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1992 a 2023, las importaciones de gas de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1992 a 2024, la producción de gas de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1940 a 1944, el consumo aparente de petróleo de Moldavia es el 0,9 % del de USSR (1940-1945), con la cuota de 1992 aplicada a todos los años. La cuota queda a una distancia de hasta 52 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1945 a 1991, el consumo aparente de petróleo de Moldavia es entre el 0,9 % y el 0,9 % del de USSR (1945-1991), con las cuotas de 1991. La cuota queda a una distancia de hasta 46 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 15 sucesores.
+- De 1992 a 2023, el consumo aparente de petróleo de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1992 a 2024, las exportaciones de petróleo de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1992 a 2024, las importaciones de petróleo de Moldavia son la cifra de Moldova, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- En 1901, la producción de petróleo de Moldavia es el 0,0 % del de Russian Empire (1856-1905), con la cuota de 1901 aplicada a todos los años. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901.
+- En 1909, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1901-1909. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1901; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909.
+- En 1910, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1909-1910. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1909; The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1910.
+- En 1911, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1910-1911. Fuente de la cuota: The Statesman's Year-Book, ediciones 1913, campos de petróleo de 1910; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1911.
+- En 1912, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1911-1912. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1911; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1912.
+- En 1913, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1905-1914), con la cuota interpolada entre los años 1912-1913. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1912; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1913.
+- En 1914, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1913-1914. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1913; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1914.
+- En 1915, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russian Empire (1914-1917), con la cuota interpolada entre los años 1914-1915. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1914; The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915.
+- En 1917, la producción de petróleo de Moldavia es entre el 0,0 % y el 0,0 % del de Russia (1917-1918), con la cuota interpolada entre los años 1915-1917. Fuente de la cuota: The Statesman's Year-Book, ediciones 1919, campos de petróleo de 1915; The Statesman's Year-Book, ediciones 1921, campos de petróleo de 1917.
+- De 1992 a 1999, la producción de petróleo de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+- De 2004 a 2023, la producción de petróleo de Moldavia es la cifra de Moldova, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Moldavia, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1913 y de EIA, International Energy Statistics desde 1992. De los 34 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1913 | 1913 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1992 | 2024 | 33 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1913: cifra impresa 36.376 (thousand metric tons), página 102 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Cero impreso en la fuente: 33 años (29,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (0,9 % de los años de la serie).
+- Sin dato: 78 años (69,6 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Moldavia, las importaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023 y de EIA, International Energy Statistics en 2024. De los 33 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 275,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (97,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Exportaciones
+
+En Moldavia, las exportaciones de carbón salen de ONU, Estadísticas de energía (desde 1950) en 1992 y de UN Comtrade en 1994, 1996, 2002-2007, 2010 y 2013-2015 y desde 2019. De los 33 años de la serie, 19 tienen cifra de fuente; el resto son 9 años estimados y 5 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 1992 | 1 | 3,6 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 1994 | 2024 | 18 | 0,2 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (3,0 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 18 años (54,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 9 años (27,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 5 años (15,2 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1993: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1992. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1995: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1994-1996. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1997-1998: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1996-1999.
+- 2000-2001: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1999-2002.
+- 2008: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2007-2009.
+- 2017-2018: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2016-2019.
+
+## Carbón · Consumo aparente
+
+En Moldavia, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 33 años (38,8 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (61,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Moldavia, la producción de petróleo sale de Etemad y Luciani, World Energy Production en 1901 y 1909-1912, de BGS, World Mineral Statistics en 1913-1915 y 1917, de Mitchell, International Historical Statistics en 1994-1998 y de ONU, Estadísticas de energía (desde 1950) desde 2004. De los 37 años de la serie, 34 tienen cifra de fuente; el resto son 3 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1901 | 1912 | 5 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1913 | 1917 | 4 | 0,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1994 | 1998 | 5 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 2004 | 2023 | 20 | 6,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 8.976.337 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 9.574.360 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1915: cifra impresa 9.792.580 long tons)., página 70 (dos lectores automáticos independientes que coinciden).
+- Etemad y Luciani, World Energy Production, 1901: cifra impresa 11.564 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1909: cifra impresa 9.176 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1910: cifra impresa 9.541 (thousand metric tons), página 162 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (16,3 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (4,1 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (9,8 % de los años de la serie).
+- Sin dato: 86 años (69,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Moldavia, las importaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1992-2023. De los 33 años de la serie, 32 tienen cifra de fuente; el resto es 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 1.254,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (97,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (3,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Moldavia, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1993 y 2000-2023. De los 33 años de la serie, 25 tienen cifra de fuente; el resto son 7 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1993 | 2023 | 25 | 21,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 23 años (69,7 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 7 años (21,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (3,0 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (6,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1992: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1993. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1994-1999: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1993-2005. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Moldavia, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 32 años (38,1 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 52 años (61,9 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Moldavia, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 2004-2023 y de EIA, International Energy Statistics en 2024. De los 33 años de la serie, 21 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2004 | 2023 | 20 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 20 años (60,6 % de los años de la serie).
+- Cero impreso en la fuente: 1 año (3,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (36,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Moldavia, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) desde 1992. De los 32 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1992 | 2023 | 32 | 1.535,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 32 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Moldavia, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2000-2007. De los 20 años de la serie, 8 tienen cifra de fuente; el resto son 12 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2000 | 2007 | 8 | 0,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 4 años (13,3 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (13,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 12 años (40,0 % de los años de la serie).
+- Sin dato: 10 años (33,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Moldavia, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 32 años (40,5 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 47 años (59,5 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú (por completar). Narodnoe khozyaistvo SSSR (Народное хозяйство СССР), anuario estadístico de la URSS. Tsentral'noe statisticheskoe upravlenie (TsSU) pri Sovete Ministrov SSSR, Moscú.
+- Macmillan and Co., Londres (portadas de 1873 y 1875: editor Frederick Martin) (1867-1869). The Statesman's Year-Book: Statistical and Historical Annual of the States of the Civilised World (Macmillan, Londres). Macmillan and Co., Londres (portadas de 1873 y 1875: editor Frederick Martin).
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

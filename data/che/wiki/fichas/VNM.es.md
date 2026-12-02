@@ -1,0 +1,437 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Vietnam: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Vietnam: 12 series (combustible por flujo) entre 1867 y 2024; el 38,5 % de los valores es observado en la fuente, el 18,3 % derivado, el 7,1 % estimado, el 7,2 % cero (publicado o por regla) y el 8,1 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 1.265 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1867 a 1886, el consumo aparente de carbón de Vietnam es la suma de sus partes; aquí solo entra French Cochinchina.
+- De 1920 a 1953, el consumo aparente de carbón de Vietnam es el 100,0 % del de French Indochina, con la cuota de 1976 aplicada a todos los años. La cuota queda a una distancia de hasta 56 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1975 a 2024, el consumo aparente de carbón de Vietnam es la cifra de Vietnam, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1955 a 1974, las exportaciones de carbón de Vietnam son la suma de sus partes; aquí solo entra Republic of Vietnam (South Vietnam).
+- De 1975 a 2024, las exportaciones de carbón de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1867 a 1886, las importaciones de carbón de Vietnam son la suma de sus partes; aquí solo entra French Cochinchina.
+- De 1955 a 1974, las importaciones de carbón de Vietnam son la suma de sus partes; aquí solo entra Republic of Vietnam (South Vietnam).
+- De 1977 a 1979, las importaciones de carbón de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+- De 1990 a 2024, las importaciones de carbón de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1892 a 1953, la producción de carbón de Vietnam es la cifra de Vietnam (French Indochina): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1955 a 1967, la producción de carbón de Vietnam es la suma de 2 territorios históricos: Democratic Republic of Vietnam (North Vietnam) + Republic of Vietnam (South Vietnam).
+- De 1975 a 2024, la producción de carbón de Vietnam es la cifra de Vietnam, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1981 a 2024, el consumo aparente de gas de Vietnam es la cifra de Vietnam, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1981 a 2000, las exportaciones de gas de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+- De 2004 a 2017, las exportaciones de gas de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1981 a 1989, las importaciones de gas de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+- De 2023 a 2024, las importaciones de gas de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1981 a 2024, la producción de gas de Vietnam es la cifra de Vietnam, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1907 a 1909, el consumo aparente de petróleo de Vietnam es el 97,2 % del de French Indochina, con la cuota de 1909 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- En 1910, el consumo aparente de petróleo de Vietnam es entre el 97,2 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1909-1910. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- En 1911, el consumo aparente de petróleo de Vietnam es entre el 97,2 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1910-1911. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- En 1912, el consumo aparente de petróleo de Vietnam es entre el 97,2 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1911-1912. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- En 1913, el consumo aparente de petróleo de Vietnam es entre el 97,2 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1912-1913. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- En 1914, el consumo aparente de petróleo de Vietnam es entre el 97,2 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1913-1914. Fuente de la cuota: datos propios de 1 de 3 sucesores.
+- De 1915 a 1918, el consumo aparente de petróleo de Vietnam es entre el 97,2 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1914-1975. Fuente de la cuota: datos propios de 1 de 3 sucesores; datos propios de todos los sucesores.
+- De 1920 a 1953, el consumo aparente de petróleo de Vietnam es entre el 96,9 % y el 97,2 % del de French Indochina, con la cuota interpolada entre los años 1914-1975. La cuota queda a una distancia de hasta 30 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 3 sucesores; datos propios de todos los sucesores.
+- De 1955 a 1974, el consumo aparente de petróleo de Vietnam es la suma de sus partes; aquí solo entra Republic of Vietnam (South Vietnam).
+- De 1975 a 2024, el consumo aparente de petróleo de Vietnam es la cifra de Vietnam, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1970 a 1974, las exportaciones de petróleo de Vietnam son la suma de sus partes; aquí solo entra Republic of Vietnam (South Vietnam).
+- De 1975 a 1978, las exportaciones de petróleo de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+- De 1980 a 2024, las exportaciones de petróleo de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1955 a 1974, las importaciones de petróleo de Vietnam son la suma de sus partes; aquí solo entra Republic of Vietnam (South Vietnam).
+- De 1975 a 2024, las importaciones de petróleo de Vietnam son la cifra de Vietnam, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- En 1950, la producción de petróleo de Vietnam es el 100,0 % del de French Indochina, con la cuota de 1986 aplicada a todos los años. La cuota queda a una distancia de hasta 36 años del año que se reparte. Fuente de la cuota: datos propios de todos los sucesores.
+- De 1970 a 1974, la producción de petróleo de Vietnam es la suma de sus partes; aquí solo entra Republic of Vietnam (South Vietnam).
+- De 1986 a 2024, la producción de petróleo de Vietnam es la cifra de Vietnam, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Vietnam, la producción de carbón sale de Mohr y colaboradores, proyección de combustibles fósiles en 1892-1897, de Mitchell, International Historical Statistics en 1898-1953, de BGS, World Mineral Statistics en 1955-1967, de ONU, Estadísticas de energía (desde 1950) en 1975-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 125 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mohr y colaboradores, proyección de combustibles fósiles | 1892 | 1897 | 6 | 0,0 | Licencia sin decidir. |
+| Mitchell, International Historical Statistics | 1898 | 1953 | 56 | 1.264,7 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1955 | 1967 | 13 | 857,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1975 | 2023 | 49 | 24.807,9 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 1.027,6 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1965: cifra impresa 3.500.000 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1966: cifra impresa 3.500.000 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1962: cifra impresa 3.413.000 Long tons, página 86 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 118 años (88,7 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (4,5 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 1 año (0,8 % de los años de la serie).
+- Sin dato: 8 años (6,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1955: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1956. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Importaciones
+
+En Vietnam, las importaciones de carbón salen de BGS, World Mineral Statistics en 1955-1965, de ONU, Estadísticas de energía (desde 1950) en 1977-1979, 2005-2012 y 2014-2022 y de EIA, International Energy Statistics en 1992-1994 y 2013 y desde 2023. De los 78 años de la serie, 37 tienen cifra de fuente; el resto son 35 años estimados, 4 años de cota mínima y 2 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1955 | 1965 | 11 | 7,6 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1977 | 2022 | 20 | 5.384,3 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1992 | 2024 | 6 | 2.059,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1958: cifra impresa 63.469 Long tons, página 105 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1956: cifra impresa 59.950 Long tons, página 105 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1957: cifra impresa 47.938 Long tons, página 105 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 26 años (16,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 3 años (1,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 4 años (2,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 35 años (22,2 % de los años de la serie).
+- Cero impreso en la fuente: 7 años (4,4 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (1,3 % de los años de la serie).
+- Sin dato: 80 años (50,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1868-1870: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1871. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1871-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1873-1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido. La cifra está dentro de una suma de partes o de un reparto.
+- 1880-1886: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1966-1974: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1965. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1995: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1994. Serie guía: EIA, International Energy Statistics.
+- 1996: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1994. Serie guía: el consumo publicado del territorio.
+- 1997: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1994. Serie guía: EIA, International Energy Statistics.
+- 1998: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1994. Serie guía: el consumo publicado del territorio.
+- 1999: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1994. Serie guía: EIA, International Energy Statistics.
+- 2000: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 2005. Serie guía: el consumo publicado del territorio.
+- 2001-2004: Retropolación antes de la primera cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 2005. Serie guía: EIA, International Energy Statistics.
+
+## Carbón · Exportaciones
+
+En Vietnam, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1955-1961, de ONU, Estadísticas de energía (desde 1950) en 1975-2012 y 2014-2022 y de EIA, International Energy Statistics en 2013 y desde 2023. De los 70 años de la serie, 57 tienen cifra de fuente; el resto son 13 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1955 | 1961 | 7 | 4,3 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1975 | 2022 | 47 | 6.176,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2013 | 2024 | 3 | 457,7 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1955: cifra impresa 163.799 Long tons, página 96 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1957: cifra impresa 411 Long tons, página 96 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1961: cifra impresa 68 Long tons, página 99 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 52 años (74,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 13 años (18,6 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (5,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962-1964: Prolongación después de la última cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1961. Serie guía: la producción del territorio. La cifra está dentro de una suma de partes o de un reparto.
+- 1965-1974: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1961. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Consumo aparente
+
+En Vietnam, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 70 años (44,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 34 años (21,5 % de los años de la serie).
+- Sin dato: 54 años (34,2 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Vietnam, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1986-2023 y de EIA, International Energy Statistics en 2024. De los 45 años de la serie, 39 tienen cifra de fuente; el resto son 6 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1986 | 2023 | 38 | 19.047,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 356,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 38 años (50,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 6 años (8,0 % de los años de la serie).
+- Sin dato: 30 años (40,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Vietnam, las importaciones de petróleo salen de Darmstadter y otros, Energy in the World Economy en 1955 y 1957, de BGS, World Mineral Statistics en 1960-1965 y de ONU, Estadísticas de energía (desde 1950) en 1970-2023. De los 70 años de la serie, 62 tienen cifra de fuente; el resto son 7 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy | 1955 | 1957 | 2 | 28,9 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1960 | 1965 | 6 | 145,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2023 | 54 | 18.990,8 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1965: cifra impresa 724.250 Long tons, página 293 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1963: cifra impresa 570.800 Long tons, página 301 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1964: cifra impresa 571.274 Long tons, página 293 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1957: cifra impresa 386 10^3 m.t., página 372 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1955: cifra impresa 297 10^3 m.t., página 372 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 62 años (88,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (10,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1956: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1955-1957. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1958: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1957. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1959: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1960. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1966-1967: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1965. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1968-1969: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1970. Serie guía: el índice de Asia (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Vietnam, las exportaciones de petróleo salen de EIA, International Energy Statistics en 1980-1983 y de ONU, Estadísticas de energía (desde 1950) en 1984-2022. De los 54 años de la serie, 43 tienen cifra de fuente; el resto son 7 años con cero por regla, 2 años de espejo, 1 año de cota mínima y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 1983 | 4 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1984 | 2022 | 39 | 15.343,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 37 años (67,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (3,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,8 % de los años de la serie).
+- Cero impreso en la fuente: 6 años (10,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 7 años (12,7 % de los años de la serie).
+- Sin dato: 1 año (1,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1975: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1976: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1975-1977.
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Vietnam, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 70 años (59,3 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 46 años (39,0 % de los años de la serie).
+- Sin dato: 2 años (1,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Vietnam, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1981-1988 y 1992-2023 y de Energy Institute, Statistical Review of World Energy en 1989-1991 y 2024. De los 44 años de la serie, todos tienen cifra de fuente.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1981 | 2023 | 40 | 6.454,1 | Las cifras pueden publicarse citando la fuente. |
+| Energy Institute, Statistical Review of World Energy | 1989 | 2024 | 4 | 229,8 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 40 años (90,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (2,3 % de los años de la serie).
+- Cero impreso en la fuente: 3 años (6,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Vietnam, las importaciones de gas salen de EIA, International Energy Statistics desde 2023. De los 11 años de la serie, 2 tienen cifra de fuente; el resto son 9 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 17,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 2 años (4,5 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 9 años (20,5 % de los años de la serie).
+- Sin dato: 33 años (75,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Vietnam, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2004-2008. De los 34 años de la serie, 5 tienen cifra de fuente; el resto son 22 años con cero por regla y 7 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2004 | 2008 | 5 | 184,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 5 años (13,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 7 años (18,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 22 años (59,5 % de los años de la serie).
+- Sin dato: 3 años (8,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 2009-2015: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 2008-2016.
+
+## Gas · Consumo aparente
+
+En Vietnam, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 44 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Mohr y colaboradores (por completar). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

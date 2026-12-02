@@ -1,0 +1,333 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Curaçao: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Curaçao: 12 series (fuel by flow) between 1901 and 2022; 6.0 % of the values are observed in the source, 7.3 % derived, 5.2 % estimated, 23.8 % zero (published or by rule) and 44.1 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950) and UN Comtrade.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1901 to 1922, apparent coal consumption in Curaçao is 1.5 % of that of Dutch Caribbean (colonial), with the 1966 share applied to all years. The share lies up to 65 years from the year being apportioned. Source of the share: own data of all the successors.
+- In 1930, apparent coal consumption in Curaçao is 1.5 % of that of Dutch Caribbean (colonial), with the 1966 share applied to all years. The share lies up to 36 years from the year being apportioned. Source of the share: own data of all the successors.
+- In 1933, apparent coal consumption in Curaçao is 1.5 % of that of Dutch Caribbean (colonial), with the 1966 share applied to all years. The share lies up to 33 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1935 to 1950, apparent coal consumption in Curaçao is 1.5 % of that of Dutch Caribbean (colonial), with the 1966 share applied to all years. The share lies up to 31 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1952 to 1960, apparent coal consumption in Curaçao is 1.5 % of that of Dutch Caribbean (colonial), with the 1966 share applied to all years. Source of the share: own data of all the successors.
+- From 1961 to 1985, apparent coal consumption in Curaçao is 1.5 % of that of Netherlands Antilles, with the 1993 share applied to all years. The share lies up to 32 years from the year being apportioned. Source of the share: own data of 1 of 4 successors.
+- From 1986 to 1997, apparent coal consumption in Curaçao is 1.5 % of that of Netherlands Antilles, with the 2012 share applied to all years. The share lies up to 26 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1999 to 2003, apparent coal consumption in Curaçao is 1.5 % of that of Netherlands Antilles, with the 2012 share applied to all years. Source of the share: own data of all the successors.
+- From 2005 to 2010, apparent coal consumption in Curaçao is 1.5 % of that of Netherlands Antilles, with the 2012 share applied to all years. Source of the share: own data of all the successors.
+- From 2011 to 2012, apparent coal consumption in Curaçao is the figure of Curaçao, the territory of that stretch.
+- From 2014 to 2017, apparent coal consumption in Curaçao is the figure of Curaçao, the territory of that stretch.
+- From 2019 to 2022, apparent coal consumption in Curaçao is the figure of Curaçao, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 2012 to 2019, coal exports in Curaçao are the figure of Curaçao, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 2011 to 2022, coal imports in Curaçao are the figure of Curaçao, the territory of that stretch.
+
+**Coal · Production**
+
+- From 2012 to 2022, coal production in Curaçao is the figure of Curaçao, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 2015 to 2022, apparent gas consumption in Curaçao is the figure of Curaçao, the territory of that stretch.
+
+**Gas · Exports**
+
+- From 2015 to 2017, gas exports in Curaçao are the figure of Curaçao, the territory of that stretch.
+- From 2019 to 2022, gas exports in Curaçao are the figure of Curaçao, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 2015 to 2022, gas imports in Curaçao are the figure of Curaçao, the territory of that stretch.
+
+**Gas · Production**
+
+- From 2015 to 2022, gas production in Curaçao is the figure of Curaçao, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1920 to 1927, apparent oil consumption in Curaçao is 83.7 % of that of Dutch Caribbean (colonial), with the 1961 share applied to all years. The share lies up to 41 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1929 to 1947, apparent oil consumption in Curaçao is 83.7 % of that of Dutch Caribbean (colonial), with the 1961 share applied to all years. The share lies up to 32 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1949 to 1960, apparent oil consumption in Curaçao is 83.7 % of that of Dutch Caribbean (colonial), with the 1961 share applied to all years. Source of the share: own data of all the successors.
+- From 1961 to 1985, apparent oil consumption in Curaçao is 83.7 % of that of Netherlands Antilles, with the 1986 share applied to all years. The share lies up to 25 years from the year being apportioned. Source of the share: own data of 1 of 4 successors.
+- From 1986 to 2010, apparent oil consumption in Curaçao is 88.2 % of that of Netherlands Antilles, with the 2012 share applied to all years. The share lies up to 26 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 2011 to 2019, apparent oil consumption in Curaçao is the figure of Curaçao, the territory of that stretch.
+- In 2021, apparent oil consumption in Curaçao is the figure of Curaçao, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 2011 to 2019, oil exports in Curaçao are the figure of Curaçao, the territory of that stretch.
+- In 2021, oil exports in Curaçao are the figure of Curaçao, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 2011 to 2022, oil imports in Curaçao are the figure of Curaçao, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1960, oil production in Curaçao is 0.0 % of that of Dutch Caribbean (colonial), with the 2011 share applied to all years. The share lies up to 61 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 1961 to 1979, oil production in Curaçao is 0.0 % of that of Netherlands Antilles, with the 2011 share applied to all years. The share lies up to 50 years from the year being apportioned. Source of the share: own data of all the successors.
+- From 2012 to 2022, oil production in Curaçao is the figure of Curaçao, the territory of that stretch.
+
+## Coal · Production
+
+In Curaçao, coal production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 11 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Curaçao, coal imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Lower bound: sum of what is known: 3 years (25.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 9 years (75.0 % of the years in the series).
+
+### Gap filling
+
+- 2011-2012: Backcast before the first figure with the rate of the regional index. Anchor year: 2017. Guide series: the index of North America (source figures, matched sample).
+- 2013: Imports raised to the level of exports (re-export) in a territory without production. Anchor year: 2017. Guide series: the index of North America (source figures, matched sample).
+- 2014-2016: Backcast before the first figure with the rate of the regional index. Anchor year: 2017. Guide series: the index of North America (source figures, matched sample).
+- 2017-2018: Imports raised to the level of exports (re-export) in a territory without production.
+- 2019-2022: Extension after the last figure with the rate of the regional index. Anchor year: 2018. Guide series: the index of North America (source figures, matched sample).
+
+## Coal · Exports
+
+In Curaçao, coal exports come from UN Comtrade in 2018. Of the 8 years in the series, 1 have a source figure; the rest are 3 years estimated, 2 years with a zero by rule, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Comtrade | 2018 | 2018 | 1 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 1 year (12.5 % of the years in the series).
+- Estimated from the partner's report: 2 years (25.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (37.5 % of the years in the series).
+- Zero set by a rule, not printed: 2 years (25.0 % of the years in the series).
+
+### Gap filling
+
+- 2013: Mirror figure: what the partners declare, spliced with the series. Anchor year: 2018. Guide series: what the trading partners declare.
+- 2014-2016: Trend of the regional index, anchored on two figures. Anchor years: 2013-2017. Guide series: the index of North America (source figures, matched sample).
+- 2017: Mirror figure: what the partners declare, spliced with the series. Anchor year: 2018. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Curaçao, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 10 years (8.2 % of the years in the series).
+- Zero set by a rule, not printed: 17 years (13.9 % of the years in the series).
+- Apportioned among today's countries with a share: 80 years (65.6 % of the years in the series).
+- No data: 15 years (12.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Curaçao, oil production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 41 years (56.2 % of the years in the series).
+- No data: 32 years (43.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Curaçao, oil imports come from UN Energy Statistics (from 1950) from 2012. Of the 12 years in the series, 11 have a source figure; the rest is 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2012 | 2022 | 11 | 3,646.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 11 years (91.7 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (8.3 % of the years in the series).
+
+### Gap filling
+
+- 2011: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Curaçao, oil exports come from UN Energy Statistics (from 1950) in 2012-2019. Of the 10 years in the series, 8 have a source figure; the rest are 1 year lower bound and 1 year estimated.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2012 | 2019 | 8 | 1,967.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 7 years (63.6 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (9.1 % of the years in the series).
+- Gap-filled estimate (method given separately): 1 year (9.1 % of the years in the series).
+- Zero printed in the source: 1 year (9.1 % of the years in the series).
+- No data: 1 year (9.1 % of the years in the series).
+
+### Gap filling
+
+- 2011: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 2021: After the last figure, which is zero: the rate of any proxy applied to zero gives zero. In addition: raised to the lower bound declared by the partners when the estimate fell below it. Anchor year: 2019.
+
+## Oil · Apparent consumption
+
+In Curaçao, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 10 years (9.8 % of the years in the series).
+- Apportioned among today's countries with a share: 89 years (87.3 % of the years in the series).
+- No data: 3 years (2.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Curaçao, gas production has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 8 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Curaçao, gas imports come from UN Energy Statistics (from 1950) in 2015-2019. Of the 8 years in the series, 5 have a source figure; the rest are 3 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2015 | 2019 | 5 | 14.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 4 years (50.0 % of the years in the series).
+- Zero printed in the source: 1 year (12.5 % of the years in the series).
+- Zero set by a rule, not printed: 3 years (37.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Curaçao, gas exports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 7 years (87.5 % of the years in the series).
+- No data: 1 year (12.5 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Curaçao, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 8 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

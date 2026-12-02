@@ -1,0 +1,377 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Guatemala: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Guatemala: 12 series (combustible por flujo) entre 1874 y 2024; el 34,0 % de los valores es observado en la fuente, el 35,0 % derivado, el 9,7 % estimado, el 18,2 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y EIA, International Energy Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- En 1874, el consumo aparente de carbón de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+- De 1877 a 1970, el consumo aparente de carbón de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+- De 1973 a 1974, el consumo aparente de carbón de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+- En 1977, el consumo aparente de carbón de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+- De 1980 a 2024, el consumo aparente de carbón de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1950 a 1970, las exportaciones de carbón de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+- De 1973 a 2024, las exportaciones de carbón de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1901 a 2024, las importaciones de carbón de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1981 a 1984, el consumo aparente de gas de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+- De 1986 a 2024, el consumo aparente de gas de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- En 1982, las exportaciones de gas de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+- En 1985, las exportaciones de gas de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+- De 1988 a 1989, las exportaciones de gas de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1988 a 1989, las importaciones de gas de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1981 a 2024, la producción de gas de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1911 a 2024, el consumo aparente de petróleo de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2024, las exportaciones de petróleo de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1911 a 2024, las importaciones de petróleo de Guatemala son la cifra de Guatemala, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 1964, la producción de petróleo de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+- De 1976 a 2024, la producción de petróleo de Guatemala es la cifra de Guatemala, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Guatemala, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Guatemala, las importaciones de carbón salen de BGS, World Mineral Statistics en 1922-1923, 1925-1926, 1928-1929, 1934-1944, 1947-1958, 1960-1969 y 1999, de ONU, Estadísticas de energía (desde 1950) en 2000-2023 y de EIA, International Energy Statistics en 2024. De los 124 años de la serie, 65 tienen cifra de fuente; el resto son 52 años estimados, 4 años de cota mínima, 2 años con cero por regla y 1 año observado y reescalado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1922 | 1999 | 40 | 1,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 2000 | 2023 | 24 | 703,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 39,3 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1947: cifra impresa 1.152 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1929: cifra impresa 820 Long ton, página 103 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1937: cifra impresa 705 Long tons, página 119 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 25 años (20,2 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,6 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 39 años (31,5 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 4 años (3,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 52 años (41,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1901: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1902-1919: Importación derivada del consumo publicado. Años de anclaje: 1901-1922. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1921: Importación derivada del consumo publicado. Año de anclaje: 1922. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1924: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1927: Importación derivada del consumo publicado. Años de anclaje: 1926-1928. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1930-1933: Importación derivada del consumo publicado. Años de anclaje: 1929-1934. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1945: Importación derivada del consumo publicado. Año de anclaje: 1944. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1946: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1970-1974: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1969-1989.
+- 1975-1976: Importación derivada del consumo publicado. Años de anclaje: 1969-1989.
+- 1977: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1969-1989.
+- 1978: Importación subida hasta la exportación (reexportación) en un territorio sin producción. Años de anclaje: 1969-1989.
+- 1979: Importación derivada del consumo publicado. Años de anclaje: 1969-1989.
+- 1980-1988: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1969-1989.
+- 1990-1997: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1989-1998.
+
+## Carbón · Exportaciones
+
+En Guatemala, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 73 años de la serie, 45 tienen cifra de fuente; el resto son 22 años con cero por regla, 3 años de cota mínima y 3 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cota mínima: suma de lo que se conoce: 3 años (4,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 3 años (4,0 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (60,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 22 años (29,3 % de los años de la serie).
+- Sin dato: 2 años (2,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1974: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1975-1976: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1974-1977. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1977-1978: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1979: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1978-1980.
+
+## Carbón · Consumo aparente
+
+En Guatemala, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 143 años (94,7 % de los años de la serie).
+- Sin dato: 8 años (5,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Guatemala, la producción de petróleo sale de ONU, Estadísticas de energía (desde 1950) en 1976-2023 y de EIA, International Energy Statistics en 2024. De los 64 años de la serie, 49 tienen cifra de fuente; el resto son 15 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1976 | 2023 | 48 | 1.079,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 12,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 48 años (64,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (1,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 15 años (20,0 % de los años de la serie).
+- Sin dato: 11 años (14,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Guatemala, las importaciones de petróleo salen de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de BGS, World Mineral Statistics en 1925-1926, 1928-1929 y 1934-1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 114 años de la serie, 96 tienen cifra de fuente; el resto son 12 años estimados, 5 años de cota mínima y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 2,7 | Licencia sin decidir. |
+| BGS, World Mineral Statistics | 1925 | 1949 | 20 | 87,0 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 6.281,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 33.671 Long ton, página 232 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 29.823 Long ton, página 232 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1948: cifra impresa 248.409 , página 249 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1949: cifra impresa 234.759 , página 249 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1947: cifra impresa 190.858 , página 249 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (64,9 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 20 años (17,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 2 años (1,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,9 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 5 años (4,4 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (10,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1911-1915: Cota mínima: lo que declaran los socios comerciales. Serie guía: EE. UU..
+- 1916-1919: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1915. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1920-1921: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1923. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1922: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1923. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1927: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1926-1928. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 1930-1933: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1929-1934. Serie guía: el índice de América del Norte (cifras de fuente, muestra emparejada).
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Guatemala, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1964 y 1966-2023. De los 75 años de la serie, 59 tienen cifra de fuente; el resto son 13 años con cero por regla, 2 años de espejo y 1 año estimado.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1964 | 2023 | 59 | 1.078,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 57 años (76,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 1 año (1,3 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (2,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 13 años (17,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1963: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1962-1964.
+- 1965: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1964-1969. Serie guía: lo que declaran los socios comerciales.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Guatemala, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 114 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En Guatemala, la producción de gas sale de ONU, Estadísticas de energía (desde 1950) en 1981-1984 y 1986-1997 y de EIA, International Energy Statistics desde 2018. De los 44 años de la serie, 23 tienen cifra de fuente; el resto son 21 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1981 | 1997 | 16 | 8,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2018 | 2024 | 7 | 17,1 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 16 años (36,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 7 años (15,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 21 años (47,7 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Guatemala, las importaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 2 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En Guatemala, las exportaciones de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 4 años (50,0 % de los años de la serie).
+- Sin dato: 4 años (50,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Guatemala, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 43 años (97,7 % de los años de la serie).
+- Sin dato: 1 año (2,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

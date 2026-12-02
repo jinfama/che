@@ -1,0 +1,315 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Togo: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Togo: 10 series (combustible por flujo) entre 1931 y 2024; el 29,7 % de los valores es observado en la fuente, el 33,1 % derivado, el 11,3 % estimado, el 24,5 % cero (publicado o por regla) y el 0,0 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), EIA, International Energy Statistics y BGS, World Mineral Statistics.
+
+## Fronteras
+
+Hay tramos en los que el territorio histórico no coincide con el país de hoy y no se ha repartido; suman 17 PJ.
+
+**Carbón · Consumo aparente**
+
+- De 1931 a 1942, el consumo aparente de carbón de Togo es la cifra de French Togoland (1920-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1944 a 1948, el consumo aparente de carbón de Togo es la cifra de French Togoland (1920-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1950 a 1959, el consumo aparente de carbón de Togo es la cifra de French Togoland (1920-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1961 a 1975, el consumo aparente de carbón de Togo es la cifra de Togo, el territorio de ese tramo.
+- De 1978 a 2024, el consumo aparente de carbón de Togo es la cifra de Togo, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1961 a 1971, las exportaciones de carbón de Togo son la cifra de Togo, el territorio de ese tramo.
+- De 1973 a 1975, las exportaciones de carbón de Togo son la cifra de Togo, el territorio de ese tramo.
+- De 1977 a 2024, las exportaciones de carbón de Togo son la cifra de Togo, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1931 a 1959, las importaciones de carbón de Togo son la cifra de French Togoland (1920-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1961 a 2024, las importaciones de carbón de Togo son la cifra de Togo, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1961 a 1979, la producción de carbón de Togo es la cifra de Togo, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 2011 a 2024, el consumo aparente de gas de Togo es la cifra de Togo, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 2011 a 2024, las importaciones de gas de Togo son la cifra de Togo, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1931 a 1959, el consumo aparente de petróleo de Togo es la cifra de French Togoland (1920-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2023, el consumo aparente de petróleo de Togo es la cifra de Togo, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1960 a 2022, las exportaciones de petróleo de Togo son la cifra de Togo, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1931 a 1959, las importaciones de petróleo de Togo son la cifra de French Togoland (1920-1960): el territorio histórico no coincide con el país de hoy y no se ha repartido.
+- De 1960 a 2023, las importaciones de petróleo de Togo son la cifra de Togo, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1960 a 2003, la producción de petróleo de Togo es la cifra de Togo, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Togo, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 19 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Togo, las importaciones de carbón salen de BGS, World Mineral Statistics en 1931-1949, 1951-1955 y 1961-1969, de ONU, Estadísticas de energía (desde 1950) en 1973-1976 y 1978-1982, de UN Comtrade en 2005 y de EIA, International Energy Statistics desde 2007. De los 93 años de la serie, 61 tienen cifra de fuente; el resto son 24 años estimados, 4 años de cota mínima y 4 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1969 | 33 | 1,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1973 | 1982 | 9 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| UN Comtrade | 2005 | 2005 | 1 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| EIA, International Energy Statistics | 2007 | 2024 | 18 | 64,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1932: cifra impresa 5.094 Long tons, página 112 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1936: cifra impresa 4.441 Long tons, página 117 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 4.343 Long tons (heredada de la tabla madre), página 92 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 22 años (23,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 28 años (29,8 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 4 años (4,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 24 años (25,5 % de los años de la serie).
+- Cero impreso en la fuente: 11 años (11,7 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 4 años (4,3 % de los años de la serie).
+- Sin dato: 1 año (1,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1950: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1949-1951.
+- 1956-1959: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1955. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1970-1972: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1969-1973.
+- 1977: Importación subida hasta la exportación (reexportación) en un territorio sin producción.
+- 1983: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1982-1984.
+- 1984: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1986: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1985-1987.
+- 1987: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1988-1991: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1987-1992.
+- 1994-1995: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1993-1996.
+- 1996: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1997-2003: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1996-2004.
+- 2006: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2005. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Togo, las exportaciones de carbón salen de EIA, International Energy Statistics desde 1980. De los 62 años de la serie, 45 tienen cifra de fuente; el resto son 16 años con cero por regla y 1 año de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 1 año (1,6 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 1 año (1,6 % de los años de la serie).
+- Cero impreso en la fuente: 44 años (68,8 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 16 años (25,0 % de los años de la serie).
+- Sin dato: 2 años (3,1 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1977: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En Togo, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 89 años (94,7 % de los años de la serie).
+- Sin dato: 5 años (5,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Togo, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 44 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Togo, las importaciones de petróleo salen de BGS, World Mineral Statistics en 1931-1955 y de ONU, Estadísticas de energía (desde 1950) en 1960-2022. De los 93 años de la serie, 88 tienen cifra de fuente; el resto son 4 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1955 | 25 | 4,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1960 | 2022 | 63 | 779,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1955: cifra impresa 14.892 Long tons, página 261 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1952: cifra impresa 14.509 Long tons, página 261 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1954: cifra impresa 12.012 Long tons, página 261 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 88 años (94,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 4 años (4,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1956-1959: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1955. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Togo, las exportaciones de petróleo salen de ONU, Estadísticas de energía (desde 1950) en 1969-1970, 1972-1975, 1978-1997 y 2000. De los 63 años de la serie, 27 tienen cifra de fuente; el resto son 28 años estimados, 5 años de espejo y 3 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1969 | 2000 | 27 | 36,5 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 23 años (36,5 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 5 años (7,9 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 28 años (44,4 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (6,3 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 3 años (4,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1962-1963: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1961-1964.
+- 1964-1966: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1969-1975. Serie guía: lo que declaran los socios comerciales.
+- 1967: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1966. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1968: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1969. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1971: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1969-1979. Serie guía: lo que declaran los socios comerciales.
+- 1977: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1976-1978.
+- 1998-1999: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1997-2000.
+- 2001: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1992-2000. Serie guía: lo que declaran los socios comerciales.
+- 2002-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 2001. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+
+## Petróleo · Consumo aparente
+
+En Togo, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 93 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Importaciones
+
+En Togo, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2011-2022. De los 14 años de la serie, 12 tienen cifra de fuente; el resto son 2 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2011 | 2022 | 12 | 20,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 12 años (85,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (14,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En Togo, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 14 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (por completar). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

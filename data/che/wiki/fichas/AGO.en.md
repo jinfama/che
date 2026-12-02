@@ -1,0 +1,410 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Angola: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Angola: 12 series (fuel by flow) between 1925 and 2024; 42.7 % of the values are observed in the source, 29.2 % derived, 6.1 % estimated, 17.4 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and BGS, World Mineral Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1925 to 1974, apparent coal consumption in Angola is the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, apparent coal consumption in Angola is the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1925 to 1961, coal exports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- From 1963 to 1968, coal exports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- In 1970, coal exports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- In 1972, coal exports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- In 1974, coal exports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 1979, coal exports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+- From 1992 to 2024, coal exports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1925 to 1974, coal imports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, coal imports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Coal · Production**
+
+- From 1950 to 1974, coal production in Angola is the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 1979, coal production in Angola is the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1970 to 1974, apparent gas consumption in Angola is the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, apparent gas consumption in Angola is the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Gas · Exports**
+
+- From 1975 to 1978, gas exports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+- From 1980 to 1989, gas exports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+- From 2013 to 2024, gas exports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1975 to 1984, gas imports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+- From 1986 to 1989, gas imports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Gas · Production**
+
+- From 1970 to 1974, gas production in Angola is the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, gas production in Angola is the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1925 to 1974, apparent oil consumption in Angola is the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, apparent oil consumption in Angola is the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1925 to 1974, oil exports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, oil exports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1925 to 1974, oil imports in Angola are the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, oil imports in Angola are the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+**Oil · Production**
+
+- From 1956 to 1974, oil production in Angola is the figure of Angola (1905-1975), the territory of that stretch.
+- From 1975 to 2024, oil production in Angola is the figure of Angola (independent, 1975–2025), the territory of that stretch.
+
+## Coal · Production
+
+In Angola, coal production comes from USBM, Minerals Yearbook in 1966. Of the 30 years in the series, 1 have a source figure; the rest are 29 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| USBM, Minerals Yearbook | 1966 | 1966 | 1 | 0.3 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- USBM, Minerals Yearbook, 1966: printed figure 12 Thousand short tons, page 722 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 1 year (3.3 % of the years in the series).
+- Zero set by a rule, not printed: 29 years (96.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Angola, coal imports come from BGS, World Mineral Statistics in 1925-1926, 1928, 1931-1947, and 1949, from Imperial Institute, Statistical Summary (earlier reading) in 1927, from UN Energy Statistics (from 1950) in 1950-1989, from UN Comtrade in 2004-2014 and 2018-2021, and from EIA, International Energy Statistics from 2022. Of the 100 years in the series, 80 have a source figure; the rest are 8 years estimated, 5 years with a zero by rule, 5 years lower bound, and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 21 | 12.6 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1927 | 1927 | 1 | 0.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1989 | 40 | 14.2 | The figures may be published citing the source. |
+| UN Comtrade | 2004 | 2021 | 15 | 0.1 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2022 | 2024 | 3 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1927: printed figure 34,350 Long ton, page 99 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1926: printed figure 37,397 Long ton, page 98 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1933: printed figure 36,790 Long tons, page 111 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1941: printed figure 35,362 Long tons (heredada de la tabla madre), page 94 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 46 years (46.0 % of the years in the series).
+- Observed, no overlap year to splice: 18 years (18.0 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.0 % of the years in the series).
+- Lower bound: sum of what is known: 5 years (5.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 8 years (8.0 % of the years in the series).
+- Zero printed in the source: 16 years (16.0 % of the years in the series).
+- Zero set by a rule, not printed: 5 years (5.0 % of the years in the series).
+
+### Gap filling
+
+- 1929-1930: Trend of the regional index, anchored on two figures. Anchor years: 1928-1931. Guide series: the index of Africa (source figures, matched sample).
+- 1948: Straight line between two figures of the same source, over a short gap. Anchor years: 1947-1949.
+- 1991: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1992: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1991-1993.
+- 1995: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1997: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 1999: Straight line with a single source anchor: the other end is a mirror figure or a lower bound. Anchor years: 1998-2000.
+- 2000: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 2001-2002: Trend of the regional index, anchored on two figures. Anchor years: 2000-2003. Guide series: the index of Africa (source figures, matched sample).
+- 2003: Lower bound: what the trading partners declare. Guide series: what the trading partners declare.
+- 2015-2016: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 2017: Extension after the last figure with the rate of the regional index. Anchor year: 2016. Guide series: the index of Africa (source figures, matched sample).
+
+## Coal · Exports
+
+In Angola, coal exports come from BGS, World Mineral Statistics in 1935-1936 and 1938-1947 and from EIA, International Energy Statistics from 1992. Of the 84 years in the series, 45 have a source figure; the rest are 25 years with a zero by rule, 13 years estimated, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1935 | 1947 | 12 | 3.2 | Licence not yet decided. |
+| EIA, International Energy Statistics | 1992 | 2024 | 33 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1941: printed figure 33,723 Long tons, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1940: printed figure 28,409 Long tons, page 84 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1939: printed figure 27,901 Long tons, page 84 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 11 years (11.0 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 13 years (13.0 % of the years in the series).
+- Zero printed in the source: 34 years (34.0 % of the years in the series).
+- Zero set by a rule, not printed: 25 years (25.0 % of the years in the series).
+- No data: 16 years (16.0 % of the years in the series).
+
+### Gap filling
+
+- 1925-1926: Backcast before the first figure with the rate of the regional index. Anchor year: 1935. Guide series: the index of Africa (source figures, matched sample).
+- 1927-1928: Backcast before the first figure with the rate of the world index. Anchor year: 1935. Guide series: the world index (source figures, matched sample).
+- 1929-1932: Backcast before the first figure with the rate of the regional index. Anchor year: 1935. Guide series: the index of Africa (source figures, matched sample).
+- 1933: Backcast before the first figure with the rate of the world index. Anchor year: 1935. Guide series: the world index (source figures, matched sample).
+- 1934: Backcast before the first figure with the rate of the regional index. Anchor year: 1935. Guide series: the index of Africa (source figures, matched sample).
+- 1937: Trend of the regional index, anchored on two figures. Anchor years: 1936-1938. Guide series: the index of Africa (source figures, matched sample).
+- 1948-1949: Straight line between two known figures, one of which is zero. Anchor years: 1947-1950.
+- 1970: Lower bound: what the trading partners declare. Anchor years: 1968-1972.
+
+## Coal · Apparent consumption
+
+In Angola, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 100 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Angola, oil production comes from UN Energy Statistics (from 1950) in 1956-2022 and from EIA, International Energy Statistics from 2023. All 69 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1956 | 2022 | 67 | 90,024.3 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 4,824.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 67 years (97.1 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (2.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Angola, oil imports come from BGS, World Mineral Statistics in 1925-1926, 1928, and 1931-1949 and from UN Energy Statistics (from 1950) in 1950-2022. Of the 100 years in the series, 95 have a source figure; the rest are 3 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1949 | 22 | 9.6 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2022 | 73 | 2,997.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 28,176 , page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 24,940 , page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 18,397 , page 246 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 73 years (73.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 22 years (22.0 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 3 years (3.0 % of the years in the series).
+
+### Gap filling
+
+- 1927: Trend of the regional index, anchored on two figures. Anchor years: 1926-1928. Guide series: the index of Africa (source figures, matched sample).
+- 1929-1930: Trend of the regional index, anchored on two figures. Anchor years: 1928-1931. Guide series: the index of Africa (source figures, matched sample).
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Angola, oil exports come from BGS, World Mineral Statistics in 1925-1926 and 1928, from Mitchell, International Historical Statistics in 1945-1955 and 1958-1960, and from UN Energy Statistics (from 1950) in 1956-1957 and 1961-2022. Of the 100 years in the series, 81 have a source figure; the rest are 17 years estimated and 2 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1928 | 3 | 0.0 | Licence not yet decided. |
+| Mitchell, International Historical Statistics | 1945 | 1960 | 14 | 0.0 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1956 | 2022 | 64 | 86,492.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1926: printed figure 50 Long ton, page 238 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1928: printed figure 5 Long ton, page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1925: printed figure 1 Long ton, page 238 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 64 years (64.0 % of the years in the series).
+- Observed, no overlap year to splice: 3 years (3.0 % of the years in the series).
+- Estimated from the partner's report: 2 years (2.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 17 years (17.0 % of the years in the series).
+- Zero printed in the source: 14 years (14.0 % of the years in the series).
+
+### Gap filling
+
+- 1927: Trend of the world index, anchored on two figures. Anchor years: 1926-1928. Guide series: the world index (source figures, matched sample).
+- 1929-1944: Straight line between two known figures, one of which is zero. Anchor years: 1928-1945.
+- 2023-2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2018-2022. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Angola, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 100 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Angola, gas production comes from UN Energy Statistics (from 1950) in 1970-2022 and from EIA, International Energy Statistics from 2023. All 55 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1970 | 2022 | 53 | 1,997.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 399.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 53 years (96.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (3.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Angola, gas imports has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero set by a rule, not printed: 14 years (93.3 % of the years in the series).
+- No data: 1 year (6.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Angola, gas exports come from UN Energy Statistics (from 1950) in 2013-2022 and from EIA, International Energy Statistics from 2023. Of the 26 years in the series, 12 have a source figure; the rest are 14 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2013 | 2022 | 10 | 1,129.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 321.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 9 years (18.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 2 years (4.0 % of the years in the series).
+- Zero printed in the source: 1 year (2.0 % of the years in the series).
+- Zero set by a rule, not printed: 14 years (28.0 % of the years in the series).
+- No data: 24 years (48.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Angola, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 55 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- U.S. Department of the Interior, Bureau of Mines (USBM), Washington (to be completed). Minerals Yearbook (U.S. Bureau of Mines), 1936-1977, y tomo I de 1980, 1984 y 1989. U.S. Department of the Interior, Bureau of Mines (USBM), Washington.

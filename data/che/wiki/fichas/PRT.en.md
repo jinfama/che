@@ -1,0 +1,375 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Portugal: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Portugal: 11 series (fuel by flow) between 1856 and 2024; 51.3 % of the values are observed in the source, 29.2 % derived, 7.9 % estimated, 7.6 % zero (published or by rule) and 0.0 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), BGS, World Mineral Statistics, and Mitchell, International Historical Statistics.
+
+## Borders
+
+**Coal · Apparent consumption**
+
+- From 1856 to 2023, apparent coal consumption in Portugal is the figure of Portugal, the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1925 to 2024, coal exports in Portugal are the figure of Portugal, the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1856 to 2024, coal imports in Portugal are the figure of Portugal, the territory of that stretch.
+
+**Coal · Production**
+
+- From 1856 to 2023, coal production in Portugal is the figure of Portugal, the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1997 to 2023, apparent gas consumption in Portugal is the figure of Portugal, the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1997 to 2024, gas imports in Portugal are the figure of Portugal, the territory of that stretch.
+
+**Gas · Production**
+
+- From 2012 to 2023, gas production in Portugal is the figure of Portugal, the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- From 1881 to 1882, apparent oil consumption in Portugal is the figure of Portugal, the territory of that stretch.
+- From 1884 to 2023, apparent oil consumption in Portugal is the figure of Portugal, the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1920 to 2024, oil exports in Portugal are the figure of Portugal, the territory of that stretch.
+
+**Oil · Imports**
+
+- From 1864 to 2024, oil imports in Portugal are the figure of Portugal, the territory of that stretch.
+
+**Oil · Production**
+
+- From 1950 to 1970, oil production in Portugal is the figure of Portugal, the territory of that stretch.
+- From 2016 to 2023, oil production in Portugal is the figure of Portugal, the territory of that stretch.
+
+## Coal · Production
+
+In Portugal, coal production comes from Etemad and Luciani, World Energy Production in 1871, 1882-1899, 1901-1919, and 1927, from BGS, World Mineral Statistics in 1920-1926, 1928-1930, and 1932-1949, from UN Energy Statistics (from 1950) in 1950-1994, and from IEA, World Energy Balances Highlights from 1995. Of the 168 years in the series, 141 have a source figure; the rest are 26 years estimated and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1871 | 1927 | 39 | 25.5 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 156.9 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 1994 | 45 | 281.0 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1995 | 2023 | 29 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1942: printed figure 596,701 Long tons, page 72 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1945: printed figure 589,507 Long tons, page 70 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 549,464 Long tons, page 70 (two independent automatic readers that agree).
+- Etemad and Luciani, World Energy Production, 1927: printed figure 205 (thousand metric tons), page 101 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1917: printed figure 189 (thousand metric tons), page 101 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1918: printed figure 185 (thousand metric tons), page 101 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 73 years (43.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 40 years (23.8 % of the years in the series).
+- Gap-filled estimate (method given separately): 26 years (15.5 % of the years in the series).
+- Zero printed in the source: 29 years (17.3 % of the years in the series).
+
+### Gap filling
+
+- 1856-1870: Backcast before the first figure with the rate of the regional index. Anchor year: 1871. Guide series: the index of Europe (source figures, matched sample).
+- 1872-1881: Trend of the regional index, anchored on two figures. Anchor years: 1871-1882. Guide series: the index of Europe (source figures, matched sample).
+- 1900: Trend of the regional index, anchored on two figures. Anchor years: 1899-1901. Guide series: the index of Europe (source figures, matched sample).
+
+## Coal · Imports
+
+In Portugal, coal imports come from Mitchell, International Historical Statistics in 1872-1912, 1918-1919, 1921, and 1927, from BGS, World Mineral Statistics in 1913-1917, 1920, 1922-1926, and 1928-1949, from UN Energy Statistics (from 1950) in 1950-1970, 1972-2019, and 2022-2023, from IEA, World Energy Balances Highlights in 1971, and from EIA, International Energy Statistics in 2020-2021. Of the 169 years in the series, 152 have a source figure; the rest are 16 years estimated and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1872 | 1927 | 45 | 774.9 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1913 | 1949 | 33 | 778.2 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 71 | 4,512.9 | The figures may be published citing the source. |
+| IEA, World Energy Balances Highlights | 1971 | 1971 | 1 | 12.6 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2020 | 2021 | 2 | 6.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1913: printed figure 1,330,094 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1914: printed figure 1,158,479 long tons)., page 21 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 1,216,267 Long ton, page 99 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 77 years (45.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 76 years (45.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 16 years (9.5 % of the years in the series).
+
+### Gap filling
+
+- 1856-1871: Backcast before the first figure with the rate of the regional index. Anchor year: 1872. Guide series: the index of Europe (source figures, matched sample).
+
+## Coal · Exports
+
+In Portugal, coal exports come from BGS, World Mineral Statistics in 1925-1926, 1928-1942, 1944, 1947-1948, 2006-2008, and 2011-2014, from Imperial Institute, Statistical Summary (earlier reading) in 1927, from UN Energy Statistics (from 1950) in 1950-1977, 2020, and 2023, from UN Comtrade in 1988-2005, 2009-2010, 2019, 2021, and 2024, and from EIA, International Energy Statistics in 2022. Of the 100 years in the series, 82 have a source figure; the rest are 16 years estimated, 1 year observed and rescaled, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 2014 | 27 | 1.3 | Licence not yet decided. |
+| Imperial Institute, Statistical Summary (earlier reading) | 1927 | 1927 | 1 | 0.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 30 | 3.3 | The figures may be published citing the source. |
+| UN Comtrade | 1988 | 2024 | 23 | 1.7 | The source is cited; its data are not redistributed. |
+| EIA, International Energy Statistics | 2022 | 2022 | 1 | 0.0 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1927: printed figure 65 Long ton, page 83 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1925: printed figure 2,954 Long ton, page 82 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 1,183 Long ton, page 87 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 1,083 Long tons, page 103 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 9 years (9.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.0 % of the years in the series).
+- Observed, no overlap year to splice: 54 years (54.0 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 16 years (16.0 % of the years in the series).
+- Zero printed in the source: 19 years (19.0 % of the years in the series).
+
+### Gap filling
+
+- 1943: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1942-1944. Guide series: the territory's production.
+- 1946: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1945-1947. Guide series: the territory's production.
+- 1949: Straight line between two known figures, one of which is zero. Anchor years: 1948-1950.
+- 1978-1982: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1977. Guide series: the territory's production.
+- 1983-1987: Backcast before the first figure with the rate of a related flow of the same territory. Anchor year: 1988. Guide series: the territory's production.
+- 2015: Extension after the last figure with the rate of the regional index. Anchor year: 2014. Guide series: the index of Europe (source figures, matched sample).
+- 2016: Backcast before the first figure with the rate of the regional index. Anchor year: 2017. Guide series: the index of Europe (source figures, matched sample).
+- 2017: Mirror figure: what the main partners declare, as it stands. Guide series: what the trading partners declare.
+- 2018: Extension after the last figure with the rate of the regional index. Anchor year: 2017. Guide series: the index of Europe (source figures, matched sample).
+
+## Coal · Apparent consumption
+
+In Portugal, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 168 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Portugal, oil production comes from IEA, World Energy Balances Highlights from 2016. Of the 29 years in the series, 8 have a source figure; the rest are 21 years with a zero by rule.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 2016 | 2023 | 8 | 0.3 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 1 year (1.4 % of the years in the series).
+- Zero printed in the source: 7 years (9.5 % of the years in the series).
+- Zero set by a rule, not printed: 21 years (28.4 % of the years in the series).
+- No data: 45 years (60.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Portugal, oil imports come from Mitchell, International Historical Statistics in 1882-1922, 1924, 1927, and 1942-1943, from BGS, World Mineral Statistics in 1923, 1925-1926, 1928-1938, 1940-1941, and 1944-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 161 years in the series, 141 have a source figure; the rest are 11 years mirror, 7 years estimated, 1 year lower bound, and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1882 | 1943 | 45 | 42.9 | The source is cited; its data are not redistributed. |
+| BGS, World Mineral Statistics | 1923 | 1949 | 22 | 196.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 32,483.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1948: printed figure 579,927 , page 245 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 559,243 , page 245 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1949: printed figure 520,401 , page 245 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 76 years (47.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 66 years (41.0 % of the years in the series).
+- Estimated from the partner's report: 11 years (6.8 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 7 years (4.3 % of the years in the series).
+
+### Gap filling
+
+- 1864-1870: Backcast before the first figure with the rate of the regional index. Anchor year: 1871. Guide series: the index of Europe (source figures, matched sample).
+- 1871: Lower bound: what the trading partners declare. Guide series: United States.
+- 1872-1881: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1882-1886. Guide series: United States.
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Exports
+
+In Portugal, oil exports come from BGS, World Mineral Statistics in 1925-1926 and 1934-1948 and from UN Energy Statistics (from 1950) in 1950-2023. Of the 105 years in the series, 91 have a source figure; the rest are 12 years estimated, 1 year observed and rescaled, and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1925 | 1948 | 17 | 0.7 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 5,599.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1940: printed figure 8,439 Long tons, page 246 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1936: printed figure 1,828 Long tons, page 298 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1937: printed figure 1,597 Long tons, page 298 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 74 years (70.5 % of the years in the series).
+- Observed, rescaled to splice with the next source: 18 years (17.1 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.0 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (11.4 % of the years in the series).
+
+### Gap filling
+
+- 1920-1924: Backcast before the first figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Europe (source figures, matched sample).
+- 1927-1929: Extension after the last figure with the rate of the regional index. Anchor year: 1926. Guide series: the index of Europe (source figures, matched sample).
+- 1930-1932: Backcast before the first figure with the rate of the regional index. Anchor year: 1933. Guide series: the index of Europe (source figures, matched sample).
+- 1949: Extension after the last figure with the rate of the world index. Anchor year: 1948. Guide series: the world index (source figures, matched sample).
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Portugal, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 142 years (99.3 % of the years in the series).
+- No data: 1 year (0.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Portugal, gas production comes from IEA, World Energy Balances Highlights from 2012. All 12 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| IEA, World Energy Balances Highlights | 2012 | 2023 | 12 | 0.0 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Zero printed in the source: 12 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Portugal, gas imports come from UN Energy Statistics (from 1950) in 1997-2023 and from EIA, International Energy Statistics in 2024. All 28 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1997 | 2023 | 27 | 4,128.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 130.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 27 years (96.4 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (3.6 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Portugal, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 27 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- United Nations Statistics Division (to be completed). UN Comtrade: captura de API anterior a la limpieza local. United Nations Statistics Division. https://comtradeplus.un.org/
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

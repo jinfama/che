@@ -1,0 +1,449 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Fossil energy in Türkiye: how it is reconstructed
+
+This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
+
+## Summary
+
+Türkiye: 12 series (fuel by flow) between 1881 and 2024; 59.4 % of the values are observed in the source, 25.4 % derived, 5.2 % estimated, 6.4 % zero (published or by rule) and 0.9 % come from partial sums or apportioning. The sources contributing the most PJ are UN Energy Statistics (from 1950), EIA, International Energy Statistics, and Mitchell, International Historical Statistics.
+
+## Borders
+
+There are stretches in which the historical territory does not match today's country and has not been apportioned; they total 263 PJ.
+
+**Coal · Apparent consumption**
+
+- From 1914 to 1917, apparent coal consumption in Türkiye is 93.0 % of that of Türkiye (1914-1918), with the 1925 share applied to all years. Source of the share: own data of all the successors.
+- From 1920 to 1937, apparent coal consumption in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, apparent coal consumption in Türkiye is the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1939 to 2024, apparent coal consumption in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Coal · Exports**
+
+- From 1923 to 1937, coal exports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, coal exports in Türkiye are the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1939 to 2024, coal exports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Coal · Imports**
+
+- From 1914 to 1917, coal imports in Türkiye are the figure of Türkiye (1914-1918), the territory of that stretch.
+- From 1920 to 1937, coal imports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, coal imports in Türkiye are the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1939 to 2024, coal imports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Coal · Production**
+
+- From 1881 to 1912, coal production in Türkiye is the figure of Turkey (Anatolia, to 1913): the historical territory does not match today's country and has not been apportioned.
+- From 1920 to 1937, coal production in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, coal production in Türkiye is the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1939 to 2024, coal production in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Gas · Apparent consumption**
+
+- From 1971 to 2024, apparent gas consumption in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Gas · Exports**
+
+- From 2007 to 2024, gas exports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Gas · Imports**
+
+- From 1987 to 2024, gas imports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Gas · Production**
+
+- From 1960 to 2024, gas production in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Oil · Apparent consumption**
+
+- In 1913, apparent oil consumption in Türkiye is 35.8 % of that of Türkiye (1913-1914), with the 1925 share applied to all years. Source of the share: own data of all the successors.
+- From 1914 to 1917, apparent oil consumption in Türkiye is 35.8 % of that of Türkiye (1914-1918), with the 1925 share applied to all years. Source of the share: own data of all the successors.
+- From 1920 to 1937, apparent oil consumption in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, apparent oil consumption in Türkiye is the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1939 to 2024, apparent oil consumption in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Oil · Exports**
+
+- From 1931 to 1933, oil exports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1937, oil exports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, oil exports in Türkiye are the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1950 to 2024, oil exports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Oil · Imports**
+
+- In 1913, oil imports in Türkiye are the figure of Türkiye (1913-1914), the territory of that stretch.
+- From 1914 to 1917, oil imports in Türkiye are the figure of Türkiye (1914-1918), the territory of that stretch.
+- From 1920 to 1937, oil imports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+- In 1938, oil imports in Türkiye are the sum of its parts; here only Türkiye (1920-2025) enters.
+- From 1939 to 2024, oil imports in Türkiye are the figure of Türkiye (1920-2025), the territory of that stretch.
+
+**Oil · Production**
+
+- From 1947 to 2024, oil production in Türkiye is the figure of Türkiye (1920-2025), the territory of that stretch.
+
+## Coal · Production
+
+In Türkiye, coal production comes from Etemad and Luciani, World Energy Production in 1881-1897, from Mitchell, International Historical Statistics in 1898, 1900, 1902-1912, 1920-1936, and 1939-1949, from Mohr and colleagues, projection of fossil fuels in 1899, 1901, and 1937-1938, from UN Energy Statistics (from 1950) in 1950-2023, and from Energy Institute, Statistical Review of World Energy in 2024. All 137 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Etemad and Luciani, World Energy Production | 1881 | 1897 | 17 | 47.3 | The figures may be published citing the source. |
+| Mitchell, International Historical Statistics | 1898 | 1949 | 41 | 1,579.8 | The source is cited; its data are not redistributed. |
+| Mohr and colleagues, projection of fossil fuels | 1899 | 1938 | 4 | 119.0 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 29,137.2 | The figures may be published citing the source. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 729.7 | The source is cited; its data are not redistributed. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Etemad and Luciani, World Energy Production, 1896: printed figure 180 (thousand metric tons), page 91 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1893: printed figure 173 (thousand metric tons), page 91 (transcription checked against the original). The original image is for internal use.
+- Etemad and Luciani, World Energy Production, 1892: printed figure 167 (thousand metric tons), page 91 (transcription checked against the original). The original image is for internal use.
+
+### Coverage
+
+- Observed in the source: 116 years (80.6 % of the years in the series).
+- Observed, rescaled to splice with the next source: 21 years (14.6 % of the years in the series).
+- No data: 7 years (4.9 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Coal · Imports
+
+In Türkiye, coal imports come from BGS, World Mineral Statistics in 1923, 1928-1932, 1934-1939, 1944-1955, and 1964-1967, from UN Energy Statistics (from 1950) in 1970-2023, and from EIA, International Energy Statistics in 2024. Of the 109 years in the series, 83 have a source figure; the rest are 14 years estimated, 6 years with a zero by rule, 3 years observed and rescaled, 2 years mirror, and 1 year lower bound.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1923 | 1967 | 28 | 4.3 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1970 | 2023 | 54 | 19,943.7 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,029.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1923: printed figure 51,000 Long ton, page 89 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1929: printed figure 102,998 Long ton, page 106 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1930: printed figure 64,195 Long ton, page 106 (two independent automatic readers that agree).
+
+### Coverage
+
+- Observed in the source: 59 years (53.2 % of the years in the series).
+- Observed, rescaled to splice with the next source: 19 years (17.1 % of the years in the series).
+- Estimated from the partner's report: 2 years (1.8 % of the years in the series).
+- Lower bound: sum of what is known: 1 year (0.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 14 years (12.6 % of the years in the series).
+- Zero printed in the source: 8 years (7.2 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (5.4 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+- 1914: Lower bound: what the trading partners declare. Guide series: United States.
+- 1915-1917: Extension after the last figure with the rate of the world index. Anchor year: 1914. Guide series: the world index (source figures, matched sample).
+- 1920-1922: Backcast before the first figure with the rate of the regional index. Anchor year: 1923. Guide series: the index of Asia (source figures, matched sample).
+- 1925: Trend of the regional index, anchored on two figures. Anchor years: 1924-1926. Guide series: the index of Asia (source figures, matched sample).
+- 1933: Trend of the regional index, anchored on two figures. Anchor years: 1932-1934. Guide series: the index of Asia (source figures, matched sample).
+- 1940-1943: Straight line between two known figures, one of which is zero. Anchor years: 1939-1944.
+- 1962-1963: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1964-1971. Guide series: what the trading partners declare.
+- 1968-1969: Straight line between two known figures, one of which is zero. Anchor years: 1967-1970.
+
+## Coal · Exports
+
+In Türkiye, coal exports come from Imperial Institute, Statistical Summary (earlier reading) in 1923-1924 and 1926-1927, from Darmstadter and others, Energy in the World Economy in 1925 and 1929, from BGS, World Mineral Statistics in 1928, 1930-1940, 1951, 1953, and 1964-1967, from UN Energy Statistics (from 1950) in 1950, 1952, 1954-1963, 1968-1989, 2003, and 2008-2023, and from EIA, International Energy Statistics in 2024. Of the 102 years in the series, 76 have a source figure; the rest are 14 years estimated, 6 years observed and rescaled, and 6 years mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Imperial Institute, Statistical Summary (earlier reading) | 1923 | 1927 | 4 | 16.1 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1925 | 1929 | 2 | 17.5 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1928 | 1967 | 18 | 114.4 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 51 | 73.8 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 8.5 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- Imperial Institute, Statistical Summary (earlier reading), 1926: printed figure 218,612 Long ton, page 86 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1924: printed figure 165,743 Long ton, page 77 (transcription checked against the original).
+- Imperial Institute, Statistical Summary (earlier reading), 1923: printed figure 98,744 Long ton, page 77 (transcription checked against the original).
+- BGS, World Mineral Statistics, 1934: printed figure 665,077 Long tons, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1935: printed figure 660,152 Long tons, page 101 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1933: printed figure 541,000 Long tons, page 101 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1929: printed figure 455 10^3 m.t. coal equiv., page 365 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 154 10^3 m.t. coal equiv., page 365 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 38 years (37.3 % of the years in the series).
+- Observed, rescaled to splice with the next source: 7 years (6.9 % of the years in the series).
+- Observed, no overlap year to splice: 17 years (16.7 % of the years in the series).
+- Estimated from the partner's report: 6 years (5.9 % of the years in the series).
+- Gap-filled estimate (method given separately): 14 years (13.7 % of the years in the series).
+- Zero printed in the source: 20 years (19.6 % of the years in the series).
+
+### Gap filling
+
+- 1941-1949: Straight line between two known figures, one of which is zero. Anchor years: 1940-1950.
+- 1991-1992: Extension after the last figure with the rate of the same variable in another source. Anchor year: 1990. Guide series: EIA, International Energy Statistics.
+- 1993: Backcast before the first figure with the rate of the same variable in another source. Anchor year: 1994. Guide series: EIA, International Energy Statistics.
+- 1995: Extension after the last figure with the rate of a related flow of the same territory. Anchor year: 1994. Guide series: the territory's production.
+- 1996-1997: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1986-2003. Guide series: what the trading partners declare.
+- 1998: Trend of a related flow of the same territory, anchored on two figures. Anchor years: 1997-1999. Guide series: the territory's production.
+- 1999-2002: Mirror figure: what the partners declare, spliced with the series. Anchor years: 1989-2012. Guide series: what the trading partners declare.
+
+## Coal · Apparent consumption
+
+In Türkiye, apparent coal consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 105 years (94.6 % of the years in the series).
+- Apportioned among today's countries with a share: 4 years (3.6 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Production
+
+In Türkiye, oil production comes from Mitchell, International Historical Statistics in 1947-1949, from UN Energy Statistics (from 1950) in 1950-2023, and from EIA, International Energy Statistics in 2024. All 78 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1947 | 1949 | 3 | 0.6 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 7,168.9 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 228.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 77 years (98.7 % of the years in the series).
+- Observed, rescaled to splice with the next source: 1 year (1.3 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Oil · Imports
+
+In Türkiye, oil imports come from Darmstadter and others, Energy in the World Economy in 1925, from BGS, World Mineral Statistics in 1928-1932, 1934-1940, and 1944-1949, and from UN Energy Statistics (from 1950) in 1950-2023. Of the 110 years in the series, 93 have a source figure; the rest are 12 years estimated, 4 years lower bound, and 1 year observed and rescaled.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Darmstadter and others, Energy in the World Economy | 1925 | 1925 | 1 | 2.9 | The figures may be published citing the source. |
+| BGS, World Mineral Statistics | 1928 | 1949 | 18 | 119.2 | Licence not yet decided. |
+| UN Energy Statistics (from 1950) | 1950 | 2023 | 74 | 66,538.4 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1949: printed figure 470,212 , page 253 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1948: printed figure 324,479 , page 253 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1947: printed figure 257,039 , page 253 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1925: printed figure 80 10^3 m.t., page 365 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 75 years (67.0 % of the years in the series).
+- Observed, rescaled to splice with the next source: 19 years (17.0 % of the years in the series).
+- Lower bound: sum of what is known: 4 years (3.6 % of the years in the series).
+- Gap-filled estimate (method given separately): 12 years (10.7 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+- 1913-1915: Lower bound: what the trading partners declare. Guide series: United States.
+- 1916-1917: Extension after the last figure with the rate of the world index. Anchor year: 1915. Guide series: the world index (source figures, matched sample).
+- 1920-1923: Backcast before the first figure with the rate of the regional index. Anchor year: 1924. Guide series: the index of Asia (source figures, matched sample).
+- 1924: Lower bound: what the trading partners declare. Guide series: United States.
+- 1926: Extension after the last figure with the rate of the regional index. Anchor year: 1925. Guide series: the index of Asia (source figures, matched sample).
+- 1927: Backcast before the first figure with the rate of the regional index. Anchor year: 1928. Guide series: the index of Asia (source figures, matched sample).
+- 1941: Trend of the regional index, anchored on two figures. Anchor years: 1940-1944. Guide series: the index of Asia (source figures, matched sample).
+- 1942: Trend of the world index, anchored on two figures. Anchor years: 1940-1944. Guide series: the world index (source figures, matched sample).
+- 1943: Trend of the regional index, anchored on two figures. Anchor years: 1940-1944. Guide series: the index of Asia (source figures, matched sample).
+- 2024: Last year extended with the rate of a related flow of the same territory, with low confidence. Anchor year: 2023. Guide series: Energy Institute, Statistical Review of World Energy.
+
+## Oil · Exports
+
+In Türkiye, oil exports come from BGS, World Mineral Statistics in 1931-1932, from Darmstadter and others, Energy in the World Economy in 1933, 1937-1938, 1950, 1953, 1955, 1957, and 1960, and from UN Energy Statistics (from 1950) in 1961-2023. Of the 80 years in the series, 73 have a source figure; the rest are 6 years with a zero by rule and 1 year mirror.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1931 | 1932 | 2 | 0.0 | Licence not yet decided. |
+| Darmstadter and others, Energy in the World Economy | 1933 | 1960 | 8 | 0.0 | The figures may be published citing the source. |
+| UN Energy Statistics (from 1950) | 1961 | 2023 | 63 | 8,231.6 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+- BGS, World Mineral Statistics, 1931: printed figure 78 Long tons, page 285 (two independent automatic readers that agree).
+- BGS, World Mineral Statistics, 1932: printed figure 34 Long tons, page 285 (two independent automatic readers that agree).
+- Darmstadter and others, Energy in the World Economy, 1933: printed figure 0 10^3 m.t., page 365 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1937: printed figure 0 10^3 m.t., page 365 (automatic reading of the PDF table).
+- Darmstadter and others, Energy in the World Economy, 1938: printed figure 0 10^3 m.t., page 365 (automatic reading of the PDF table).
+
+### Coverage
+
+- Observed in the source: 63 years (67.0 % of the years in the series).
+- Observed, no overlap year to splice: 2 years (2.1 % of the years in the series).
+- Estimated from the partner's report: 1 year (1.1 % of the years in the series).
+- Zero printed in the source: 8 years (8.5 % of the years in the series).
+- Zero set by a rule, not printed: 6 years (6.4 % of the years in the series).
+- No data: 14 years (14.9 % of the years in the series).
+
+### Gap filling
+
+- 2024: Mirror figure: what the partners declare, spliced with the series. Anchor years: 2019-2023. Guide series: what the trading partners declare.
+
+## Oil · Apparent consumption
+
+In Türkiye, apparent oil consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 105 years (93.8 % of the years in the series).
+- Apportioned among today's countries with a share: 5 years (4.5 % of the years in the series).
+- No data: 2 years (1.8 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Production
+
+In Türkiye, gas production comes from Mitchell, International Historical Statistics in 1960-1970, from IEA, World Energy Balances Highlights in 1971-1977 and 1983, from UN Energy Statistics (from 1950) in 1978-1982 and 1984-2023, and from EIA, International Energy Statistics in 2024. All 65 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1960 | 1970 | 11 | 0.0 | The source is cited; its data are not redistributed. |
+| IEA, World Energy Balances Highlights | 1971 | 1983 | 8 | 2.4 | The source is cited; its data are not redistributed. |
+| UN Energy Statistics (from 1950) | 1978 | 2023 | 45 | 629.1 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 77.8 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 47 years (72.3 % of the years in the series).
+- Zero printed in the source: 18 years (27.7 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Imports
+
+In Türkiye, gas imports come from UN Energy Statistics (from 1950) in 1987-2023 and from EIA, International Energy Statistics in 2024. All 38 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 1987 | 2023 | 37 | 34,872.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1,799.7 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 38 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Exports
+
+In Türkiye, gas exports come from UN Energy Statistics (from 1950) in 2007-2023 and from EIA, International Energy Statistics in 2024. All 18 years in the series have a source figure.
+
+### Sources
+
+| Source | From | To | Years | PJ | Licence |
+|---|---|---|---|---|---|
+| UN Energy Statistics (from 1950) | 2007 | 2023 | 17 | 354.2 | The figures may be published citing the source. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 61.2 | The figures may be published citing the source. |
+
+Source figures are weighted by the PJ they contribute within today's borders: for an identity, the figure of its territory; for a sum of parts, that of each part; for an apportioning, the apportioned total times the share.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Observed in the source: 18 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Gas · Apparent consumption
+
+In Türkiye, apparent gas consumption has no source figures: it is calculated or estimated.
+
+### See in the source
+
+There are no PDF reading examples for this series.
+
+### Coverage
+
+- Derived from its terms (production + imports − exports − bunkers − stocks): 54 years (100.0 % of the years in the series).
+
+### Gap filling
+
+This series has no gap-filled years.
+
+## Bibliography
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (to be completed). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Mohr y colaboradores (to be completed). Mohr, Wang, Ellem, Ward y Giurco (2015), «Projection of world fossil fuels by country», Fuel 141: material suplementario (mmc1-mmc4, mmc6-mmc19). Elsevier (Fuel, vol. 141, 2015; DOI 10.1016/j.fuel.2014.10.030, PII S0016-2361(14)01025-4).
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (to be completed). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/

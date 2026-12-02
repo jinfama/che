@@ -1,0 +1,514 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en España: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+España: 12 series (combustible por flujo) entre 1800 y 2024; el 34,6 % de los valores es observado en la fuente, el 23,4 % derivado, el 7,2 % estimado, el 17,5 % cero (publicado o por regla) y el 14,2 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Mitchell, International Historical Statistics.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1830 a 2024, el consumo aparente de carbón de España es la cifra de Spain, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1904 a 1930, las exportaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- De 1931 a 1932, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- De 1933 a 1941, las exportaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- De 1942 a 1949, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
+- De 1950 a 1962, las exportaciones de carbón de España son la suma de 3 territorios históricos: Spain + Canary Islands + Ceuta.
+- De 1963 a 1964, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
+- En 1965, las exportaciones de carbón de España son la suma de 3 territorios históricos: Spain + Canary Islands + Ceuta.
+- De 1966 a 2022, las exportaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
+- De 2023 a 2024, las exportaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1830 a 1930, las importaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- De 1931 a 1932, las importaciones de carbón de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- En 1933, las importaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- En 1934, las importaciones de carbón de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- De 1935 a 1941, las importaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+- De 1942 a 1943, las importaciones de carbón de España son la suma de 3 territorios históricos: Spain + Canary Islands + Ceuta.
+- De 1944 a 1962, las importaciones de carbón de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
+- De 1963 a 1964, las importaciones de carbón de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
+- De 1965 a 1969, las importaciones de carbón de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
+- De 1970 a 2022, las importaciones de carbón de España son la suma de 2 territorios históricos: Spain + Ceuta.
+- De 2023 a 2024, las importaciones de carbón de España son la cifra de Spain, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1830 a 2024, la producción de carbón de España es la cifra de Spain, el territorio de ese tramo.
+
+**Gas · Consumo aparente**
+
+- De 1913 a 2024, el consumo aparente de gas de España es la cifra de Spain, el territorio de ese tramo.
+
+**Gas · Exportaciones**
+
+- De 1800 a 1962, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 1964 a 1965, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 1967 a 1970, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 2008 a 2024, las exportaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+
+**Gas · Importaciones**
+
+- De 1800 a 1949, las importaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+- De 1969 a 2024, las importaciones de gas de España son la cifra de Spain, el territorio de ese tramo.
+
+**Gas · Producción**
+
+- De 1913 a 2024, la producción de gas de España es la cifra de Spain, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1879 a 2024, el consumo aparente de petróleo de España es la cifra de Spain, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1920 a 1930, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1931 a 1932, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- En 1933, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- En 1934, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- De 1935 a 1944, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1945 a 1965, las exportaciones de petróleo de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
+- De 1966 a 1969, las exportaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Canary Islands + Melilla.
+- De 1970 a 2022, las exportaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Melilla.
+- De 2023 a 2024, las exportaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1869 a 1921, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1922 a 1924, las importaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- De 1925 a 1930, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- De 1931 a 1932, las importaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- En 1933, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- En 1934, las importaciones de petróleo de España son la suma de 2 territorios históricos: Spain + Canary Islands.
+- De 1935 a 1944, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+- En 1945, las importaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
+- De 1946 a 1969, las importaciones de petróleo de España son la suma de 4 territorios históricos: Spain + Canary Islands + Ceuta + Melilla.
+- De 1970 a 2022, las importaciones de petróleo de España son la suma de 3 territorios históricos: Spain + Ceuta + Melilla.
+- De 2023 a 2024, las importaciones de petróleo de España son la cifra de Spain, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1879 a 2024, la producción de petróleo de España es la cifra de Spain, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En España, la producción de carbón sale de Mitchell, International Historical Statistics en 1839-1840, 1842, 1844-1845, 1847-1848, 1850, 1854-1856, 1858, 1860-1919 y 1936-1937, de BGS, World Mineral Statistics en 1920-1935 y 1938-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2018, de AIE, World Energy Balances Highlights en 2019-2023 y de Energy Institute, Statistical Review of World Energy en 2024. De los 195 años de la serie, 177 tienen cifra de fuente; el resto son 18 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1839 | 1937 | 74 | 2.957,8 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 28 | 5.202,9 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2018 | 69 | 22.684,8 | Las cifras pueden publicarse citando la fuente. |
+| AIE, World Energy Balances Highlights | 2019 | 2023 | 5 | 0,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| Energy Institute, Statistical Review of World Energy | 2024 | 2024 | 1 | 0,8 | Se cita la fuente; no se redistribuyen sus datos. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 12.045.864 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1946: cifra impresa 12.009.824 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1945: cifra impresa 11.991.587 Long tons, página 70 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 69 años (35,4 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 103 años (52,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (9,2 % de los años de la serie).
+- Cero impreso en la fuente: 5 años (2,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1830-1838: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1839. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1841: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1840-1842. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1843: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1842-1844. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1846: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1845-1847. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1849: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1848-1850. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1851-1853: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1850-1854. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1857: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1856-1858. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1859: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1858-1860. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Carbón · Importaciones
+
+En España, las importaciones de carbón salen de Mitchell, International Historical Statistics en 1830-1912, 1918 y 1930-1933, de BGS, World Mineral Statistics en 1913-1917, 1919, 1934 y 1942-1949, de Darmstadter y otros, Energy in the World Economy en 1937-1938, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 195 años de la serie, 180 tienen cifra de fuente; el resto son 12 años estimados y 3 años observados y reescalados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1830 | 1933 | 88 | 2.015,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1913 | 1969 | 35 | 456,7 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1937 | 1938 | 2 | 28,6 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 17.106,4 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 134,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1913: cifra impresa 2.658.489 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1914: cifra impresa 2.464.726 long tons)., página 21 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1916: cifra impresa 1.984.823 long tons)., página 21 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 566 10^3 m.t. coal equiv., página 334 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 428 10^3 m.t. coal equiv., página 334 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 26 años (13,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 88 años (45,1 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 4 años (2,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 12 años (6,2 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 65 años (33,3 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1921-1929: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1920-1930. Serie guía: Mitchell, International Historical Statistics.
+- 1934: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1933. Serie guía: Mitchell, International Historical Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1935: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1933. Serie guía: Mitchell, International Historical Statistics.
+- 1936: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1939: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1960-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1959. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1960: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1959-1961. La cifra está dentro de una suma de partes o de un reparto.
+- 1963-1964: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1962-1965. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+
+## Carbón · Exportaciones
+
+En España, las exportaciones de carbón salen de BGS, World Mineral Statistics en 1920-1922, 1925-1935 y 1942-1949, de Imperial Institute, Statistical Summary (lectura anterior) en 1923-1924, de Darmstadter y otros, Energy in the World Economy en 1937-1938 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 121 años de la serie, 100 tienen cifra de fuente; el resto son 20 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1965 | 36 | 19,5 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1923 | 1924 | 2 | 1,0 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1937 | 1938 | 2 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 506,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1923: cifra impresa 22.176 Long ton, página 75 (transcripción cotejada con el original).
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 20.931 Long ton, página 75 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1926: cifra impresa 159.583 Long ton, página 82 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1920: cifra impresa 150.049 Long ton, página 164 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 120.426 Long tons, página 83 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 0 10^3 m.t. coal equiv., página 334 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 0 10^3 m.t. coal equiv., página 334 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 15 años (12,4 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 14 años (11,6 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (0,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 20 años (16,5 % de los años de la serie).
+- Cero impreso en la fuente: 2 años (1,7 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 69 años (57,0 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1904: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1905: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1920. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1906-1919: Retropolación antes de la primera cifra con la tasa de un flujo emparentado del mismo territorio. Año de anclaje: 1920. Serie guía: la producción del territorio.
+- 1936: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1935-1937.
+- 1939-1941: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1938-1944.
+- 1942-1943: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1938-1944. La cifra está dentro de una suma de partes o de un reparto.
+- 1945-1948: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1944-1949. La cifra está dentro de una suma de partes o de un reparto.
+- 1960-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1959. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Carbón · Consumo aparente
+
+En España, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 195 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En España, la producción de petróleo sale de Darmstadter y otros, Energy in the World Economy (lectura anterior) en 1925, 1929, 1933 y 1937-1938, de BGS, World Mineral Statistics en 1931-1932 y 1934, de ONU, World Energy Supplies 1929-1950 en 1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 146 años de la serie, 84 tienen cifra de fuente; el resto son 62 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | 1925 | 1938 | 5 | 1,2 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1931 | 1934 | 3 | 0,6 | Licencia sin decidir. |
+| ONU, World Energy Supplies 1929-1950 | 1949 | 1949 | 1 | 0,2 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 1.909,7 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1932: cifra impresa 5.846 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1931: cifra impresa 5.608 Long tons, página 266 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1934: cifra impresa 2.818 Long tons, página 272 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1925: cifra impresa 6 10^3 m.t., página 208 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1929: cifra impresa 6 10^3 m.t., página 208 (transcripción cotejada con el original).
+- Darmstadter y otros, Energy in the World Economy (lectura anterior), 1937: cifra impresa 6 10^3 m.t., página 208 (transcripción cotejada con el original).
+- ONU, World Energy Supplies 1929-1950, 1949: cifra impresa 4 Thousand metric tons / En milliers de tonnes métriques, página 85 (transcripción cotejada con el original).
+
+### Cobertura
+
+- Observado en la fuente: 74 años (50,7 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 9 años (6,2 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 62 años (42,5 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1879: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1880-1881: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1882-1889: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1890: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1891-1894: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1925. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1895-1924: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1925. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1926-1928: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1925-1929. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1930: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1929. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1935: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1936: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1939-1943: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944-1948: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1949. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Petróleo · Importaciones
+
+En España, las importaciones de petróleo salen de Mitchell, International Historical Statistics en 1869-1874, 1876-1912, 1914-1935, 1945, 1947 y 1949, de BGS, World Mineral Statistics en 1946 y 1948 y de ONU, Estadísticas de energía (desde 1950) en 1950-2023. De los 156 años de la serie, 144 tienen cifra de fuente; el resto son 10 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Mitchell, International Historical Statistics | 1869 | 1949 | 70 | 664,0 | Se cita la fuente; no se redistribuyen sus datos. |
+| BGS, World Mineral Statistics | 1922 | 1969 | 31 | 3.847,1 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 163.708,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1969: cifra impresa 7.646.022 Long tons, página 284 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1968: cifra impresa 7.638.575 Long tons, página 284 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1967: cifra impresa 6.522.218 Long tons, página 284 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 20 años (12,8 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 59 años (37,8 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,3 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 10 años (6,4 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 65 años (41,7 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1875: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1874-1876.
+- 1913: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 1911-1915. Serie guía: EE. UU..
+- 1936-1937: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1935-1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1938: Tendencia de la misma variable en otra fuente, anclada en dos cifras. Años de anclaje: 1935-1945. Serie guía: Darmstadter y otros, Energy in the World Economy.
+- 1939-1944: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1935-1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1949: Importación subida hasta la exportación (reexportación) en un territorio sin producción. La cifra está dentro de una suma de partes o de un reparto.
+- 1950: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1949-1951. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1960-2022: Prolongación después de la última cifra con la tasa del índice de la región. Años de anclaje: 1959-1969. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En España, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1920-1923, 1925-1934 y 1946-1959, de Imperial Institute, Statistical Summary (lectura anterior) en 1924, de Darmstadter y otros, Energy in the World Economy en 1937-1938, de Mitchell, International Historical Statistics en 1945 y de ONU, Estadísticas de energía (desde 1950) en 1960-2023. De los 105 años de la serie, 96 tienen cifra de fuente; el resto son 8 años estimados y 1 año de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1920 | 1969 | 39 | 719,9 | Licencia sin decidir. |
+| Imperial Institute, Statistical Summary (lectura anterior) | 1924 | 1924 | 1 | 0,1 | Licencia sin decidir. |
+| Darmstadter y otros, Energy in the World Economy | 1937 | 1938 | 2 | 4,4 | Las cifras pueden publicarse citando la fuente. |
+| Mitchell, International Historical Statistics | 1945 | 1946 | 2 | 1,9 | Se cita la fuente; no se redistribuyen sus datos. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 26.844,4 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Imperial Institute, Statistical Summary (lectura anterior), 1924: cifra impresa 2.158 Long ton, página 215 (transcripción cotejada con el original).
+- BGS, World Mineral Statistics, 1948: cifra impresa 1.539.644 Long tons, página 233 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1965: cifra impresa 1.296.610 Long tons, página 267 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1959: cifra impresa 1.244.570 Long tons, página 256 (dos lectores automáticos independientes que coinciden).
+- Darmstadter y otros, Energy in the World Economy, 1937: cifra impresa 52 10^3 m.t., página 334 (lectura automática de la tabla del PDF).
+- Darmstadter y otros, Energy in the World Economy, 1938: cifra impresa 52 10^3 m.t., página 334 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 6 años (5,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 14 años (13,3 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 1 año (1,0 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (7,6 % de los años de la serie).
+- Suma de territorios: una parte observada y otra estimada o derivada: 76 años (72,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1935: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1934. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1936: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1937. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1939-1941: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1938. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1942-1943: Retropolación antes de la primera cifra con la tasa del índice de la región. Año de anclaje: 1945. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1944: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1945. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1947: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1946. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1948: Prolongación después de la última cifra con la tasa de la misma variable en otra fuente. Año de anclaje: 1946. Serie guía: BGS, World Mineral Statistics. La cifra está dentro de una suma de partes o de un reparto.
+- 1949: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1950. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1949-1950: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1948. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1950: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1949-1953. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1951-1952: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1949-1953. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 1951-2022: Prolongación después de la última cifra con la tasa del índice de la región. Año de anclaje: 1948. Serie guía: el índice de África (cifras de fuente, muestra emparejada). La cifra está dentro de una suma de partes o de un reparto.
+- 2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2019-2023. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En España, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 146 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Producción
+
+En España, la producción de gas sale de Etemad y Luciani, World Energy Production en 1913-1921, 1926-1928 y 1930-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2023 y de EIA, International Energy Statistics en 2024. De los 112 años de la serie, 107 tienen cifra de fuente; el resto son 5 años estimados.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Etemad y Luciani, World Energy Production | 1913 | 1949 | 32 | 160,3 | Las cifras pueden publicarse citando la fuente. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2023 | 74 | 483,1 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 0,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Etemad y Luciani, World Energy Production, 1949: cifra impresa 256 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1948: cifra impresa 234 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
+- Etemad y Luciani, World Energy Production, 1947: cifra impresa 214 (millions cubic meters), página 132 (transcripción cotejada con el original). La imagen original es de uso interno.
+
+### Cobertura
+
+- Observado en la fuente: 61 años (54,5 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 1 año (0,9 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 32 años (28,6 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 5 años (4,5 % de los años de la serie).
+- Cero impreso en la fuente: 13 años (11,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1922-1925: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1921-1926. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+- 1929: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1928-1930. Serie guía: el índice de Europa (cifras de fuente, muestra emparejada).
+
+## Gas · Importaciones
+
+En España, las importaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 1969-2023 y de EIA, International Energy Statistics en 2024. De los 206 años de la serie, 56 tienen cifra de fuente; el resto son 150 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 1969 | 2023 | 55 | 33.335,5 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 1.098,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 56 años (24,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 150 años (66,7 % de los años de la serie).
+- Sin dato: 19 años (8,4 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Exportaciones
+
+En España, las exportaciones de gas salen de ONU, Estadísticas de energía (desde 1950) en 2008-2023 y de EIA, International Energy Statistics en 2024. De los 186 años de la serie, 17 tienen cifra de fuente; el resto son 169 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | 2008 | 2023 | 16 | 1.962,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2024 | 2024 | 1 | 107,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Observado en la fuente: 17 años (7,6 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 169 años (75,1 % de los años de la serie).
+- Sin dato: 39 años (17,3 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Gas · Consumo aparente
+
+En España, el consumo aparente de gas no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 112 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (1923–1935). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- Energy Institute (EI) (2025). 2025 Energy Institute Statistical Review of World Energy. Energy Institute (EI). https://www.energyinst.org/statistical-review
+- J. Darmstadter; P. D. Teitelbaum; J. G. Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- Darmstadter, Teitelbaum y Polach (por completar). Energy in the World Economy: A Statistical Review of Trends in Output, Trade, and Consumption since 1925 (J. Darmstadter con P. D. Teitelbaum y J. G. Polach). Resources for the Future, Inc.; The Johns Hopkins Press, Baltimore y Londres (portada, p. 6).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra.
+- International Energy Agency (IEA) (2024). World Energy Balances Highlights (2024 edition). International Energy Agency (IEA). https://www.iea.org/data-and-statistics/data-product/world-energy-balances-highlights
+- Brian Mitchell (2013). International Historical Statistics. Palgrave Macmillan Ltd.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
+- United Nations, Statistical Office (1952). World Energy Supplies in Selected Years, 1929-1950. United Nations, Statistical Office, Nueva York (Statistical Papers Series J No. 1, ST/STAT/SER.J/1). https://unstats.un.org/unsd/energystats/pubs/ (página actual de publicaciones, genealogía de la serie)

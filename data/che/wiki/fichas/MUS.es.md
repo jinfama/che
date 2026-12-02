@@ -1,0 +1,291 @@
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-02T12:42:27+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+# Energía fósil en Mauricio: cómo se reconstruye
+
+Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
+
+## Resumen
+
+Mauricio: 8 series (combustible por flujo) entre 1860 y 2024; el 32,6 % de los valores es observado en la fuente, el 27,8 % derivado, el 12,3 % estimado, el 20,7 % cero (publicado o por regla) y el 6,1 % sale de sumas parciales o repartos. Las fuentes que más PJ aportan son ONU, Estadísticas de energía (desde 1950), BGS, World Mineral Statistics y Statistical Abstract del Reino Unido, colonias.
+
+## Fronteras
+
+**Carbón · Consumo aparente**
+
+- De 1860 a 1902, el consumo aparente de carbón de Mauricio es el 100,0 % del de Mauritius, con la cuota de 1903 aplicada a todos los años. La cuota queda a una distancia de hasta 43 años del año que se reparte. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 1903 a 2024, el consumo aparente de carbón de Mauricio es la cifra de Mauritius, el territorio de ese tramo.
+
+**Carbón · Exportaciones**
+
+- De 1903 a 1972, las exportaciones de carbón de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+- De 1974 a 1977, las exportaciones de carbón de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+- De 1979 a 2024, las exportaciones de carbón de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+
+**Carbón · Importaciones**
+
+- De 1860 a 2024, las importaciones de carbón de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+
+**Carbón · Producción**
+
+- De 1950 a 1979, la producción de carbón de Mauricio es la cifra de Mauritius, el territorio de ese tramo.
+
+**Petróleo · Consumo aparente**
+
+- De 1893 a 1902, el consumo aparente de petróleo de Mauricio es el 100,0 % del de Mauritius, con la cuota de 1903 aplicada a todos los años. Fuente de la cuota: datos propios de 1 de 2 sucesores.
+- De 1903 a 1918, el consumo aparente de petróleo de Mauricio es la cifra de Mauritius, el territorio de ese tramo.
+- De 1920 a 2024, el consumo aparente de petróleo de Mauricio es la cifra de Mauritius, el territorio de ese tramo.
+
+**Petróleo · Exportaciones**
+
+- De 1950 a 2022, las exportaciones de petróleo de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+
+**Petróleo · Importaciones**
+
+- De 1893 a 1918, las importaciones de petróleo de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+- De 1920 a 2024, las importaciones de petróleo de Mauricio son la cifra de Mauritius, el territorio de ese tramo.
+
+**Petróleo · Producción**
+
+- De 1950 a 2003, la producción de petróleo de Mauricio es la cifra de Mauritius, el territorio de ese tramo.
+
+## Carbón · Producción
+
+En Mauricio, la producción de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 30 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Carbón · Importaciones
+
+En Mauricio, las importaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1884-1899, 1901-1907 y 1911-1917, de BGS, World Mineral Statistics en 1920-1949, de ONU, Estadísticas de energía (desde 1950) en 1950-2022 y de EIA, International Energy Statistics desde 2023. De los 165 años de la serie, 135 tienen cifra de fuente; el resto son 20 años estimados y 10 años de cota mínima.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1884 | 1917 | 30 | 40,1 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 30 | 34,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 443,8 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 2023 | 2024 | 2 | 33,9 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1921: cifra impresa 86.303 Long ton, página 167 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1944: cifra impresa 65.881 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1948: cifra impresa 63.799 Long tons, página 85 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1901: cifra impresa 77.915 Tons, página 82 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1904: cifra impresa 70.582 Tons, página 82 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1916: cifra impresa 60.227 Tons, página 100 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 99 años (60,0 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 2 años (1,2 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 30 años (18,2 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 10 años (6,1 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 20 años (12,1 % de los años de la serie).
+- Cero impreso en la fuente: 4 años (2,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1860-1861: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1862-1866: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1861-1867. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1867: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1868: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1867-1869. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1869-1872: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1873: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1872-1874. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1874: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1875-1876: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1874-1877. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1877: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1878: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1877-1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1879: Cota mínima: lo que declaran los socios comerciales. Serie guía: Reino Unido.
+- 1880-1881: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1879. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1882-1883: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1884. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1900: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1899-1901. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1908-1910: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1907-1911. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1917. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1919: Retropolación antes de la primera cifra con la tasa del índice del mundo. Año de anclaje: 1920. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+
+## Carbón · Exportaciones
+
+En Mauricio, las exportaciones de carbón salen de Statistical Abstract del Reino Unido, colonias en 1903-1907, 1909-1911 y 1914-1917 y de EIA, International Energy Statistics desde 1980. De los 120 años de la serie, 57 tienen cifra de fuente; el resto son 35 años estimados y 28 años con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1903 | 1917 | 12 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+| EIA, International Energy Statistics | 1980 | 2024 | 45 | 0,0 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- Statistical Abstract del Reino Unido, colonias, 1917: cifra impresa 280 Tons, página 102 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1916: cifra impresa 57 Tons, página 102 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1905: cifra impresa 37 Tons, página 101 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado, sin año de solape para empalmar: 12 años (9,8 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 35 años (28,7 % de los años de la serie).
+- Cero impreso en la fuente: 45 años (36,9 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 28 años (23,0 % de los años de la serie).
+- Sin dato: 2 años (1,6 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1908: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1907-1909. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1912-1913: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1911-1914. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1918-1949: Recta entre dos cifras conocidas, una de las cuales es cero. Años de anclaje: 1917-1950.
+
+## Carbón · Consumo aparente
+
+En Mauricio, el consumo aparente de carbón no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 122 años (73,9 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 43 años (26,1 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Producción
+
+En Mauricio, la producción de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Cero puesto por una regla, sin cifra impresa: 54 años (100,0 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Petróleo · Importaciones
+
+En Mauricio, las importaciones de petróleo salen de Statistical Abstract del Reino Unido, colonias en 1893, 1896-1897 y 1900-1917, de BGS, World Mineral Statistics en 1920-1944, 1946 y 1949 y de ONU, Estadísticas de energía (desde 1950) en 1950-2022. De los 131 años de la serie, 121 tienen cifra de fuente; el resto son 8 años estimados y 2 años de espejo.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| Statistical Abstract del Reino Unido, colonias | 1893 | 1917 | 21 | 1,6 | Las cifras pueden publicarse citando la fuente. |
+| BGS, World Mineral Statistics | 1920 | 1949 | 27 | 7,8 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1950 | 2022 | 73 | 1.859,6 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1949: cifra impresa 15.988 Long tons, página 237 (lectura automática de la tabla del PDF).
+- BGS, World Mineral Statistics, 1929: cifra impresa 2.851.293 Gallon, página 251 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1938: cifra impresa 9.518 Long tons, página 305 (dos lectores automáticos independientes que coinciden).
+- Statistical Abstract del Reino Unido, colonias, 1904: cifra impresa 651.111 Galls., página 99 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1914: cifra impresa 647.438 Galls., página 100 (lectura automática de la tabla del PDF).
+- Statistical Abstract del Reino Unido, colonias, 1913: cifra impresa 636.344 Galls., página 100 (lectura automática de la tabla del PDF).
+
+### Cobertura
+
+- Observado en la fuente: 73 años (55,3 % de los años de la serie).
+- Observado, reescalado para empalmar con la fuente siguiente: 27 años (20,5 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 21 años (15,9 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 2 años (1,5 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 8 años (6,1 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1894-1895: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1893-1896. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1898-1899: Tendencia del índice del mundo, anclada en dos cifras. Años de anclaje: 1897-1900. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1918: Prolongación después de la última cifra con la tasa del índice del mundo. Año de anclaje: 1917. Serie guía: el índice del mundo (cifras de fuente, muestra emparejada).
+- 1945: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1944-1946. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 1947-1948: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1946-1949. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2023-2024: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2018-2022. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Exportaciones
+
+En Mauricio, las exportaciones de petróleo salen de BGS, World Mineral Statistics en 1950-1963 y 1965-1969 y de ONU, Estadísticas de energía (desde 1950) en 1970-1988, 2016 y 2019. De los 73 años de la serie, 40 tienen cifra de fuente; el resto son 18 años estimados, 12 años de espejo, 2 años de cota mínima y 1 año con cero por regla.
+
+### Fuentes
+
+| Fuente | Desde | Hasta | Años | PJ | Licencia |
+|---|---|---|---|---|---|
+| BGS, World Mineral Statistics | 1950 | 1969 | 19 | 20,7 | Licencia sin decidir. |
+| ONU, Estadísticas de energía (desde 1950) | 1970 | 2019 | 21 | 7,2 | Las cifras pueden publicarse citando la fuente. |
+
+Las cifras de fuente se pesan por los PJ que aportan a las fronteras actuales: en una identidad, la cifra de su territorio; en una suma de partes, la de cada parte; en un reparto, la del total repartido multiplicada por la cuota.
+
+### Ver en la fuente
+
+- BGS, World Mineral Statistics, 1968: cifra impresa 126.937 Long tons, página 259 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1969: cifra impresa 100.551 Long tons, página 259 (dos lectores automáticos independientes que coinciden).
+- BGS, World Mineral Statistics, 1967: cifra impresa 83.361 Long tons, página 259 (dos lectores automáticos independientes que coinciden).
+
+### Cobertura
+
+- Observado en la fuente: 2 años (2,7 % de los años de la serie).
+- Observado, sin año de solape para empalmar: 19 años (26,0 % de los años de la serie).
+- Estimado desde lo que declara el país socio: 12 años (16,4 % de los años de la serie).
+- Cota mínima: suma de lo que se conoce: 2 años (2,7 % de los años de la serie).
+- Estimado para rellenar un hueco (método aparte): 18 años (24,7 % de los años de la serie).
+- Cero impreso en la fuente: 19 años (26,0 % de los años de la serie).
+- Cero puesto por una regla, sin cifra impresa: 1 año (1,4 % de los años de la serie).
+
+### Relleno de huecos
+
+- 1989: Recta con un solo ancla de fuente: el otro extremo es una cifra espejo o una cota mínima. Años de anclaje: 1988-1990.
+- 1990-1991: Cota mínima: lo que declaran los socios comerciales. Serie guía: lo que declaran los socios comerciales.
+- 1992-2006: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 1991-2007. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2007-2009: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2016-2019. Serie guía: lo que declaran los socios comerciales.
+- 2010: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2009-2011. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2011-2012: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2016-2019. Serie guía: lo que declaran los socios comerciales.
+- 2013: Tendencia del índice de la región, anclada en dos cifras. Años de anclaje: 2012-2014. Serie guía: el índice de África (cifras de fuente, muestra emparejada).
+- 2014-2015: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2016-2019. Serie guía: lo que declaran los socios comerciales.
+- 2017-2018: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2016-2019. Serie guía: lo que declaran los socios comerciales.
+- 2020-2022: Cifra espejo: lo que declaran los socios, empalmada con la serie. Años de anclaje: 2016-2019. Serie guía: lo que declaran los socios comerciales.
+
+## Petróleo · Consumo aparente
+
+En Mauricio, el consumo aparente de petróleo no tiene cifras de fuente: se calcula o se estima.
+
+### Ver en la fuente
+
+No hay ejemplos de lectura en un PDF para esta serie.
+
+### Cobertura
+
+- Calculado desde sus términos (producción + importación − exportación − búnkeres − existencias): 121 años (91,7 % de los años de la serie).
+- Repartido entre los países de hoy con una cuota: el total es del territorio histórico: 10 años (7,6 % de los años de la serie).
+- Sin dato: 1 año (0,8 % de los años de la serie).
+
+### Relleno de huecos
+
+Esta serie no tiene años rellenados.
+
+## Bibliografía
+
+- Imperial Institute (Mineral Resources Department), Overseas Geological Surveys, Institute of Geological Sciences y British Geological Survey (BGS) (1913-2024). Estadística mineral mundial del Imperial Institute y el BGS: Statistical Summary of the Mineral Industry (1913-1971), World Mineral Statistics (1970-2002) y World Mineral Production (1999-2024).
+- U.S. Energy Information Administration (2026). International Energy Statistics (INTL), bulk download. U.S. Energy Information Administration (EIA). https://www.eia.gov/opendata/bulk/
+- Board of Trade (Statistical Department), London: HMSO (por completar). Statistical Abstract for the several Colonial and other Possessions of the United Kingdom (luego British Colonies, Possessions and Protectorates; Oversea Dominions and Protectorates; British Empire). Board of Trade (Statistical Department), London: HMSO.
+- United Nations Statistics Division, Energy Statistics Section (por completar). UNSD Energy Statistics (Energy Statistics Database). United Nations, Department of Economic and Social Affairs, Statistics Division (UNdata, data.un.org). https://unstats.un.org/unsd/energystats/data/
