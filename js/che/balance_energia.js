@@ -1,34 +1,48 @@
-// CHE · flujos. La energía fósil de un país, de la extracción y las importaciones al consumo aparente y las
-// exportaciones, con el CO2 de lo que extrae y el de lo que quema (Juan, 2-dic-2026: «una sección para los flujos de
-// emisiones y energía!»; es la casa propia del antiguo análisis «extraer o quemar», quitado ese mismo día).
-// Tres vistas: balance de un año, en el tiempo y mapa. Mismo aspecto que análisis (columna de vistas, columna de
-// opciones, ventanas flotantes para los textos largos, «señalar lo estimado» apagado al abrir).
+// CHE · balance de energía fósil de un país: el dibujo reutilizable (antes dentro de flujos.js).
+// La energía fósil de un país, de la extracción y las importaciones al consumo aparente y las exportaciones, con el CO2
+// de lo que extrae y el de lo que quema. Tres funciones, que no leen ni escriben la URL ni el estado de ninguna página:
+// todo entra por «o» y lo que la página necesita (título, leyenda, notas, cifras para el CSV) sale en el resultado.
+//   sankeyEnergia(cont, o)  · balance de un año (diagrama Sankey) y, aparte, el bloque de CO2 (co2Html)
+//   espejoEnergia(cont, o)  · en el tiempo: extracción arriba, consumo abajo, comercio neto; un panel por país
+//   mapaFlujos(cont, o)     · mapa de exportadores e importadores netos, autosuficiencia o CO2 extraído − quemado
+//   abrirInfoEnergia(k, {iso}) · las ventanas de definiciones; también se abren solas al pulsar cualquier botón con
+//                              data-be-info="k" (y data-iso="XXX" si la ventana necesita país), dentro o fuera del módulo
+// Estilos: css/balance_energia.css (no depende de ninguna maqueta de página). Todo lo dibujado lleva clases be-*.
+//
 // El visor no estima: cada cifra es de data/che/panel tal como la deja la base. Lo único que hace, declarado al lector:
 // por habitante (÷ población de la base del mismo año), exportación − importación, extracción ÷ consumo aparente,
 // CO2 de lo extraído − CO2 quemado (siempre con la nota de los factores) y, en la lectura al pasar el ratón, lo que
 // entra y lo que sale de un mismo combustible. Nunca suma combustibles: el total fósil es el que publica la base; un
 // total parcial (ene_total_*, bandera 1: falta algún combustible) se marca con * o trazos, o queda fuera y se cuenta.
 // Origen y destino no se fuerzan a cuadrar: no se dibuja ninguna partida para cuadrarlos. Nunca se interpola ni rellena.
-import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, desRLE, tip, geoMundo } from './comun.js';
+//
+// «cont»: un elemento con ancho y alto ya fijados (el módulo lo vacía y dibuja dentro). Si la leyenda o las notas de la
+// página ocupan sitio y cambian el alto de la gráfica, «cont» puede ser una función (res) => elemento: se llama cuando ya
+// están listos los datos y los textos (res = lo que luego devuelve la función, sin dibujar aún) y debe devolver el
+// elemento ya colocado (o null para no dibujar nada: por ejemplo, con res.vacio). En mapaFlujos puede devolver también
+// { cont, ranking } (el ranking es otro elemento, ya colocado, para la lista de mayores exportadores e importadores).
+import { cargar, t, fmt, nombre, desRLE, tip, geoMundo } from './comun.js';
 
-arrancar('flujos.html');
 const indice = await cargar('indice.json');
 const porIso = new Map(indice.map((p) => [p.iso3, p]));
-await avisoProvisional(document.querySelector('.fl-lienzo'));
-try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* sin API de fuentes */ }
+// las medidas de los textos (anchoTxt) dependen de que las fuentes de la página ya estén cargadas: cada función espera
+// a que lo estén (como mucho 2,5 s) antes de medir
+async function fuentes() { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch { /* sin API de fuentes */ } }
 
 // ───────── letra: tamaños reales de --fs-eje / --fs-ley y ancho de los textos ─────────
-const sonda = document.createElement('span');
-sonda.setAttribute('aria-hidden', 'true');
-sonda.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
-document.body.append(sonda);
+let sonda = null;
 let F = { fe: 12, fl: 13 };
 function medirLetra() {
+  if (!sonda) {
+    sonda = document.createElement('span');
+    sonda.setAttribute('aria-hidden', 'true');
+    sonda.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
+    document.body.append(sonda);
+  }
   sonda.style.fontSize = 'var(--fs-eje)'; const fe = parseFloat(getComputedStyle(sonda).fontSize) || 12;
   sonda.style.fontSize = 'var(--fs-ley)'; const fl = parseFloat(getComputedStyle(sonda).fontSize) || 13;
   F = { fe, fl };
 }
-medirLetra();
 const FAM = { mono: '"IBM Plex Mono", ui-monospace, Consolas, monospace', txt: '"IBM Plex Sans", system-ui, "Segoe UI", sans-serif', slab: 'Rokkitt, Rockwell, Georgia, serif' };
 const ctxTxt = document.createElement('canvas').getContext('2d');
 function anchoTxt(s, px, fam = 'mono', peso = 400) {
@@ -63,15 +77,15 @@ function val(sid, iso, y) {
 }
 
 const FLUJOS = ['prod', 'imp', 'exp', 'cons'];
-const COMB = [['carbon', t('carbón', 'coal'), '#2a2a2a'], ['petroleo', t('petróleo', 'oil'), '#ee5a24'], ['gas', 'gas', '#4b92dc']];
+export const COMB = [['carbon', t('carbón', 'coal'), '#2a2a2a'], ['petroleo', t('petróleo', 'oil'), '#ee5a24'], ['gas', 'gas', '#4b92dc']];
 const OTROS = ['otros', t('otros fósiles', 'other fossil'), '#9a948a'];
-const NOMC = { carbon: t('carbón', 'coal'), petroleo: t('petróleo', 'oil'), gas: 'gas', total: t('energía fósil', 'fossil energy') };
+export const NOMC = { carbon: t('carbón', 'coal'), petroleo: t('petróleo', 'oil'), gas: 'gas', total: t('energía fósil', 'fossil energy') };
 const CON_ART = { carbon: t('el carbón', 'coal'), petroleo: t('el petróleo', 'oil'), gas: t('el gas', 'gas'), total: t('la energía fósil', 'fossil energy') };
 const NOMF = { prod: t('Extracción', 'Extraction'), imp: t('Importación', 'Imports'), exp: t('Exportación', 'Exports'), cons: t('Consumo aparente', 'Apparent consumption') };
 const nomF = { prod: t('extracción', 'extraction'), imp: t('importación', 'imports'), exp: t('exportación', 'exports'), cons: t('consumo aparente', 'apparent consumption') };
 const sidE = (c, f) => `ene_${c}_${f}`;
-const combs = () => (E.comb === 'total' ? COMB : COMB.filter(([k]) => k === E.comb));
-const panelesEne = () => (E.comb === 'total' ? [...COMB.flatMap(([c]) => FLUJOS.map((f) => sidE(c, f))), ...FLUJOS.map((f) => `ene_total_${f}`)] : FLUJOS.map((f) => sidE(E.comb, f)));
+const combs = (E) => (E.comb === 'total' ? COMB : COMB.filter(([k]) => k === E.comb));
+const panelesEne = (E) => (E.comb === 'total' ? [...COMB.flatMap(([c]) => FLUJOS.map((f) => sidE(c, f))), ...FLUJOS.map((f) => `ene_total_${f}`)] : FLUJOS.map((f) => sidE(E.comb, f)));
 // un flujo en PJ. El total es el de la base; es «estimado» si lo es alguna cifra de sus combustibles en ese flujo
 function flujoPJ(c, f, iso, y) {
   if (c !== 'total') return val(sidE(c, f), iso, y);
@@ -80,13 +94,21 @@ function flujoPJ(c, f, iso, y) {
   return r;
 }
 // por habitante: la cifra × 1e6 ÷ población de la base del mismo año (PJ → GJ por habitante; Mt CO2 → t por habitante)
-function porHab(r, iso, y) {
+function porHabE(E, r, iso, y) {
   if (r.v == null || E.u !== 'gjh') return r;
   const p = val('pob', iso, y);
   return p.v > 0 ? { v: (r.v * 1e6) / p.v, e: r.e | p.e } : { v: null, e: r.e };
 }
-const UNI = () => (E.u === 'gjh' ? t('GJ por habitante', 'GJ per person') : 'PJ');
-const UNI_C = () => (E.u === 'gjh' ? t('t CO2 por habitante', 't CO2 per person') : 'Mt CO2');
+const UNI = (E) => (E.u === 'gjh' ? t('GJ por habitante', 'GJ per person') : 'PJ');
+const UNI_C = (E) => (E.u === 'gjh' ? t('t CO2 por habitante', 't CO2 per person') : 'Mt CO2');
+// las opciones de la página, normalizadas: el módulo no guarda nada entre llamadas
+function estado(o, med) {
+  return {
+    iso: o.iso, a: o.anio, u: o.porHab ? 'gjh' : 'pj', est: !!o.est,
+    comb: ['carbon', 'petroleo', 'gas', 'total'].includes(o.comb) ? o.comb : 'total',
+    ...(med ? { med } : {}),
+  };
+}
 
 // CO2 quemado en el país (territorial) por combustible, de la base de emisiones
 const CO2_TER = { carbon: 'co2_carbon', petroleo: 'co2_petroleo', gas: 'co2_gas', otros: 'co2_otros' };
@@ -94,7 +116,7 @@ const CO2_TER = { carbon: 'co2_carbon', petroleo: 'co2_petroleo', gas: 'co2_gas'
 // la producción de ese año es estimada. El total solo existe donde la base tiene fila de los tres combustibles (no
 // prueba un cero), así que se prefiere el de cada combustible y el total sale solo donde está. Va detrás de una
 // constante: con null la capa desaparece sin pedir ficheros (preguntar por uno que no existe deja un 404 en la consola).
-const CO2_EXTRACCION = 'co2_extraccion';
+export const CO2_EXTRACCION = 'co2_extraccion';
 const sidExtr = (c) => (CO2_EXTRACCION ? `${CO2_EXTRACCION}_${c}` : null);
 // los cuatro límites del CO2 de lo extraído: el texto de la base (campo «limites» del panel); en inglés, su traducción
 const LIM_EN = '(a) a single factor for all coal (lignite would be 101 t/TJ); (b) potential CO2: it includes what ends up in non-energy uses; (c) without gas flared, which is not part of marketed production; (d) since 1950 territorial CO2 is that of the Global Carbon Project (GCP), with its own factors: see the decomposition.';
@@ -106,89 +128,34 @@ let DESC = null;
 async function cargarDesc() { if (!DESC) DESC = await cargar('flujos/descomposicion.json').catch(() => ({ periodos: [], paises: [] })); return DESC; }
 const descPais = (iso) => (DESC?.paises || []).filter((r) => r.iso3 === iso && C_DESC[r.combustible]).map((r) => ({ ...r, c: C_DESC[r.combustible] }));
 
-// ───────── estado (URL) ─────────
-const A0 = 1800, A1 = 2024;
-const Q = new URLSearchParams(location.search);
-const VISTAS = ['balance', 'tiempo', 'mapa'];
-const ent = (k, def) => { const n = parseInt(Q.get(k), 10); return Number.isFinite(n) ? Math.max(A0, Math.min(A1, n)) : def; };
-const E = {
-  v: VISTAS.includes(Q.get('v')) ? Q.get('v') : 'balance',
-  iso: porIso.has(Q.get('pais')) ? Q.get('pais') : 'GBR',
-  comb: ['carbon', 'petroleo', 'gas', 'total'].includes(Q.get('comb')) ? Q.get('comb') : 'total',
-  u: Q.get('u') === 'gjh' ? 'gjh' : 'pj',
-  mt: Q.get('mt') === 'co2' && CO2_EXTRACCION ? 'co2' : 'ene',
-  med: ['neto', 'auto', 'co2'].includes(Q.get('med')) && (Q.get('med') !== 'co2' || CO2_EXTRACCION) ? Q.get('med') : 'neto',
-  a: ent('a', 1913), a0: ent('a0', A0), a1: ent('a1', A1),
-  est: Q.get('est') === '1',
-};
-if (E.a1 - E.a0 < 5) { E.a0 = Math.max(A0, Math.min(E.a0, A1 - 5)); E.a1 = E.a0 + 5; }
-if (E.v === 'mapa' && E.med === 'co2' && E.comb === 'total') E.comb = 'carbon';
-function guardar() {
-  const q = new URLSearchParams({ v: E.v, pais: E.iso, comb: E.comb, u: E.u });
-  if (E.v === 'tiempo') { q.set('mt', E.mt); q.set('a0', E.a0); q.set('a1', E.a1); } else q.set('a', E.a);
-  if (E.v === 'mapa') q.set('med', E.med);
-  if (E.est) q.set('est', 1);
-  history.replaceState(null, '', `?${q}`);
-}
-
-// ───────── columna de vistas ─────────
-const ICON = {
-  balance: '<svg viewBox="0 0 60 30"><g fill="none" stroke="#15181e" stroke-width="2"><rect x="3" y="3" width="5" height="14"/><rect x="3" y="21" width="5" height="6"/><rect x="52" y="3" width="5" height="9"/><rect x="52" y="16" width="5" height="11"/><path d="M8,10 C30,10 30,7 52,7"/><path d="M8,24 C30,24 30,21 52,21"/></g></svg>',
-  tiempo: '<svg viewBox="0 0 60 30"><line x1="2" y1="15" x2="58" y2="15" stroke="#15181e" stroke-width="1.4"/><path class="rel" d="M2,15 L2,11 L16,8 L30,4 L44,7 L58,11 L58,15Z" fill="#15181e"/><path d="M2,17 L16,19 L30,23 L44,26 L58,22" fill="none" stroke="#15181e" stroke-width="2"/></svg>',
-  mapa: '<svg viewBox="0 0 60 30"><g fill="none" stroke="#15181e" stroke-width="2"><ellipse cx="30" cy="15" rx="25" ry="12"/><path d="M30,3 C21,9 21,21 30,27 M30,3 C39,9 39,21 30,27 M5,15 L55,15"/></g></svg>',
-};
-const VISTA = [
-  ['balance', t('Balance de un año', 'One-year balance'), t('de dónde sale y a dónde va la energía de un país, y su CO2', 'where a country\'s energy comes from and goes, and its CO2')],
-  ['tiempo', t('En el tiempo', 'Over time'), t('extracción y consumo en espejo, con el comercio neto', 'extraction and consumption mirrored, with net trade')],
-  ['mapa', t('Mapa', 'Map'), t('quién exporta y quién importa, o quién se basta', 'who exports and who imports, or who is self-sufficient')],
-];
-const modos = document.getElementById('modos');
-const pintarModos = () => { modos.innerHTML = VISTA.map(([k, l, s]) => `<button type="button" data-m="${k}" aria-pressed="${k === E.v}">${ICON[k]}<span>${l}</span><small>${s}</small></button>`).join(''); };
-pintarModos();
-modos.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  E.v = b.dataset.m;
-  if (E.v === 'mapa' && E.med === 'co2' && E.comb === 'total') E.comb = 'carbon';
-  pintarModos(); centrarModo(); montar();
-});
-// móvil (2-dic-2026): las vistas son una fila de fichas que se desliza de lado (css/analisis.css); la elegida, a la vista
-const ESTRECHA = window.matchMedia('(max-width: 760px)');
-function centrarModo() {
-  if (!ESTRECHA.matches) return;
-  const b = modos.querySelector('[aria-pressed="true"]');
-  if (b) modos.scrollTo({ left: b.offsetLeft - (modos.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
-}
-centrarModo();
-// tacto: en el mapa, el primer toque en un país enseña sus cifras; el segundo abre su balance
-let tactilFl = false, ultToque = { iso: null, t: 0 };
-window.addEventListener('pointerdown', (e) => { tactilFl = e.pointerType !== 'mouse'; }, true);
-const TACTIL = window.matchMedia('(pointer: coarse)');
-
-// ───────── ventana flotante (como en análisis: los textos largos, fuera de la columna de opciones) ─────────
-const dlg = document.createElement('dialog');
-dlg.className = 'an-ventana';
-dlg.setAttribute('aria-labelledby', 'an-ventana-t');
-document.body.append(dlg);
-dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+// ───────── ventana flotante (los textos largos, fuera de la gráfica) ─────────
+let dlg = null;
 function ventana(titulo, html) {
-  dlg.innerHTML = `<header class="an-ventana-cab"><h2 id="an-ventana-t">${titulo}</h2><button type="button" class="an-ventana-x" aria-label="${t('Cerrar', 'Close')}">×</button></header><div class="an-ventana-cuerpo">${html}</div>`;
-  dlg.querySelector('.an-ventana-x').addEventListener('click', () => dlg.close());
+  if (!dlg) {
+    dlg = document.createElement('dialog');
+    dlg.className = 'be-ventana';
+    dlg.setAttribute('aria-labelledby', 'be-ventana-t');
+    document.body.append(dlg);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+  dlg.innerHTML = `<header class="be-ventana-cab"><h2 id="be-ventana-t">${titulo}</h2><button type="button" class="be-ventana-x" aria-label="${t('Cerrar', 'Close')}">×</button></header><div class="be-ventana-cuerpo">${html}</div>`;
+  dlg.querySelector('.be-ventana-x').addEventListener('click', () => dlg.close());
   tip(null);
   if (!dlg.open) dlg.showModal();
-  dlg.querySelector('.an-ventana-cuerpo').scrollTop = 0;
+  dlg.querySelector('.be-ventana-cuerpo').scrollTop = 0;
 }
-const btnInfo = (k, txt) => `<button type="button" class="an-info" data-info="${k}" aria-haspopup="dialog" title="${t('¿Qué es?', 'What is it?')}" aria-label="${t('¿Qué es?', 'What is it?')} ${txt}">?</button>`;
-const btnTxt = (k, txt) => `<button type="button" class="an-info-txt" data-info="${k}" aria-haspopup="dialog">${txt}</button>`;
-const limTexto = () => (IDIOMA_EN ? LIM_EN : P[sidExtr('carbon')]?.p.limites || '');
 const IDIOMA_EN = t('es', 'en') === 'en';
-const nota1 = (txt) => `<span class="nota aviso-parc">${txt}</span>`;
+const limTexto = () => (IDIOMA_EN ? LIM_EN : P[sidExtr('carbon')]?.p.limites || '');
+// botón de texto que abre una ventana (en la leyenda y en las notas); «iso» lo necesita la ventana de factores
+const btnTxt = (k, txt, iso) => `<button type="button" class="be-info-txt" data-be-info="${k}"${iso ? ` data-iso="${iso}"` : ''} aria-haspopup="dialog">${txt}</button>`;
+const nota1 = (txt) => `<span class="be-nota be-aviso">${txt}</span>`;
 
 // tabla de la descomposición por periodos, y la fila del país
 function tablaDesc(iso) {
   const per = DESC?.periodos || [];
   const orden = ['coal', 'oil', 'gas'];
   const filas = per.slice().sort((a, b) => orden.indexOf(a.combustible) - orden.indexOf(b.combustible) || a.periodo.localeCompare(b.periodo));
-  let h = `<p class="nota">${t('Mt CO2, sumando los países con cifra de cada periodo.', 'Mt CO2, adding up the countries with figures in each period.')}</p><table class="che v-tabla fl-desc"><thead><tr><th>${t('Combustible', 'Fuel')}</th><th>${t('Periodo', 'Period')}</th><th>${t('Extraído', 'Extracted')}</th><th>${t('Quemado', 'Burnt')}</th><th>${t('Parte de factores', 'Factor share')}</th><th>${t('Factores, neto', 'Factors, net')}</th></tr></thead><tbody>`;
+  let h = `<p class="be-nota">${t('Mt CO2, sumando los países con cifra de cada periodo.', 'Mt CO2, adding up the countries with figures in each period.')}</p><table class="che be-desc"><thead><tr><th>${t('Combustible', 'Fuel')}</th><th>${t('Periodo', 'Period')}</th><th>${t('Extraído', 'Extracted')}</th><th>${t('Quemado', 'Burnt')}</th><th>${t('Parte de factores', 'Factor share')}</th><th>${t('Factores, neto', 'Factors, net')}</th></tr></thead><tbody>`;
   h += filas.map((r) => `<tr><td>${NOMC[C_DESC[r.combustible]]}</td><td>${r.periodo.replace('-', '–')}</td><td class="n">${fmt(r.extraido_mt, 0)}</td><td class="n">${fmt(r.territorial_mt, 0)}</td><td class="n">${fmt(r.parte_factores_pct, 1)} %</td><td class="n">${r.factores_neto_pct_del_territorial > 0 ? '+' : ''}${fmt(r.factores_neto_pct_del_territorial, 1)} %</td></tr>`).join('');
   h += '</tbody></table>';
   const dp = descPais(iso);
@@ -220,121 +187,47 @@ const INFO = {
     + `<p>${t('Lo extraído difiere de lo quemado por el comercio de combustibles; lo quemado difiere del consumo por el comercio de bienes. <b>CHE no tiene el CO2 de consumo.</b>', 'Extraction differs from territorial because of fuel trade; territorial differs from consumption because of trade in goods. <b>CHE does not have consumption-based CO2.</b>')}</p>`
     + `<p>${t('Lo quemado es el de la base de emisiones, por combustible: carbón, petróleo, gas y otros fósiles; las antorchas y el cemento van aparte porque no salen de la energía consumida. Lo extraído es la extracción de la base de energía por los factores de la base.', 'Burnt CO2 is from the emissions dataset, by fuel: coal, oil, gas and other fossil fuels; flaring and cement go apart because they do not come from energy consumed. Extracted CO2 is the energy dataset\'s extraction times the dataset\'s factors.')}</p>`
     + `<h3>${t('Límites del CO2 de lo extraído', 'Limits of extraction CO2')}</h3><p>${limTexto()}</p>`
-    + `<p class="nota">${t('El total de lo extraído solo existe donde la base tiene cifra de los tres combustibles: si falta uno, no hay total (la base no da por cero lo que no ha probado).', 'The extraction total only exists where the dataset has all three fuels: if one is missing, there is no total (the dataset does not assume an unproven zero).')}</p>`),
-  lim: () => ventana(t('Límites del CO2 de lo extraído', 'Limits of extraction CO2'), `<p>${limTexto()}</p>`
-    + `<p>${t('Por el límite (d), parte de la diferencia entre lo extraído y lo quemado viene de los factores de emisión y no del comercio: ver «¿Cuánto es de factores?».', 'Because of limit (d), part of the gap between extracted and burnt CO2 comes from emission factors, not trade: see «How much is factors?».')} ${btnTxt('desc', t('¿Cuánto es de factores?', 'How much is factors?'))}</p>`),
-  desc: () => ventana(t('Factores o comercio', 'Factors or trade'), `<p>${t('La diferencia entre el CO2 de lo extraído y el quemado en el país no es toda comercio de combustibles: parte viene de que desde 1950 el CO2 quemado es el del Global Carbon Project, con sus propios factores de emisión. La base la reparte, de 1950 a 2024, en lo que se debe al comercio y lo que se debe a los factores.', 'The gap between extraction CO2 and CO2 burnt in the country is not all fuel trade: part of it comes from burnt CO2 being, since 1950, the Global Carbon Project\'s, with its own emission factors. The dataset splits it, 1950 to 2024, into what is due to trade and what is due to factors.')}</p>`
+    + `<p class="be-nota">${t('El total de lo extraído solo existe donde la base tiene cifra de los tres combustibles: si falta uno, no hay total (la base no da por cero lo que no ha probado).', 'The extraction total only exists where the dataset has all three fuels: if one is missing, there is no total (the dataset does not assume an unproven zero).')}</p>`),
+  lim: (o) => ventana(t('Límites del CO2 de lo extraído', 'Limits of extraction CO2'), `<p>${limTexto()}</p>`
+    + `<p>${t('Por el límite (d), parte de la diferencia entre lo extraído y lo quemado viene de los factores de emisión y no del comercio: ver «¿Cuánto es de factores?».', 'Because of limit (d), part of the gap between extracted and burnt CO2 comes from emission factors, not trade: see «How much is factors?».')} ${btnTxt('desc', t('¿Cuánto es de factores?', 'How much is factors?'), o.iso)}</p>`),
+  desc: (o) => ventana(t('Factores o comercio', 'Factors or trade'), `<p>${t('La diferencia entre el CO2 de lo extraído y el quemado en el país no es toda comercio de combustibles: parte viene de que desde 1950 el CO2 quemado es el del Global Carbon Project, con sus propios factores de emisión. La base la reparte, de 1950 a 2024, en lo que se debe al comercio y lo que se debe a los factores.', 'The gap between extraction CO2 and CO2 burnt in the country is not all fuel trade: part of it comes from burnt CO2 being, since 1950, the Global Carbon Project\'s, with its own emission factors. The dataset splits it, 1950 to 2024, into what is due to trade and what is due to factors.')}</p>`
     + `<p>${t('<b>Parte de factores</b>: el porcentaje de la diferencia bruta (sumando países y años sin que se compensen) que se debe a los factores. <b>Factores, neto</b>: cuánto más da lo extraído con nuestros factores, en porcentaje del CO2 quemado. En el carbón, del 15 al 38 % de la diferencia bruta según el periodo; en el petróleo, del 7 al 10 %, pero en neto nuestros factores dan un 8 a 11 % más que el quemado del Global Carbon Project.', '<b>Factor share</b>: the percentage of the gross gap (adding countries and years without netting) due to factors. <b>Factors, net</b>: how much more extracted CO2 gives with our factors, as a percentage of burnt CO2. For coal, 15 to 38 % of the gross gap depending on the period; for oil, 7 to 10 %, but net our factors give 8 to 11 % more than the Global Carbon Project\'s burnt CO2.')}</p>`
-    + tablaDesc(E.iso)),
-  mapa: () => ventana(t('Qué colorea el mapa', 'What the map colours'), `<ul>`
+    + tablaDesc(o.iso)),
+  mapa: (o) => ventana(t('Qué colorea el mapa', 'What the map colours'), `<ul>`
     + `<li><b>${t('Comercio neto', 'Net trade')}</b>: ${t('exportación − importación del combustible, en PJ o en GJ por habitante. Azul, exportador neto; naranja, importador neto.', 'exports − imports of the fuel, in PJ or GJ per person. Blue, net exporter; orange, net importer.')}</li>`
     + `<li><b>${t('Autosuficiencia', 'Self-sufficiency')}</b>: ${t('extracción ÷ consumo aparente, en %. Por debajo de 100, el país consume más de lo que extrae; por encima, extrae más. No se calcula si el consumo aparente es negativo o menor del 2 % de la extracción: entonces es la resta de dos cifras grandes y cualquier error pequeño lo cambia por completo.', 'extraction ÷ apparent consumption, in %. Below 100, the country consumes more than it extracts; above, it extracts more. Not computed if apparent consumption is negative or below 2 % of extraction: it is then the difference of two large figures and any small error changes it completely.')}</li>`
-    + (CO2_EXTRACCION ? `<li><b>${t('CO2: extraído − quemado', 'CO2: extracted − burnt')}</b>: ${t('el CO2 de lo que el país extrae menos el que se quema dentro, por combustible. Azul, extrae más CO2 del que quema; naranja, quema más del que extrae. Parte de la diferencia viene de los factores de emisión, no del comercio.', 'the CO2 of what the country extracts minus what is burnt inside, by fuel. Blue, it extracts more CO2 than it burns; orange, it burns more than it extracts. Part of the gap comes from emission factors, not trade.')} ${btnTxt('desc', t('¿Cuánto?', 'How much?'))}</li>` : '')
+    + (CO2_EXTRACCION ? `<li><b>${t('CO2: extraído − quemado', 'CO2: extracted − burnt')}</b>: ${t('el CO2 de lo que el país extrae menos el que se quema dentro, por combustible. Azul, extrae más CO2 del que quema; naranja, quema más del que extrae. Parte de la diferencia viene de los factores de emisión, no del comercio.', 'the CO2 of what the country extracts minus what is burnt inside, by fuel. Blue, it extracts more CO2 than it burns; orange, it burns more than it extracts. Part of the gap comes from emission factors, not trade.')} ${btnTxt('desc', t('¿Cuánto?', 'How much?'), o.iso)}</li>` : '')
     + `</ul><p>${t('Con el total fósil, un total parcial (falta algún combustible) deja al país sin color y se cuenta debajo. Gris, sin cifra. Pulsa un país para ver su balance.', 'With the fossil total, a partial total (a fuel missing) leaves the country uncoloured and is counted below. Grey, no figure. Click a country to see its balance.')}</p>`),
 };
-function abrirInfo(k) { if (INFO[k]) INFO[k](); }
-// un solo oyente para todos los botones de ventana (columna de opciones, gráfica y la propia ventana)
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-info]'); if (b) abrirInfo(b.dataset.info); });
+// abre una ventana de definiciones: est, flujos, cuadrar, uni, co2, lim, desc, mapa. «iso»: el país cuya fila de
+// factores se destaca en la tabla de la descomposición (opcional)
+export async function abrirInfoEnergia(k, o = {}) {
+  if (!INFO[k]) return;
+  if (['co2', 'lim'].includes(k) && CO2_EXTRACCION) await panel(sidExtr('carbon'));
+  if (['desc', 'lim', 'mapa'].includes(k) && CO2_EXTRACCION) await cargarDesc();
+  INFO[k]({ iso: o.iso || null });
+}
+// un solo oyente para todos los botones de ventana, dentro o fuera de lo que dibuja el módulo
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-be-info]'); if (b) abrirInfoEnergia(b.dataset.beInfo, { iso: b.dataset.iso }); });
 
-// ───────── columna de opciones ─────────
-const opc = document.getElementById('opc');
-// móvil: la columna de opciones se pliega tras un botón «Opciones» entre las vistas y la gráfica (como en análisis)
-const opcBoton = document.createElement('button');
-opcBoton.type = 'button'; opcBoton.className = 'an-opc-boton';
-opcBoton.setAttribute('aria-controls', 'opc'); opcBoton.setAttribute('aria-expanded', 'false');
-opc.before(opcBoton);
-opcBoton.addEventListener('click', () => {
-  const ab = !opc.classList.contains('abierta');
-  opc.classList.toggle('abierta', ab); opcBoton.setAttribute('aria-expanded', String(ab));
-  if (!ab) opcBoton.scrollIntoView({ block: 'nearest' });
-});
-const ATAJO_P = ['GBR', 'USA', 'DEU', 'RUS', 'CHN', 'SAU', 'JPN', 'IND', 'ESP'];
-const grupo = (id, ops, sel) => `<div class="pastillas" id="${id}" data-g="${id}">${ops.map(([k, l, off]) => `<button type="button" data-k="${k}" aria-pressed="${sel === k}" ${off ? 'disabled' : ''}>${l}</button>`).join('')}</div>`;
-const casilla = (id, on, txt) => `<label class="an-fila"><input type="checkbox" id="${id}" ${on ? 'checked' : ''}> ${txt}</label>`;
-function montarOpciones() {
-  const ae = document.activeElement, fq = ae && opc.contains(ae) ? (ae.dataset.k ? `#${ae.parentElement.id} [data-k="${ae.dataset.k}"]` : ae.id ? `#${ae.id}` : null) : null;
-  let n = 0, h = '';
-  const paso = (txt, info) => `<h3><span class="paso-n">${++n}</span><span>${txt}</span>${info ? btnInfo(info, txt) : ''}</h3>`;
-  const p = porIso.get(E.iso);
-  h += paso(t('País', 'Country')) + `<div class="fl-pais"><b>${nombre(p)}</b>${E.v === 'mapa' ? `<small>${t('con borde en el mapa; pulsa otro para ver su balance', 'outlined on the map; click another to see its balance')}</small>` : ''}</div>`
-    + `<div class="an-buscar"><input id="pb" type="search" placeholder="${t('buscar otro país…', 'find another country…')}" autocomplete="off" aria-label="${t('buscar país', 'find country')}"></div><div class="an-sug" id="ps"></div>`
-    + `<div class="preajustes fl-atajos">${ATAJO_P.filter((i) => porIso.has(i)).map((i) => `<button type="button" data-a="${i}" aria-pressed="${i === E.iso}">${nombre(porIso.get(i))}</button>`).join('')}</div>`;
-  const sinTotal = E.v === 'mapa' && E.med === 'co2';
-  h += paso(t('Combustible', 'Fuel')) + grupo('comb', [...COMB.map(([k, l]) => [k, l]), ['total', t('total fósil', 'fossil total'), sinTotal]], E.comb)
-    + (sinTotal ? `<p class="nota">${t('El CO2 de lo extraído y el quemado se comparan combustible a combustible.', 'Extracted and burnt CO2 are compared fuel by fuel.')}</p>` : '');
-  if (E.v === 'tiempo' && CO2_EXTRACCION) h += paso(t('Qué se mide', 'What is measured'), 'co2') + grupo('mt', [['ene', t('energía', 'energy')], ['co2', t('CO2: extraído y quemado', 'CO2: extracted and burnt')]], E.mt);
-  if (E.v === 'mapa') h += paso(t('Qué colorea el mapa', 'What the map colours'), 'mapa') + grupo('med', [['neto', t('comercio neto', 'net trade')], ['auto', t('autosuficiencia', 'self-sufficiency')], ...(CO2_EXTRACCION ? [['co2', t('CO2: extraído − quemado', 'CO2: extracted − burnt')]] : [])], E.med);
-  const sinU = E.v === 'mapa' && E.med === 'auto';
-  const uEne = E.v === 'balance' || (E.v === 'tiempo' && E.mt === 'ene') || (E.v === 'mapa' && E.med !== 'co2');
-  h += paso(t('Unidades', 'Units'), 'uni') + grupo('u', [['pj', uEne ? 'PJ' : 'Mt CO2', sinU], ['gjh', uEne ? t('GJ por habitante', 'GJ per person') : t('t CO2 por habitante', 't CO2 per person'), sinU]], sinU ? '' : E.u)
-    + (sinU ? `<p class="nota">${t('La autosuficiencia es un porcentaje: no lleva unidades.', 'Self-sufficiency is a percentage: no units.')}</p>` : '');
-  h += paso(t('Presentación', 'Display')) + `<div class="an-con-info">${casilla('est', E.est, t('señalar lo estimado', 'mark estimated figures'))}${btnInfo('est', t('lo estimado', 'estimated figures'))}</div>`;
-  h += `<div class="fl-mas">${btnTxt('flujos', t('¿Qué es cada flujo?', 'What is each flow?'))}${CO2_EXTRACCION ? btnTxt('co2', t('¿Qué CO2 es cada uno?', 'Which CO2 is which?')) : ''}<a class="boton fl-met" href="metodologia.html?pais=${E.iso}&amp;parte=energia">${t('Metodología', 'Methods')} →</a></div>`;
-  opc.innerHTML = h;
-  opcBoton.innerHTML = `<span>${t('Opciones', 'Options')}</span><small>${nombre(p)} · ${NOMC[E.comb]}</small><i aria-hidden="true"></i>`;
-  opc.querySelectorAll('.pastillas button').forEach((b) => b.addEventListener('click', () => {
-    const g = b.parentElement.dataset.g; E[g] = b.dataset.k;
-    if (g === 'med' && E.med === 'co2' && E.comb === 'total') E.comb = 'carbon';
-    montarOpciones(); dibujar();
-  }));
-  opc.querySelector('#est').addEventListener('change', (e) => { E.est = e.target.checked; dibujar(); });
-  const pb = opc.querySelector('#pb'), ps = opc.querySelector('#ps');
-  pb.addEventListener('input', () => { const q = sinTildes(pb.value.trim()); ps.innerHTML = q ? indice.filter((x) => sinTildes(x.es).includes(q) || sinTildes(x.en).includes(q)).slice(0, 7).map((x) => `<button type="button" data-a="${x.iso3}">${nombre(x)}</button>`).join('') : ''; });
-  pb.addEventListener('keydown', (e) => { if (e.key === 'Enter') ps.querySelector('button')?.click(); });
-  opc.onclick = (e) => { const a = e.target.closest('[data-a]'); if (!a) return; E.iso = a.dataset.a; montarOpciones(); dibujar(); };
-  if (fq) opc.querySelector(fq)?.focus();
-}
-// pulsar un país en el mapa o en el ranking: su balance
-function abrirPais(iso) { E.iso = iso; E.v = 'balance'; tip(null); pintarModos(); montar(); }
-
-// ───────── mandos de tiempo, debajo de la gráfica, con el CSV y el enlace ─────────
-const mandos = document.getElementById('mandos');
-let timer = null;
-function montarMandos() {
-  parar();
-  const acc = `<span class="fl-acc"><button class="boton" id="csv" type="button">${t('Datos (CSV)', 'Data (CSV)')}</button><button class="boton" id="enlace" type="button">${t('Copiar enlace', 'Copy link')}</button></span>`;
-  if (E.v === 'tiempo') {
-    mandos.innerHTML = `<button class="boton" id="play" type="button" aria-label="${t('Reproducir', 'Play')}">▶</button><span class="anio-grande" id="ya">${E.a0}–${E.a1}</span>
-      <div class="rango"><input type="range" id="ra0" min="${A0}" max="${A1 - 5}" value="${E.a0}" aria-label="${t('Desde', 'From')}"><input type="range" id="ra1" min="${A0 + 5}" max="${A1}" value="${E.a1}" aria-label="${t('Hasta', 'To')}"></div>${acc}`;
-  } else {
-    mandos.innerHTML = `<button class="boton" id="play" type="button" aria-label="${t('Reproducir', 'Play')}">▶</button><span class="anio-grande" id="ya">${E.a}</span><input type="range" id="ra" min="${A0}" max="${A1}" value="${E.a}" aria-label="${t('Año', 'Year')}">${acc}`;
-  }
-  mandos.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
-    parar();
-    if (r.id === 'ra') E.a = +r.value;
-    if (r.id === 'ra0') { E.a0 = Math.min(+r.value, E.a1 - 5); r.value = E.a0; }
-    if (r.id === 'ra1') { E.a1 = Math.max(+r.value, E.a0 + 5); r.value = E.a1; }
-    mandos.querySelector('#ya').textContent = r.id === 'ra' ? E.a : `${E.a0}–${E.a1}`;
-    dibujar(true);
-  }));
-  mandos.querySelector('#play').addEventListener('click', () => (timer ? parar() : correr()));
-  mandos.querySelector('#csv').addEventListener('click', bajarCSV);
-  mandos.querySelector('#enlace').addEventListener('click', () => navigator.clipboard?.writeText(location.href));
-}
-function correr() {
-  const ra = mandos.querySelector('#ra'), ra1 = mandos.querySelector('#ra1');
-  mandos.querySelector('#play').textContent = '❚❚';
-  if (ra) { if (E.a >= A1) E.a = 1850; } else if (E.a1 >= A1) E.a1 = E.a0 + 10;
-  timer = d3.interval(() => {
-    if (ra) { E.a++; ra.value = E.a; mandos.querySelector('#ya').textContent = E.a; if (E.a >= A1) parar(); }
-    else { E.a1++; ra1.value = E.a1; mandos.querySelector('#ya').textContent = `${E.a0}–${E.a1}`; if (E.a1 >= A1) parar(); }
-    dibujar(true);
-  }, ra ? 260 : 90);
-}
-function parar() { if (timer) { timer.stop(); timer = null; } const b = mandos.querySelector('#play'); if (b) b.textContent = '▶'; }
+// tacto: en el mapa, el primer toque en un país enseña sus cifras; el segundo abre su balance
+let tactilFl = false, ultToque = { iso: null, t: 0 };
+window.addEventListener('pointerdown', (e) => { tactilFl = e.pointerType !== 'mouse'; }, true);
+const TACTIL = window.matchMedia('(pointer: coarse)');
+const ESTRECHA = window.matchMedia('(max-width: 760px)');
 
 // ───────── utilidades de dibujo ─────────
-const G = document.getElementById('grafico');
-let CSV = [];
-const vacio = (a, b) => { G.innerHTML = `<div class="vacio-an"><b>${a}</b>${b}</div>`; };
-function titulo(html) { document.getElementById('pregunta').innerHTML = html; }
-function armar(arriba = '', abajo = '') {
-  G.innerHTML = `${arriba ? `<div class="g-arriba">${arriba}</div>` : ''}<div class="g-plot"></div>${abajo ? `<div class="g-abajo">${abajo}</div>` : ''}`;
-  return G.querySelector('.g-plot');
+// el elemento donde se dibuja: vacío, y con posición para que el svg se coloque dentro
+function prepararCont(el) {
+  el.innerHTML = '';
+  el.style.display = ''; el.style.gridTemplateColumns = ''; el.style.gridTemplateRows = ''; el.style.gap = '';   // por si antes llevó varios paneles
+  if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+  return el;
 }
+const vacioHtml = (a, b) => `<div class="be-vacio"><b>${a}</b>${b}</div>`;
 function svgEn(cont) {
   const W = Math.max(200, Math.floor(cont.clientWidth)), H = Math.max(140, Math.floor(cont.clientHeight));
-  const svg = d3.select(cont).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
+  const svg = d3.select(cont).append('svg').attr('class', 'be-svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
   return { svg, W, H };
 }
 let nTrama = 0;
@@ -366,8 +259,8 @@ function ejeAnios(svg, x, yPx, a0, a1) {
 }
 const estTxt = (e) => (e & EST ? ` <span class="t-est">${t('estimada', 'estimated')}</span>` : '');
 const signo = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt(Math.abs(v))}`;
-const muestra = (col, dash = '', casco = false) => `<svg class="mues" viewBox="0 0 28 10" aria-hidden="true">${casco ? '<line x1="0" y1="5" x2="28" y2="5" stroke="#fff" stroke-width="6"/>' : ''}<line x1="0" y1="5" x2="28" y2="5" stroke="${col}" stroke-width="2.6" ${dash ? `stroke-dasharray="${dash}"` : ''}/></svg>`;
-const cuad = (col, op = 1, clase = '') => `<i class="cuad ${clase}" style="${clase === 'rayado' ? '' : `background:${col};`}opacity:${op}"></i>`;
+const muestra = (col, dash = '', casco = false) => `<svg class="be-mues" viewBox="0 0 28 10" aria-hidden="true">${casco ? '<line x1="0" y1="5" x2="28" y2="5" stroke="#fff" stroke-width="6"/>' : ''}<line x1="0" y1="5" x2="28" y2="5" stroke="${col}" stroke-width="2.6" ${dash ? `stroke-dasharray="${dash}"` : ''}/></svg>`;
+const cuad = (col, op = 1, clase = '') => `<i class="be-cuad ${clase}" style="${clase === 'rayado' ? '' : `background:${col};`}opacity:${op}"></i>`;
 // nota de los factores (regla de la capataz: nunca la diferencia entre lo extraído y lo quemado sin ella): con un país,
 // su parte de factores cuando la base la da; sin país (el mapa) o si no la da, la horquilla mundial por periodos
 function notaFactores(iso, cs) {
@@ -379,57 +272,68 @@ function notaFactores(iso, cs) {
     if (rg.length) det = ` (${t('en el mundo, según el periodo', 'worldwide, by period')}: ${rg.join(', ')})`;
   }
   return t(`Parte de la diferencia entre lo extraído y lo quemado viene de los factores de emisión, no del comercio${det}.`, `Part of the gap between extracted and burnt CO2 comes from emission factors, not trade${det}.`)
-    + ` ${btnTxt('desc', t('¿Cuánto?', 'How much?'))}`;
+    + ` ${btnTxt('desc', t('¿Cuánto?', 'How much?'), iso)}`;
 }
-const lineaLim = () => `${LIM_CORTO} ${btnTxt('lim', t('Texto entero', 'Full text'))}`;
+const lineaLim = (iso) => `${LIM_CORTO} ${btnTxt('lim', t('Texto entero', 'Full text'), iso)}`;
 
 // ───────── 1 · balance de un año ─────────
-async function balance() {
+// o = { iso, anio, comb: 'total'|'carbon'|'petroleo'|'gas', porHab, est }
+// devuelve { titulo, filas (para el CSV), nota (lectura de una línea + leyenda y avisos, en HTML), co2Html (el bloque de
+// CO2, en HTML, para ponerlo junto al diagrama), vacio: null | { titulo, texto } (sin cifras: no se dibuja) }
+export async function sankeyEnergia(cont, o) {
+  const E = estado(o);
   const iso = E.iso, y = E.a, p = porIso.get(iso), tot = E.comb === 'total';
+  const porHab = (r, i, yy) => porHabE(E, r, i, yy);
   const sidC = tot ? ['co2_carbon', 'co2_petroleo', 'co2_gas', 'co2_otros', 'co2_combustion', 'co2_antorcha', 'co2_cemento', 'co2_fosil'] : [CO2_TER[E.comb], 'co2_combustion'];
   const sidX = CO2_EXTRACCION ? (tot ? [...COMB.map(([c]) => sidExtr(c)), sidExtr('total')] : [sidExtr(E.comb)]) : [];
-  await Promise.all([cargarPaneles([...panelesEne(), 'pob', ...sidC, ...sidX]), CO2_EXTRACCION ? cargarDesc() : null]);
-  titulo(t(`¿De dónde sale y a dónde va ${CON_ART[E.comb]} de <b>${nombre(p)}</b>? <b>${y}</b>`, `<b>${nombre(p)}</b>: where its ${NOMC[E.comb]} comes from and goes, <b>${y}</b>`));
+  await Promise.all([cargarPaneles([...panelesEne(E), 'pob', ...sidC, ...sidX]), CO2_EXTRACCION ? cargarDesc() : null]);
+  const titulo = t(`¿De dónde sale y a dónde va ${CON_ART[E.comb]} de <b>${nombre(p)}</b>? <b>${y}</b>`, `<b>${nombre(p)}</b>: where its ${NOMC[E.comb]} comes from and goes, <b>${y}</b>`);
   const cifra = (c, f) => { const pj = flujoPJ(c, f, iso, y); return { ...porHab(pj, iso, y), pj: pj.v }; };
-  const D = combs().map(([c, nom, col]) => ({ c, nom, col, ...Object.fromEntries(FLUJOS.map((f) => [f, cifra(c, f)])) }));
+  const D = combs(E).map(([c, nom, col]) => ({ c, nom, col, ...Object.fromEntries(FLUJOS.map((f) => [f, cifra(c, f)])) }));
   const T = Object.fromEntries(FLUJOS.map((f) => [f, cifra(E.comb, f)]));
   const conPJ = D.some((d) => FLUJOS.some((f) => d[f].pj != null));
   const hay = D.some((d) => FLUJOS.some((f) => d[f].v != null));
-  CSV = [...D.flatMap((d) => FLUJOS.map((f) => ({ pais: p.es, iso3: iso, anio: y, combustible: d.c, flujo: f, pj: d[f].pj, valor: d[f].v, unidad: UNI(), estimado: d[f].e & EST ? 'sí' : 'no' }))),
-    ...(tot ? FLUJOS.map((f) => ({ pais: p.es, iso3: iso, anio: y, combustible: 'total', flujo: f, pj: T[f].pj, valor: T[f].v, unidad: UNI(), estimado: T[f].e & EST ? 'sí' : 'no', total_parcial: T[f].e & PARC ? 'sí' : 'no' })) : [])];
+  const filas = [...D.flatMap((d) => FLUJOS.map((f) => ({ pais: p.es, iso3: iso, anio: y, combustible: d.c, flujo: f, pj: d[f].pj, valor: d[f].v, unidad: UNI(E), estimado: d[f].e & EST ? 'sí' : 'no' }))),
+    ...(tot ? FLUJOS.map((f) => ({ pais: p.es, iso3: iso, anio: y, combustible: 'total', flujo: f, pj: T[f].pj, valor: T[f].v, unidad: UNI(E), estimado: T[f].e & EST ? 'sí' : 'no', total_parcial: T[f].e & PARC ? 'sí' : 'no' })) : [])];
   if (!hay) {
     let y0 = null, y1 = null;
-    for (let k = A0; k <= A1; k++) if (FLUJOS.some((f) => flujoPJ(E.comb, f, iso, k).v != null)) { y0 ??= k; y1 = k; }
-    return vacio(t(`Sin cifras de ${NOMC[E.comb]} de ${nombre(p)} en ${y}`, `No ${NOMC[E.comb]} figures for ${nombre(p)} in ${y}`),
-      conPJ ? t('No hay población de la base ese año: el balance por habitante no se puede dar. Prueba en PJ.', 'No dataset population that year: no per-person balance. Try PJ.')
-        : y0 ? t(`La base tiene cifras de ${y0} a ${y1}.`, `The dataset has figures from ${y0} to ${y1}.`) : t('La base no tiene cifras de este país.', 'The dataset has no figures for this country.'));
+    for (let k = 1800; k <= 2024; k++) if (FLUJOS.some((f) => flujoPJ(E.comb, f, iso, k).v != null)) { y0 ??= k; y1 = k; }
+    const vacio = {
+      titulo: t(`Sin cifras de ${NOMC[E.comb]} de ${nombre(p)} en ${y}`, `No ${NOMC[E.comb]} figures for ${nombre(p)} in ${y}`),
+      texto: conPJ ? t('No hay población de la base ese año: el balance por habitante no se puede dar. Prueba en PJ.', 'No dataset population that year: no per-person balance. Try PJ.')
+        : y0 ? t(`La base tiene cifras de ${y0} a ${y1}.`, `The dataset has figures from ${y0} to ${y1}.`) : t('La base no tiene cifras de este país.', 'The dataset has no figures for this country.'),
+    };
+    const res = { titulo, filas, nota: '', co2Html: '', vacio };
+    await fuentes();
+    const el = typeof cont === 'function' ? cont(res) : cont;
+    if (el) prepararCont(el).innerHTML = vacioHtml(vacio.titulo, vacio.texto);
+    return res;
   }
   // lectura de una línea, con las cifras de la base (el total, el de la base, con * si es parcial)
   const parte = (f, es, en) => (T[f].v == null ? t(`sin cifra de ${nomF[f]}`, `no ${nomF[f]} figure`) : `${t(es, en)} ${fmt(T[f].v)}${T[f].e & PARC ? '*' : ''}`);
   const partes = [parte('prod', 'extrajo', 'extracted'), parte('imp', 'importó', 'imported'), parte('exp', 'exportó', 'exported'), parte('cons', 'consumió', 'consumed')];
   const netoOK = T.exp.v != null && T.imp.v != null && !((T.exp.e | T.imp.e) & PARC);
-  const lectura = `${t(`En ${y}, ${nombre(p)}`, `In ${y}, ${nombre(p)}`)} ${partes.slice(0, -1).join(', ')} ${t('y', 'and')} ${partes[3]} ${UNI()} ${t('de', 'of')} ${NOMC[E.comb]}${netoOK ? `; ${t('comercio neto', 'net trade')} ${signo(T.exp.v - T.imp.v)}` : ''}.`;
+  const lectura = `${t(`En ${y}, ${nombre(p)}`, `In ${y}, ${nombre(p)}`)} ${partes.slice(0, -1).join(', ')} ${t('y', 'and')} ${partes[3]} ${UNI(E)} ${t('de', 'of')} ${NOMC[E.comb]}${netoOK ? `; ${t('comercio neto', 'net trade')} ${signo(T.exp.v - T.imp.v)}` : ''}.`;
   const parc = FLUJOS.some((f) => T[f].e & PARC), neg = D.filter((d) => FLUJOS.some((f) => d[f].v != null && d[f].v < 0));
-  const abajo = `<p class="fl-leer">${lectura}</p><div class="leyenda fl-ley">`
+  const nota = `<p class="be-leer">${lectura}</p><div class="be-ley">`
     + (tot ? COMB.map(([, nom, col]) => `<span>${cuad(col)}${nom}</span>`).join('') : '')
     + (E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('cifra estimada', 'estimated figure')}</span>` : '')
-    + `<span class="nota">${t('Origen y destino se dibujan tal cual, sin partidas para cuadrarlos.', 'Sources and uses are drawn as they are, with no item to make them match.')} ${btnTxt('cuadrar', t('¿Por qué no cuadran?', 'Why don\'t they match?'))}</span>`
+    + `<span class="be-nota">${t('Origen y destino se dibujan tal cual, sin partidas para cuadrarlos.', 'Sources and uses are drawn as they are, with no item to make them match.')} ${btnTxt('cuadrar', t('¿Por qué no cuadran?', 'Why don\'t they match?'))}</span>`
     + (parc ? nota1(t('* total parcial: falta la cifra de algún combustible.', '* partial total: a fuel has no figure.')) : '')
     + (neg.length ? nota1(t(`Cifra negativa en la base (${neg.map((d) => d.nom).join(', ')}): no se dibuja.`, `Negative figure in the dataset (${neg.map((d) => d.nom).join(', ')}): not drawn.`)) : '')
     + '</div>';
-  const plot = armar('', abajo);
-  plot.classList.add('fl-plot-balance');   // móvil: la columna del CO2 debajo del diagrama (css/flujos.css)
-  plot.innerHTML = '<div class="fl-split"><div class="fl-sankey"></div><div class="fl-co2"></div></div>';
-  dibujarSankey(plot.querySelector('.fl-sankey'), D, T);
-  const co2 = plot.querySelector('.fl-co2');
-  co2.innerHTML = htmlCO2(iso, y);
-  CSV.push(...co2CSV);
+  const c2 = htmlCO2(E);
+  const res = { titulo, filas: [...filas, ...c2.filas], nota, co2Html: c2.html, vacio: null };
+  await fuentes();
+  const el = typeof cont === 'function' ? cont(res) : cont;
+  if (el) { medirLetra(); dibujarSankey(prepararCont(el), D, T, E); }
+  return res;
 }
 
 // el diagrama: a la izquierda, extracción e importación (por combustible); en medio, cada combustible con lo que entra
 // (mitad izquierda) y lo que sale (mitad derecha); a la derecha, consumo aparente y exportación. Las cintas solo unen
 // cada cifra con su combustible: no se reparte nada entre flujos. Si entra más de lo que sale, se ve en el escalón.
-function dibujarSankey(cont, D, T) {
+function dibujarSankey(cont, D, T, E) {
   const { svg, W, H } = svgEn(cont);
   const tr = tramas(svg);
   const uno = D.length === 1;
@@ -474,9 +378,9 @@ function dibujarSankey(cont, D, T) {
   nodos.forEach((nd) => { nd.y0 += dy; });
   const xm = (a, b) => (a + b) / 2;
   const cinta = (x0, a0, a1, x1, b0, b1) => `M${x0},${a0}C${xm(x0, x1)},${a0} ${xm(x0, x1)},${b0} ${x1},${b0}L${x1},${b1}C${xm(x0, x1)},${b1} ${xm(x0, x1)},${a1} ${x0},${a1}Z`;
-  const tipFlujo = (d, f) => `<b>${uno ? NOMF[f] : t(`${NOMF[f]} de ${d.nom}`, `${d.nom} ${nomF[f]}`)}</b> · ${E.a}<br><span class="t-num">${d[f].v == null ? t('sin cifra', 'no figure') : fmt(d[f].v)}</span> ${d[f].v == null ? '' : UNI()}${E.u === 'gjh' && d[f].pj != null ? ` <span class="t-gris">(${fmt(d[f].pj)} PJ)</span>` : ''}${estTxt(d[f].e)}`;
+  const tipFlujo = (d, f) => `<b>${uno ? NOMF[f] : t(`${NOMF[f]} de ${d.nom}`, `${d.nom} ${nomF[f]}`)}</b> · ${E.a}<br><span class="t-num">${d[f].v == null ? t('sin cifra', 'no figure') : fmt(d[f].v)}</span> ${d[f].v == null ? '' : UNI(E)}${E.u === 'gjh' && d[f].pj != null ? ` <span class="t-gris">(${fmt(d[f].pj)} PJ)</span>` : ''}${estTxt(d[f].e)}`;
   const lado = (d, fs) => { const ok = fs.every((f) => d[f].v != null); return ok ? fmt(d[fs[0]].v + d[fs[1]].v) : t('sin las dos cifras', 'not both figures'); };
-  const tipNodo = (d) => `<b>${d.nom}</b> · ${E.a}<br>${t('entra', 'in')}: <span class="t-num">${lado(d, ['prod', 'imp'])}</span> <span class="t-gris">(${nomF.prod} + ${nomF.imp})</span><br>${t('sale', 'out')}: <span class="t-num">${lado(d, ['cons', 'exp'])}</span> <span class="t-gris">(${nomF.cons} + ${nomF.exp})</span><br><span class="t-gris">${UNI()} · ${t('suma de dos cifras de la base', 'sum of two dataset figures')}</span>`;
+  const tipNodo = (d) => `<b>${d.nom}</b> · ${E.a}<br>${t('entra', 'in')}: <span class="t-num">${lado(d, ['prod', 'imp'])}</span> <span class="t-gris">(${nomF.prod} + ${nomF.imp})</span><br>${t('sale', 'out')}: <span class="t-num">${lado(d, ['cons', 'exp'])}</span> <span class="t-gris">(${nomF.cons} + ${nomF.exp})</span><br><span class="t-gris">${UNI(E)} · ${t('suma de dos cifras de la base', 'sum of two dataset figures')}</span>`;
   const hover = (sel, html) => sel.style('cursor', 'default').on('mousemove', (ev) => tip(html, ev)).on('mouseleave', () => tip(null));
   // cintas
   const gc = svg.append('g');
@@ -501,12 +405,12 @@ function dibujarSankey(cont, D, T) {
     if (nd.src > 0) barra(xM, nd.y0, nd.y0 + nd.src, nd.d, null, tipNodo(nd.d));
     if (nd.use > 0) barra(xM + bw, nd.y0, nd.y0 + nd.use, nd.d, null, tipNodo(nd.d));
     svg.append('line').attr('x1', xM + bw).attr('x2', xM + bw).attr('y1', nd.y0).attr('y2', nd.y0 + Math.max(nd.src, nd.use)).attr('stroke', '#fff').attr('stroke-width', 1);
-    svg.append('text').attr('class', 'fl-nodo').attr('x', xM + bw).attr('y', nd.y0 - fH * 0.45).attr('text-anchor', 'middle').text(nd.d.nom);
+    svg.append('text').attr('class', 'be-nodo').attr('x', xM + bw).attr('y', nd.y0 - fH * 0.45).attr('text-anchor', 'middle').text(nd.d.nom);
   });
   // títulos de columna
-  svg.append('text').attr('class', 'fl-col').attr('x', xL + bw).attr('y', F.fe).attr('text-anchor', 'end').text(t('de dónde sale', 'where it comes from').toUpperCase());
-  svg.append('text').attr('class', 'fl-col').attr('x', xR).attr('y', F.fe).attr('text-anchor', 'start').text(t('a dónde va', 'where it goes').toUpperCase());
-  svg.append('text').attr('class', 'fl-col').attr('x', xM + bw).attr('y', F.fe).attr('text-anchor', 'middle').text(UNI().toUpperCase());
+  svg.append('text').attr('class', 'be-col').attr('x', xL + bw).attr('y', F.fe).attr('text-anchor', 'end').text(t('de dónde sale', 'where it comes from').toUpperCase());
+  svg.append('text').attr('class', 'be-col').attr('x', xR).attr('y', F.fe).attr('text-anchor', 'start').text(t('a dónde va', 'where it goes').toUpperCase());
+  svg.append('text').attr('class', 'be-col').attr('x', xM + bw).attr('y', F.fe).attr('text-anchor', 'middle').text(UNI(E).toUpperCase());
   // rótulos de cada lado: cabecera del bloque (cifra de la base) y, con varios combustibles, uno por combustible
   function rotulos(C, fs, izq) {
     const items = [];
@@ -519,13 +423,13 @@ function dibujarSankey(cont, D, T) {
     const x = izq ? xL - 8 : xR + bw + 8, anc = izq ? 'end' : 'start';
     items.forEach((it) => {
       if (it.cab) {
-        const tx = svg.append('text').attr('class', `fl-cab${T[it.f].v == null || T[it.f].e & PARC ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('text-anchor', anc);
+        const tx = svg.append('text').attr('class', `be-cab${T[it.f].v == null || T[it.f].e & PARC ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('text-anchor', anc);
         if (estrecho) { tx.append('tspan').attr('x', x).attr('dy', '-0.25em').text(NOMF_C[it.f]); tx.append('tspan').attr('x', x).attr('dy', '1.15em').text(cabVal(it.f)); }
         else tx.attr('dy', '0.35em').text(cabTxt(it.f));
         if (T[it.f].e & PARC) hover(tx, `<b>${NOMF[it.f]}</b> · ${E.a}<br>${t('Total parcial: falta la cifra de', 'Partial total: no figure for')} ${D.filter((d) => d[it.f].v == null).map((d) => d.nom).join(', ') || t('algún combustible', 'some fuel')}.`);
         return;
       }
-      svg.append('text').attr('class', `fl-seg${it.gris ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('dy', '0.35em').attr('text-anchor', anc).text(it.txt);
+      svg.append('text').attr('class', `be-seg${it.gris ? ' gris' : ''}`).attr('x', x).attr('y', it.yy).attr('dy', '0.35em').attr('text-anchor', anc).text(it.txt);
       if (it.s && it.s.y1 > it.s.y0 && Math.abs(it.yy - it.y) > 1.5) {
         const xa = izq ? xL - 6 : xR + bw + 6, xb = izq ? xL - 1 : xR + bw + 1;
         svg.append('path').attr('d', `M${xa},${it.yy}L${xb},${it.y}`).attr('stroke', '#a9adb3').attr('fill', 'none').attr('stroke-width', 1);
@@ -538,10 +442,10 @@ function dibujarSankey(cont, D, T) {
 
 // columna del CO2: por combustible, lo extraído (color lleno) y lo quemado en el país (claro); debajo, los totales de
 // la base, las antorchas y el cemento aparte, y las notas obligatorias (factores, límites, CO2 de consumo)
-let co2CSV = [];
-function htmlCO2(iso, y) {
+function htmlCO2(E) {
+  const iso = E.iso, y = E.a;
   const p = porIso.get(iso), tot = E.comb === 'total';
-  const c = (sid) => (sid ? porHab(val(sid, iso, y), iso, y) : NADA);
+  const c = (sid) => (sid ? porHabE(E, val(sid, iso, y), iso, y) : NADA);
   const lista = tot ? COMB : COMB.filter(([k]) => k === E.comb);
   const filas = [];
   lista.forEach(([k, nom, col]) => {
@@ -558,7 +462,7 @@ function htmlCO2(iso, y) {
   const bar = (r, col, op = 1) => (r && r.v > 0 ? `<b class="${E.est && r.e & EST ? 'est' : ''}" style="width:${Math.max(0.6, (100 * r.v) / max).toFixed(2)}%;background:${col};opacity:${op}"></b>` : '');
   const v = (r) => (r == null || r.v == null ? `<em>${t('sin cifra', 'no figure')}</em>` : fmt(r.v));
   const tipo = (txt) => `<span class="ti">${txt}</span>`;
-  let h = `<div class="fl-co2-cab"><h4>CO2 <small>${UNI_C()}</small></h4>${CO2_EXTRACCION ? `<span class="fl-co2-ley"><span>${cuad('#15181e')}${t('de lo extraído', 'extracted')}</span><span>${cuad('#15181e', 0.4)}${t('quemado en el país', 'burnt in the country')}</span></span>` : ''}</div><div class="fl-tabla">`;
+  let h = `<div class="be-co2-cab"><h4>CO2 <small>${UNI_C(E)}</small></h4>${CO2_EXTRACCION ? `<span class="be-co2-ley"><span>${cuad('#15181e')}${t('de lo extraído', 'extracted')}</span><span>${cuad('#15181e', 0.4)}${t('quemado en el país', 'burnt in the country')}</span></span>` : ''}</div><div class="be-tabla">`;
   filas.forEach((f) => {
     const dos = CO2_EXTRACCION && !f.sinX;
     h += `<span class="n${dos ? ' dos' : ''}">${cuad(f.col)}${f.nom}</span>`;
@@ -573,27 +477,106 @@ function htmlCO2(iso, y) {
   });
   h += '</div>';
   if (CO2_EXTRACCION) {
-    h += `<p class="fl-co2-nota">${notaFactores(iso, lista.map(([k]) => k))}</p><p class="fl-co2-nota lim">${lineaLim()}</p>`
-      + `<p class="fl-co2-nota">${t('CHE no tiene el CO2 de consumo (el de lo que el país consume, emitido también fuera).', 'CHE does not have consumption-based CO2 (what the country consumes, also emitted abroad).')} ${btnTxt('co2', t('Las tres maneras', 'The three ways'))}</p>`;
-  } else h += `<p class="fl-co2-nota">${t('El CO2 de lo que extrae cada país llegará de la base.', 'The CO2 of what each country extracts will come from the dataset.')}</p>`;
-  co2CSV = [...filas.flatMap((f) => [f.x ? { pais: p.es, iso3: iso, anio: y, combustible: f.nom, flujo: 'co2_extraido', valor: f.x.v, unidad: UNI_C(), estimado: f.x.e & EST ? 'sí' : 'no' } : null,
-    { pais: p.es, iso3: iso, anio: y, combustible: f.nom, flujo: 'co2_quemado_en_el_pais', valor: f.q.v, unidad: UNI_C(), estimado: f.q.e & EST ? 'sí' : 'no' }]).filter(Boolean),
-  ...(xTot ? [{ pais: p.es, iso3: iso, anio: y, combustible: 'total', flujo: 'co2_extraido', valor: xTot.v, unidad: UNI_C(), estimado: xTot.e & EST ? 'sí' : 'no' }] : []),
-  ...sumas.map((s) => ({ pais: p.es, iso3: iso, anio: y, combustible: s.nom, flujo: 'co2_quemado_en_el_pais', valor: s.r.v, unidad: UNI_C(), estimado: s.r.e & EST ? 'sí' : 'no' }))];
-  return h;
+    h += `<p class="be-co2-nota">${notaFactores(iso, lista.map(([k]) => k))}</p><p class="be-co2-nota lim">${lineaLim()}</p>`
+      + `<p class="be-co2-nota">${t('CHE no tiene el CO2 de consumo (el de lo que el país consume, emitido también fuera).', 'CHE does not have consumption-based CO2 (what the country consumes, also emitted abroad).')} ${btnTxt('co2', t('Las tres maneras', 'The three ways'))}</p>`;
+  } else h += `<p class="be-co2-nota">${t('El CO2 de lo que extrae cada país llegará de la base.', 'The CO2 of what each country extracts will come from the dataset.')}</p>`;
+  const U = UNI_C(E);
+  const csv = [...filas.flatMap((f) => [f.x ? { pais: p.es, iso3: iso, anio: y, combustible: f.nom, flujo: 'co2_extraido', valor: f.x.v, unidad: U, estimado: f.x.e & EST ? 'sí' : 'no' } : null,
+    { pais: p.es, iso3: iso, anio: y, combustible: f.nom, flujo: 'co2_quemado_en_el_pais', valor: f.q.v, unidad: U, estimado: f.q.e & EST ? 'sí' : 'no' }]).filter(Boolean),
+  ...(xTot ? [{ pais: p.es, iso3: iso, anio: y, combustible: 'total', flujo: 'co2_extraido', valor: xTot.v, unidad: U, estimado: xTot.e & EST ? 'sí' : 'no' }] : []),
+  ...sumas.map((s) => ({ pais: p.es, iso3: iso, anio: y, combustible: s.nom, flujo: 'co2_quemado_en_el_pais', valor: s.r.v, unidad: U, estimado: s.r.e & EST ? 'sí' : 'no' }))];
+  return { html: `<div class="be-co2">${h}</div>`, filas: csv };
 }
 
 // ───────── 2 · en el tiempo: arriba lo extraído, abajo lo consumido (o quemado), en espejo ─────────
-async function tiempo() {
-  const iso = E.iso, p = porIso.get(iso), a0 = E.a0, a1 = E.a1, tot = E.comb === 'total', co2 = E.mt === 'co2';
-  const lista = combs();
+// o = { isos: ['GBR', …], a0, a1, anio (opcional: marca ese año con una línea), comb, porHab, est,
+//       ejes: 'comun' | 'propio' (con varios países, la misma escala en todos los paneles o una por panel; por defecto
+//       'comun'), medida: 'ene' | 'co2' (por defecto 'ene'; 'co2' = CO2 de lo extraído y de lo quemado) }
+// devuelve { titulo, filas (CSV, una fila por país y año), leyenda (HTML, para encima de la gráfica), nota (HTML, avisos,
+// para debajo; '' si no hay), vacio: null | { titulo, texto } }. Con varios países, un panel por país dentro de «cont».
+export async function espejoEnergia(cont, o) {
+  const isos = (o.isos || []).filter((i) => porIso.has(i));
+  const a0 = o.a0, a1 = o.a1;
+  const E = estado({ ...o, iso: isos[0] });
+  const tot = E.comb === 'total', co2 = o.medida === 'co2' && !!CO2_EXTRACCION;
+  const multi = isos.length > 1;
+  const lista = combs(E);
   if (co2) await Promise.all([cargarPaneles([...lista.map(([c]) => sidExtr(c)), ...lista.map(([c]) => CO2_TER[c]), ...(tot ? [sidExtr('total'), 'co2_otros', 'co2_combustion'] : []), 'pob']), cargarDesc()]);
-  else await cargarPaneles([...panelesEne(), 'pob']);
+  else await cargarPaneles([...panelesEne(E), 'pob']);
+  const nombres = isos.map((i) => nombre(porIso.get(i))).join(', ');
   const deC = tot ? '' : ` (${NOMC[E.comb]})`;
-  titulo(co2 ? t(`<b>${nombre(p)}</b>: CO2 de lo extraído y de lo quemado${deC}, <b>${a0}–${a1}</b>`, `<b>${nombre(p)}</b>: extracted and burnt CO2${deC}, <b>${a0}–${a1}</b>`)
-    : t(`<b>${nombre(p)}</b>: ${CON_ART[E.comb]} que extrae y que consume, <b>${a0}–${a1}</b>`, `<b>${nombre(p)}</b>: the ${NOMC[E.comb]} it extracts and consumes, <b>${a0}–${a1}</b>`));
-  const U = co2 ? UNI_C() : UNI();
-  // capas: arriba y abajo, cada una con su lectura {v, e} del año
+  const titulo = co2 ? t(`<b>${nombres}</b>: CO2 de lo extraído y de lo quemado${deC}, <b>${a0}–${a1}</b>`, `<b>${nombres}</b>: extracted and burnt CO2${deC}, <b>${a0}–${a1}</b>`)
+    : multi ? t(`<b>${nombres}</b>: ${CON_ART[E.comb]} que extraen y que consumen, <b>${a0}–${a1}</b>`, `<b>${nombres}</b>: the ${NOMC[E.comb]} they extract and consume, <b>${a0}–${a1}</b>`)
+      : t(`<b>${nombres}</b>: ${CON_ART[E.comb]} que extrae y que consume, <b>${a0}–${a1}</b>`, `<b>${nombres}</b>: the ${NOMC[E.comb]} it extracts and consumes, <b>${a0}–${a1}</b>`);
+  const U = co2 ? UNI_C(E) : UNI(E);
+  const Ds = isos.map((iso) => datosEspejo(E, iso, a0, a1, co2, lista, tot));
+  const filas = Ds.flatMap((d) => d.csv);
+  if (!Ds.some((d) => d.hay)) {
+    const vacio = { titulo: t(`Sin cifras de ${NOMC[E.comb]} de ${nombres} entre ${a0} y ${a1}`, `No ${NOMC[E.comb]} figures for ${nombres} between ${a0} and ${a1}`), texto: t('Prueba otro tramo, otro combustible u otro país.', 'Try another span, fuel or country.') };
+    const res = { titulo, filas, leyenda: '', nota: '', vacio };
+    await fuentes();
+    const el = typeof cont === 'function' ? cont(res) : cont;
+    if (el) prepararCont(el).innerHTML = vacioHtml(vacio.titulo, vacio.texto);
+    return res;
+  }
+  const verNeto = Ds.some((d) => d.verNeto);
+  const arribaTxt = co2 ? t('CO2 de lo extraído', 'extracted CO2') : t('extracción', 'extraction');
+  const abajoTxt = co2 ? t('CO2 quemado en el país', 'CO2 burnt in the country') : t('consumo aparente', 'apparent consumption');
+  const leyenda = `<div class="be-ley">${(tot ? [...COMB, ...(co2 ? [OTROS] : [])] : lista).map(([, nom, col]) => `<span>${cuad(col)}${nom}</span>`).join('')}`
+    + `<span>${cuad('#8a8f98')}${t('arriba', 'above')}: ${arribaTxt}</span><span>${cuad('#8a8f98', 0.45)}${t('abajo', 'below')}: ${abajoTxt}</span>`
+    + (verNeto ? `<span>${muestra('#15181e', '', true)}${t('comercio neto = exportación − importación', 'net trade = exports − imports')}</span>` : '')
+    + (tot ? `<span>${muestra('#15181e', '1.5 2')}${co2 ? t('totales de la base', 'dataset totals') : t('total de la base; a trazos, parcial', 'dataset total; dashed, partial')}</span>` : '')
+    + (E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('cifra estimada', 'estimated figure')}</span>` : '') + '</div>';
+  const notas = [];
+  Ds.forEach((d) => {
+    const pre = multi ? `${nombre(d.p)}: ` : '';
+    if (d.nParc) notas.push(nota1(pre + t(`${d.nParc} años con la extracción o el consumo total parcial (falta algún combustible): contorno a trazos.`, `${d.nParc} years with partial extraction or consumption totals (a fuel missing): dashed outline.`)));
+    if (d.nNetoP) notas.push(nota1(pre + t(`${d.nNetoP} años sin comercio neto: la importación o la exportación total es parcial${tot ? '; por combustible se ve el de cada uno' : ''}.`, `${d.nNetoP} years without net trade: total imports or exports are partial${tot ? '; each fuel shows its own' : ''}.`)));
+  });
+  if (co2) notas.push(`<span class="be-nota">${notaFactores(multi ? null : isos[0], lista.map(([c]) => c))}</span>`, `<span class="be-nota">${lineaLim(multi ? null : isos[0])}</span>`);
+  if (co2 && tot) notas.push(nota1(t('Abajo entran también los otros fósiles; el total de lo extraído solo sale donde la base tiene los tres combustibles.', 'Below also includes other fossil fuels; the extraction total only appears where the dataset has all three fuels.')));
+  const nota = notas.length ? `<div class="be-ley be-notas">${notas.join('')}</div>` : '';
+  const res = { titulo, filas, leyenda, nota, vacio: null };
+  await fuentes();
+  const el = typeof cont === 'function' ? cont(res) : cont;
+  if (!el) return res;
+  medirLetra();
+  prepararCont(el);
+  // escala: con varios países y ejes comunes, la misma para todos los paneles
+  const maxUpDe = (d) => d3.max(d.filas, (r) => Math.max(r.up, r.ta.v ?? 0, r.neto.v ?? 0)) || 1;
+  const maxDnDe = (d) => d3.max(d.filas, (r) => Math.max(r.dn, r.tb.v ?? 0, -(r.neto.v ?? 0))) || 1;
+  const comun = multi && o.ejes !== 'propio' ? { up: d3.max(Ds, maxUpDe), dn: d3.max(Ds, maxDnDe) } : null;
+  const G = { E, a0, a1, co2, tot, U, arribaTxt, abajoTxt, anio: o.anio, lista };
+  if (!multi) {
+    dibujarEspejo(el, Ds[0], { ...G, maxUp: maxUpDe(Ds[0]), maxDn: maxDnDe(Ds[0]) });
+    return res;
+  }
+  const n = Ds.length, Wc = el.clientWidth;
+  const cols = Wc < 520 ? 1 : n === 2 ? 2 : n === 3 ? (Wc >= 900 ? 3 : 2) : n <= 4 ? 2 : 3;
+  const rows = Math.ceil(n / cols);
+  el.style.display = 'grid';
+  el.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+  el.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+  el.style.gap = '8px 14px';
+  Ds.forEach((d) => {
+    const pn = document.createElement('div');
+    pn.className = 'be-panel';
+    pn.innerHTML = `<div class="be-panel-t">${nombre(d.p)}</div><div class="be-panel-plot"></div>`;
+    el.append(pn);
+  });
+  // los paneles se miden ya colocados
+  Ds.forEach((d, i) => {
+    const plot = el.children[i].querySelector('.be-panel-plot');
+    if (!d.hay) { plot.innerHTML = vacioHtml(t(`Sin cifras entre ${a0} y ${a1}`, `No figures between ${a0} and ${a1}`), ''); return; }
+    dibujarEspejo(plot, d, { ...G, maxUp: comun ? comun.up : maxUpDe(d), maxDn: comun ? comun.dn : maxDnDe(d) });
+  });
+  return res;
+}
+
+// las cifras de un país en el tramo: arriba y abajo, cada capa con su lectura {v, e} del año
+function datosEspejo(E, iso, a0, a1, co2, lista, tot) {
+  const p = porIso.get(iso);
+  const porHab = (r, i, y) => porHabE(E, r, i, y);
   const ene = (c, f) => (y) => porHab(flujoPJ(c, f, iso, y), iso, y);
   const pan = (sid) => (y) => porHab(val(sid, iso, y), iso, y);
   const arriba = lista.map(([c, nom, col]) => ({ c, nom, col, get: co2 ? pan(sidExtr(c)) : ene(c, 'prod') }));
@@ -614,7 +597,8 @@ async function tiempo() {
     return r;
   });
   const hay = filas.some((r) => r.A.some((q) => q.v != null) || r.B.some((q) => q.v != null));
-  CSV = filas.map((r) => {
+  const U = co2 ? UNI_C(E) : UNI(E);
+  const csv = filas.map((r) => {
     const o = { pais: p.es, iso3: iso, anio: r.y, unidad: U };
     arriba.forEach((l, i) => { o[`${co2 ? 'co2_extraido' : 'extraccion'}_${l.c}`] = r.A[i].v; o[`${co2 ? 'co2_extraido' : 'extraccion'}_${l.c}_estimado`] = r.A[i].e & EST ? 'sí' : 'no'; });
     abajo.forEach((l, i) => { o[`${co2 ? 'co2_quemado' : 'consumo_aparente'}_${l.c}`] = r.B[i].v; o[`${co2 ? 'co2_quemado' : 'consumo_aparente'}_${l.c}_estimado`] = r.B[i].e & EST ? 'sí' : 'no'; });
@@ -622,37 +606,27 @@ async function tiempo() {
     if (!co2) o.comercio_neto = r.neto.v;
     return o;
   });
-  if (!hay) return vacio(t(`Sin cifras de ${NOMC[E.comb]} de ${nombre(p)} entre ${a0} y ${a1}`, `No ${NOMC[E.comb]} figures for ${nombre(p)} between ${a0} and ${a1}`), t('Prueba otro tramo, otro combustible u otro país.', 'Try another span, fuel or country.'));
   const nParc = tot && !co2 ? filas.filter((r) => (r.ta.e | r.tb.e) & PARC).length : 0;
   const nNetoP = filas.filter((r) => r.neto.e & PARC).length;
   const verNeto = !co2 && filas.some((r) => r.neto.v != null);
-  const arribaTxt = co2 ? t('CO2 de lo extraído', 'extracted CO2') : t('extracción', 'extraction');
-  const abajoTxt = co2 ? t('CO2 quemado en el país', 'CO2 burnt in the country') : t('consumo aparente', 'apparent consumption');
-  const ley = `<div class="leyenda fl-ley">${(tot ? [...COMB, ...(co2 ? [OTROS] : [])] : lista).map(([, nom, col]) => `<span>${cuad(col)}${nom}</span>`).join('')}`
-    + `<span>${cuad('#8a8f98')}${t('arriba', 'above')}: ${arribaTxt}</span><span>${cuad('#8a8f98', 0.45)}${t('abajo', 'below')}: ${abajoTxt}</span>`
-    + (verNeto ? `<span>${muestra('#15181e', '', true)}${t('comercio neto = exportación − importación', 'net trade = exports − imports')}</span>` : '')
-    + (tot ? `<span>${muestra('#15181e', '1.5 2')}${co2 ? t('totales de la base', 'dataset totals') : t('total de la base; a trazos, parcial', 'dataset total; dashed, partial')}</span>` : '')
-    + (E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('cifra estimada', 'estimated figure')}</span>` : '') + '</div>';
-  const notas = [];
-  if (nParc) notas.push(nota1(t(`${nParc} años con la extracción o el consumo total parcial (falta algún combustible): contorno a trazos.`, `${nParc} years with partial extraction or consumption totals (a fuel missing): dashed outline.`)));
-  if (nNetoP) notas.push(nota1(t(`${nNetoP} años sin comercio neto: la importación o la exportación total es parcial${tot ? '; por combustible se ve el de cada uno' : ''}.`, `${nNetoP} years without net trade: total imports or exports are partial${tot ? '; each fuel shows its own' : ''}.`)));
-  if (co2) notas.push(`<span class="nota">${notaFactores(iso, lista.map(([c]) => c))}</span>`, `<span class="nota">${lineaLim()}</span>`);
-  if (co2 && tot) notas.push(nota1(t('Abajo entran también los otros fósiles; el total de lo extraído solo sale donde la base tiene los tres combustibles.', 'Below also includes other fossil fuels; the extraction total only appears where the dataset has all three fuels.')));
-  const plot = armar(ley, notas.length ? `<div class="leyenda fl-notas">${notas.join('')}</div>` : '');
-  const { svg, W, H } = svgEn(plot);
+  return { iso, p, filas, arriba, abajo, hay, csv, nParc, nNetoP, verNeto };
+}
+
+// una gráfica en espejo en «cont» (ya vacío), de un país
+function dibujarEspejo(cont, d, G) {
+  const { E, a0, a1, co2, tot, U, arribaTxt, abajoTxt, maxUp, maxDn } = G;
+  const { p, filas, arriba, abajo, verNeto } = d;
+  const { svg, W, H } = svgEn(cont);
   const tr = tramas(svg);
-  // escala: de lo más consumido (abajo) a lo más extraído (arriba), con el comercio neto dentro
-  const maxUp = d3.max(filas, (r) => Math.max(r.up, r.ta.v ?? 0, r.neto.v ?? 0)) || 1;
-  const maxDn = d3.max(filas, (r) => Math.max(r.dn, r.tb.v ?? 0, -(r.neto.v ?? 0))) || 1;
   // rótulos del final: la última cifra de arriba, de abajo y del comercio neto
   const ult = (get) => { for (let i = filas.length - 1; i >= 0; i--) { const q = get(filas[i]); if (q && q.v != null) return { r: filas[i], q }; } return null; };
   const fin = [];
   const uA = ult((r) => r.ta), uB = ult((r) => r.tb), uN = verNeto ? ult((r) => r.neto) : null;
   // a: nombre, b: cifra (en pantalla estrecha, si no cabe en una línea, van en dos)
   const finTxt = (a, b) => ({ a, b, txt: `${a} ${b}` });
-  if (uA) fin.push({ ...finTxt(arribaTxt, `${fmt(uA.q.v)}${uA.q.e & PARC ? '*' : ''}${uA.r.y !== a1 ? ` (${uA.r.y})` : ''}`), val: uA.q.v, clase: 'fl-fin' });
-  if (uB) fin.push({ ...finTxt(abajoTxt, `${fmt(uB.q.v)}${uB.q.e & PARC ? '*' : ''}${uB.r.y !== a1 ? ` (${uB.r.y})` : ''}`), val: -uB.q.v, clase: 'fl-fin' });
-  if (uN) fin.push({ ...finTxt(t('neto', 'net'), `${signo(uN.q.v)}${uN.r.y !== a1 ? ` (${uN.r.y})` : ''}`), val: uN.q.v, clase: 'fl-fin neto' });
+  if (uA) fin.push({ ...finTxt(arribaTxt, `${fmt(uA.q.v)}${uA.q.e & PARC ? '*' : ''}${uA.r.y !== a1 ? ` (${uA.r.y})` : ''}`), val: uA.q.v, clase: 'be-fin' });
+  if (uB) fin.push({ ...finTxt(abajoTxt, `${fmt(uB.q.v)}${uB.q.e & PARC ? '*' : ''}${uB.r.y !== a1 ? ` (${uB.r.y})` : ''}`), val: -uB.q.v, clase: 'be-fin' });
+  if (uN) fin.push({ ...finTxt(t('neto', 'net'), `${signo(uN.q.v)}${uN.r.y !== a1 ? ` (${uN.r.y})` : ''}`), val: uN.q.v, clase: 'be-fin neto' });
   // gráfica estrecha (teléfono): margen derecho algo mayor y, el rótulo que no quepa, en dos líneas
   const capR = W < 520 ? 0.36 : 0.3, anchoUna = W * capR - F.fe * 1.2;
   const anchoFin = fin.length ? d3.max(fin, (f) => { const w = anchoTxt(f.txt, F.fe, 'txt', 600); return w <= anchoUna ? w : Math.max(anchoTxt(f.a, F.fe, 'txt', 600), anchoTxt(f.b, F.fe, 'txt', 600)); }) : 0;
@@ -704,8 +678,13 @@ async function tiempo() {
     });
   }
   ejeAnios(svg, x, H - m.b, a0, a1);
-  svg.append('text').attr('class', 'fl-lado').attr('x', m.l + 8).attr('y', m.t + F.fl * 1.1).text(`↑ ${arribaTxt}`);
-  svg.append('text').attr('class', 'fl-lado').attr('x', m.l + 8).attr('y', H - m.b - F.fl * 0.7).text(`↓ ${abajoTxt}`);
+  // año señalado por la página (opcional): una línea fina con el año
+  if (Number.isFinite(G.anio) && G.anio >= a0 && G.anio <= a1) {
+    svg.append('line').attr('x1', x(G.anio)).attr('x2', x(G.anio)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#ee5a24').attr('stroke-width', 1.6).attr('pointer-events', 'none');
+    svg.append('text').attr('class', 'be-fin').attr('x', x(G.anio)).attr('y', H - m.b - 4).attr('text-anchor', G.anio > (a0 + a1) / 2 ? 'end' : 'start').attr('dx', G.anio > (a0 + a1) / 2 ? -4 : 4).attr('pointer-events', 'none').text(G.anio);
+  }
+  svg.append('text').attr('class', 'be-lado').attr('x', m.l + 8).attr('y', m.t + F.fl * 1.1).text(`↑ ${arribaTxt}`);
+  svg.append('text').attr('class', 'be-lado').attr('x', m.l + 8).attr('y', H - m.b - F.fl * 0.7).text(`↓ ${abajoTxt}`);
   svg.append('text').attr('class', 'g-unidad').attr('x', W - m.r).attr('y', m.t + F.fe * 0.4).attr('text-anchor', 'end').attr('fill', '#646a73').text(U);
   // rótulos finales sin pisarse
   const cabeFin = m.r - 8;
@@ -751,16 +730,26 @@ function clasesSim(um) {
   um.forEach((u, i) => cl.push({ lo: u, hi: um[i + 1] ?? Infinity, col: AZ[i] }));
   return cl;
 }
-async function mapa() {
-  const y = E.a, med = E.med, co2 = med === 'co2';
-  await Promise.all([cargarPaneles([...panelesEne(), 'pob', ...(co2 ? [sidExtr(E.comb), CO2_TER[E.comb]] : [])]), co2 ? cargarDesc() : null, mundo()]);
+// o = { anio, medida: 'neto'|'auto'|'co2', comb, porHab, est, alPulsar: (iso) => {}, iso (opcional: el país que se
+//       destaca con borde), ranking (opcional: elemento donde poner los mayores de cada lado; o devuélvelo desde la
+//       función «cont», como { cont, ranking }) }
+// Con medida 'co2' el total fósil no existe (se compara combustible a combustible): se usa el carbón y res.comb lo dice.
+// devuelve { titulo, filas (CSV, un país por fila), leyenda (HTML), nota (HTML: recuento y avisos), comb (el efectivo),
+// vacio: null }
+export async function mapaFlujos(cont, o) {
+  const med = ['neto', 'auto', 'co2'].includes(o.medida) && (o.medida !== 'co2' || CO2_EXTRACCION) ? o.medida : 'neto', co2 = med === 'co2';
+  const E = estado(o, med);
+  if (co2 && E.comb === 'total') E.comb = 'carbon';
+  const y = E.a;
+  const porHab = (r, i, yy) => porHabE(E, r, i, yy);
+  await Promise.all([cargarPaneles([...panelesEne(E), 'pob', ...(co2 ? [sidExtr(E.comb), CO2_TER[E.comb]] : [])]), co2 ? cargarDesc() : null, mundo()]);
   const cb = NOMC[E.comb], del = E.comb === 'total' ? 'de la' : 'del';
-  titulo({
+  const titulo = {
     neto: t(`¿Quién exporta y quién importa <b>${cb}</b>? <b>${y}</b>`, `Who exports and who imports <b>${cb}</b>? <b>${y}</b>`),
     auto: t(`¿Quién extrae más <b>${cb}</b> ${del} que consume? <b>${y}</b>`, `Who extracts more <b>${cb}</b> than it consumes? <b>${y}</b>`),
     co2: t(`¿Quién extrae más CO2 del que quema? <b>${cb[0].toUpperCase() + cb.slice(1)}, ${y}</b>`, `Who extracts more CO2 than it burns? <b>${cb[0].toUpperCase() + cb.slice(1)}, ${y}</b>`),
-  }[med]);
-  const U = co2 ? UNI_C() : UNI();
+  }[med];
+  const U = co2 ? UNI_C(E) : UNI(E);
   const filas = indice.map((p) => {
     const iso = p.iso3, r = { p, iso };
     FLUJOS.forEach((f) => { const pj = flujoPJ(E.comb, f, iso, y); r[f] = { ...porHab(pj, iso, y), pj: pj.v }; });
@@ -791,31 +780,37 @@ async function mapa() {
     const a = Math.min(Math.abs(c.lo), Math.abs(c.hi)), b = Math.max(Math.abs(c.lo), Math.abs(c.hi));
     return b === Infinity ? `> ${fmt(a)}` : `${fmt(a)}–${fmt(b)}`;
   };
-  CSV = filas.filter((r) => FLUJOS.some((f) => r[f].v != null) || (co2 && (r.x.v != null || r.q.v != null))).map((r) => ({
+  const csv = filas.filter((r) => FLUJOS.some((f) => r[f].v != null) || (co2 && (r.x.v != null || r.q.v != null))).map((r) => ({
     pais: r.p.es, iso3: r.iso, anio: y, combustible: E.comb, unidad: U,
     extraccion: r.prod.v, importacion: r.imp.v, exportacion: r.exp.v, consumo_aparente: r.cons.v, comercio_neto: r.neto.v, autosuficiencia_pct: r.auto.v,
     ...(co2 ? { co2_extraido: r.x.v, co2_quemado: r.q.v, co2_extraido_menos_quemado: r.co2.v } : {}),
     total_parcial: FLUJOS.some((f) => r[f].e & PARC) ? 'sí' : 'no', estimado: FLUJOS.some((f) => r[f].e & EST) || (co2 && r.co2.e & EST) ? 'sí' : 'no',
   }));
   const titCl = { neto: t(`exportación − importación, ${U}`, `exports − imports, ${U}`), auto: t('extracción ÷ consumo aparente', 'extraction ÷ apparent consumption'), co2: t(`CO2 extraído − quemado, ${U}`, `CO2 extracted − burnt, ${U}`) }[med];
-  const ley = `<div class="leyenda fl-ley fl-clases"><span class="nota">${titCl}</span>`
-    + `<span class="fl-lado-l">${med === 'auto' ? t('consume más de lo que extrae', 'consumes more than it extracts') : med === 'co2' ? t('quema más', 'burns more') : t('importador neto', 'net importer')}</span>`
+  const leyenda = `<div class="be-ley be-clases"><span class="be-nota">${titCl}</span>`
+    + `<span class="be-lado-l">${med === 'auto' ? t('consume más de lo que extrae', 'consumes more than it extracts') : med === 'co2' ? t('quema más', 'burns more') : t('importador neto', 'net importer')}</span>`
     + cl.map((c, i) => `<span title="${cuenta[i]} ${t('países', 'countries')}">${cuad(c.col, 1, c.neutro ? 'hueco' : '')}${etqC(c)} <small>${cuenta[i]}</small></span>`).join('')
-    + `<span class="fl-lado-l">${med === 'auto' ? t('extrae más', 'extracts more') : med === 'co2' ? t('extrae más', 'extracts more') : t('exportador neto', 'net exporter')}</span>`
+    + `<span class="be-lado-l">${med === 'auto' ? t('extrae más', 'extracts more') : med === 'co2' ? t('extrae más', 'extracts more') : t('exportador neto', 'net exporter')}</span>`
     + `<span>${cuad(SIN)}${t('sin cifra', 'no figure')}</span>${E.est ? `<span>${cuad('#8a8f98', 1, 'rayado')}${t('alguna cifra estimada', 'an estimated figure')}</span>` : ''}</div>`;
   const notas = [];
-  notas.push(`<span class="nota">${fmt(conM.length, 0)} ${t('países con cifra', 'countries with a figure')}</span>`);
+  notas.push(`<span class="be-nota">${fmt(conM.length, 0)} ${t('países con cifra', 'countries with a figure')}</span>`);
   if (nParc) notas.push(nota1(t(`${nParc} sin color por total parcial (falta algún combustible)`, `${nParc} uncoloured: partial total (a fuel missing)`)));
   if (nMal) notas.push(nota1(t(`${nMal} sin cociente: consumo aparente negativo o menor del 2 % de la extracción`, `${nMal} without ratio: apparent consumption negative or below 2 % of extraction`)));
-  if (co2) notas.push(`<span class="nota">${notaFactores(null, [E.comb])}</span>`, `<span class="nota">${lineaLim()}</span>`);
-  notas.push(`<span class="nota">${TACTIL.matches ? t('Toca un país para ver sus cifras; tócalo otra vez para ver su balance.', 'Tap a country to see its figures; tap it again to see its balance.') : t('Pulsa un país para ver su balance.', 'Click a country to see its balance.')}</span>`);
-  const plot = armar('', ley + `<div class="leyenda fl-notas">${notas.join('')}</div>`);
-  plot.classList.add('fl-plot-mapa');   // móvil: mapa y ranking uno encima del otro (css/flujos.css)
-  plot.innerHTML = '<div class="fl-msplit"><div class="fl-mapa"></div><div class="fl-rank"></div></div>';
+  if (co2) notas.push(`<span class="be-nota">${notaFactores(null, [E.comb])}</span>`, `<span class="be-nota">${lineaLim()}</span>`);
+  notas.push(`<span class="be-nota">${TACTIL.matches ? t('Toca un país para ver sus cifras; tócalo otra vez para ver su balance.', 'Tap a country to see its figures; tap it again to see its balance.') : t('Pulsa un país para ver su balance.', 'Click a country to see its balance.')}</span>`);
+  const nota = `<div class="be-ley be-notas">${notas.join('')}</div>`;
+  const res = { titulo, filas: csv, leyenda, nota, comb: E.comb, vacio: null };
+  await fuentes();
+  const dado = typeof cont === 'function' ? cont(res) : cont;
+  if (!dado) return res;
+  const elMapa = dado.cont || dado;
+  const rk = dado.cont ? dado.ranking : o.ranking;
+  medirLetra();
+  const alPulsar = (iso) => { if (typeof o.alPulsar === 'function') o.alPulsar(iso); };
   // mapa (Equal Earth, sin la Antártida)
-  const cont = plot.querySelector('.fl-mapa');
+  prepararCont(elMapa);
   const fc = MUNDO;
-  const { svg, W, H } = svgEn(cont);
+  const { svg, W, H } = svgEn(elMapa);
   const tr = tramas(svg);
   const proj = d3.geoEqualEarth().fitExtent([[2, 2], [W - 2, H - 2]], fc);
   const path = d3.geoPath(proj);
@@ -823,66 +818,47 @@ async function mapa() {
   const conIso = (f) => f.iso3 && porIso.has(f.iso3);
   const colorDe = (f) => { const r = porI.get(f.iso3); return r && r.m.v != null ? cl[r.k].col : SIN; };
   const fv = (c) => (c.v == null ? t('sin cifra', 'no figure') : fmt(c.v));
-  const tipP = (r) => `<b>${nombre(r.p)}</b> · ${y} · ${NOMC[E.comb]}<br>${FLUJOS.map((f) => `${nomF[f]}: <span class="t-num">${fv(r[f])}</span>${r[f].e & PARC ? ` <span class="t-est">${t('parcial', 'partial')}</span>` : ''}`).join('<br>')} <span class="t-gris">${UNI()}</span>`
+  const tipP = (r) => `<b>${nombre(r.p)}</b> · ${y} · ${NOMC[E.comb]}<br>${FLUJOS.map((f) => `${nomF[f]}: <span class="t-num">${fv(r[f])}</span>${r[f].e & PARC ? ` <span class="t-est">${t('parcial', 'partial')}</span>` : ''}`).join('<br>')} <span class="t-gris">${UNI(E)}</span>`
     + `<div class="t-proc">${t('comercio neto', 'net trade')}: <span class="t-num">${r.neto.v == null ? '—' : signo(r.neto.v)}</span><br>${t('autosuficiencia', 'self-sufficiency')}: <span class="t-num">${r.auto.v == null ? (r.auto.e & MAL ? t('no se calcula', 'not computed') : '—') : `${fmt(r.auto.v, 0)} %`}</span></div>`
     + (co2 ? `<div class="t-proc">${t('CO2 extraído', 'CO2 extracted')}: <span class="t-num">${fv(r.x)}</span><br>${t('CO2 quemado', 'CO2 burnt')}: <span class="t-num">${fv(r.q)}</span> <span class="t-gris">${U}</span>${(() => { const d = descPais(r.iso).find((q) => q.c === E.comb); return d ? `<br><span class="t-gris">${t('de la diferencia, por factores (1950–2024)', 'of the gap, due to factors (1950–2024)')}: ${fmt(d.parte_factores_pct, 1)} %</span>` : ''; })()}</div>` : '')
     + (FLUJOS.some((f) => r[f].e & EST) || (co2 && r.co2.e & EST) ? `<div class="t-proc"><span class="t-est">${t('con alguna cifra estimada', 'with an estimated figure')}</span></div>` : '');
   svg.append('path').attr('d', path({ type: 'Sphere' })).attr('fill', '#f6f3ec').attr('stroke', '#d8d3c8');
   svg.append('g').selectAll('path').data(fc.features).join('path').attr('d', path).attr('fill', colorDe).attr('stroke', (f) => (colorDe(f) === NEUTRO ? '#c9c4b8' : '#fff')).attr('stroke-width', 0.6)
-    .attr('class', (f) => (conIso(f) ? 'pais-mapa' : null))
+    .attr('class', (f) => (conIso(f) ? 'be-pais' : null))
     .on('mousemove', (ev, f) => { const r = conIso(f) && porI.get(f.iso3); if (r) tip(tipP(r), ev); else tip(null); })
     .on('mouseleave', () => tip(null))
     .on('click', (ev, f) => {
       if (!conIso(f)) return;
       if (tactilFl && !(ultToque.iso === f.iso3 && performance.now() - ultToque.t < 8000)) { ultToque = { iso: f.iso3, t: performance.now() }; return; }
       ultToque = { iso: null, t: 0 };
-      abrirPais(f.iso3);
+      alPulsar(f.iso3);
     });
   svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => { const r = porI.get(f.iso3); return r && r.m.v == null && r.m.e & PARC; })).join('path').attr('d', path).attr('fill', tr.parc);
   if (E.est) svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => { const r = porI.get(f.iso3); return r && r.m.v != null && r.m.e & EST; })).join('path').attr('d', path).attr('fill', tr.est);
-  svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => f.iso3 === E.iso)).join('path').attr('d', path).attr('fill', 'none').attr('stroke', '#15181e').attr('stroke-width', Math.max(1.8, F.fe / 6));
+  if (o.iso) svg.append('g').attr('pointer-events', 'none').selectAll('path').data(fc.features.filter((f) => f.iso3 === o.iso)).join('path').attr('d', path).attr('fill', 'none').attr('stroke', '#15181e').attr('stroke-width', Math.max(1.8, F.fe / 6));
+  if (!rk) return res;
   // a la derecha: los mayores de cada lado (comercio neto o CO2) o los mayores consumidores y cuánto cubren (autosuficiencia)
-  const rk = plot.querySelector('.fl-rank');
-  // con tacto, filas de dedo (40 px, css/flujos.css): caben menos
+  rk.innerHTML = '';
+  // con tacto, filas de dedo (40 px, css/balance_energia.css): caben menos
   const filasMax = Math.max(3, Math.floor((rk.clientHeight - F.fl * 4.4) / (TACTIL.matches ? Math.max(40, F.fl * 1.72) : F.fl * 1.72)));
-  const fila = (r, i, txt, frac, col) => `<button type="button" class="fl-r" data-iso="${r.iso}"${r.iso === E.iso ? ' aria-current="true"' : ''}><span class="i">${i + 1}</span><span class="nm">${nombre(r.p)}</span><span class="v">${txt}</span><i style="width:${Math.max(1, frac * 100).toFixed(1)}%;background:${col}"></i></button>`;
+  const fila = (r, i, txt, frac, col) => `<button type="button" class="be-r" data-iso="${r.iso}"${r.iso === o.iso ? ' aria-current="true"' : ''}><span class="i">${i + 1}</span><span class="nm">${nombre(r.p)}</span><span class="v">${txt}</span><i style="width:${Math.max(1, frac * 100).toFixed(1)}%;background:${col}"></i></button>`;
   let hr = '';
   if (med === 'auto') {
     const top = conM.length ? filas.filter((r) => r.cons.v > 0 && !(r.cons.e & PARC)).sort((a, b) => b.cons.v - a.cons.v).slice(0, filasMax) : [];
     hr = `<h4>${t('Mayores consumidores', 'Largest consumers')} <small>${t('y cuánto cubren con lo que extraen', 'and how much their extraction covers')}</small></h4>`
-      + (top.map((r, i) => fila(r, i, r.auto.v == null ? '—' : `${fmt(r.auto.v, 0)} %`, Math.min(1, (r.auto.v || 0) / 200), r.auto.v == null ? SIN : cl[claseDe(r.auto.v)].col)).join('') || `<p class="nota">${t('Sin cifras.', 'No figures.')}</p>`)
-      + `<p class="nota">${t('Barra hasta 200 %.', 'Bar up to 200 %.')}</p>`;
+      + (top.map((r, i) => fila(r, i, r.auto.v == null ? '—' : `${fmt(r.auto.v, 0)} %`, Math.min(1, (r.auto.v || 0) / 200), r.auto.v == null ? SIN : cl[claseDe(r.auto.v)].col)).join('') || `<p class="be-nota">${t('Sin cifras.', 'No figures.')}</p>`)
+      + `<p class="be-nota">${t('Barra hasta 200 %.', 'Bar up to 200 %.')}</p>`;
   } else {
     const n2 = Math.max(2, Math.floor(filasMax / 2));
     const pos = conM.filter((r) => r.m.v > 0).sort((a, b) => b.m.v - a.m.v).slice(0, n2), neg = conM.filter((r) => r.m.v < 0).sort((a, b) => a.m.v - b.m.v).slice(0, n2);
     const mx = d3.max([...pos, ...neg], (r) => Math.abs(r.m.v)) || 1;
-    hr = `<h4>${co2 ? t('Extrae más CO2 del que quema', 'Extracts more CO2 than it burns') : t('Mayores exportadores netos', 'Largest net exporters')}</h4>${pos.map((r, i) => fila(r, i, signo(r.m.v), Math.abs(r.m.v) / mx, AZ[3])).join('') || `<p class="nota">${t('Ninguno con cifra.', 'None with a figure.')}</p>`}`
-      + `<h4>${co2 ? t('Quema más CO2 del que extrae', 'Burns more CO2 than it extracts') : t('Mayores importadores netos', 'Largest net importers')}</h4>${neg.map((r, i) => fila(r, i, signo(r.m.v), Math.abs(r.m.v) / mx, NA[2])).join('') || `<p class="nota">${t('Ninguno con cifra.', 'None with a figure.')}</p>`}`
-      + `<p class="nota">${U}</p>`;
+    hr = `<h4>${co2 ? t('Extrae más CO2 del que quema', 'Extracts more CO2 than it burns') : t('Mayores exportadores netos', 'Largest net exporters')}</h4>${pos.map((r, i) => fila(r, i, signo(r.m.v), Math.abs(r.m.v) / mx, AZ[3])).join('') || `<p class="be-nota">${t('Ninguno con cifra.', 'None with a figure.')}</p>`}`
+      + `<h4>${co2 ? t('Quema más CO2 del que extrae', 'Burns more CO2 than it extracts') : t('Mayores importadores netos', 'Largest net importers')}</h4>${neg.map((r, i) => fila(r, i, signo(r.m.v), Math.abs(r.m.v) / mx, NA[2])).join('') || `<p class="be-nota">${t('Ninguno con cifra.', 'None with a figure.')}</p>`}`
+      + `<p class="be-nota">${U}</p>`;
   }
+  rk.classList.add('be-rank');
   rk.innerHTML = hr;
   if (ESTRECHA.matches) rk.style.height = 'auto';   // móvil: medido el sitio, la caja se ajusta a lo que lleva
-  rk.querySelectorAll('.fl-r').forEach((b) => b.addEventListener('click', () => abrirPais(b.dataset.iso)));
+  rk.querySelectorAll('.be-r').forEach((b) => b.addEventListener('click', () => alPulsar(b.dataset.iso)));
+  return res;
 }
-
-// ───────── montar ─────────
-const FN = { balance, tiempo, mapa };
-function montar() { montarOpciones(); montarMandos(); return dibujar(); }
-let turno = 0;
-async function dibujar(rapido) {
-  const mio = ++turno;
-  guardar();
-  if (!rapido) G.innerHTML = `<p class="cargando">${t('Cargando…', 'Loading…')}</p>`;
-  try { await FN[E.v](); } catch (err) { if (mio === turno) { console.error(err); vacio(t('No se pudo dibujar', 'Could not draw'), String(err.message || err)); } }
-}
-function bajarCSV() {
-  if (!CSV.length) return;
-  const cols = [...new Set(CSV.flatMap((r) => Object.keys(r)))];
-  const txt = [`# CHE data · flujos · ${E.v} · ${new Date().toISOString().slice(0, 10)}`, '# Cifras provisionales: no publicar', cols.join(','), ...CSV.map((r) => cols.map((c) => (typeof r[c] === 'number' ? +r[c].toPrecision(6) : `"${String(r[c] ?? '').replace(/"/g, '""')}"`)).join(','))].join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = `che_flujos_${E.v}_${E.iso}.csv`; a.click();
-}
-let _ancho = window.innerWidth, _alto = window.innerHeight;
-// en el teléfono, la barra de direcciones cambia el alto al desplazar: solo un cambio de ancho (girar) redibuja
-window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - _ancho) > 30 || (!ESTRECHA.matches && Math.abs(window.innerHeight - _alto) > 30)) { _ancho = window.innerWidth; _alto = window.innerHeight; medirLetra(); dibujar(true); } });
-await montar();
-window.__che = { listo: true };

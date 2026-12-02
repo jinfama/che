@@ -34,7 +34,7 @@ body.portada .che-pie { display: none; }
 .mandos input[type=range] { flex: 1; accent-color: var(--tinta); min-width: 80px; }
 .mandos .pastillas button { padding: 6px 10px; font-size: 13px; }
 .mandos .sello-provisional { transform: none; font-size: 10px; }
-/* una columna por sección, sean cinco o seis (flujos) */
+/* una columna por sección */
 .puertas-tira { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--tinta); border-top: 2px solid var(--tinta); flex: 0 0 auto; }
 .puertas-tira a { color: #fff; text-decoration: none; padding: clamp(8px, 1.4vh, 14px) 16px; border-right: 1px solid rgba(255,255,255,.22); display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
 .puertas-tira a:hover { background: var(--naranja); }
@@ -90,7 +90,9 @@ body.portada .che-pie { display: none; }
   .mandos input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -11px; background: var(--tinta); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tinta); }
   .mandos input[type=range]::-moz-range-track { height: 6px; background: #fff; border: 2px solid var(--tinta); }
   .mandos input[type=range]::-moz-range-thumb { width: 22px; height: 22px; background: var(--tinta); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--tinta); }
-  .puertas-tira { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .puertas-tira { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .puertas-tira a { grid-column: span 2; }
+  .puertas-tira a:nth-child(n+4) { grid-column: span 3; }   /* cinco secciones: tres arriba y dos abajo, sin hueco */
   .puertas-tira a { min-height: 46px; padding: 4px 8px; align-items: center; column-gap: 6px; border-bottom: 1px solid rgba(255,255,255,.22); }
   .puertas-tira b { grid-row: auto; font-size: 14px; }
   .puertas-tira span { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

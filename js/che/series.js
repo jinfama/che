@@ -11,6 +11,7 @@
 // suman combustibles en energía ni gases de unidades distintas salvo con las series CO2e que publica la propia base.
 import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, desRLE, tip, geoMundo, filas as filasFicha } from './comun.js';
 import { prepararCodigos, procedenciaHTML, fuenteNombre, tamLetra, anchoTexto, ejeAnios } from './graficas.js';
+import { sankeyEnergia, espejoEnergia, mapaFlujos } from './balance_energia.js';
 
 arrancar('series.html');
 const COD = await prepararCodigos();
@@ -29,6 +30,15 @@ const ESTADO_BLQ = { 0: 'pub', 1: 'est', 2: 'mezcla', 3: 'pub_est' };
 const COMB = [['carbon', 'carbón', 'coal'], ['petroleo', 'petróleo', 'oil'], ['gas', 'gas', 'gas']];
 const FLU = [['prod', 'extracción', 'extraction'], ['imp', 'importación', 'imports'], ['exp', 'exportación', 'exports'], ['cons', 'consumo aparente', 'apparent consumption']];
 const may = (s) => s[0].toUpperCase() + s.slice(1);
+// Balance de la energía fósil (antes la sección «flujos»; Juan, 2-dic-2026: «me gusta lo de flujos de comercio en
+// energía, pero ponerlo en series… y que se dé opción de Sankey cuando corresponda; no como categoría de flujos»). Con
+// el flujo «balance» se ven los cuatro flujos a la vez, en tres vistas propias: en el tiempo (extracción arriba, consumo
+// abajo, comercio neto), Sankey de un año y mapa. El dibujo es el de js/che/balance_energia.js.
+const BAL = 'balance_ene';
+const VISTAS_BAL = [['tiempo', 'en el tiempo', 'over time'], ['sankey', 'Sankey de un año', 'one-year Sankey'], ['mapa', 'mapa', 'map']];
+const COMB_BAL = [['total', 'energía fósil', 'fossil energy'], ['carbon', 'carbón', 'coal'], ['petroleo', 'petróleo', 'oil'], ['gas', 'gas', 'gas']];
+const MED_MAPA = [['neto', 'comercio neto', 'net trade'], ['auto', 'autosuficiencia', 'self-sufficiency'], ['co2', 'CO2 extraído − quemado', 'CO2 extracted − burnt']];
+const MED_TIEMPO = [['ene', 'energía', 'energy'], ['co2', 'CO2 extraído y quemado', 'CO2 extracted and burnt']];
 const SECT = [['ganado', 'ganado', 'livestock'], ['agri', 'otra agricultura', 'other agriculture'], ['energia', 'energía', 'energy'], ['ippu', 'industria', 'industry'], ['residuos', 'residuos', 'waste'], ['otros', 'otros', 'other']];
 
 // Metadatos de cada serie: [id, corto es, corto en, largo es, largo en, unidad, tema]. El corto es el nombre de la capa
@@ -65,6 +75,10 @@ const META = [
   ['blq_agricultura', 'agricultura (CH4 y N2O)', 'agriculture (CH4 and N2O)', 'CH4 y N2O de la agricultura (CO2e)', 'CH4 and N2O from agriculture (CO2e)', 'Mt CO2e', 'emi'],
   // CH4 y N2O en su propia unidad
   ...gasSect('ch4'), ...gasSect('n2o'),
+  // CO2 de lo extraído: otra cuenta, la del país que extrae (lo que emitiría quemar lo que produce, se queme donde se
+  // queme); la base la da por combustible y su total (Juan, 2-dic-2026: lo de flujos, dentro de series)
+  ...COMB.map(([c, ce, cn]) => [`co2_extraccion_${c}`, ce, cn, `CO2 de lo extraído: ${ce}`, `Extraction-based CO2: ${cn}`, 'Mt CO2', 'emi']),
+  ['co2_extraccion_total', 'total extraído', 'total extracted', 'CO2 de lo extraído (carbón, petróleo y gas)', 'Extraction-based CO2 (coal, oil and gas)', 'Mt CO2', 'emi'],
   // energía fósil por combustible y flujo; el total fósil lo publica la propia base (parcial si falta algún combustible)
   ...FLU.flatMap(([f, fe, fn]) => [[`ene_total_${f}`, 'total fósil', 'fossil total', `Total fósil: ${fe}`, `Fossil total: ${fn}`, 'PJ', 'ene'],
     ...COMB.map(([c, ce, cn]) => [`ene_${c}_${f}`, ce, cn, `${may(ce)}: ${fe}`, `${may(cn)}: ${fn}`, 'PJ', 'ene'])]),
@@ -80,6 +94,7 @@ const META = [
   // capas apiladas (el título y la unidad dependen de lo marcado)
   ['pila_emi', 'capas', 'layers', 'Emisiones', 'Emissions', 'Mt CO2e', 'emi'],
   ['pila_ene', 'combustibles', 'fuels', 'Energía fósil', 'Fossil energy', 'PJ', 'ene'],
+  ['balance_ene', 'balance', 'balance', 'Balance de la energía fósil', 'Fossil energy balance', 'PJ', 'ene'],
 ];
 const CAT = new Map(META.map(([id, ce, cn, es, en, u, b]) => [id, { id, ce, cn, es, en, u, b }]));
 const etq = (id) => t(CAT.get(id).es, CAT.get(id).en);
@@ -88,6 +103,7 @@ const corto = (id) => t(CAT.get(id).ce, CAT.get(id).cn);
 const PANELES_CO2E = new Set(['co2e_total', 'co2e_sin_suelo', 'co2e_gas_co2', 'co2e_gas_ch4', 'co2e_gas_n2o']);
 const esFichaCo2e = (id) => id.startsWith('co2e_') && !PANELES_CO2E.has(id);
 const hayCapas = () => E.v.startsWith('pila_');
+const esBal = () => E.v === BAL;
 const SUMABLE = (id) => ['emi', 'ene'].includes(CAT.get(id).b) || id === 'pib_total' || id === 'pob';
 // por habitante = cifra ÷ población; el PIB tiene su propia serie por habitante y el toque la elige (no se divide)
 const PC_OK = (id) => ['emi', 'ene'].includes(CAT.get(id)?.b);
@@ -122,20 +138,25 @@ const FAMILIA = Object.fromEntries(ORIGEN.flatMap((o) => o.capas.map(([id]) => [
 const BLQ_PARTES = { blq_co2_fosil_otros: ['co2_cemento', 'co2_antorcha', 'co2_otros'], blq_otros_gases: CH4N2O_FOSIL, blq_agricultura: ['co2e_agriculture_livestock', 'co2e_agriculture_other'] };
 const TOTALES_EMI = ['co2e_total', 'co2e_sin_suelo', 'co2_fosil'];
 // grupos del detalle, capa a capa (los grandes bloques abiertos en sus series)
+// (Juan, 2-dic-2026: «explicación de cada capa en texto, no en flotante»; «todas o ninguna, por categoría»)
 const DETALLE = [
-  { es: 'fósiles · CO2', en: 'fossil · CO2', ids: CO2_PARTES },
-  { es: 'fósiles · CH4 y N2O', en: 'fossil · CH4 and N2O', ids: CH4N2O_FOSIL },
-  { es: 'AFOLU', en: 'AFOLU', ids: AFOLU_DET },
+  { es: 'fósiles · CO2', en: 'fossil · CO2', ids: CO2_PARTES,
+    des: ['CO2 de quemar carbón, petróleo y gas, de fabricar cemento, de las antorchas de los pozos y de otros fósiles.', 'CO2 from burning coal, oil and gas, from cement making, from gas flaring and from other fossil sources.'] },
+  { es: 'fósiles · CH4 y N2O', en: 'fossil · CH4 and N2O', ids: CH4N2O_FOSIL,
+    des: ['Metano y óxido nitroso de la energía, la industria, los residuos y otros, en CO2e. La base da los dos gases juntos, sector a sector.', 'Methane and nitrous oxide from energy, industry, waste and other, as CO2e. The dataset gives both gases together, sector by sector.'] },
+  { es: 'AFOLU', en: 'AFOLU', ids: AFOLU_DET,
+    des: ['Agricultura y usos del suelo: el CO2 de usos del suelo (negativo cuando el suelo absorbe) y el CH4 y el N2O del ganado y de otra agricultura, en CO2e.', 'Agriculture and land use: land-use CO2 (negative when land absorbs) and CH4 and N2O from livestock and other agriculture, as CO2e.'] },
 ];
 const DET_TODOS = DETALLE.flatMap((g) => g.ids);
 // listas: casillas (items), totales de la base (uno solo, exclusivos con las capas) y qué total forma cada conjunto
 // de capas (la línea del total solo sale si lo marcado es exactamente ese conjunto)
 const LISTAS = {
-  gas: { u: 'Mt CO2e', items: ['co2e_gas_co2', 'co2e_gas_ch4', 'co2e_gas_n2o'], totales: TOTALES_EMI, cubre: [['co2e_total', ['co2e_gas_co2', 'co2e_gas_ch4', 'co2e_gas_n2o']]] },
-  origen: { u: 'Mt CO2e', items: ['fosiles', 'afolu'], totales: TOTALES_EMI, cubre: [['co2e_total', ['fosiles', 'afolu']]] },
-  detalle: { u: 'Mt CO2e', items: DET_TODOS, totales: TOTALES_EMI, cubre: [['co2e_total', DET_TODOS], ['co2e_sin_suelo', DET_TODOS.filter((k) => k !== 'co2_suelo')], ['co2_fosil', CO2_PARTES]] },
+  gas: { u: 'Mt CO2e', items: ['co2e_gas_co2', 'co2e_gas_ch4', 'co2e_gas_n2o'], totales: [], cubre: [['co2e_total', ['co2e_gas_co2', 'co2e_gas_ch4', 'co2e_gas_n2o']]] },
+  origen: { u: 'Mt CO2e', items: ['fosiles', 'afolu'], totales: [], cubre: [['co2e_total', ['fosiles', 'afolu']]] },
+  detalle: { u: 'Mt CO2e', items: DET_TODOS, totales: [], cubre: [['co2e_total', DET_TODOS], ['co2e_sin_suelo', DET_TODOS.filter((k) => k !== 'co2_suelo')], ['co2_fosil', CO2_PARTES]] },
   ch4: { u: 'Mt CH4', items: SECT.map(([s]) => `ch4_${s}`), totales: ['ch4_total'], cubre: [['ch4_total', SECT.map(([s]) => `ch4_${s}`)]], nativa: true },
   n2o: { u: 'Mt N2O', items: SECT.map(([s]) => `n2o_${s}`), totales: ['n2o_total'], cubre: [['n2o_total', SECT.map(([s]) => `n2o_${s}`)]], nativa: true },
+  extr: { u: 'Mt CO2', items: COMB.map(([c]) => `co2_extraccion_${c}`), totales: ['co2_extraccion_total'], cubre: [['co2_extraccion_total', COMB.map(([c]) => `co2_extraccion_${c}`)]], nativa: true },
 };
 const GRUPOS = [['gas', 'por gas', 'by gas'], ['origen', 'por origen', 'by origin'], ['detalle', 'detalle', 'detail']];
 const capasDeItem = (k) => (ORIGEN.find((o) => o.k === k)?.capas.map(([id]) => id) || [k]);
@@ -155,6 +176,7 @@ const COLOR = {
   ch4_ganado: '#a0572f', ch4_agri: '#d0915c', ch4_energia: '#575d68', ch4_ippu: '#9aa0a8', ch4_residuos: '#8c7aa8', ch4_otros: '#b5aa98',
   n2o_ganado: '#7a5230', n2o_agri: '#9bb35a', n2o_energia: '#3f454f', n2o_ippu: '#9aa0a8', n2o_residuos: '#6d5c8a', n2o_otros: '#b5aa98',
   ene_carbon: '#2a2a2a', ene_petroleo: '#ee5a24', ene_gas: '#4b92dc',
+  co2_extraccion_carbon: '#2a2a2a', co2_extraccion_petroleo: '#ee5a24', co2_extraccion_gas: '#4b92dc',
   co2e_energy: '#575d68', co2e_ippu: '#9aa0a8', co2e_agriculture_livestock: '#a0572f', co2e_agriculture_other: '#d0915c', co2e_waste: '#8c7aa8', co2e_other: '#b5aa98',
   co2e_gas_co2: '#2a2a2a', co2e_gas_ch4: '#ee5a24', co2e_gas_n2o: '#4b92dc',
   blq_co2_fosil_otros: '#9a948a', blq_agricultura: '#a0572f', blq_otros_gases: '#9aa0a8',
@@ -185,9 +207,11 @@ if (!['no', 'paises', 'componentes'].includes(apQ)) {
   if (facQ == null) facQ = agrQ === 'facetas' ? '1' : '0';
 }
 // lo marcado en cada tema; se recuerda al pasar de un tema a otro
+// tot: «solo el total de la base» cuando lo marcado forma uno (los totales ya no son casillas aparte; Juan, 2-dic-2026:
+// «no poner lo de totales de la base, que está ya arriba»)
 const S = {
-  emi: { grp: 'origen', sel: ['co2_fosil'] },
-  ene: { flujo: 'cons', sel: ['carbon', 'petroleo', 'gas'] },
+  emi: { grp: 'detalle', sel: [...CO2_PARTES], tot: true },
+  ene: { flujo: 'cons', sel: ['carbon', 'petroleo', 'gas'], tot: false, comb: 'total', med: 'neto', medT: 'ene' },
   pib: 'pib_total', idh: 'idh', pob: 'pob',
 };
 const BQ_PARTES = { carbon: ['co2_carbon'], petroleo: ['co2_petroleo'], gas: ['co2_gas'], restofos: ['co2_cemento', 'co2_antorcha', 'co2_otros'], suelo: ['co2_suelo'], agricultura: ['co2e_agriculture_livestock', 'co2e_agriculture_other'], otrosgases: CH4N2O_FOSIL };
@@ -232,14 +256,28 @@ function desdeV(v) {
 let temaQ = Q.get('tema');
 if (TEMAS.some(([k]) => k === temaQ)) {
   const sel = (Q.get('sel') || '').split(',').filter(Boolean);
-  if (temaQ === 'emi') { S.emi.grp = GRUPOS.some(([k]) => k === Q.get('grp')) ? Q.get('grp') : 'origen'; S.emi.sel = sel; }
-  else if (temaQ === 'ene') { if (FLU.some(([k]) => k === Q.get('flujo'))) S.ene.flujo = Q.get('flujo'); S.ene.sel = sel.filter((k) => k === 'total' || COMB.some(([c]) => c === k)); }
+  if (temaQ === 'emi') { if (Q.has('sel')) { S.emi.grp = GRUPOS.some(([k]) => k === Q.get('grp')) ? Q.get('grp') : 'origen'; S.emi.sel = sel; S.emi.tot = Q.get('tot') === '1'; } }
+  else if (temaQ === 'ene') {
+    if (FLU.some(([k]) => k === Q.get('flujo')) || Q.get('flujo') === 'bal') S.ene.flujo = Q.get('flujo');
+    if (COMB_BAL.some(([k]) => k === Q.get('comb'))) S.ene.comb = Q.get('comb');
+    if (MED_MAPA.some(([k]) => k === Q.get('med'))) S.ene.med = Q.get('med');
+    if (MED_TIEMPO.some(([k]) => k === Q.get('medt'))) S.ene.medT = Q.get('medt'); if (Q.has('sel')) S.ene.sel = sel.filter((k) => k === 'total' || COMB.some(([c]) => c === k)); S.ene.tot = Q.get('tot') === '1';
+  }
   else if (SOC[temaQ].includes(sel[0])) S[temaQ] = sel[0];
 } else temaQ = Q.get('v') ? desdeV(Q.get('v')) : 'emi';
+// enlaces con un total marcado como casilla (antes del 2-dic-2026): el total pasa a ser sus capas con «solo el total»
+{
+  const tot = S.emi.sel.find((k) => TOTALES_EMI.includes(k));
+  if (tot) {
+    const g = LISTAS[S.emi.grp]?.cubre.some(([k]) => k === tot) ? S.emi.grp : 'detalle';
+    S.emi = { grp: g, sel: [...LISTAS[g].cubre.find(([k]) => k === tot)[1]], tot: true };
+  }
+  if (S.ene.sel.includes('total')) S.ene = { ...S.ene, sel: COMB.map(([c]) => c), tot: true };
+}
 const E = {
   tema: temaQ,
   v: 'co2_fosil',                          // serie que se ve (o pila_emi, pila_ene con varias capas): sale de lo marcado
-  vista: VISTAS.some(([k]) => k === vistaQ) ? vistaQ : 'tiempo',
+  vista: VISTAS.some(([k]) => k === vistaQ) || vistaQ === 'sankey' ? vistaQ : 'tiempo',
   p: (Q.get('p') ?? 'GBR,USA,DEU,CHN,IND').split(',').filter((i) => porIso.has(i) || i === 'MUNDO'),
   apilar: apQ === 'paises' ? 'paises' : 'no',
   facetas: facQ === '1',
@@ -259,8 +297,8 @@ if (Q.get('v') && apQ === 'componentes' && Q.get('facetas') == null && E.p.filte
 
 // lista de emisiones en uso: la de CH4 o N2O en su unidad si lo marcado es de ellas; si no, la del agrupamiento
 function listaEmi() {
-  const s = S.emi.sel.find((k) => /^(ch4|n2o)_/.test(k));
-  return s ? s.slice(0, 3) : S.emi.grp;
+  const s = S.emi.sel.find((k) => /^(ch4|n2o|co2_extraccion)_/.test(k));
+  return s ? (s.startsWith('co2_extraccion') ? 'extr' : s.slice(0, 3)) : S.emi.grp;
 }
 const listaActiva = () => (E.tema === 'emi' ? listaEmi() : E.tema);
 // deja lo marcado dentro de su lista: quita lo que no pertenece y, si hay un total, solo el total
@@ -271,19 +309,26 @@ function sanear() {
   if (tot) sel = [tot];
   S.emi.sel = L.items.filter((k) => sel.includes(k)).concat(tot ? [tot] : []);
   if (L.nativa) S.emi.grp = 'detalle';
-  if (S.ene.sel.includes('total')) S.ene.sel = ['total'];
 }
 // la serie que se ve sale de lo marcado: un total o una sola capa es una serie; varias capas, una pila
 function derivar() {
   sanear();
   if (E.tema === 'emi') {
-    const sel = S.emi.sel;
-    E.v = sel.length === 1 && capasDeItem(sel[0]).length === 1 ? sel[0] : 'pila_emi';
+    const sel = S.emi.sel, tot = S.emi.tot ? totalFormado() : null;
+    E.v = tot || (sel.length === 1 && capasDeItem(sel[0]).length === 1 ? sel[0] : 'pila_emi');
     CAT.get('pila_emi').u = LISTAS[listaEmi()].u;
   } else if (E.tema === 'ene') {
     const f = S.ene.flujo, sel = S.ene.sel;
-    E.v = sel.length === 1 ? (sel[0] === 'total' ? `ene_total_${f}` : `ene_${sel[0]}_${f}`) : 'pila_ene';
+    E.v = f === 'bal' ? BAL : S.ene.tot && totalFormado() ? `ene_total_${f}` : sel.length === 1 ? `ene_${sel[0]}_${f}` : 'pila_ene';
   } else E.v = S[E.tema];
+}
+// total de la base que forman las capas marcadas (o null): las tres de energía, o un conjunto «cubre» de la lista; en
+// CH4 y N2O en su unidad el total sigue siendo su casilla
+function totalFormado() {
+  if (E.tema === 'ene') return S.ene.flujo !== 'bal' && COMB.every(([c]) => S.ene.sel.includes(c)) ? `ene_total_${S.ene.flujo}` : null;
+  const L = LISTAS[listaEmi()]; if (L.nativa) return null;
+  const items = S.emi.sel.filter((k) => L.items.includes(k));
+  return (L.cubre.find(([, set]) => mismo(items, set)) || [])[0] || null;
 }
 // capas de lo que se ve cuando hay varias: ids en el orden de la lista, el total de la base que forman (o ninguno) y,
 // en energía, el total fósil publicado como denominador de la cuota
@@ -305,6 +350,7 @@ function componentesDe(sid) {
 
 // modo efectivo de la gráfica en el tiempo
 function modo() {
+  if (esBal()) return 'lineas';
   if (hayCapas()) return E.facetas ? 'facetas_comp' : 'componentes';
   if (E.apilar === 'paises' && SUMABLE(E.v)) return 'paises';
   return E.facetas ? 'facetas_serie' : 'lineas';
@@ -312,7 +358,7 @@ function modo() {
 const esPila = (m) => m === 'paises' || m === 'componentes' || m === 'facetas_comp';
 const esFaceta = (m) => m === 'facetas_serie' || m === 'facetas_comp';
 function escalasPosibles() {
-  if (E.vista !== 'tiempo') return ['lineal'];
+  if (E.vista !== 'tiempo' || esBal()) return ['lineal'];
   if (esPila(modo())) return ['lineal', 'cuota'];
   return ['lineal', 'log', 'indice'];
 }
@@ -323,8 +369,9 @@ const pc = () => E.pc && pcPosible();
 function guardar() {
   // la URL guarda lo que se ve (opciones efectivas), no las que no se aplican a esta vista
   const q = { tema: E.tema };
-  if (E.tema === 'emi') { q.grp = S.emi.grp; q.sel = S.emi.sel.join(','); }
-  else if (E.tema === 'ene') { q.flujo = S.ene.flujo; q.sel = S.ene.sel.join(','); }
+  if (E.tema === 'emi') { q.grp = S.emi.grp; q.sel = S.emi.sel.join(','); if (S.emi.tot && totalFormado()) q.tot = 1; }
+  else if (E.tema === 'ene' && esBal()) { q.flujo = 'bal'; q.comb = S.ene.comb; if (E.vista === 'mapa') q.med = S.ene.med; if (E.vista === 'tiempo') q.medt = S.ene.medT; }
+  else if (E.tema === 'ene') { q.flujo = S.ene.flujo; q.sel = S.ene.sel.join(','); if (S.ene.tot && totalFormado()) q.tot = 1; }
   else q.sel = S[E.tema];
   Object.assign(q, { vista: E.vista, p: E.p.join(','), escala: escala(), a: E.a });
   if (modo() === 'paises') q.apilar = 'paises';
@@ -334,7 +381,7 @@ function guardar() {
   if (E.hasta && E.hasta !== rangoV()[1]) q.hasta = E.hasta;
   if (pc()) q.pc = 1;
   if (E.marcar) q.marcar = 1;
-  if (modo() === 'componentes' && E.cpais) q.cpais = E.cpais;
+  if ((modo() === 'componentes' || (esBal() && E.vista === 'sankey')) && E.cpais) q.cpais = E.cpais;
   history.replaceState(null, '', '?' + new URLSearchParams(q));
 }
 
@@ -374,7 +421,7 @@ function unidad(sid) {
 }
 const rango = (sid) => { const q = P[sid]; return q && !(q instanceof Promise) ? [q.p.y0, Math.min(q.p.y1, 2024)] : [1750, 2024]; };
 // periodo de lo que se ve: el de una serie con panel (las capas apiladas toman el de su total más largo)
-const VR = () => (E.v === 'pila_ene' ? `ene_total_${S.ene.flujo}` : E.v === 'pila_emi' ? ({ ch4: 'ch4_total', n2o: 'n2o_total' }[listaEmi()] || 'co2_fosil') : esFichaCo2e(E.v) ? 'co2e_total' : E.v);
+const VR = () => (E.v === BAL ? 'ene_total_cons' : E.v === 'pila_ene' ? `ene_total_${S.ene.flujo}` : E.v === 'pila_emi' ? ({ ch4: 'ch4_total', n2o: 'n2o_total', extr: 'co2_extraccion_total' }[listaEmi()] || 'co2_fosil') : esFichaCo2e(E.v) ? 'co2e_total' : E.v);
 const rangoV = () => rango(VR());
 function filasPanel(sid, iso, y0, y1) {
   if (iso === 'MUNDO') {
@@ -445,14 +492,14 @@ function capasComponentes(iso, y0, y1) {
 }
 // en las capas apiladas de emisiones, el CO2 sale de la ficha del país (con la clase de cada cifra); los sectores de CH4
 // y N2O en CO2e, de su ficha CO2e; el resto, del panel país × año
-const deFichaPais = (id) => hayCapas() && id.startsWith('co2_');
+const deFichaPais = (id) => hayCapas() && id.startsWith('co2_') && !id.startsWith('co2_extraccion_');
 const filasCapa = (id, iso, y0, y1) => (esFichaCo2e(id) ? filasCo2e(id, iso, y0, y1) : deFichaPais(id) ? filasDeFicha(FICHA_P, id, iso, y0, y1) : filasPanel(id, iso, y0, y1));
 // una serie sola por país (líneas): del panel, o de la ficha CO2e si es un sector de CH4 y N2O
 const filasSerie = (sid, iso, y0, y1) => (esFichaCo2e(sid) ? (filasCo2e(sid, iso, y0, y1) || d3.range(y0, y1 + 1).map((y) => ({ y, v: null, e: 'sin' }))) : filasPanel(sid, iso, y0, y1));
 const totalPublicado = (iso, y0, y1) => {
   const c = componentesDe(E.v);
   if (!c.total) return null;
-  const label = { co2e_total: t('total de todos los gases que publica la base', 'all-gas total published by the dataset'), co2e_sin_suelo: t('total sin usos del suelo que publica la base', 'total excl. land use published by the dataset'), co2_fosil: t('CO2 fósil total que publica la base', 'fossil CO2 total published by the dataset') }[c.total] || t('total que publica la base', 'total published by the dataset');
+  const label = { co2e_total: t('total de todos los gases que publica la base', 'all-gas total published by the dataset'), co2e_sin_suelo: t('total sin usos del suelo que publica la base', 'total excl. land use published by the dataset'), co2_fosil: t('CO2 fósil total que publica la base', 'fossil CO2 total published by the dataset'), co2_extraccion_total: t('CO2 de lo extraído total que publica la base', 'extraction-based CO2 total published by the dataset') }[c.total] || t('total que publica la base', 'total published by the dataset');
   return { label, filas: filasPanel(c.total, iso, y0, y1) };
 };
 // denominador de la cuota en energía: el total fósil que publica la base (también con solo algunos combustibles)
@@ -533,7 +580,7 @@ const nomP = (iso) => (iso === 'MUNDO' ? t('Mundo (total del proyecto)', 'World 
 const paisesSel = () => E.p.filter((i) => i !== 'MUNDO');
 const paisesVar = () => E.p.filter((i) => i !== 'MUNDO' || (MUNDO[E.v] && !pc()));
 // «10 mayores»: para los bloques, por el total de todos los gases de la base, en su último año con cifra
-const sidTop = () => (hayCapas() || esFichaCo2e(E.v) ? (E.tema === 'ene' ? `ene_total_${S.ene.flujo}` : { ch4: 'ch4_total', n2o: 'n2o_total' }[listaEmi()] || 'co2e_total') : E.v);
+const sidTop = () => (esBal() ? 'ene_total_cons' : hayCapas() || esFichaCo2e(E.v) ? (E.tema === 'ene' ? `ene_total_${S.ene.flujo}` : { ch4: 'ch4_total', n2o: 'n2o_total', extr: 'co2_extraccion_total' }[listaEmi()] || 'co2e_total') : E.v);
 const anioTop = () => Math.min(E.a, rango(sidTop())[1]);
 
 // ───────── temas (izquierda): cinco recuadros con su dibujo ─────────
@@ -551,13 +598,16 @@ const cat = document.getElementById('catalogo');
 function resumenTema(tm) {
   if (tm === 'emi') {
     const ln = listaEmi(), sel = S.emi.sel;
-    const pre = LISTAS[ln].nativa ? `${ln.toUpperCase()} ${t('en su unidad', 'in own unit')}` : t(...GRUPOS.find(([k]) => k === S.emi.grp).slice(1));
+    const pre = ln === 'extr' ? t('CO2 de lo extraído', 'extraction-based CO2') : LISTAS[ln].nativa ? `${ln.toUpperCase()} ${t('en su unidad', 'in own unit')}` : t(...GRUPOS.find(([k]) => k === S.emi.grp).slice(1));
     const nom = sel.map((k) => (ORIGEN.find((o) => o.k === k) ? t(ORIGEN.find((o) => o.k === k).es, ORIGEN.find((o) => o.k === k).en) : corto(k).replace(/ \(.*\)$/, '')));
+    const tot = S.emi.tot && totalFormado();
+    if (tot) return `${pre} · ${t('total', 'total')}: ${corto(tot)}`;
     return sel.length ? `${pre} · ${sel.length > 3 ? t(`${sel.length} capas`, `${sel.length} layers`) : nom.join(', ')}` : `${pre} · ${t('nada marcado', 'nothing ticked')}`;
   }
   if (tm === 'ene') {
+    if (S.ene.flujo === 'bal') return `${t('balance', 'balance')} · ${t(...COMB_BAL.find(([k]) => k === S.ene.comb).slice(1))}`;
     const fl = FLU.find(([k]) => k === S.ene.flujo), sel = S.ene.sel;
-    const nom = sel.map((k) => (k === 'total' ? t('total fósil', 'fossil total') : t(...COMB.find(([c]) => c === k).slice(1))));
+    const nom = S.ene.tot && totalFormado() ? [t('total fósil', 'fossil total')] : sel.map((k) => t(...COMB.find(([c]) => c === k).slice(1)));
     return `${t(fl[1], fl[2])} · ${nom.join(', ') || t('nada marcado', 'nothing ticked')}`;
   }
   return corto(S[tm]);
@@ -586,12 +636,18 @@ async function cambiarSel(fn) {
   if (hayCapas() && !eraPila && paisesSel().length > 1 && !E.facetas) { E.facetas = true; E.facAuto = true; }
   if (!hayCapas() && eraPila && E.facAuto) { E.facetas = false; E.facAuto = false; }
   if (hayCapas() || esFichaCo2e(E.v)) E.vista = 'tiempo';
+  vistaValida();
   pintarTemas();
   abrirPaso('ind');
   await cambiarVariable();
 }
 
 // ───────── vistas ─────────
+// el balance tiene sus tres vistas; el Sankey solo existe en el balance
+function vistaValida() {
+  if (esBal() && !VISTAS_BAL.some(([k]) => k === E.vista)) E.vista = 'tiempo';
+  if (!esBal() && E.vista === 'sankey') E.vista = 'tiempo';
+}
 const vistas = document.getElementById('vistas');
 function pintarVistas() {
   // las capas apiladas (y los sectores de CH4 y N2O en CO2e, que solo están en la ficha de cada país) se ven en el
@@ -599,6 +655,7 @@ function pintarVistas() {
   const soloTiempo = hayCapas() || esFichaCo2e(E.v);
   const porque = hayCapas() ? t('Las capas apiladas se ven en el tiempo. Para el mapa, el ranking o la tabla, marca una sola capa o un total.', 'Stacked layers are shown over time. For map, ranking or table, tick a single layer or a total.')
     : t('Esta capa solo está, país a país, en el tiempo. Para el mapa, marca un total o una capa de CO2.', 'This layer is only available over time, country by country. For the map, tick a total or a CO2 layer.');
+  if (esBal()) { vistas.innerHTML = VISTAS_BAL.map(([k, es, en]) => `<button type="button" data-k="${k}" aria-pressed="${k === E.vista}">${t(es, en)}</button>`).join(''); return; }
   vistas.innerHTML = VISTAS.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === E.vista}" ${soloTiempo && k !== 'tiempo' ? `disabled title="${porque}"` : ''}>${l}</button>`).join('');
 }
 vistas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.disabled) return; E.vista = b.dataset.k; pintarVistas(); todo(); });
@@ -637,41 +694,65 @@ const casilla = (k, lista, label, on, colores, tipo = 'checkbox') => `<label cla
 const EXPLICA_GRP = {
   gas: t('CO2, CH4 y N2O en CO2e: las columnas del total de todos los gases que publica la base, con usos del suelo.', 'CO2, CH4 and N2O as CO2e: the columns of the all-gas total published by the dataset, incl. land use.'),
   origen: t('Dos familias de capas que ya publica la base: los fósiles (en tonos naranja) y la agricultura y los usos del suelo, AFOLU (en verdes).', 'Two families of layers the dataset already publishes: fossil (orange tones) and agriculture and land use, AFOLU (greens).'),
-  detalle: t('Cada capa por separado: el CO2 de cada combustible y del suelo, y el CH4 y el N2O de cada sector en CO2e (la base los publica juntos, sector a sector).', 'Each layer on its own: CO2 from each fuel and from land use, and CH4 and N2O from each sector as CO2e (published together, sector by sector).'),
+  detalle: t('Cada capa por separado, en tres familias.', 'Each layer on its own, in three families.'),
 };
 function htmlIndicadores() {
   if (E.tema === 'emi') {
     const ln = listaEmi(), grp = S.emi.grp, L = LISTAS[grp], nativa = LISTAS[ln].nativa;
     const on = (k, lista) => ln === lista && S.emi.sel.includes(k);
+    // «todas · ninguna» pequeños pero a la vista: de la lista entera arriba y, en el detalle, de cada familia en su rótulo
+    const acc = (cat) => `<span class="se-acc"><button type="button" data-seltodo="1"${cat != null ? ` data-cat="${cat}"` : ''}>${t('todas', 'all')}</button><button type="button" data-seltodo="0"${cat != null ? ` data-cat="${cat}"` : ''}>${t('ninguna', 'none')}</button></span>`;
     let h = `<div class="pastillas se-past se-grp" role="group" aria-label="${t('agrupar', 'group')}">${GRUPOS.map(([k, es, en]) => `<button type="button" data-grp="${k}" aria-pressed="${grp === k}">${t(es, en)}</button>`).join('')}</div>
-      <p class="nota se-nota-paso">${EXPLICA_GRP[grp]}</p>`;
+      <div class="se-cab-capas"><p class="nota se-nota-paso">${EXPLICA_GRP[grp]}</p>${acc()}</div>`;
     if (grp === 'gas') h += `<div class="se-comps se-capas">${L.items.map((k) => casilla(k, 'gas', corto(k), on(k, 'gas'), [COLOR[k]])).join('')}</div>`;
     if (grp === 'origen') {
       h += `<div class="se-bloques">${ORIGEN.map((o) => `<label class="se-bq se-bq-${o.k}"><input type="checkbox" data-k="${o.k}" data-l="origen" ${on(o.k, 'origen') ? 'checked' : ''}><span class="se-bq-sq">${o.capas.map(([, c]) => sq(c)).join('')}</span><span class="se-bq-txt"><b>${t(o.es, o.en)}</b><small>${t(...o.nota)}</small></span></label>`).join('')}</div>`;
     }
-    if (grp === 'detalle') h += DETALLE.map((g) => `<p class="se-sub-paso se-sub-det">${t(g.es, g.en)}</p><div class="se-comps se-capas">${g.ids.map((k) => casilla(k, 'detalle', corto(k), on(k, 'detalle'), [COLOR[k]])).join('')}</div>`).join('');
-    h += `<div class="se-bq-acc"><button type="button" data-seltodo="1">${t('todas', 'all')}</button><button type="button" data-seltodo="0">${t('ninguna', 'none')}</button></div>`;
-    h += `<p class="se-sub-paso se-sub-tot">${t('totales de la base (uno solo)', 'dataset totals (one at a time)')}</p>
-      <div class="se-comps se-totales">${TOTALES_EMI.map((k) => casilla(k, grp, corto(k), !nativa && S.emi.sel.includes(k), [])).join('')}</div>`;
     if (grp === 'detalle') {
-      h += `<details class="se-nativo"${nativa ? ' open' : ''}><summary>${t('CH4 y N2O en su propia unidad (Mt CH4, Mt N2O)', 'CH4 and N2O in their own unit (Mt CH4, Mt N2O)')}</summary>
+      h += DETALLE.map((g, n) => `<div class="se-fam"><p class="se-sub-paso se-sub-det"><span>${t(g.es, g.en)}</span>${acc(n)}</p><p class="se-fam-des">${t(...g.des)}</p>
+        <div class="se-comps se-capas">${g.ids.map((k) => casilla(k, 'detalle', corto(k), on(k, 'detalle'), [COLOR[k]])).join('')}</div></div>`).join('');
+    }
+    // lo marcado forma un total que publica la base: se puede ver como capas apiladas o solo ese total (una línea por país)
+    const totF = totalFormado();
+    if (totF) {
+      const soloT = S.emi.tot;
+      h += `<div class="se-tot"><p class="se-tot-txt">${t('Lo marcado forma un total que publica la base:', 'The ticked layers make up a total published by the dataset:')} <b>${corto(totF)}</b></p>
+        <div class="pastillas se-past" role="group"><button type="button" data-tot="0" aria-pressed="${!soloT}">${t('capas apiladas', 'stacked layers')}</button><button type="button" data-tot="1" aria-pressed="${soloT}">${t('solo el total', 'total only')}</button></div></div>`;
+    }
+    if (grp === 'detalle') {
+      h += `<details class="se-nativo"${ln === 'ch4' || ln === 'n2o' ? ' open' : ''}><summary>${t('CH4 y N2O en su propia unidad (Mt CH4, Mt N2O)', 'CH4 and N2O in their own unit (Mt CH4, Mt N2O)')}</summary>
         ${['ch4', 'n2o'].map((g) => `<p class="se-sub-paso se-sub-det">${g.toUpperCase()}</p><div class="se-comps se-capas">${LISTAS[g].items.map((k) => casilla(k, g, corto(k), on(k, g), [COLOR[k]])).join('')}${casilla(`${g}_total`, g, t('total', 'total'), on(`${g}_total`, g), [])}</div>`).join('')}
         <p class="nota se-nota-paso">${t('Sin pasar a CO2e: los sectores de un mismo gas se apilan entre sí; el total, solo.', 'Not converted to CO2e: sectors of the same gas stack together; the total, alone.')}</p></details>`;
+      h += `<details class="se-nativo"${ln === 'extr' ? ' open' : ''}><summary>${t('CO2 de lo extraído (otra cuenta: la del país que extrae)', 'Extraction-based CO2 (another account: the extracting country\'s)')}</summary>
+        <p class="se-fam-des">${t('Lo que emitiría quemar todo el carbón, el petróleo y el gas que extrae el país, se queme donde se queme: la extracción de la base de energía por los factores de la base de emisiones. No se apila con las capas de arriba, que cuentan lo que se quema en el país.', 'What burning all the coal, oil and gas the country extracts would emit, wherever it is burnt: extraction from the energy dataset times the emissions dataset factors. It does not stack with the layers above, which count what is burnt in the country.')}</p>
+        <div class="se-comps se-capas">${LISTAS.extr.items.map((k) => casilla(k, 'extr', corto(k), on(k, 'extr'), [COLOR[k]])).join('')}${casilla('co2_extraccion_total', 'extr', t('total', 'total'), on('co2_extraccion_total', 'extr'), [])}</div>
+        <p class="nota se-nota-paso">${t('Límites: un solo factor para todo el carbón; CO2 potencial, con lo que acaba en usos no energéticos; sin el gas quemado en antorcha.', 'Limits: a single factor for all coal; potential CO2, including what ends up in non-energy uses; without flared gas.')}</p></details>`;
     }
     const c = componentesDe(E.v);
-    const nota = !hayCapas() ? t('Con un total o una sola capa, una línea por país. Marca varias capas para apilarlas.', 'With a total or a single layer, one line per country. Tick several layers to stack them.')
-      : c.total ? t(`Las capas marcadas forman el total que publica la base: sale como línea negra fina (${corto(c.total)}).`, `The ticked layers make up the dataset's total: it is drawn as a thin black line (${corto(c.total)}).`)
+    const nota = !hayCapas() ? (totF && S.emi.tot ? t('Solo el total, una línea por país. «Capas apiladas» lo abre en sus capas.', 'Total only, one line per country. «Stacked layers» opens it into its layers.') : t('Con una sola capa, una línea por país. Marca varias para apilarlas.', 'With a single layer, one line per country. Tick several to stack them.'))
+      : c.total ? t(`Las capas forman el total que publica la base; sale como línea negra fina.`, `The layers make up the dataset's total, drawn as a thin black line.`)
         : t('Las capas se apilan sin sumarlas en el visor; la línea del total de la base solo sale si lo marcado lo forma entero.', 'Layers are stacked, never summed by the viewer; the dataset total line only appears when the ticked layers make it up entirely.');
     return h + `<p class="nota se-nota-paso">${nota}</p>`;
   }
   if (E.tema === 'ene') {
     const sel = S.ene.sel;
-    return `<p class="se-sub-paso">${t('flujo', 'flow')}</p><div class="pastillas se-past se-flujo">${FLU.map(([k, es, en]) => `<button type="button" data-flujo="${k}" aria-pressed="${S.ene.flujo === k}">${t(es, en)}</button>`).join('')}</div>
-      <p class="se-sub-paso se-sub-det">${t('combustibles', 'fuels')}</p><div class="se-comps se-capas">${COMB.map(([k, es, en]) => casilla(k, 'ene', t(es, en), sel.includes(k), [COLOR[`ene_${k}`]])).join('')}</div>
-      <div class="se-bq-acc"><button type="button" data-enetodo="1">${t('los tres', 'all three')}</button><button type="button" data-enetodo="0">${t('ninguno', 'none')}</button></div>
-      <p class="se-sub-paso se-sub-tot">${t('total de la base (solo)', 'dataset total (alone)')}</p>
-      <div class="se-comps se-totales">${casilla('total', 'ene', t('total fósil (carbón + petróleo + gas)', 'fossil total (coal + oil + gas)'), sel.includes('total'), [])}</div>
-      <p class="nota se-nota-paso">${sel.includes('total') ? t('El total fósil lo publica la propia base; es parcial (y así se dice) los años en que falta algún combustible.', 'The fossil total is published by the dataset itself; it is partial (and flagged as such) in years with a missing fuel.')
+    const flujos = `<p class="se-sub-paso"><span>${t('flujo', 'flow')}</span><button type="button" class="se-que" data-be-info="flujos">${t('¿qué es cada uno?', 'what is each?')}</button></p><div class="pastillas se-past se-flujo">${FLU.map(([k, es, en]) => `<button type="button" data-flujo="${k}" aria-pressed="${S.ene.flujo === k}">${t(es, en)}</button>`).join('')}<button type="button" class="se-flujo-bal" data-flujo="bal" aria-pressed="${S.ene.flujo === 'bal'}">${t('balance: los cuatro', 'balance: all four')}</button></div>`;
+    if (S.ene.flujo === 'bal') {
+      const med = E.vista === 'mapa' ? `<p class="se-sub-paso se-sub-det">${t('qué se ve en el mapa', 'what the map shows')}</p><div class="pastillas se-past">${MED_MAPA.map(([k, es, en]) => `<button type="button" data-bmed="${k}" aria-pressed="${S.ene.med === k}">${t(es, en)}</button>`).join('')}</div>`
+        : E.vista === 'tiempo' ? `<p class="se-sub-paso se-sub-det">${t('qué se ve', 'what is shown')}</p><div class="pastillas se-past">${MED_TIEMPO.map(([k, es, en]) => `<button type="button" data-bmedt="${k}" aria-pressed="${S.ene.medT === k}">${t(es, en)}</button>`).join('')}</div>` : '';
+      const NOTA_V = {
+        tiempo: t('Por país: la extracción y la importación hacia arriba, el consumo aparente y la exportación hacia abajo, y la línea del comercio neto. Con varios países, un panel por país.', 'By country: extraction and imports upwards, apparent consumption and exports downwards, and the net trade line. With several countries, one panel each.'),
+        sankey: t('De dónde viene y a dónde va la energía de un país en el año de la barra: de la extracción y la importación al consumo aparente y la exportación. No se dibuja ninguna partida para cuadrar.', 'Where a country\'s energy comes from and goes to in the year on the bar: from extraction and imports to apparent consumption and exports. No balancing item is drawn.'),
+        mapa: t('Todos los países en el año de la barra. Pulsa uno para ver su balance.', 'Every country in the year on the bar. Click one to see its balance.'),
+      };
+      return flujos + `<p class="se-sub-paso se-sub-det">${t('combustible', 'fuel')}</p><div class="pastillas se-past">${COMB_BAL.map(([k, es, en]) => `<button type="button" data-bcomb="${k}" aria-pressed="${S.ene.comb === k}">${t(es, en)}</button>`).join('')}</div>${med}
+        <p class="nota se-nota-paso">${NOTA_V[E.vista]} <button type="button" class="se-que" data-be-info="cuadrar">${t('¿por qué no cuadra?', 'why does it not balance?')}</button></p>`;
+    }
+    return flujos + `
+      <p class="se-sub-paso se-sub-det"><span>${t('combustibles', 'fuels')}</span><span class="se-acc"><button type="button" data-enetodo="1">${t('los tres', 'all three')}</button><button type="button" data-enetodo="0">${t('ninguno', 'none')}</button></span></p><div class="se-comps se-capas">${COMB.map(([k, es, en]) => casilla(k, 'ene', t(es, en), sel.includes(k), [COLOR[`ene_${k}`]])).join('')}</div>
+      ${totalFormado() ? `<div class="se-tot"><p class="se-tot-txt">${t('Los tres forman el total fósil que publica la base.', 'All three make up the fossil total published by the dataset.')}</p>
+        <div class="pastillas se-past" role="group"><button type="button" data-tot="0" aria-pressed="${!S.ene.tot}">${t('combustibles apilados', 'stacked fuels')}</button><button type="button" data-tot="1" aria-pressed="${S.ene.tot}">${t('solo el total', 'total only')}</button></div></div>` : ''}
+      <p class="nota se-nota-paso">${S.ene.tot && totalFormado() ? t('El total fósil lo publica la propia base; es parcial (y así se dice) los años en que falta algún combustible.', 'The fossil total is published by the dataset itself; it is partial (and flagged as such) in years with a missing fuel.')
         : t('En petajulios. Varios combustibles se apilan sin sumarlos en el visor; con los tres, la línea negra fina es el total fósil que publica la base.', 'In petajoules. Several fuels are stacked, never summed by the viewer; with all three, the thin black line is the fossil total published by the dataset.')}</p>`;
   }
   const tm = E.tema;
@@ -688,7 +769,7 @@ function textoComp() {
   const c = componentesDe(E.v);
   if (!c) return { titulo: '', corto: '' };
   if (c.clase === 'ene') { const fl = FLU.find(([f]) => f === c.flujo); return { titulo: t(`combustibles apilados (${fl[1]})`, `stacked fuels (${fl[2]})`), corto: t('combustibles', 'fuels') }; }
-  const T = { gas: t('gases apilados', 'stacked gases'), origen: t('fósiles y AFOLU apilados', 'fossil and AFOLU stacked'), detalle: t('capas apiladas', 'stacked layers'), ch4: t('sectores de CH4 apilados', 'stacked CH4 sectors'), n2o: t('sectores de N2O apilados', 'stacked N2O sectors') };
+  const T = { gas: t('gases apilados', 'stacked gases'), origen: t('fósiles y AFOLU apilados', 'fossil and AFOLU stacked'), detalle: t('capas apiladas', 'stacked layers'), ch4: t('sectores de CH4 apilados', 'stacked CH4 sectors'), n2o: t('sectores de N2O apilados', 'stacked N2O sectors'), extr: t('CO2 de lo extraído por combustible', 'extraction-based CO2 by fuel') };
   return { titulo: T[c.lista], corto: t('capas', 'layers') };
 }
 const ETQ_MODO = () => {
@@ -707,8 +788,15 @@ function pintarOpciones(focoBuscar) {
   let p1 = `<div class="se-buscar"><div class="an-buscar buscador"><input id="pb" type="search" placeholder="${t('añadir país…', 'add country…')}" autocomplete="off" aria-label="${t('Buscar país', 'Search country')}"></div><button type="button" class="boton se-vaciar" data-pre="_" ${E.p.length ? '' : 'disabled'} title="${t('Quitar todos los países elegidos', 'Remove every selected country')}">× ${t('vaciar', 'clear')}</button></div><div class="an-sug" id="ps"></div>
     <div class="chips">${E.p.length ? E.p.map((i) => `<span class="chip${i === 'MUNDO' && !MUNDO[E.v] ? ' se-chip-off' : ''}"><i style="background:${colP(i)}"></i>${nomP(i)}<button type="button" data-q="${i}" aria-label="${t('quitar', 'remove')}">×</button></span>`).join('') : `<span class="se-ninguno">${t('Ningún país elegido. Añade alguno con el buscador o un grupo.', 'No country selected. Add some with the search box or a group.')}</span>`}</div>
     <div class="preajustes">${PRE.map(([k], n) => `<button type="button" data-pre="${n}">${k}</button>`).join('')}<button type="button" data-top="1">${t(`10 mayores en ${anioTop()}`, `top 10 in ${anioTop()}`)}</button>${MUNDO[E.v] ? `<button type="button" data-m="1" ${E.p.includes('MUNDO') ? 'disabled' : ''}>+ ${t('mundo', 'world')}</button>` : ''}</div>
-    <p class="nota se-nota-paso">${tiempo ? (MUNDO[E.v] ? t('El mundo es el total que publica el proyecto; solo existe para el CO2 fósil, el CO2 de usos del suelo y el N2O total.', 'World is the total published by the project; it exists only for fossil CO2, land-use CO2 and total N2O.') : '') : t('En el mapa, las bolas, el ranking y la tabla salen todos los países; pulsa uno para añadirlo a la selección.', 'Map, bubbles, ranking and table show every country; click one to add it.')}</p>`;
-  if (tiempo) {
+    <p class="nota se-nota-paso">${esBal() ? ({ tiempo: t('Un panel por país elegido.', 'One panel per selected country.'), sankey: t('El Sankey es de un país; con varios elegidos, se elige abajo.', 'The Sankey shows one country; with several selected, choose it below.'), mapa: t('El mapa enseña todos los países; pulsa uno para ver su Sankey.', 'The map shows every country; click one to see its Sankey.') }[E.vista]) : tiempo ? (MUNDO[E.v] ? t('El mundo es el total que publica el proyecto; solo existe para el CO2 fósil, el CO2 de usos del suelo y el N2O total.', 'World is the total published by the project; it exists only for fossil CO2, land-use CO2 and total N2O.') : '') : t('En el mapa, las bolas, el ranking y la tabla salen todos los países; pulsa uno para añadirlo a la selección.', 'Map, bubbles, ranking and table show every country; click one to add it.')}</p>`;
+  if (esBal()) {
+    const selB = paisesSel();
+    if (E.vista === 'sankey') {
+      p1 += selB.length > 1 ? `<label class="an-campo">${t('país del Sankey', 'Sankey country')}<select id="o-cpais">${selB.map((i) => `<option value="${i}" ${i === E.cpais ? 'selected' : ''}>${nombre(porIso.get(i))}</option>`).join('')}</select></label>`
+        : selB.length === 1 ? `<p class="nota se-nota-paso">${t('Sankey de', 'Sankey of')} <b>${nombre(porIso.get(selB[0]))}</b></p>` : '';
+    }
+    if (tiempo && selB.length > 1) p1 += `<div class="an-campo se-ejes">${t('eje vertical de los paneles', 'panel vertical axis')}<div class="pastillas se-past"><button type="button" data-ejes="comun" aria-pressed="${E.ejes === 'comun'}">${t('común', 'shared')}</button><button type="button" data-ejes="propio" aria-pressed="${E.ejes === 'propio'}">${t('propio de cada país', 'own per country')}</button></div></div>`;
+  } else if (tiempo) {
     if (!hayCapas()) {
       const ok = SUMABLE(E.v);
       p1 += `<div class="an-campo">${t('cómo se ven', 'how they are drawn')}<div class="pastillas se-past se-apilar"><button type="button" data-ap="no" aria-pressed="${m !== 'paises'}">${t('una línea por país', 'one line per country')}</button><button type="button" data-ap="paises" aria-pressed="${m === 'paises'}" ${ok ? '' : `disabled title="${t('Solo para cifras que se suman entre países (totales), no para medias, índices ni cifras por habitante.', 'Only for figures that add up across countries (totals), not averages, indices or per capita figures.')}"`}>${t('países apilados', 'countries stacked')}</button></div></div>`;
@@ -730,7 +818,7 @@ function pintarOpciones(focoBuscar) {
   // como opciones que puedas meter lineal, log…, lo de habitante, etc.»)
   const posibles = escalasPosibles(), NE = NOMBRE_ESC();
   const POR_QUE = { log: t('Solo con líneas (una por país o facetas de la variable).', 'Lines only.'), indice: t('Solo con líneas (una por país o facetas de la variable).', 'Lines only.'), cuota: t('Solo en vistas apiladas.', 'Stacked views only.') };
-  let p3 = `<div class="pastillas se-past se-esc">${ESCALAS.map((k) => `<button type="button" data-esc="${k}" aria-pressed="${esc === k}" ${posibles.includes(k) ? '' : `disabled title="${POR_QUE[k] || ''}"`}>${NE[k]}</button>`).join('')}</div>`;
+  let p3 = esBal() ? '' : `<div class="pastillas se-past se-esc">${ESCALAS.map((k) => `<button type="button" data-esc="${k}" aria-pressed="${esc === k}" ${posibles.includes(k) ? '' : `disabled title="${POR_QUE[k] || ''}"`}>${NE[k]}</button>`).join('')}</div>`;
   const EXPLICA = {
     lineal: t('Cifras tal como las publica el proyecto.', 'Figures as published by the project.'),
     log: t('Cada marca del eje multiplica la anterior; ayuda a comparar ritmos de crecimiento. Ceros y negativos quedan como hueco.', 'Each axis step multiplies; useful to compare growth rates. Zeros and negatives are left as gaps.'),
@@ -739,7 +827,7 @@ function pintarOpciones(focoBuscar) {
       : comp?.denom ? t('Cada combustible ÷ el total fósil que publica la base ese año, en %.', 'Each fuel ÷ the fossil total published by the dataset that year, in %.')
         : t('Cada capa ÷ la suma de las capas positivas con cifra ese año, en %. Los negativos (sumideros) quedan fuera.', 'Each layer ÷ the sum of positive layers with a figure that year, in %. Negatives (sinks) are left out.'),
   };
-  p3 += `<p class="nota se-nota-paso">${tiempo ? EXPLICA[esc] : t('La escala se elige en la vista «en el tiempo»; el mapa usa su propia escala de color.', 'Scale applies to the «over time» view; the map has its own colour scale.')}</p>`;
+  if (!esBal()) p3 += `<p class="nota se-nota-paso">${tiempo ? EXPLICA[esc] : t('La escala se elige en la vista «en el tiempo»; el mapa usa su propia escala de color.', 'Scale applies to the «over time» view; the map has its own colour scale.')}</p>`;
   if (tiempo && esc === 'indice') {
     const años = [...new Set([...d3.range(y0, y1 + 1).filter((y) => y % 5 === 0 || y === y0), E.base])].sort(d3.ascending);
     p3 += `<label class="an-campo se-base">${t('año base (= 100)', 'base year (= 100)')}<select id="o-base">${años.map((y) => `<option ${y === E.base ? 'selected' : ''}>${y}</option>`).join('')}</select></label>`;
@@ -754,6 +842,7 @@ function pintarOpciones(focoBuscar) {
       <label class="se-toque"><input type="checkbox" id="o-marcar" ${E.marcar ? 'checked' : ''}><span>${t('señalar lo estimado', 'flag estimates')}</span></label></div>`;
   const n3 = [];
   if (esPib()) n3.push(t('El PIB por habitante es la serie que publica la base, no una división del visor.', 'GDP per capita is the series published by the dataset, not a division made by the viewer.'));
+  else if (pcOn && esBal()) n3.push(t('Por habitante: cada flujo ÷ población del país el mismo año, en GJ por persona.', 'Per capita: each flow ÷ the country\'s population that year, in GJ per person.'));
   else if (pcOn) n3.push(t('Por habitante: cifra ÷ población sellada del proyecto, el mismo año.', 'Per capita: figure ÷ the project\'s sealed population, same year.') + (E.p.includes('MUNDO') && MUNDO[E.v] ? ' ' + t('El mundo no se dibuja por habitante.', 'World is not drawn per capita.') : ''));
   // si no se puede dividir, el porqué va en el título del toque: la nota se queda corta
   n3.push(E.marcar ? (esTotal(E.v) ? t('Discontinuo o rayado: total parcial, falta algún combustible.', 'Dashed or hatched: partial total, some fuel missing.') : t('Discontinuo, rayado o hueco: cifra estimada.', 'Dashed, hatched or hollow: estimated figure.'))
@@ -794,6 +883,7 @@ function marcarEmi(k, lista, on) {
   if (L.totales.includes(k)) S.emi.sel = on ? [k] : [];
   else S.emi.sel = on ? [...cur, k] : cur.filter((x) => x !== k);
   if (!L.nativa) S.emi.grp = lista;
+  S.emi.tot = false;
 }
 opc.addEventListener('click', async (e) => {
   const cab = e.target.closest('.se-paso-cab');
@@ -806,9 +896,23 @@ opc.addEventListener('click', async (e) => {
   const d = (sel) => { const x = e.target.closest(sel); return x && !x.disabled ? x : null; };
   let foco = false;
   // indicadores: agrupar (marca todas las capas del nuevo agrupamiento), todas o ninguna, flujo de energía
-  if (d('[data-grp]')) { const g = d('[data-grp]').dataset.grp; if (g === S.emi.grp && listaEmi() === g) return; await cambiarSel(() => { S.emi.grp = g; S.emi.sel = [...LISTAS[g].items]; }); return; }
-  if (d('[data-seltodo]')) { const on = d('[data-seltodo]').dataset.seltodo === '1'; await cambiarSel(() => { S.emi.sel = on ? [...LISTAS[S.emi.grp].items] : []; }); return; }
-  if (d('[data-enetodo]')) { const on = d('[data-enetodo]').dataset.enetodo === '1'; await cambiarSel(() => { S.ene.sel = on ? COMB.map(([c]) => c) : []; }); return; }
+  if (d('[data-grp]')) { const g = d('[data-grp]').dataset.grp; if (g === S.emi.grp && listaEmi() === g) return; await cambiarSel(() => { S.emi.grp = g; S.emi.sel = [...LISTAS[g].items]; S.emi.tot = false; }); return; }
+  // todas o ninguna: de la lista entera o de una categoría del detalle (data-cat = su número)
+  if (d('[data-seltodo]')) {
+    const b = d('[data-seltodo]'), on = b.dataset.seltodo === '1', cat = b.dataset.cat;
+    await cambiarSel(() => {
+      const L = LISTAS[S.emi.grp], ids = cat != null ? DETALLE[+cat].ids : L.items;
+      const cur = listaEmi() === S.emi.grp ? S.emi.sel.filter((k) => L.items.includes(k)) : [];
+      S.emi.sel = on ? [...new Set([...cur, ...ids])] : cur.filter((k) => !ids.includes(k));
+      S.emi.tot = false;
+    });
+    return;
+  }
+  if (d('[data-enetodo]')) { const on = d('[data-enetodo]').dataset.enetodo === '1'; await cambiarSel(() => { S.ene.sel = on ? COMB.map(([c]) => c) : []; S.ene.tot = false; }); return; }
+  if (d('[data-bcomb]')) { S.ene.comb = d('[data-bcomb]').dataset.bcomb; todo(); return; }
+  if (d('[data-bmed]')) { S.ene.med = d('[data-bmed]').dataset.bmed; todo(); return; }
+  if (d('[data-bmedt]')) { S.ene.medT = d('[data-bmedt]').dataset.bmedt; todo(); return; }
+  if (d('[data-tot]')) { const on = d('[data-tot]').dataset.tot === '1'; await cambiarSel(() => { if (E.tema === 'ene') S.ene.tot = on; else S.emi.tot = on; }); return; }
   if (d('[data-flujo]')) { const f = d('[data-flujo]').dataset.flujo; await cambiarSel(() => { S.ene.flujo = f; }); return; }
   if (d('[data-a]')) { E.p = [...new Set([...E.p, d('[data-a]').dataset.a])]; foco = true; }
   else if (d('[data-q]')) E.p = E.p.filter((i) => i !== d('[data-q]').dataset.q);
@@ -816,7 +920,7 @@ opc.addEventListener('click', async (e) => {
   else if (d('[data-m]')) E.p = [...new Set([...E.p, 'MUNDO'])];
   else if (d('[data-ap]')) { E.apilar = d('[data-ap]').dataset.ap; E.vista = 'tiempo'; }
   else if (d('[data-esc]')) E.escala = d('[data-esc]').dataset.esc;
-  else if (d('[data-ejes]')) { E.ejes = d('[data-ejes]').dataset.ejes; E.vista = 'tiempo'; }
+  else if (d('[data-ejes]')) { E.ejes = d('[data-ejes]').dataset.ejes; if (!esBal()) E.vista = 'tiempo'; }
   else if (d('#o-csv')) { descargarCSV(); return; }
   else return;
   todo(foco);
@@ -827,7 +931,7 @@ opc.addEventListener('change', async (e) => {
   if (el.dataset.k && el.dataset.l) {
     const k = el.dataset.k, l = el.dataset.l, on = el.checked;
     if (LISTAS[l]) await cambiarSel(() => marcarEmi(k, l, on));
-    else if (l === 'ene') await cambiarSel(() => { S.ene.sel = k === 'total' ? (on ? ['total'] : []) : on ? [...S.ene.sel.filter((x) => x !== 'total'), k] : S.ene.sel.filter((x) => x !== k); });
+    else if (l === 'ene') await cambiarSel(() => { S.ene.sel = on ? [...S.ene.sel.filter((x) => x !== 'total'), k] : S.ene.sel.filter((x) => x !== k); S.ene.tot = false; });
     else if (SOC[l]) await cambiarSel(() => { S[l] = k; if (l === 'pib') E.pc = k === 'pib_pc'; });
     return;
   }
@@ -1490,7 +1594,8 @@ const FUENTE = {
 const fuenteDe = (sid) => (sid === 'pila_emi' && ['origen', 'detalle'].includes(listaEmi()) ? FUENTE.bloques : sid === 'pila_emi' && listaEmi() === 'gas' ? FUENTE.co2e : sid.startsWith('co2e_') ? FUENTE.co2e : ['pib', 'idh', 'pob'].includes(CAT.get(sid).b) ? FUENTE.soc : FUENTE[CAT.get(sid).b]);
 // título de lo que se ve: el de la serie o, con varias capas, el de su agrupamiento
 function titulo() {
-  if (E.v === 'pila_emi') return { gas: t('Emisiones por gas (CO2e)', 'Emissions by gas (CO2e)'), origen: t('Emisiones por origen: fósiles y AFOLU (CO2e)', 'Emissions by origin: fossil and AFOLU (CO2e)'), detalle: t('Emisiones capa a capa (CO2e)', 'Emissions layer by layer (CO2e)'), ch4: t('CH4 por sector', 'CH4 by sector'), n2o: t('N2O por sector', 'N2O by sector') }[listaEmi()];
+  if (E.v === 'pila_emi') return { gas: t('Emisiones por gas (CO2e)', 'Emissions by gas (CO2e)'), origen: t('Emisiones por origen: fósiles y AFOLU (CO2e)', 'Emissions by origin: fossil and AFOLU (CO2e)'), detalle: t('Emisiones capa a capa (CO2e)', 'Emissions layer by layer (CO2e)'), ch4: t('CH4 por sector', 'CH4 by sector'), n2o: t('N2O por sector', 'N2O by sector'), extr: t('CO2 de lo extraído por combustible', 'Extraction-based CO2 by fuel') }[listaEmi()];
+  if (esBal()) return S.ene.comb === 'total' ? t('Balance de la energía fósil', 'Fossil energy balance') : `${t('Balance de la energía fósil', 'Fossil energy balance')}: ${t(...COMB_BAL.find(([k]) => k === S.ene.comb).slice(1))}`;
   if (E.v === 'pila_ene') { const fl = FLU.find(([k]) => k === S.ene.flujo); return t(`Energía fósil por combustible: ${fl[1]}`, `Fossil energy by fuel: ${fl[2]}`); }
   return etq(E.v);
 }
@@ -1500,7 +1605,14 @@ function cabecera() {
   document.getElementById('se-titulo').innerHTML = `<b>${titulo()}</b>${pc() ? ` ${t('por habitante', 'per capita')}` : ''}`;
   const m = modo(), esc = escala();
   const partes = [esc === 'indice' && E.vista === 'tiempo' ? t(`índice, ${E.base} = 100`, `index, ${E.base} = 100`) : esc === 'cuota' ? (m === 'paises' ? t('% de la selección', '% of selection') : t('% del total de cada país', '% of each country total')) : unidad(E.v)];
-  if (E.vista === 'tiempo') {
+  if (esBal()) {
+    if (E.vista === 'mapa' && S.ene.med === 'auto') partes[0] = t('% (extracción ÷ consumo aparente)', '% (extraction ÷ apparent consumption)');
+    if ((E.vista === 'mapa' && S.ene.med === 'co2') || (E.vista === 'tiempo' && S.ene.medT === 'co2')) partes[0] = pc() ? t('t CO2/hab', 't CO2/cap') : 'Mt CO2';
+    partes.push(t(...VISTAS_BAL.find(([k]) => k === E.vista).slice(1)));
+    if (E.vista === 'sankey' && E.cpais) partes.push(nombre(porIso.get(E.cpais)));
+    if (E.vista === 'mapa') partes.push(t(...MED_MAPA.find(([k]) => k === S.ene.med).slice(1)));
+    partes.push(E.vista === 'tiempo' ? `${E.desde}–${E.hasta}` : String(E.a));
+  } else if (E.vista === 'tiempo') {
     partes.push(ETQ_MODO()[m]);
     if (m === 'componentes' && E.cpais) partes.push(nombre(porIso.get(E.cpais)));
     if (esc === 'log') partes.push(t('escala logarítmica', 'log scale'));
@@ -1554,6 +1666,45 @@ function altoGrafica() {
   const bajo = document.querySelector('.se-bajo').offsetHeight + 8 + 12;
   return Math.round(Math.max(330, innerHeight - top - bajo - 18));
 }
+// el balance: el módulo dibuja dentro de las cajas que monta la página (leyenda arriba, notas debajo; en el Sankey, el CO2
+// al lado; en el mapa, el ranking al lado)
+async function vistaBalance(alto, turno) {
+  // en el móvil, el Sankey y el mapa llevan debajo su columna (CO2 o ranking): la caja crece con lo que lleva
+  G.innerHTML = ''; G.style.height = innerWidth < 760 && E.vista !== 'tiempo' ? 'auto' : alto + 'px';
+  const isos = paisesSel().filter((i) => i !== 'MUNDO');
+  if (!isos.length && E.vista !== 'mapa') return vacioPaises();
+  const comun = { comb: S.ene.comb, porHab: pc(), est: E.marcar };
+  const armarBal = (arriba, abajo, clase) => {
+    if (turno !== TURNO) return null;
+    G.innerHTML = `<div class="se-be ${clase}">${arriba ? `<div class="se-be-arriba">${arriba}</div>` : ''}<div class="se-be-plot"></div>${abajo ? `<div class="se-be-abajo">${abajo}</div>` : ''}</div>`;
+    return G.querySelector('.se-be-plot');
+  };
+  const sinCifra = (res) => { if (res.vacio) { vacio(res.vacio.titulo, res.vacio.texto); return true; } return false; };
+  let r = null;
+  if (E.vista === 'sankey') {
+    r = await sankeyEnergia((res) => {
+      if (sinCifra(res)) return null;
+      const plot = armarBal('', res.nota, 'se-be-sankey'); if (!plot) return null;
+      plot.innerHTML = '<div class="se-be-split"><div class="se-be-lienzo"></div><div class="se-be-lado"></div></div>';
+      plot.querySelector('.se-be-lado').innerHTML = res.co2Html || '';
+      return plot.querySelector('.se-be-lienzo');
+    }, { iso: E.cpais || isos[0], anio: E.a, ...comun });
+  } else if (E.vista === 'tiempo') {
+    r = await espejoEnergia((res) => {
+      if (sinCifra(res)) return null;
+      const plot = armarBal(res.leyenda, res.nota, 'se-be-tiempo'); if (!plot) return null;
+      plot.innerHTML = '<div class="se-be-lienzo se-be-lleno"></div>';
+      return plot.querySelector('.se-be-lienzo');
+    }, { isos, a0: E.desde, a1: E.hasta, anio: E.a, ejes: E.ejes, medida: S.ene.medT, ...comun });
+  } else {
+    r = await mapaFlujos((res) => {
+      const plot = armarBal('', (res.leyenda || '') + (res.nota || ''), 'se-be-mapa'); if (!plot) return null;
+      plot.innerHTML = '<div class="se-be-split se-be-msplit"><div class="se-be-lienzo"></div><div class="se-be-lado"></div></div>';
+      return { cont: plot.querySelector('.se-be-lienzo'), ranking: plot.querySelector('.se-be-lado') };
+    }, { anio: E.a, medida: S.ene.med, iso: E.cpais, ...comun, alPulsar: (iso) => { if (!E.p.includes(iso)) E.p.push(iso); E.cpais = iso; E.vista = 'sankey'; todo(); } });
+  }
+  if (turno === TURNO) CSV = r?.filas || [];
+}
 const VISTA_FN = { tiempo: vistaTiempo, mapa: (a) => vistaMapa(false, a), bolas: (a) => vistaMapa(true, a), ranking: vistaRanking, tabla: vistaTabla };
 async function prepararDatos() {
   const tareas = [panel(VR()), panel('pob'), panel(sidTop())];      // sidTop: «10 mayores»
@@ -1590,7 +1741,7 @@ async function dibujar(rapido) {
   FS = tamLetra();
   if (!rapido) { cabecera(); pie(); }
   ALTO = altoGrafica();
-  VISTA_FN[E.vista](ALTO);
+  if (esBal()) await vistaBalance(ALTO, turno); else VISTA_FN[E.vista](ALTO);
 }
 function normalizar() {
   const [y0, y1] = rangoV();
@@ -1607,6 +1758,7 @@ async function todo(foco) {
   parar(false);
   derivar();
   if (hayCapas() || esFichaCo2e(E.v)) E.vista = 'tiempo';
+  vistaValida();
   pintarVistas();
   await prepararDatos();
   normalizar();

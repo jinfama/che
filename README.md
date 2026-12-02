@@ -18,3 +18,7 @@ Eduardo Aguilera (CSIC).
 Las fuentes de terceros conservan sus propias licencias; de las que no permiten redistribuir sus series, el visor solo
 muestra los años que usa CHE. Third-party sources keep their own licences; for sources whose terms do not allow
 redistributing their series, the viewer only shows the years CHE uses.
+
+Las cifras de población de HYDE 3.3 (sobre todo de 1750 a 1790) llevan la licencia CC BY-NC-SA 4.0: se citan, sin uso
+comercial y compartiendo igual. Population figures from HYDE 3.3 (mostly 1750-1790) are under CC BY-NC-SA 4.0: cite
+them, no commercial use, share alike.

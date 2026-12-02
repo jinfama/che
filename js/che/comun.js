@@ -28,7 +28,6 @@ function aplicarIdioma(raiz = document) {
 const PAGINAS = [
   ['pais.html', 'países', 'countries'],
   ['series.html', 'series', 'series'],
-  ['flujos.html', 'flujos', 'flows'],
   ['analisis.html', 'análisis', 'analysis'],
   ['metodologia.html', 'metodología', 'methods'],
   ['acerca.html', 'acerca de', 'about'],

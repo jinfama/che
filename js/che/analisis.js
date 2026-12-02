@@ -292,14 +292,15 @@ const E = {
   remi: qs('remi', Object.keys(REC_EMI), 'co2_fosil'), rpib: qs('rpib', Object.keys(REC_PIB), 'pib_total'), rpa: qs('rpa', ['todos', 'elegidos'], 'todos'),
   act: act0, pre: qs('pre', Object.keys(PRES), Q.get('v') === 'gei' ? 'co2e_sin_suelo' : 'co2_fosil'), dpc: qb('dpc', act0 !== 'pib_total'), dvis: qs('dvis', ['cuad', 'mapa'], 'cuad'),
   kid: qs('kid', Object.keys(IDENT), 'kaya4'), vis: qs('vis', ['barras', 'cascada', 'indices'], 'barras'), per: qs('per', ['decadas', 'anios', 'tramo'], 'decadas'),
-  rvis: qs('rvis', ['mapa', 'reglas'], 'mapa'), rmap: qs('rmap', ['circulos', 'cuota'], 'circulos'), pc: qb('pc', false),
-  mide: qs('mide', ['acumulado', 'calentamiento'], 'acumulado'), alc: qs('alc', ['co2_fosil', 'co2_fosil_suelo', 'gei_co2e'], 'co2_fosil'), ini: qs('ini', ['1750', '1851'], '1851'), hue: qs('hue', ['las_dos', 'huecos_estimados', 'cota_minima', 'desde_primera_cifra'], 'las_dos'),
+  rvis: qs('rvis', ['mapa', 'reglas', 'todos'], 'mapa'), rmap: qs('rmap', ['circulos', 'cuota'], 'circulos'), rtod: qs('rtod', ['pct', 'cant'], 'pct'), pc: qb('pc', false),
+  // el criterio (familia y alcance de la tabla de métodos) se fija al leer la tabla, más abajo (E.cri)
+  cri: null, ini: qs('ini', ['1750', '1851'], '1851'), hue: qs('hue', ['las_dos', 'huecos_estimados', 'cota_minima', 'desde_primera_cifra'], 'las_dos'),
   p: (Q.get('p') ?? 'GBR,USA,DEU,CHN,IND,ESP').split(',').filter((i) => porIso.has(i)),
 };
 E.a0 = Math.max(1750, Math.min(2019, E.a0)); E.a1 = Math.max(E.a0 + 5, Math.min(2024, E.a1));
 const CLAVES = {
   relaciones: ['x', 'y', 'lx', 'ly', 'a'], intensidades: ['num', 'den', 'lt', 'fac', 'med', 'a0', 'a1'], desacople: ['act', 'pre', 'dpc', 'dvis', 'a0', 'a1'], recesiones: ['remi', 'rpib', 'rpa', 'a0', 'a1'],
-  factores: ['kid', 'vis', 'per', 'a0', 'a1'], responsabilidad: ['rvis', 'rmap', 'mide', 'alc', 'ini', 'hue', 'pc', 'a'],
+  factores: ['kid', 'vis', 'per', 'a0', 'a1'], responsabilidad: ['rvis', 'rmap', 'rtod', 'cri', 'ini', 'hue', 'pc', 'a'],
 };
 function guardar() {
   const q = new URLSearchParams({ am: E.am });
@@ -325,7 +326,7 @@ const MODOS = [
   ['desacople', t('Desacoplamiento', 'Decoupling'), t('actividad frente a presión, en cuadrantes y en mapa', 'activity against pressure, quadrants and map')],
   ['recesiones', t('Recesiones y crisis', 'Recessions and crises'), t('cuánto cayeron las emisiones en recesión y en las grandes crisis', 'how much emissions fell in recessions and in the great crises')],
   ['factores', t('Factores (Kaya)', 'Drivers (Kaya)'), t('qué movió las emisiones o la energía', 'what drove emissions or energy')],
-  ['responsabilidad', t('Responsabilidad histórica', 'Historical responsibility'), t('acumulado con método a elegir, mapa y ranking', 'cumulative, chosen method, map and ranking')],
+  ['responsabilidad', t('Responsabilidad histórica', 'Historical responsibility'), t('criterio a elegir; mapa, ranking y todos los criterios', 'chosen criterion; map, ranking and all criteria')],
 ];
 const modos = document.getElementById('modos');
 modos.innerHTML = MODOS.map(([k, l, s]) => `<button type="button" data-m="${k}" aria-pressed="${k === E.am}">${ICON[k]}<span>${l}</span><small>${s}</small></button>`).join('');
@@ -363,11 +364,122 @@ const SERIE_COL = ['#ee5a24', '#2d6ab0', '#15181e', '#6f8f3a', '#e3a92f', '#a057
 const colorPais = (iso) => SERIE_COL[Math.max(0, E.p.indexOf(iso)) % SERIE_COL.length];
 const MET = await cargar('resp/metodos.json');
 const MET_ID = new Map(MET.map((m) => [m.metodo_id, m]));
-// E.mide: acumulado | calentamiento · E.alc: co2_fosil | co2_fosil_suelo | gei_co2e · E.ini: 1750 | 1851 · E.hue: huecos_estimados | cota_minima | desde_primera_cifra | las_dos
-function idMetodo(hue) {
-  const hab = E.pc ? 'hab' : 'total';
-  if (E.mide === 'calentamiento') return `calentamiento_${E.alc === 'gei_co2e' ? 'gei' : E.alc}_ref1850_cota_minima_${hab}`;
-  return `${E.alc}_${E.ini}_${hue}_${hab}`;
+// ───────── criterios de responsabilidad, leídos de la tabla de métodos de la base ─────────
+// Juan, 2-dic-2026: «en responsabilidad histórica mostrar múltiples métodos … y que haya opción de mostrar en cada país
+// todas las cantidades emitidas y en porcentajes por criterio o con todos los criterios». Un criterio es una familia de la
+// tabla (acumulado, calentamiento y las que traiga la base) con su alcance y con cualquier otra columna de identificador que
+// distinga variantes; sus filas solo varían en las reglas: desde (inicio), años sin cifra (huecos) y total o por habitante.
+// Una familia nueva entra sola: título de familia_es/familia_en si lo trae (si no, el nombre pedido o el de la familia) y
+// nombre de criterio_es/criterio_en si lo trae (si no, lo común de los label_es/label_en de sus filas).
+const COL_REGLA = new Set(['metodo_id', 'label_es', 'label_en', 'texto_es', 'texto_en', 'unidad', 'inicio', 'alcance', 'por_habitante', 'huecos', 'familia', 'referencia', 'familia_es', 'familia_en', 'criterio_es', 'criterio_en']);
+const esIdent = (v) => typeof v === 'string' && /^[a-z0-9_.-]{1,48}$/i.test(v);
+const FAM_NOM = {
+  acumulado: [t('Emisiones acumuladas', 'Cumulative emissions'), (s) => t(`acumulado de ${s}`, `cumulative ${s}`)],
+  calentamiento: [t('Calentamiento atribuido', 'Attributed warming'), (s) => t(`calentamiento por ${s}`, `warming from ${s}`)],
+};
+// alcance sin el prefijo de su familia (calentamiento_gei → gei); gei y gei_co2e comparten color
+const ALC_NOM = { co2_fosil: t('CO2 fósil', 'fossil CO2'), co2_fosil_suelo: t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2'), gei_co2e: t('todos los gases (CO2e)', 'all gases (CO2e)'), gei: t('todos los gases', 'all gases') };
+const ALC_COL = { co2_fosil: '#15181e', co2_fosil_suelo: '#6f8f3a', gei: '#ee5a24' };
+const COL_MAS = ['#2d6ab0', '#e3a92f', '#8c7aa8', '#a0572f', '#4b92dc', '#c4421a', '#9a948a', '#17345a'];
+const SIMB = [d3.symbolCircle, d3.symbolDiamond, d3.symbolSquare, d3.symbolTriangle, d3.symbolCross, d3.symbolStar, d3.symbolWye];
+// pedidos a la base y aún sin filas: salen apagados en «Criterio»; desaparecen solos cuando llega una familia que casa
+const EN_PREP = [
+  { re: /tecno/i, nom: t('ajustado a tecnología', 'technology-adjusted'), txt: t('lo que habría emitido cada país con la intensidad de carbono media del mundo, según su PIB (con una intensidad única para todo el periodo o con la de cada año).', 'what each country would have emitted at the world average carbon intensity, given its GDP (with a single intensity for the whole period or with each year\'s).') },
+  { re: /justa|fair/i, nom: t('parte justa y su exceso', 'fair share and its excess'), txt: t('la parte del total que correspondería a cada país por su población (por personas-año o año a año) y el exceso: lo emitido menos esa parte; si sale negativo, es crédito.', 'the part of the total that would correspond to each country by its population (by person-years or year by year) and the excess: emissions minus that part; if negative, it is a credit.') },
+  { re: /extrac/i, nom: t('de lo extraído', 'extraction-based'), txt: t('el CO2 de los combustibles fósiles que cada país extrajo, se quemaran donde se quemaran.', 'the CO2 from the fossil fuels each country extracted, wherever they were burnt.') },
+  { re: /consum/i, nom: t('de consumo', 'consumption-based'), txt: t('atribuye las emisiones a quien consume los bienes, no a quien los produce.', 'assigns emissions to whoever consumes the goods, not to whoever produces them.'), luego: true },
+];
+const mayus = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+const tCol = (m, k) => t(m[`${k}_es`], m[`${k}_en`]) || null;
+// lo común de las etiquetas de las filas de un criterio, sin las piezas de las reglas ni los años
+const PIEZA_REGLA = /^(total|por habitante|per inhabitant|per person|cota mínima|lower bound|huecos estimados|con huecos estimados|estimated gaps|with estimated gaps|desde la primera cifra|from (the )?first figure)$/i;
+function nomDerivado(filas) {
+  const piezas = (m) => (t(m.label_es, m.label_en) || m.metodo_id).split(' · ').map((s) => s.trim());
+  const comunes = piezas(filas[0]).filter((s) => filas.every((m) => piezas(m).includes(s)) && !PIEZA_REGLA.test(s));
+  const s = (comunes.length ? comunes : piezas(filas[0]).filter((x) => !PIEZA_REGLA.test(x)).slice(0, 1)).join(' · ');
+  return s.replace(/\s+(desde|respecto a|from|against|since)\s+\d{4}\b/gi, '').trim() || filas[0].metodo_id;
+}
+const CRIT = new Map(), FAMS = [];
+MET.forEach((m) => {
+  if (!m.metodo_id || !m.familia) return;
+  const extra = Object.keys(m).filter((k) => !COL_REGLA.has(k) && esIdent(m[k])).sort().map((k) => m[k]);
+  const k = [m.familia, m.alcance || '', ...extra].join('.');
+  if (!CRIT.has(k)) {
+    let fa = FAMS.find((f) => f.fam === m.familia);
+    if (!fa) FAMS.push((fa = { fam: m.familia, crits: [], i: FAMS.length }));
+    const c = { k, fam: m.familia, alc: m.alcance || '', fa, filas: [] };
+    CRIT.set(k, c); fa.crits.push(c);
+  }
+  CRIT.get(k).filas.push(m);
+});
+FAMS.forEach((fa) => {
+  const prep = EN_PREP.find((p) => p.re.test(fa.fam));
+  fa.nom = FAM_NOM[fa.fam]?.[0] || tCol(fa.crits[0].filas[0], 'familia') || (prep && mayus(prep.nom)) || mayus(fa.fam.replace(/_/g, ' '));
+  fa.simb = SIMB[fa.i % SIMB.length];
+  // créditos: en la parte justa, lo negativo es lo que el país emitió por debajo de su parte
+  fa.credito = /justa|fair/i.test(fa.fam);
+  fa.crits.forEach((c) => {
+    c.al = c.alc.startsWith(`${c.fam}_`) ? c.alc.slice(c.fam.length + 1) : c.alc;
+    const m0 = c.filas[0], conocido = FAM_NOM[c.fam] && ALC_NOM[c.al] && c.k === `${c.fam}.${c.alc}`;
+    c.corto = tCol(m0, 'criterio') || (conocido ? ALC_NOM[c.al] : nomDerivado(c.filas));
+    c.nom = tCol(m0, 'criterio') || (conocido ? FAM_NOM[c.fam][1](ALC_NOM[c.al]) : nomDerivado(c.filas));
+  });
+  // familias nuevas: el nombre corto (fichas, leyenda, tabla) sin lo común a todos sus criterios ni lo que repite el título
+  // de la familia; el nombre entero (lectura, ficha del país, CSV) se queda como está
+  if (!FAM_NOM[fa.fam]) {
+    const piezas = (c) => c.corto.split(' · ');
+    const comunes = fa.crits.length > 1 ? piezas(fa.crits[0]).filter((s) => fa.crits.every((c) => piezas(c).includes(s))) : [];
+    const cab = fa.nom.toLowerCase();
+    fa.crits.forEach((c) => {
+      if (tCol(c.filas[0], 'criterio')) return;
+      let s = piezas(c).filter((x) => !comunes.includes(x)).join(' · ') || c.corto;
+      if (s.toLowerCase().startsWith(cab)) {
+        const r0 = s.slice(cab.length).trim(), r = /^\(.*\)$/.test(r0) ? r0.slice(1, -1).trim() : r0.replace(/^[·:,-]+\s*/, '');
+        if (r) s = r;
+      }
+      c.corto = s;
+    });
+  }
+  // dos criterios de la misma familia con el mismo nombre derivado: cada uno con la etiqueta entera de su primera fila
+  fa.crits.filter((c) => fa.crits.some((o) => o !== c && o.corto === c.corto))
+    .forEach((c) => { c.corto = c.nom = t(c.filas[0].label_es, c.filas[0].label_en).split(' · ').filter((s) => !PIEZA_REGLA.test(s)).join(' · '); });
+});
+// color: por qué gases cuenta (alcance) si es único en su familia; si no, uno propio. Forma: por familia
+{
+  let n = 0; const col = new Map();
+  CRIT.forEach((c) => {
+    const g = c.al === 'gei_co2e' ? 'gei' : c.al, unico = c.fa.crits.filter((o) => (o.al === 'gei_co2e' ? 'gei' : o.al) === g).length === 1;
+    const clave = unico ? g : c.k;
+    if (!col.has(clave)) col.set(clave, ALC_COL[clave] || COL_MAS[n++ % COL_MAS.length]);
+    c.col = col.get(clave);
+  });
+}
+const PREP = EN_PREP.filter((p) => !FAMS.some((fa) => p.re.test(fa.fam)));
+const INICIOS = [...new Set(MET.map((m) => String(m.inicio)).filter((s) => /^\d{4}$/.test(s)))].sort();
+if (!INICIOS.includes(E.ini)) E.ini = INICIOS.includes('1851') ? '1851' : INICIOS[0];
+// enlaces viejos: ?mide=acumulado|calentamiento&alc=co2_fosil|co2_fosil_suelo|gei_co2e
+{
+  const mi = Q.get('mide'), al = Q.get('alc') || 'co2_fosil';
+  const viejo = mi === 'calentamiento' ? `calentamiento.calentamiento_${al === 'gei_co2e' ? 'gei' : al}` : `acumulado.${al}`;
+  E.cri = [Q.get('cri'), viejo].find((k) => CRIT.has(k)) || CRIT.keys().next().value || null;
+}
+const ORD_HUE = ['huecos_estimados', 'cota_minima', 'desde_primera_cifra'];
+const habDe = (m) => (m.por_habitante === 'hab' ? 'hab' : 'total');
+// el método de un criterio con las reglas elegidas; si el criterio no tiene una regla, la más cercana (cota mínima, luego
+// la primera de la tabla). Sin variante por habitante, nada: no se sustituye por el total.
+function metodoDe(k, hue, pc = E.pc) {
+  const c = CRIT.get(k); if (!c) return null;
+  const pool = c.filas.filter((m) => habDe(m) === (pc ? 'hab' : 'total'));
+  if (!pool.length) return null;
+  const nota = (m) => ((m.huecos ?? null) === hue ? 4 : 0) + (String(m.inicio) === E.ini ? 2 : 0) + (m.huecos === 'cota_minima' ? 1 : 0);
+  return pool.reduce((a, m) => (nota(m) > nota(a) ? m : a)).metodo_id;
+}
+const idMetodo = (hue) => metodoDe(E.cri, hue);
+// reglas de años sin cifra que tiene el criterio (con el total o por habitante de ahora)
+function huecosDe(k = E.cri) {
+  const c = CRIT.get(k); if (!c) return [];
+  const s = new Set(c.filas.filter((m) => habDe(m) === (E.pc ? 'hab' : 'total')).map((m) => m.huecos).filter(Boolean));
+  return [...ORD_HUE.filter((h) => s.has(h)), ...[...s].filter((h) => !ORD_HUE.includes(h))];
 }
 const HUECOS = [
   ['las_dos', t('las dos, una al lado de la otra', 'both, side by side')],
@@ -382,7 +494,13 @@ const btnInfo = (k, txt) => `<button type="button" class="an-info" data-info="${
 const btnTxt = (k, txt) => `<button type="button" class="an-info-txt" data-info="${k}" aria-haspopup="dialog">${txt}</button>`;
 const casEst = () => `<div class="an-con-info">${casilla('est', E.est, t('señalar lo estimado', 'mark estimated figures'))}${btnInfo('est', t('lo estimado', 'estimated figures'))}</div>`;
 // reglas de los años sin cifra que se enseñan con los ajustes de ahora
-const reglasResp = () => (E.mide === 'calentamiento' ? ['cota_minima'] : E.hue === 'las_dos' ? (E.rvis === 'mapa' ? ['huecos_estimados'] : ['huecos_estimados', 'cota_minima']) : [E.hue]);
+// «las dos» solo en «comparar reglas»; un criterio con una sola regla (el calentamiento: cota mínima) usa esa
+function reglasResp() {
+  const ok = huecosDe();
+  if (ok.length <= 1) return ok.length ? ok : [null];
+  if (E.hue === 'las_dos' && E.rvis === 'reglas') { const d = ['huecos_estimados', 'cota_minima'].filter((h) => ok.includes(h)); return d.length ? d : [ok[0]]; }
+  return ok.includes(E.hue) ? [E.hue] : [ok[0]];
+}
 
 // ───────── ventana flotante (Juan, 2-dic-2026: «no metas este rollo aquí, mejor en ventana flotante») ─────────
 // <dialog> nativo: se cierra con Escape, con la × o pulsando fuera; el foco entra en la ventana y vuelve al botón
@@ -405,7 +523,7 @@ function ventana(titulo, html, foco) {
 const CORTES_ES = [['desde', /^(Cuenta desde \d{4}|Se mide respecto a)/], ['hue', /^(Cota mínima:|Con huecos estimados:|Desde la primera cifra:)/], ['hab', /^(Se da el total del país|Por habitante:)/]];
 const CORTES_EN = [['desde', /^(It counts from \d{4}|It is measured against)/], ['hue', /^(Lower bound:|With estimated gaps:|From first figure:)/], ['hab', /^(The country total is given|Per inhabitant:)/]];
 function piezasMetodo(m) {
-  const txt = t(m.texto_es, m.texto_en), cortes = t(CORTES_ES, CORTES_EN);
+  const txt = t(m.texto_es, m.texto_en) || '', cortes = t(CORTES_ES, CORTES_EN);
   const frases = txt.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ])/);
   const out = { gas: [], desde: [], hue: [], hab: [], valora: [] };
   let sec = 'gas', resto = 0;
@@ -421,15 +539,20 @@ function piezasMetodo(m) {
 const NOM_REGLA = { huecos_estimados: t('Huecos estimados', 'Estimated gaps'), cota_minima: t('Cota mínima', 'Lower bound'), desde_primera_cifra: t('Desde la primera cifra', 'From the first figure') };
 function infoResp(foco) {
   const vis = reglasResp(), m = MET_ID.get(idMetodo(vis[0]));
-  if (!m) return ventana(t('Responsabilidad histórica', 'Historical responsibility'), `<p>${t('Ese método no está en la tabla de la base.', 'That method is not in the dataset table.')}</p>`);
-  const P0 = piezasMetodo(m), cal = E.mide === 'calentamiento';
   const sec = (k, h, cuerpo) => (cuerpo ? `<section class="v-sec${foco === k ? ' foco' : ''}" data-sec="${k}"><h3>${h}</h3>${cuerpo}</section>` : '');
   const par = (l) => (l.length ? `<p>${l.join(' ')}</p>` : '');
-  // los años sin cifra: todas las reglas que existen con los ajustes de ahora, marcada la que se ve
-  const reglas = (cal ? ['cota_minima'] : ['huecos_estimados', 'cota_minima', 'desde_primera_cifra']).map((r) => {
-    const mr = MET_ID.get(idMetodo(r)); if (!mr) return '';
-    const txt = piezasMetodo(mr).hue.join(' ').replace(/^[^:]{3,40}:\s*(.)/, (_, c) => c.toUpperCase());
-    return `<p class="v-regla${vis.includes(r) ? ' activa' : ''}"><b>${NOM_REGLA[r]}</b>${vis.includes(r) ? ` <span class="v-tag">${t('la que ves', 'shown')}</span>` : ''}<br>${txt}</p>`;
+  // los criterios pedidos a la base que aún no tienen filas, y el que vive en otro módulo
+  const otros = sec('otros', t('Otros criterios', 'Other criteria'), PREP.map((p) => `<p><b>${mayus(p.nom)}</b>: ${p.txt} <span class="nota">${p.luego ? t('Más adelante.', 'Later on.') : t('En preparación en la base de emisiones.', 'In preparation in the emissions dataset.')}</span></p>`).join('')
+    + `<p><b>${t('Por persona (desigualdad)', 'Per person (inequality)')}</b>: ${t('es del módulo de desigualdad; se enlazará.', 'belongs to the inequality module; it will be linked.')}</p>`);
+  if (!m) return ventana(t('Responsabilidad histórica', 'Historical responsibility'), `<p>${E.pc && CRIT.has(E.cri) ? t('Este criterio no se da por habitante.', 'This criterion is not given per person.') : t('Ese método no está en la tabla de la base.', 'That method is not in the dataset table.')}</p>${otros}`, foco);
+  const P0 = piezasMetodo(m);
+  // los años sin cifra: todas las reglas que tiene el criterio con los ajustes de ahora, marcada la que se ve
+  const reglas = huecosDe().map((r) => {
+    const mr = MET_ID.get(idMetodo(r)); if (!mr || mr.huecos !== r) return '';
+    const crudo = piezasMetodo(mr).hue.join(' ');
+    const nom = NOM_REGLA[r] || (crudo.match(/^([^:]{3,40}):/) || [])[1] || '';
+    const txt = crudo.replace(/^[^:]{3,40}:\s*(.)/, (_, c) => c.toUpperCase());
+    return `<p class="v-regla${vis.includes(r) ? ' activa' : ''}"><b>${nom}</b>${vis.includes(r) ? ` <span class="v-tag">${t('la que ves', 'shown')}</span>` : ''}<br>${txt}</p>`;
   }).join('');
   const html = `<p class="v-lema">${vis.map((r) => `<b>${etqMet(idMetodo(r))}</b>`).join(` ${t('y', 'and')} `)}</p>`
     + sec('mide', t('Qué mide y qué gases cuenta', 'What it measures and which gases'), par(P0.gas))
@@ -437,7 +560,7 @@ function infoResp(foco) {
     + sec('hue', t('Años sin cifra', 'Years without a figure'), P0.hue.length ? `${reglas}<p class="nota">${t('Qué regla usar para los años sin cifra está por decidir: mientras, se enseñan las reglas sin elegir por ninguna. Hay una cuarta, la estricta, que no se enseña porque deja sin cifra a casi todos los países.', 'Which rule to use for years without a figure is still to be decided: meanwhile, the rules are shown without choosing. A fourth, strict rule is not shown because it leaves almost every country without a figure.')}</p>` : '')
     + sec('hab', t('Total o por habitante', 'Total or per person'), par(P0.hab))
     + sec('valora', t('A quién favorece', 'Who it favours'), par(P0.valora))
-    + sec('otros', t('Otros métodos, más adelante', 'Other methods, later on'), `<p><b>${t('De consumo (huella)', 'Consumption-based (footprint)')}</b>: ${t('llega cuando esté lista la base de consumo.', 'comes when the consumption dataset is ready.')}</p><p><b>${t('Por persona (desigualdad)', 'Per person (inequality)')}</b>: ${t('es del módulo de desigualdad; se enlazará.', 'belongs to the inequality module; it will be linked.')}</p>`);
+    + otros;
   return ventana(t('¿Qué mide este método?', 'What does this method measure?'), html, foco);
 }
 const INFO = {
@@ -466,7 +589,7 @@ const INFO = {
     + `<p>${t('E es la energía fósil consumida (carbón, petróleo y gas, consumo aparente). Los periodos con un total de energía parcial (falta algún combustible) en uno de sus extremos no se descomponen. Con varios países, una faceta por país.', 'E is fossil energy consumed (coal, oil and gas, apparent consumption). Periods with a partial energy total (a fuel missing) at either end are not decomposed. Several countries: one facet each.')}</p>`),
 };
 // los «?» de responsabilidad abren la misma ventana, cada uno en su parte del texto
-const FOCO_RESP = { mide: 'mide', alc: 'mide', ini: 'ini', hue: 'hue', hab: 'hab', met: null, otros: 'otros' };
+const FOCO_RESP = { cri: 'mide', ini: 'ini', hue: 'hue', hab: 'hab', met: null, otros: 'otros' };
 for (const [k, f] of Object.entries(FOCO_RESP)) INFO[`resp:${k}`] = () => infoResp(f);
 function abrirInfo(k) { if (INFO[k]) INFO[k](); }
 
@@ -507,24 +630,33 @@ function montarOpciones() {
     h += paso(t('Periodo', 'Period')) + grupo('per', [['decadas', t('décadas', 'decades')], ['anios', t('años', 'years')], ['tramo', t('tramo entero', 'whole span')]], E.per);
   }
   if (E.am === 'responsabilidad') {
-    const cal = E.mide === 'calentamiento', mapaV = E.rvis === 'mapa';
-    const vis = reglasResp().filter((r) => MET_ID.has(idMetodo(r)));
-    h += paso(t('Vista', 'View')) + grupo('rvis', [['mapa', t('mapa y ranking', 'map and ranking')], ['reglas', t('comparar reglas', 'compare rules')]], E.rvis);
+    const mapaV = E.rvis === 'mapa', todosV = E.rvis === 'todos', c = CRIT.get(E.cri);
+    const regs = reglasResp(), vis = regs.map(idMetodo).filter((mid) => MET_ID.has(mid)), m0 = MET_ID.get(vis[0]);
+    const okH = huecosDe(), okI = c ? [...new Set(c.filas.map((m) => String(m.inicio)))] : [];
+    const dosH = ['huecos_estimados', 'cota_minima'].every((r) => okH.includes(r));
+    h += paso(t('Vista', 'View')) + grupo('rvis', [['mapa', t('mapa y ranking', 'map and ranking')], ['reglas', t('comparar reglas', 'compare rules')], ['todos', t('todos los criterios', 'all criteria')]], E.rvis);
     if (mapaV) h += grupo('rmap', [['circulos', t('círculos: total', 'circles: total'), E.pc], ['cuota', t('colores: cuota', 'colours: share'), E.pc]], E.pc ? '' : E.rmap) + (E.pc ? `<p class="nota">${t('Por habitante, el mapa colorea esa cifra.', 'Per person, the map colours that figure.')}</p>` : '');
-    h += paso(t('Qué se mide', 'What is measured'), 'resp:mide') + grupo('mide', [['acumulado', t('emisiones acumuladas', 'cumulative emissions')], ['calentamiento', t('calentamiento atribuido', 'attributed warming')]], E.mide)
-      + paso(t('Qué gases', 'Which gases'), 'resp:alc') + grupo('alc', [['co2_fosil', t('CO2 fósil', 'fossil CO2')], ['co2_fosil_suelo', t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2')], ['gei_co2e', t('todos los gases (CO2e)', 'all gases (CO2e)')]], E.alc)
-      + paso(t('Desde', 'Since'), 'resp:ini') + grupo('ini', [['1750', '1750', cal], ['1851', '1851', cal]], cal ? '' : E.ini) + (cal ? `<p class="nota">${t('Calentamiento respecto a 1850.', 'Warming relative to 1850.')}</p>` : '')
-      + paso(t('Años sin cifra', 'Years without a figure'), 'resp:hue') + grupo('hue', HUECOS.map(([k, l]) => [k, l, (cal && k !== 'cota_minima') || (mapaV && k === 'las_dos')]), cal ? 'cota_minima' : mapaV && E.hue === 'las_dos' ? 'huecos_estimados' : E.hue)
-      + (mapaV && E.hue === 'las_dos' && !cal ? `<p class="nota">${t('El mapa enseña una regla; las dos, en «comparar reglas».', 'The map shows one rule; both, in «compare rules».')}</p>` : '')
-      + paso(t('Total o por habitante', 'Total or per person'), 'resp:hab') + casilla('pc', E.pc, t('por habitante', 'per person'))
-      + (vis.length ? `<div class="metodo activo">${vis.map((r) => `<b>${etqMet(idMetodo(r))}</b>`).join('')}${btnTxt('resp:met', t('¿Qué mide?', 'What does it measure?'))}</div>` : '')
-      + `<p class="nota">${t('Más adelante: de consumo y por persona.', 'Later on: consumption-based and per person.')} ${btnTxt('resp:otros', t('¿Qué son?', 'What are they?'))}</p>`;
+    if (todosV) h += grupo('rtod', [['pct', t('porcentajes', 'percentages'), E.pc], ['cant', t('cantidades', 'amounts')]], E.pc ? 'cant' : E.rtod) + (E.pc ? `<p class="nota">${t('Por habitante no hay cuota: se ven las cifras.', 'Per person there is no share: figures are shown.')}</p>` : '');
+    // criterios: una fila de fichas por familia de la tabla; los pedidos que aún no están, apagados
+    h += paso(t('Criterio', 'Criterion'), 'resp:cri') + FAMS.map((fa) => `<div class="an-sub"><span>${fa.nom}</span>${grupo(`cri${fa.i}`, fa.crits.map((cc) => [cc.k, cc.corto]), E.cri, 'cri')}</div>`).join('')
+      + (PREP.length ? `<div class="an-sub r-prep"><span>${t('En preparación', 'In preparation')}</span>${grupo('criprep', PREP.map((p, i) => [`prep${i}`, p.nom, true]), '')}<p class="nota">${PREP.some((p) => !p.luego) ? t('en preparación en la base de emisiones', 'in preparation in the emissions dataset') : ''}${PREP.some((p) => p.luego) && PREP.some((p) => !p.luego) ? t('; de consumo, más adelante', '; consumption-based, later on') : PREP.every((p) => p.luego) ? t('más adelante', 'later on') : ''}. ${btnTxt('resp:otros', t('¿Qué son?', 'What are they?'))}</p></div>` : '')
+      + (todosV ? `<p class="nota">${t('Se ven todos a la vez; el elegido ordena los países y sale destacado.', 'All are shown at once; the chosen one sorts the countries and is highlighted.')}</p>` : '');
+    h += paso(t('Desde', 'Since'), 'resp:ini') + grupo('ini', INICIOS.map((y) => [y, y, okI.length < 2 || !okI.includes(y)]), okI.length > 1 && okI.includes(E.ini) ? E.ini : '')
+      + (m0?.referencia != null ? `<p class="nota">${t(`Se mide respecto a ${+m0.referencia}.`, `Measured against ${+m0.referencia}.`)}</p>` : okI.length === 1 ? `<p class="nota">${t(`Cuenta desde ${okI[0]}.`, `Counts from ${okI[0]}.`)}</p>` : '')
+      + (todosV && okI.length > 1 ? `<p class="nota">${t('Los criterios que no tienen ese año de partida usan el suyo.', 'Criteria without that starting year use their own.')}</p>` : '');
+    h += paso(t('Años sin cifra', 'Years without a figure'), 'resp:hue') + grupo('hue', HUECOS.map(([k, l]) => [k, l, k === 'las_dos' ? !(dosH && E.rvis === 'reglas') : !okH.includes(k)]), regs.length === 2 ? 'las_dos' : regs[0] || '')
+      + (E.rvis !== 'reglas' && E.hue === 'las_dos' && dosH ? `<p class="nota">${mapaV ? t('El mapa enseña una regla; las dos, en «comparar reglas».', 'The map shows one rule; both, in «compare rules».') : t('Esta vista enseña una regla; las dos, en «comparar reglas».', 'This view shows one rule; both, in «compare rules».')}</p>` : '');
+    h += paso(t('Total o por habitante', 'Total or per person'), 'resp:hab') + casilla('pc', E.pc, t('por habitante', 'per person'))
+      + (vis.length ? `<div class="metodo activo">${vis.map((mid) => `<b>${etqMet(mid)}</b>`).join('')}${btnTxt('resp:met', t('¿Qué mide?', 'What does it measure?'))}</div>` : c ? `<p class="nota">${t('Este criterio no se da por habitante.', 'This criterion is not given per person.')}</p>` : '');
   }
   h += paso(t('Países', 'Countries'))
     + `<div class="an-buscar"><input id="pb" type="search" placeholder="${t('añadir país…', 'add country…')}" autocomplete="off" aria-label="${t('añadir país', 'add country')}"></div><div class="an-sug" id="ps"></div>`
     + `<div class="chips">${E.p.map((i) => `<span class="chip"><i style="background:${colorPais(i)}"></i>${nombre(porIso.get(i))}<button data-q="${i}" aria-label="${t('quitar', 'remove')} ${nombre(porIso.get(i))}">×</button></span>`).join('')}</div>`
     + `<div class="preajustes">${Object.keys(PRE).map((k) => `<button type="button" data-p="${k}">${k}</button>`).join('')}<button type="button" data-p="_">${t('vaciar', 'clear')}</button></div>`
-    + (['desacople', 'responsabilidad', 'relaciones'].includes(E.am) ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
+    + (E.am === 'responsabilidad' && E.rvis === 'todos' ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
+      ? t('Toca un país para abrir su ficha con todos los criterios. Sin países elegidos, salen los diez primeros con el criterio elegido.', 'Tap a country to open its card with every criterion. With no countries chosen, the top ten by the chosen criterion are shown.')
+      : t('Pasa el ratón por un país para ver su ficha con todos los criterios; púlsalo para abrirla. Sin países elegidos, salen los diez primeros con el criterio elegido.', 'Hover over a country to see its card with every criterion; click to open it. With no countries chosen, the top ten by the chosen criterion are shown.')}</p>`
+      : ['desacople', 'responsabilidad', 'relaciones'].includes(E.am) ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
       ? t('Toca un país en la gráfica o en el mapa para ver su cifra; tócalo otra vez para seguirlo en todos los análisis.', 'Tap a country on the chart or map to see its figure; tap it again to follow it in every analysis.')
       : t('Pulsa un país en la gráfica o en el mapa para seguirlo en todos los análisis.', 'Click a country on the chart or map to follow it in every analysis.')}</p>` : '');
   opc.innerHTML = h;
@@ -1417,32 +1549,101 @@ async function factores() {
     + t('Índices: cada factor y el total con base 100 en el primer año del tramo con todas las cifras.', 'Indices: each factor and the total with base 100 in the first year of the span with every figure.'));
 }
 
-// ───────── 5 responsabilidad histórica (métodos de la base: resp/<metodo>.json, prototipo de la capataz) ─────────
+// ───────── 5 responsabilidad histórica (métodos de la base: resp/<metodo>.json) ─────────
+// Cada fichero trae v (la cifra) y puede traer c (la cuota que da la base sobre el total mundial, en %) y, cuando la base da
+// un rango (todos los gases: el total mundial es un rango por el metano), vb/va y cb/ca. Si no trae c, la cuota la calcula
+// el visor (cifrasResp) y la nota dice cuál de las dos se usa. Lo negativo (sumidero neto del suelo, crédito de la parte
+// justa) se dibuja con el cero en el eje y en azul.
 const R = {};
 async function resp(mid) { if (!(mid in R)) { const p = await cargar(`resp/${mid}.json`).catch(() => null); R[mid] = p ? { p, idx: new Map(p.iso.map((i, k) => [i, k])) } : null; } return R[mid]; }
-const rv = (mid, iso, y) => { const q = R[mid]; if (!q) return null; const k = q.idx.get(iso); if (k == null) return null; const j = y - q.p.y0; return j >= 0 && j < q.p.v[k].length ? q.p.v[k][j] : null; };
-const etqMet = (mid) => t(MET_ID.get(mid).label_es, MET_ID.get(mid).label_en);
+const rv = (mid, iso, y, k = 'v') => {
+  const q = R[mid]; if (!q || !q.p[k]) return null;
+  const i = q.idx.get(iso); if (i == null) return null;
+  const fila = q.p[k][i], j = y - q.p.y0;
+  return fila && j >= 0 && j < fila.length ? fila[j] ?? null : null;
+};
+const etqMet = (mid) => (MET_ID.has(mid) ? t(MET_ID.get(mid).label_es, MET_ID.get(mid).label_en) || mid : mid);
+const MID_CRIT = new Map([...CRIT.values()].flatMap((c) => c.filas.map((m) => [m.metodo_id, c])));
+const NEG_COL = '#2d6ab0', PAL_NEG = ['#d6e7f8', '#9cc3ea', '#4b92dc', '#2d6ab0'];
+const negNom = (c) => (c?.fa.credito ? t('crédito', 'credit') : t('negativo', 'negative'));
+const negExp = (c) => (c?.fa.credito ? t('crédito: por debajo de su parte justa', 'credit: below its fair share') : t('negativo: absorbió más de lo que emitió', 'negative: absorbed more than it emitted'));
+// forma de la familia, del color del criterio (leyendas, lectura al pasar el ratón, ficha y tabla)
+const simbSvg = (c, col = c.col) => `<svg class="r-simb" viewBox="-8 -8 16 16" aria-hidden="true"><path d="${d3.symbol(c.fa.simb, 64)()}" fill="${col}"/></svg>`;
+const puesto = (r) => t(`${r}.º`, `#${r}`);
+const rangoTxt = (d, k) => (d && d[`${k}b`] != null && d[`${k}a`] != null ? ` <span class="t-gris">(${fmt(d[`${k}b`], k === 'c' ? 2 : undefined)}–${fmt(d[`${k}a`], k === 'c' ? 2 : undefined)}${k === 'c' ? ' %' : ''})</span>` : '');
+// un método en un año: por país, la cifra tal cual (v), su rango si lo trae (vb–va), la cuota de la base (c, cb–ca) o, si no
+// la trae y el método es un total, la del visor: lo positivo sobre la suma de lo positivo y lo negativo sobre la suma de lo
+// negativo. El puesto, por orden de la cifra. Los países sin cifra o con cifra cero quedan fuera, como siempre en el mapa.
+function cifrasResp(mid, y) {
+  const q = R[mid]; if (!q) return null;
+  const tot = habDe(MET_ID.get(mid) || {}) === 'total', base = !!q.p.c;
+  const filas = [];
+  indice.forEach((p) => {
+    const v = rv(mid, p.iso3, y);
+    if (v == null || v === 0 || !Number.isFinite(v)) return;
+    filas.push({ p, v, vb: rv(mid, p.iso3, y, 'vb'), va: rv(mid, p.iso3, y, 'va'), cb: rv(mid, p.iso3, y, 'cb'), ca: rv(mid, p.iso3, y, 'ca'), cBase: rv(mid, p.iso3, y, 'c') });
+  });
+  filas.sort((a, b) => b.v - a.v);
+  const sPos = d3.sum(filas, (d) => Math.max(0, d.v));
+  filas.forEach((d, k) => { d.rank = k + 1; d.cuota = base ? d.cBase : tot && sPos > 0 ? 100 * d.v / sPos : null; });
+  return { mid, filas, dat: new Map(filas.map((d) => [d.p.iso3, d])), n: filas.length, base, conCuota: base || tot, neg: filas.some((d) => d.v < 0), rango: !!(q.p.vb || q.p.cb) };
+}
+// nombres de un grupo de criterios para las notas: la familia entera cuando están todos los suyos, si no cada criterio
+const minus = (s) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+function nombresCrit(cs, vistos) {
+  const out = [];
+  FAMS.forEach((fa) => {
+    const deFa = cs.filter((c) => c.fa === fa); if (!deFa.length) return;
+    if (deFa.length > 1 && deFa.length === vistos.filter((c) => c.fa === fa).length) out.push(minus(fa.nom)); else out.push(...deFa.map((c) => c.nom));
+  });
+  return out.join(', ');
+}
+// qué cuota se usa, dicho al lector: la de la base o la del visor (objs: [{ c, cf }])
+function notaCuota(objs) {
+  const conBase = objs.filter((o) => o.cf?.base), propios = objs.filter((o) => o.cf && !o.cf.base && o.cf.conCuota);
+  if (!conBase.length && !propios.length) return t('Por habitante no hay cuota. Puesto: por orden de la cifra entre los países con cifra.', 'Per person there is no share. Rank: by figure among countries with a figure.');
+  const tBase = t('la que da la base, sobre el total mundial de ese criterio y ese año', 'the one given by the dataset, of the world total for that criterion and year')
+    + (conBase.some((o) => o.c?.fa.credito) ? t(' (en el exceso, sobre la suma de los excesos, o de los créditos si es negativo)', ' (for the excess, of the sum of excesses, or of credits if negative)') : '');
+  const tProp = propios.some((o) => o.cf.neg)
+    ? t('calculada por el visor, la cifra del país sobre la suma de los países con cifra positiva con ese criterio y ese año (una cifra negativa sale como cuota negativa de esa suma)', 'computed by the viewer, the country figure over the sum of countries with a positive figure for that criterion and year (a negative figure gives a negative share of that sum)')
+    : t('calculada por el visor, la cifra del país sobre la suma de los países con cifra con ese criterio y ese año', 'computed by the viewer, the country figure over the sum of countries with a figure for that criterion and year');
+  const s = !conBase.length ? tProp : !propios.length ? tBase : `${tBase} ${t('en', 'for')} ${nombresCrit(conBase.map((o) => o.c).filter(Boolean), objs.map((o) => o.c).filter(Boolean))}; ${t('en los demás', 'for the rest')}, ${tProp}`;
+  return `${t('Cuota', 'Share')}: ${s}. ${t('Puesto: por orden de la cifra entre esos países.', 'Rank: by figure among those countries.')}`;
+}
+const preguntaResp = (c) => (c?.fam === 'calentamiento' ? t('¿Quién ha calentado más el planeta?', 'Who has warmed the planet most?') : c?.fam === 'acumulado' ? t('¿Quién ha emitido más?', 'Who has emitted most?') : t('¿Quién pesa más con este criterio?', 'Who weighs most by this criterion?'));
 async function responsabilidad() {
-  const cal = E.mide === 'calentamiento', mapaV = E.rvis === 'mapa';
-  const ids = reglasResp().map((h) => idMetodo(h));
+  if (E.rvis === 'todos') return respTodos();
+  const c = CRIT.get(E.cri), mapaV = E.rvis === 'mapa';
+  const ids = reglasResp().map(idMetodo).filter(Boolean);
   await Promise.all(ids.map(resp));
   const m0 = MET_ID.get(ids[0]);
-  titulo(`${cal ? t('¿Quién ha calentado más el planeta?', 'Who has warmed the planet most?') : t('¿Quién ha emitido más?', 'Who has emitted most?')} <b>${E.a}</b>`);
-  if (!m0 || !R[ids[0]]) return vacio(t('Ese método no está en la tabla de la base', 'Method not in the dataset table'), '');
+  titulo(`${preguntaResp(c)} <b>${E.a}</b>${c ? ` <span class="formula-t">${c.nom}</span>` : ''}`);
+  if (!m0 || !R[ids[0]]) return c && E.pc && !ids.length ? vacio(t('Este criterio no se da por habitante', 'This criterion is not given per person'), t('Quita «por habitante» para ver el total.', 'Untick «per person» to see the total.')) : vacio(t('Ese método no está en la tabla de la base', 'Method not in the dataset table'), '');
   const u = m0.unidad || '';
-  const filasR = indice.map((p) => ({ p, v: ids.map((mid) => rv(mid, p.iso3, E.a)) })).filter((d) => d.v[0] != null && d.v[0] > 0).sort((a, b) => b.v[0] - a.v[0]);
+  const cfs = ids.map((mid) => cifrasResp(mid, E.a)), cf = cfs[0];
+  const filasR = cf.filas.map((d) => ({ p: d.p, d, v: cfs.map((x) => x?.dat.get(d.p.iso3)?.v ?? null) }));
   const sinCifra = indice.length - filasR.length;
-  CSV = filasR.flatMap((d) => ids.map((mid, k) => ({ pais: d.p.es, iso3: d.p.iso3, anio: E.a, metodo: mid, valor: d.v[k], unidad: u })));
+  CSV = filasR.flatMap((r) => ids.map((mid, k) => {
+    const d = cfs[k]?.dat.get(r.p.iso3);
+    return { pais: r.p.es, iso3: r.p.iso3, anio: E.a, criterio: c?.nom ?? '', metodo: mid, valor: d?.v ?? null, unidad: u, cuota_pct: d?.cuota ?? null, cuota_de: d?.cuota != null ? (cfs[k].base ? 'base' : 'visor') : '', puesto: d?.rank ?? null,
+      ...(cfs[k]?.rango ? { valor_bajo: d?.vb ?? null, valor_alto: d?.va ?? null, cuota_baja_pct: d?.cb ?? null, cuota_alta_pct: d?.ca ?? null } : {}) };
+  }));
   if (!filasR.length) return vacio(t('Ningún país con cifra con este método ese año', 'No country with a figure'), t('Prueba otro año.', 'Try another year.'));
-  const suma = d3.sum(filasR, (d) => d.v[0]);
-  if (mapaV) await respMapa(filasR, u, suma); else respReglas(filasR, ids, u);
+  if (mapaV) await respMapa(filasR, u, cf, c); else respReglas(filasR, ids, u);
+  const suma = d3.sum(filasR, (d) => Math.max(0, d.v[0]));
   const dif = ids.length === 2 ? d3.sum(filasR, (d) => Math.abs((d.v[0] ?? 0) - (d.v[1] ?? 0))) / (suma || 1) : null;
-  const top3 = filasR.slice(0, 3).map((d) => `${nombre(d.p)} (${E.pc ? fmt(d.v[0]) + ' ' + u : fmt(100 * d.v[0] / suma, 1) + ' %'})`).join(', ');
-  leer(`<p>${E.pc ? t(`Más por habitante en ${E.a}: ${top3}.`, `Highest per person in ${E.a}: ${top3}.`) : t(`En ${E.a}, los tres primeros suman ${fmt(100 * d3.sum(filasR.slice(0, 3), (d) => d.v[0]) / suma, 1)} % del total de los países con cifra: ${top3}.`, `In ${E.a}, the top three add up to ${fmt(100 * d3.sum(filasR.slice(0, 3), (d) => d.v[0]) / suma, 1)} % of the total of countries with figures: ${top3}.`)}</p>`
+  const pos = filasR.filter((r) => r.v[0] > 0), nNeg = filasR.length - pos.length;
+  const top3 = pos.slice(0, 3).map((r) => `${nombre(r.p)} (${E.pc || r.d.cuota == null ? `${fmt(r.v[0])} ${u}` : `${fmt(r.d.cuota, 1)} %`})`).join(', ');
+  const suma3 = d3.sum(pos.slice(0, 3), (r) => r.d.cuota ?? 0);
+  const deTot = cf.base ? t('del total mundial', 'of the world total') : t('del total de los países con cifra', 'of the total of countries with figures');
+  leer(`<p>${E.pc || pos[0]?.d.cuota == null ? t(`Más ${E.pc ? 'por habitante ' : ''}en ${E.a}: ${top3}.`, `Highest${E.pc ? ' per person' : ''} in ${E.a}: ${top3}.`) : t(`En ${E.a}, los tres primeros suman ${fmt(suma3, 1)} % ${deTot}: ${top3}.`, `In ${E.a}, the top three add up to ${fmt(suma3, 1)} % ${deTot}: ${top3}.`)}</p>`
     + `<p>${ids.map((mid) => `<b>${etqMet(mid)}</b>`).join(` ${t('y', 'and')} `)}. ${btnTxt('resp:met', t('¿Qué mide este método?', 'What does this method measure?'))}</p>`
-    + `<p>${t(`Con este método, ${sinCifra} países no tienen cifra en ${E.a}.`, `With this method, ${sinCifra} countries have no figure in ${E.a}.`)}${dif != null ? ' ' + t(`Entre las dos reglas, la diferencia suma el ${fmt(100 * dif, 2)} % del total de estos países.`, `The two rules differ by ${fmt(100 * dif, 2)} % of the total.`) : ''}</p>`,
+    + `<p>${t(`Con este método, ${sinCifra} países no tienen cifra en ${E.a}.`, `With this method, ${sinCifra} countries have no figure in ${E.a}.`)}${nNeg ? ' ' + t(`${nNeg} tienen cifra negativa (${negExp(c)}).`, `${nNeg} have a negative figure (${negExp(c)}).`) : ''}${dif != null ? ' ' + t(`Entre las dos reglas, la diferencia suma el ${fmt(100 * dif, 2)} % del total de estos países.`, `The two rules differ by ${fmt(100 * dif, 2)} % of the total.`) : ''}</p>`,
     t('Cifras leídas tal cual de la tabla de métodos de la base (versión provisional). Fronteras de hoy. Qué regla usar para los años sin cifra está por decidir. ', 'Figures read as published in the dataset method table (provisional version). Present-day borders. Which rule to use for years without a figure is still to be decided. ')
-    + (mapaV ? t('Cuota: sobre la suma de los países con cifra con ese método y año. Círculos: área proporcional a la cifra. Colores: cinco cortes en los cuantiles, redondeados. Los países muy pequeños no tienen forma en el mapa: están en el ranking y en el CSV.', 'Share: of the sum of countries with a figure for that method and year. Circles: area proportional to the figure. Colours: quantile breaks, rounded. Very small countries have no shape on the map: see the ranking and the CSV.') : ''));
+    + (mapaV && (!E.pc || cf.base) ? `${notaCuota([{ c, cf }])} ` : '')
+    + (mapaV ? t('Círculos: área proporcional a la cifra. Colores: cinco cortes en los cuantiles, redondeados. Los países muy pequeños no tienen forma en el mapa: están en el ranking y en el CSV. ', 'Circles: area proportional to the figure. Colours: quantile breaks, rounded. Very small countries have no shape on the map: see the ranking and the CSV. ') : '')
+    + (nNeg ? t('Lo negativo, en azul y con el cero en el eje; en el mapa, los círculos van por su valor absoluto. ', 'Negatives in blue with zero on the axis; on the map, circles use the absolute value. ') : '')
+    + (cf.rango ? t('La base da un rango para este método (por el metano): sale al pasar el ratón y en el CSV.', 'The dataset gives a range for this method (because of methane): shown on hover and in the CSV.') : ''));
 }
 function respReglas(filasR, ids, u) {
   const COLR = ['#15181e', '#a9adb3'];
@@ -1454,48 +1655,62 @@ function respReglas(filasR, ids, u) {
   const txtV = (d) => d.v.map((v) => (v == null ? '—' : fmt(v))).join(' · ');
   m.l = Math.ceil(d3.max(top, (d) => anchoTxt(nombre(d.p), F.fe, 'txt', 500))) + 12;
   m.r = Math.ceil(d3.max(top, (d) => anchoTxt(txtV(d), F.fe, 'txt', 500))) + 10;
-  const x = d3.scaleLinear().domain([0, d3.max(top, (d) => d3.max(d.v.filter((v) => v != null)))]).range([m.l, W - m.r]).nice();
+  // con lo negativo, el cero dentro del eje
+  const vals = top.flatMap((d) => d.v.filter((v) => v != null));
+  const x = d3.scaleLinear().domain([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))]).range([m.l, W - m.r]).nice();
   const y = d3.scaleBand().domain(top.map((d) => d.p.iso3)).range([m.t, H - m.b]).padding(0.18);
   const sub = d3.scaleBand().domain(d3.range(ids.length)).range([0, y.bandwidth()]).padding(0.08);
   const mx = marcas(x, false, W - m.l - m.r, true);
   svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickSize(-(H - m.t - m.b)).tickFormat(''));
   svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(mx.vals).tickFormat((v) => fmt(v)).tickSizeOuter(0));
+  if (x.domain()[0] < 0) svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#15181e').attr('stroke-width', 1.2);
   top.forEach((d) => {
     const yy = y(d.p.iso3);
-    d.v.forEach((v, k) => { if (v != null) svg.append('rect').attr('x', x(0)).attr('width', Math.max(0, x(v) - x(0))).attr('y', yy + sub(k)).attr('height', sub.bandwidth()).attr('fill', COLR[k]); });
+    d.v.forEach((v, k) => { if (v != null) svg.append('rect').attr('x', Math.min(x(0), x(v))).attr('width', Math.abs(x(v) - x(0))).attr('y', yy + sub(k)).attr('height', sub.bandwidth()).attr('fill', COLR[k]); });
     svg.append('text').attr('class', `rotulo${E.p.includes(d.p.iso3) ? ' fuerte' : ''}`).attr('x', m.l - 8).attr('y', yy + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(nombre(d.p));
-    svg.append('text').attr('class', 'rotulo').attr('x', x(d3.max(d.v.filter((v) => v != null))) + 5).attr('y', yy + y.bandwidth() / 2).attr('dy', '0.35em').text(txtV(d));
+    svg.append('text').attr('class', 'rotulo').attr('x', x(Math.max(0, d3.max(d.v.filter((v) => v != null)))) + 5).attr('y', yy + y.bandwidth() / 2).attr('dy', '0.35em').text(txtV(d));
     svg.append('rect').attr('x', 0).attr('width', W).attr('y', yy).attr('height', y.bandwidth()).attr('fill', 'transparent').style('cursor', 'pointer')
       .on('mousemove', (e) => tip(`<b>${nombre(d.p)}</b> · ${E.a}${ids.map((mid, k) => `<br>${etqMet(mid)}: <span class="t-num">${d.v[k] != null ? fmt(d.v[k]) : '—'}</span> ${u}`).join('')}`, e)).on('mouseleave', () => tip(null)).on('click', () => alternar(d.p.iso3));
   });
 }
-async function respMapa(filasR, u, suma) {
+// cortes de color en los cuantiles, redondeados (cuantos: número de cortes); sirve para lo positivo y para lo negativo
+function clasesColor(vs, pal, cuantos) {
+  if (!vs.length) return null;
+  const cortes = [...new Set(d3.range(1, cuantos + 1).map((k) => +d3.quantileSorted(vs, k / (cuantos + 1)).toPrecision(2)))].filter((c) => c > vs[0]);
+  const cols = pal.slice(pal.length - cortes.length - 1);
+  return { esc: d3.scaleThreshold().domain(cortes).range(cols), cortes, cols };
+}
+async function respMapa(filasR, u, cf, c) {
   const modo = E.pc ? 'hab' : E.rmap;
-  const dat = new Map(filasR.map((d, k) => [d.p.iso3, { d, v: d.v[0], cuota: 100 * d.v[0] / suma, rank: k + 1 }]));
+  const dat = new Map(filasR.map((r) => [r.p.iso3, { r, d: r.d, v: r.v[0], cuota: r.d.cuota, rank: r.d.rank }]));
   const valor = (o) => (modo === 'cuota' ? o.cuota : o.v);
   const uVal = modo === 'cuota' ? t('cuota del total, %', 'share of total, %') : u;
   let colorF = (iso) => (dat.has(iso) ? '#f3efe6' : SIN), leyHtml = '';
   if (modo !== 'circulos') {
-    const vs = [...dat.values()].map(valor).sort(d3.ascending);
-    const cortes = [...new Set([1, 2, 3, 4, 5].map((k) => +d3.quantileSorted(vs, k / 6).toPrecision(2)))].filter((c) => c > vs[0]);
-    const cols = PAL_SEQ.slice(PAL_SEQ.length - cortes.length - 1);
-    const esc = d3.scaleThreshold().domain(cortes).range(cols);
-    colorF = (iso) => (dat.has(iso) ? esc(valor(dat.get(iso))) : SIN);
-    leyHtml = `<span>${uVal}:</span>` + cols.map((c, i) => `<span><i class="cuad" style="background:${c}"></i>${i === 0 ? `< ${fmt(cortes[0])}` : i === cols.length - 1 ? `≥ ${fmt(cortes[i - 1])}` : `${fmt(cortes[i - 1])}–${fmt(cortes[i])}`}</span>`).join('');
-  }
+    const vs = [...dat.values()].map(valor).filter((v) => v != null && v !== 0);
+    const P = clasesColor(vs.filter((v) => v > 0).sort(d3.ascending), PAL_SEQ, 5);
+    const N = clasesColor(vs.filter((v) => v < 0).map((v) => -v).sort(d3.ascending), PAL_NEG, 3);
+    colorF = (iso) => { const o = dat.get(iso), v = o ? valor(o) : null; return v == null || v === 0 ? SIN : v > 0 ? P.esc(v) : N.esc(-v); };
+    const etq = (K, i, s) => (!K.cortes.length ? (s ? '< 0' : '> 0') : i === 0 ? (s ? `${s}${fmt(K.cortes[0])} – 0` : `< ${fmt(K.cortes[0])}`) : i === K.cols.length - 1 ? `${s ? '≤ ' + s : '≥ '}${fmt(K.cortes[i - 1])}` : `${s}${fmt(s ? K.cortes[i] : K.cortes[i - 1])} – ${s}${fmt(s ? K.cortes[i - 1] : K.cortes[i])}`);
+    leyHtml = `<span>${uVal}:</span>`
+      + (N ? N.cols.map((col, i) => `<span><i class="cuad" style="background:${col}"></i>${etq(N, i, '−')}</span>`).reverse().join('') : '')
+      + (P ? P.cols.map((col, i) => `<span><i class="cuad" style="background:${col}"></i>${etq(P, i, '')}</span>`).join('') : '');
+  } else if (cf.neg) leyHtml = `<span><i class="cuad" style="background:#ee5a24;opacity:.6"></i>${t('positivo', 'positive')}</span><span><i class="cuad" style="background:${NEG_COL};opacity:.6"></i>${negNom(c)}</span>`;
   const plot = armar('', `<div class="leyenda ley-centro">${leyHtml}<span><i class="cuad" style="background:${SIN}"></i>${t('sin cifra', 'no figure')}</span><span><i class="cuad marco"></i>${t('países elegidos', 'chosen countries')}</span></div>`);
   plot.innerHTML = '<div class="r-split"><div class="r-mapa"></div><div class="r-rank"></div></div>';
-  const tipR = (iso) => { const o = dat.get(iso); return o ? `<b>${nombre(o.d.p)}</b> · ${E.a}<br><span class="t-num">${fmt(o.v)}</span> ${u}${modo !== 'hab' ? `<br>${t('cuota', 'share')}: <span class="t-num">${fmt(o.cuota, 2)} %</span>` : ''}<br>${t('puesto', 'rank')} ${o.rank} ${t('de', 'of')} ${dat.size}` : `<b>${nombre(porIso.get(iso))}</b><br>${t('Sin cifra con este método ese año.', 'No figure with this method that year.')}`; };
+  const tipR = (iso) => { const o = dat.get(iso); return o ? `<b>${nombre(o.r.p)}</b> · ${E.a}<br><span class="t-num">${fmt(o.v)}</span> ${u}${rangoTxt(o.d, 'v')}${o.v < 0 ? ` <span class="t-gris">${negNom(c)}</span>` : ''}${modo !== 'hab' && o.cuota != null ? `<br>${t('cuota', 'share')}: <span class="t-num">${fmt(o.cuota, 2)} %</span>${rangoTxt(o.d, 'c')}` : ''}<br>${t('puesto', 'rank')} ${o.rank} ${t('de', 'of')} ${dat.size}` : `<b>${nombre(porIso.get(iso))}</b><br>${t('Sin cifra con este método ese año.', 'No figure with this method that year.')}`; };
   const caja = plot.querySelector('.r-mapa');
   const rMax = Math.max(18, Math.min(caja.clientWidth * 0.08, caja.clientHeight * 0.1));
   const M = await mapa(caja, { color: colorF, tipF: tipR, abajo: modo === 'circulos' ? Math.round(rMax * 1.6) : 0 });
   if (modo === 'circulos') {
-    const max = filasR[0].v[0];
+    // área por el valor absoluto; lo negativo, en azul
+    const max = d3.max(filasR, (d) => Math.abs(d.v[0]));
     const rad = d3.scaleSqrt().domain([0, max]).range([0, rMax]);
     const cen = new Map(M.fc.features.filter((f) => f.iso3 && dat.has(f.iso3)).map((f) => [f.iso3, centro(M.path, f)]));
-    const circ = filasR.filter((d) => cen.has(d.p.iso3));
-    M.svg.append('g').selectAll('circle').data(circ).join('circle').attr('cx', (d) => cen.get(d.p.iso3)[0]).attr('cy', (d) => cen.get(d.p.iso3)[1]).attr('r', (d) => Math.max(1.5, rad(d.v[0])))
-      .attr('fill', '#ee5a24').attr('fill-opacity', 0.55).attr('stroke', (d) => (E.p.includes(d.p.iso3) ? '#15181e' : '#c4421a')).attr('stroke-width', (d) => (E.p.includes(d.p.iso3) ? 2.4 : 1)).style('cursor', 'pointer')
+    const circ = filasR.filter((d) => cen.has(d.p.iso3)).sort((a, b) => Math.abs(b.v[0]) - Math.abs(a.v[0]));
+    const neg = (d) => d.v[0] < 0;
+    M.svg.append('g').selectAll('circle').data(circ).join('circle').attr('cx', (d) => cen.get(d.p.iso3)[0]).attr('cy', (d) => cen.get(d.p.iso3)[1]).attr('r', (d) => Math.max(1.5, rad(Math.abs(d.v[0]))))
+      .attr('fill', (d) => (neg(d) ? NEG_COL : '#ee5a24')).attr('fill-opacity', 0.55).attr('stroke', (d) => (E.p.includes(d.p.iso3) ? '#15181e' : neg(d) ? '#17345a' : '#c4421a')).attr('stroke-width', (d) => (E.p.includes(d.p.iso3) ? 2.4 : 1)).style('cursor', 'pointer')
       .on('mousemove', (e, d) => tip(tipR(d.p.iso3), e)).on('mouseleave', () => tip(null)).on('click', (e, d) => alternar(d.p.iso3));
     // leyenda de círculos, abajo a la izquierda
     const refs = [max, max / 4, max / 20].map((v) => +v.toPrecision(1)).filter((v, i, a) => v > 0 && a.indexOf(v) === i);
@@ -1509,27 +1724,196 @@ async function respMapa(filasR, u, suma) {
   }
   rankingSvg(plot.querySelector('.r-rank'), filasR, dat, u, modo);
 }
-// ranking: número, país y cifra en una línea; debajo, una barra fina proporcional (cabe en una columna estrecha)
+// ranking: número, país y cifra en una línea; debajo, una barra fina proporcional desde el cero (cabe en una columna estrecha)
 function rankingSvg(cont, filasR, dat, u, modo) {
   const { svg, W, H } = svgEn(cont);
   const rowH = Math.round(F.fe * 1.95), top0 = Math.round(F.fl * 2.1);
   const n = Math.max(3, Math.min(filasR.length, Math.floor((H - top0) / rowH)));
   const filas = filasR.slice(0, n);
-  const txtV = (d) => (modo === 'hab' ? fmt(d.v[0]) : `${fmt(d.v[0])} · ${fmt(dat.get(d.p.iso3).cuota, 1)} %`);
+  const cuotaDe = (d) => dat.get(d.p.iso3).cuota;
+  const txtV = (d) => (modo === 'hab' || cuotaDe(d) == null ? fmt(d.v[0]) : `${fmt(d.v[0])} · ${fmt(cuotaDe(d), 1)} %`);
   const wNum = anchoTxt(`${n}`, F.fe), x0 = wNum + 7;
-  const x = d3.scaleLinear([0, filas[0].v[0]], [x0, W - 2]);
+  const lo = Math.min(0, d3.min(filas, (d) => d.v[0])), hi = Math.max(0, d3.max(filas, (d) => d.v[0]));
+  const x = d3.scaleLinear([lo, hi || 1], [x0, W - 2]);
   svg.append('text').attr('class', 'rotulo fuerte').attr('x', 0).attr('y', F.fl).text(recorta(`${t('Ranking', 'Ranking')} · ${u}${modo !== 'hab' ? t(' · % del total', ' · % of total') : ''}`, F.fe, W - 4, 'txt', 700));
   filas.forEach((d, k) => {
-    const yy = top0 + k * rowH, sel = E.p.includes(d.p.iso3), yt = yy + rowH * 0.42;
+    const yy = top0 + k * rowH, sel = E.p.includes(d.p.iso3), yt = yy + rowH * 0.42, v = d.v[0];
     const wVal = anchoTxt(txtV(d), F.fe) + 4;
     const g = svg.append('g').style('cursor', 'pointer').on('click', () => alternar(d.p.iso3))
-      .on('mousemove', (e) => tip(`<b>${nombre(d.p)}</b><br><span class="t-num">${fmt(d.v[0])}</span> ${u}${modo !== 'hab' ? ` · ${fmt(dat.get(d.p.iso3).cuota, 2)} %` : ''}<br>${t('puesto', 'rank')} ${k + 1}`, e)).on('mouseleave', () => tip(null));
+      .on('mousemove', (e) => tip(`<b>${nombre(d.p)}</b><br><span class="t-num">${fmt(v)}</span> ${u}${rangoTxt(d.d, 'v')}${modo !== 'hab' && cuotaDe(d) != null ? ` · ${fmt(cuotaDe(d), 2)} %` : ''}<br>${t('puesto', 'rank')} ${k + 1}`, e)).on('mouseleave', () => tip(null));
     g.append('rect').attr('x', 0).attr('y', yy).attr('width', W).attr('height', rowH).attr('fill', sel ? '#fcdccd' : 'transparent');
     g.append('text').attr('class', 'rotulo gris num').attr('x', wNum).attr('y', yt).attr('dy', '0.35em').attr('text-anchor', 'end').text(k + 1);
     g.append('text').attr('class', `rotulo${sel ? ' fuerte' : ''}`).attr('x', x0).attr('y', yt).attr('dy', '0.35em').text(recorta(nombre(d.p), F.fe, Math.max(30, W - x0 - wVal - 8)));
     g.append('text').attr('class', 'rotulo num').attr('x', W - 2).attr('y', yt).attr('dy', '0.35em').attr('text-anchor', 'end').text(txtV(d));
-    g.append('rect').attr('x', x0).attr('y', yy + rowH * 0.8).attr('width', Math.max(1.5, x(d.v[0]) - x0)).attr('height', Math.max(3, rowH * 0.14)).attr('fill', '#ee5a24');
+    g.append('rect').attr('x', Math.min(x(0), x(v))).attr('y', yy + rowH * 0.8).attr('width', Math.max(1.5, Math.abs(x(v) - x(0)))).attr('height', Math.max(3, rowH * 0.14)).attr('fill', v < 0 ? NEG_COL : '#ee5a24');
   });
+  if (lo < 0) svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top0).attr('y2', top0 + filas.length * rowH).attr('stroke', '#15181e').attr('stroke-width', 1).attr('pointer-events', 'none');
+}
+
+// ───────── 5b responsabilidad: todos los criterios ─────────
+// Juan, 2-dic-2026: «que haya opción de mostrar en cada país todas las cantidades emitidas y en porcentajes por criterio o
+// con todos los criterios». Para el año elegido, cada criterio con las reglas elegidas (o, si no las tiene, las suyas), su
+// cifra tal cual de la base y su cuota (la de la base o la del visor, dicho en la nota). Países: los elegidos, o los diez
+// primeros con el criterio elegido, que además los ordena. Porcentajes: puntos tipo Cleveland, una fila por país, color por
+// criterio (qué gases cuenta), forma y carril por familia. Cantidades: tabla con la unidad de cada criterio en su columna; las
+// barras de cada columna van a su escala y no se comparan entre columnas (Mt frente a grados).
+async function respTodos() {
+  const hueSel = E.hue === 'las_dos' ? 'huecos_estimados' : E.hue, modo = E.pc ? 'cant' : E.rtod;
+  const todos = FAMS.flatMap((fa) => fa.crits);
+  const crits = todos.map((c) => ({ c, mid: metodoDe(c.k, hueSel) })).filter((o) => o.mid && MET_ID.has(o.mid));
+  const sinHab = todos.filter((c) => !metodoDe(c.k, hueSel));
+  await Promise.all(crits.map((o) => resp(o.mid)));
+  titulo(`${t('¿Cuánto pesa cada país según el criterio?', 'How much does each country weigh by criterion?')} <b>${E.a}</b>`);
+  crits.forEach((o) => { o.m = MET_ID.get(o.mid); o.u = o.m.unidad || ''; o.cf = cifrasResp(o.mid, E.a); });
+  const ok = crits.filter((o) => o.cf);
+  if (!ok.length) { CSV = []; return vacio(t('Ningún criterio con cifras', 'No criterion with figures'), E.pc ? t('Quita «por habitante» para ver los totales.', 'Untick «per person» to see the totals.') : ''); }
+  const oSel = ok.find((o) => o.c.k === E.cri) || ok[0];
+  const elegidos = E.p.length ? E.p : oSel.cf.filas.slice(0, 10).map((d) => d.p.iso3);
+  const orden = (iso) => oSel.cf.dat.get(iso)?.v ?? -Infinity;
+  const paises = [...elegidos].sort((a, b) => { const x = orden(a), y = orden(b); return x === y ? 0 : y > x ? 1 : -1; }).map((i) => porIso.get(i)).filter(Boolean);
+  CSV = paises.flatMap((p) => ok.map((o) => {
+    const d = o.cf.dat.get(p.iso3);
+    return { pais: p.es, iso3: p.iso3, anio: E.a, criterio: o.c.nom, metodo: o.mid, valor: d?.v ?? null, unidad: o.u, cuota_pct: d?.cuota ?? null, cuota_de: d?.cuota != null ? (o.cf.base ? 'base' : 'visor') : '', puesto: d?.rank ?? null, paises_con_cifra: o.cf.n,
+      ...(o.cf.rango ? { valor_bajo: d?.vb ?? null, valor_alto: d?.va ?? null, cuota_baja_pct: d?.cb ?? null, cuota_alta_pct: d?.ca ?? null } : {}) };
+  }));
+  if (!paises.length) return vacio(t('Ningún país con cifra con el criterio elegido ese año', 'No country with a figure by the chosen criterion that year'), t('Prueba otro año o elige países.', 'Try another year or choose countries.'));
+  const desplaza = modo === 'pct' ? respPuntos(paises, ok, oSel) : respTabla(paises, ok, oSel);
+  // lectura: quién va delante con el criterio elegido y qué cuota cambia más de un criterio a otro
+  const p1 = paises[0], d1 = oSel.cf.dat.get(p1.iso3), grupoTxt = E.p.length ? t('los elegidos', 'the chosen countries') : t('los diez primeros', 'the top ten');
+  const l1 = !d1 ? '' : modo === 'pct' && d1.cuota != null
+    ? t(`Con el criterio «${oSel.c.nom}», ${nombre(p1)} va delante de ${grupoTxt} en ${E.a}: ${fmt(d1.cuota, 1)} % (puesto ${d1.rank} de ${oSel.cf.n}).`, `By «${oSel.c.nom}», ${nombre(p1)} leads ${grupoTxt} in ${E.a}: ${fmt(d1.cuota, 1)} % (rank ${d1.rank} of ${oSel.cf.n}).`)
+    : t(`Con el criterio «${oSel.c.nom}», ${nombre(p1)} va delante de ${grupoTxt} en ${E.a}: ${fmt(d1.v)} ${oSel.u} (puesto ${d1.rank} de ${oSel.cf.n}).`, `By «${oSel.c.nom}», ${nombre(p1)} leads ${grupoTxt} in ${E.a}: ${fmt(d1.v)} ${oSel.u} (rank ${d1.rank} of ${oSel.cf.n}).`);
+  // la cuota que más cambia, solo entre cuotas de lo emitido (sin la parte justa ni su exceso, que reparten otra cosa)
+  let mas = null;
+  paises.forEach((p) => {
+    const l = ok.filter((o) => !o.c.fa.credito).map((o) => [o, o.cf.dat.get(p.iso3)?.cuota]).filter(([, q]) => q != null && q > 0); if (l.length < 2) return;
+    const lo = d3.least(l, (d) => d[1]), hi = d3.greatest(l, (d) => d[1]);
+    if (!mas || hi[1] - lo[1] > mas.dif) mas = { p, lo, hi, dif: hi[1] - lo[1] };
+  });
+  const l2 = mas && mas.dif > 0 ? t(`La cuota que más cambia de un criterio a otro es la de ${nombre(mas.p)}: de ${fmt(mas.lo[1], 1)} % (${mas.lo[0].c.nom}) a ${fmt(mas.hi[1], 1)} % (${mas.hi[0].c.nom}).`, `The share that changes most across criteria is ${nombre(mas.p)}'s: from ${fmt(mas.lo[1], 1)} % (${mas.lo[0].c.nom}) to ${fmt(mas.hi[1], 1)} % (${mas.hi[0].c.nom}).`) : '';
+  const lista = (l) => l.join(', '), vistosC = ok.map((o) => o.c);
+  // criterios sin las reglas elegidas, agrupados por las que usan
+  const exc = d3.groups(ok.filter((o) => String(o.m.inicio) !== E.ini || (o.m.huecos ?? null) !== hueSel), (o) => `${o.m.inicio}|${o.m.huecos ?? ''}`);
+  const excTxt = exc.length ? `${t('Con sus propias reglas, porque no tienen las elegidas', 'With their own rules, as they lack the chosen ones')}: ${exc.map(([, l]) => `${nombresCrit(l.map((o) => o.c), vistosC)} (${t('desde', 'from')} ${l[0].m.inicio}${NOM_REGLA[l[0].m.huecos] ? `, ${NOM_REGLA[l[0].m.huecos].toLowerCase()}` : ''})`).join('; ')}. ` : '';
+  const vacios = ok.filter((o) => !o.cf.n), conRango = ok.filter((o) => o.cf.rango), conNeg = ok.filter((o) => paises.some((p) => (o.cf.dat.get(p.iso3)?.v ?? 0) < 0));
+  leer(`<p>${l1} ${l2}</p>`
+    + `<p>${t('Reglas elegidas', 'Chosen rules')}: ${t('desde', 'from')} ${E.ini}, ${(NOM_REGLA[hueSel] || '').toLowerCase()}, ${E.pc ? t('por habitante', 'per person') : t('total del país', 'country total')}. ${btnTxt('resp:met', t('¿Qué mide el criterio elegido?', 'What does the chosen criterion measure?'))}</p>`
+    + (oSel.c.k !== E.cri ? `<p>${t(`El criterio elegido no se da ${E.pc ? 'por habitante' : 'con estas reglas'}: ordena ${oSel.c.nom}.`, `The chosen criterion is not given ${E.pc ? 'per person' : 'with these rules'}: ${oSel.c.nom} sorts instead.`)}</p>` : '')
+    + (desplaza ? `<p>${t(`No caben todos: desplaza la gráfica hacia abajo para ver los ${paises.length} países.`, `They do not all fit: scroll the chart down to see all ${paises.length} countries.`)}</p>` : '')
+    + (vacios.length || sinHab.length ? `<p>${vacios.length ? t(`Sin cifras en ${E.a}: ${nombresCrit(vacios.map((o) => o.c), vistosC)}. `, `No figures in ${E.a}: ${nombresCrit(vacios.map((o) => o.c), vistosC)}. `) : ''}${sinHab.length ? t(`No se dan por habitante: ${lista(sinHab.map((c) => c.nom))}.`, `Not given per person: ${lista(sinHab.map((c) => c.nom))}.`) : ''}</p>` : ''),
+    t('Cifras leídas tal cual de la tabla de métodos de la base (versión provisional). Fronteras de hoy. ', 'Figures read as published in the dataset method table (provisional version). Present-day borders. ')
+    + `${notaCuota(ok)} `
+    + (ok.every((o) => o.cf.base || !o.cf.conCuota) ? t('El visor solo ordena y numera los puestos. ', 'The viewer only sorts and numbers the ranks. ') : t('Lo único que calcula el visor son las cuotas que no da la base, los puestos y el orden. ', 'The viewer only computes the shares the dataset does not give, the ranks and the order. '))
+    + (modo === 'cant' ? t('Cada criterio va en su unidad: las cifras no se suman ni se comparan entre columnas. ', 'Each criterion is in its own unit: figures are not added or compared across columns. ') : '')
+    + (conNeg.length ? t('Lo negativo, a la izquierda del cero y en azul. ', 'Negatives to the left of zero, in blue. ') : '')
+    + (conRango.length ? t(`La base da un rango (por el metano) para ${nombresCrit(conRango.map((o) => o.c), vistosC)}: ${modo === 'pct' ? 'raya fina alrededor del punto' : 'debajo de la cifra'}, y en la ficha y el CSV. `, `The dataset gives a range (because of methane) for ${nombresCrit(conRango.map((o) => o.c), vistosC)}: ${modo === 'pct' ? 'thin bar around the point' : 'below the figure'}, and in the card and the CSV. `) : '')
+    + excTxt
+    + t('Qué regla usar para los años sin cifra está por decidir.', 'Which rule to use for years without a figure is still to be decided.'));
+}
+// leyenda de los porcentajes: una línea por familia, con su forma, y cada criterio con su color
+function leyendaTodos(crits, oSel, negs) {
+  const fams = [...new Set(crits.map((o) => o.c.fa))];
+  return `<div class="leyenda r-ley">${fams.map((fa) => `<div class="r-ley-fila"><span class="r-ley-fam">${simbSvg(fa.crits[0], '#15181e')}${fa.nom}</span>${crits.filter((o) => o.c.fa === fa).map((o) => `<span${o === oSel ? ' class="r-ley-sel"' : ''}>${simbSvg(o.c)}${o.c.corto}</span>`).join('')}</div>`).join('')}`
+    + `<div class="r-ley-fila r-ley-nota"><span>${t('Grande y con borde: el criterio elegido, que ordena los países.', 'Large with outline: the chosen criterion, which sorts the countries.')}</span>${negs.length ? `<span><i class="cuad" style="background:#d6e7f8"></i>${lista2(negs.map(negNom))}</span>` : ''}</div></div>`;
+}
+const lista2 = (l) => [...new Set(l)].join(' · ');
+function respPuntos(paises, crits, oSel) {
+  const fams = [...new Set(crits.map((o) => o.c.fa))], nF = fams.length;
+  const negs = crits.filter((o) => paises.some((p) => (o.cf.dat.get(p.iso3)?.cuota ?? 0) < 0)).map((o) => o.c);
+  const plot = armar('', leyendaTodos(crits, oSel, negs));
+  const muchas = nF > 3, lane = Math.round(F.fe * (muchas ? 0.82 : 1.05));
+  const rowMin = Math.round(F.fe * (muchas ? 0.6 : 0.9) + lane * nF), rowMax = Math.round(rowMin * 1.5);
+  const m = { t: Math.round(F.fe * 2.2), b: 6, r: Math.round(F.fe * 1.6) };
+  const disp = plot.clientHeight - m.t - m.b;
+  // alto: el que piden las filas. En el teléfono la página baja; en pantalla grande, si no caben, la gráfica se desplaza
+  const vis = paises, row = ESTRECHA.matches ? rowMin + 4 : Math.max(rowMin, Math.min(rowMax, Math.floor(disp / paises.length)));
+  const hTodo = m.t + m.b + vis.length * row, cabe = ESTRECHA.matches || hTodo <= disp + m.t + m.b;
+  plot.style.flex = 'none'; plot.style.height = `${cabe ? hTodo : disp + m.t + m.b}px`; plot.style.overflowY = cabe ? '' : 'auto';
+  const W = Math.max(240, plot.clientWidth);
+  const svg = d3.select(plot).append('svg').attr('viewBox', `0 0 ${W} ${hTodo}`).attr('width', W).attr('height', hTodo);
+  m.l = Math.ceil(Math.min(W * 0.36, d3.max(vis, (p) => anchoTxt(nombre(p), F.fe, 'txt', 500)) + 12));
+  const hRows = vis.length * row;
+  const cuotas = vis.flatMap((p) => crits.flatMap((o) => { const d = o.cf.dat.get(p.iso3); return d && d.cuota != null ? [d.cuota, d.cb ?? d.cuota, d.ca ?? d.cuota] : []; }));
+  if (!cuotas.length) { svg.append('text').attr('class', 'rotulo-slab').attr('x', W / 2).attr('y', m.t + hRows / 2).attr('text-anchor', 'middle').text(t('Sin cuota con estos criterios ese año', 'No share by these criteria that year')); return !cabe; }
+  const x = d3.scaleLinear().domain([Math.min(0, d3.min(cuotas)), Math.max(0, d3.max(cuotas))]).nice().range([m.l, W - m.r]);
+  vis.forEach((p, i) => { if (i % 2) svg.append('rect').attr('x', 0).attr('y', m.t + i * row).attr('width', W).attr('height', row).attr('fill', '#f6f3ec'); });
+  if (x.domain()[0] < 0) svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', x(0) - m.l).attr('height', hRows).attr('fill', '#d6e7f8').attr('opacity', 0.6);
+  // eje de cuotas: siempre los dos extremos (redondos, por .nice) y el cero; fuera las marcas que los pisarían
+  const [d0, d1] = x.domain(), lw = anchoTxt(`${fmt(d0)} %`, F.fe) + F.fe;
+  const lejos = (v) => x(v) - x(d0) >= lw && x(d1) - x(v) >= lw;
+  const medio = marcas(x, false, W - m.l - m.r, true).vals.filter((v) => v > d0 && v < d1 && lejos(v));
+  if (d0 < 0 && !medio.includes(0) && lejos(0)) medio.push(0);
+  const mx = { vals: [d0, ...medio.sort(d3.ascending), d1] };
+  svg.append('g').attr('class', 'rejilla-g').attr('transform', `translate(0,${m.t})`).call(d3.axisTop(x).tickValues(mx.vals).tickSize(-hRows).tickFormat(''));
+  svg.append('g').attr('class', 'eje').attr('transform', `translate(0,${m.t})`).call(d3.axisTop(x).tickValues(mx.vals).tickFormat((v) => `${fmt(v)} %`).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', m.t + hRows).attr('stroke', '#15181e').attr('stroke-width', 1.2);
+  const area = (F.fe * (muchas ? 0.36 : 0.4)) ** 2 * Math.PI, areaSel = area * 2.2;
+  vis.forEach((p, i) => {
+    const y0 = m.t + i * row, cy = y0 + row / 2;
+    svg.append('text').attr('class', 'rotulo').attr('x', m.l - 8).attr('y', cy).attr('dy', '0.35em').attr('text-anchor', 'end').text(recorta(nombre(p), F.fe, m.l - 12));
+    fams.forEach((fa, fi) => {
+      const yy = cy + (fi - (nF - 1) / 2) * lane;
+      const ds = crits.filter((o) => o.c.fa === fa).map((o) => ({ o, d: o.cf.dat.get(p.iso3) })).filter((e) => e.d && e.d.cuota != null);
+      // raya de la familia, del menor al mayor de sus criterios; rango de la base, raya gruesa clara del color del criterio
+      if (ds.length > 1) svg.append('line').attr('x1', x(d3.min(ds, (e) => e.d.cuota))).attr('x2', x(d3.max(ds, (e) => e.d.cuota))).attr('y1', yy).attr('y2', yy).attr('stroke', '#bdb7aa').attr('stroke-width', 1.5);
+      ds.forEach(({ o, d }) => { if (d.cb != null && d.ca != null) svg.append('line').attr('x1', x(d.cb)).attr('x2', x(d.ca)).attr('y1', yy).attr('y2', yy).attr('stroke', o.c.col).attr('stroke-width', Math.max(3, F.fe * 0.32)).attr('stroke-linecap', 'round').attr('opacity', 0.4); });
+      ds.sort((a, b) => (a.o === oSel) - (b.o === oSel)).forEach(({ o, d }) => {
+        const g = svg.append('g').attr('transform', `translate(${x(d.cuota)},${yy})`);
+        if (o === oSel) g.append('path').attr('d', d3.symbol(fa.simb, areaSel * 2)()).attr('fill', '#fff').attr('stroke', '#15181e').attr('stroke-width', 1.5);
+        g.append('path').attr('d', d3.symbol(fa.simb, o === oSel ? areaSel : area)()).attr('fill', o.c.col).attr('stroke', '#fff').attr('stroke-width', 0.8);
+      });
+    });
+    svg.append('rect').attr('x', 0).attr('y', y0).attr('width', W).attr('height', row).attr('fill', 'transparent').style('cursor', 'pointer')
+      .on('mousemove', (e) => tip(fichaTip(p, crits, oSel), e)).on('mouseleave', () => tip(null)).on('click', () => fichaPais(p, crits));
+  });
+  return !cabe;
+}
+function respTabla(paises, crits, oSel) {
+  const negs = crits.filter((o) => paises.some((p) => (o.cf.dat.get(p.iso3)?.v ?? 0) < 0)).map((o) => o.c);
+  const plot = armar('', `<div class="leyenda"><span>${t('Cada columna, en la unidad de su criterio; las barras van a la escala de su columna y no se comparan entre columnas.', 'Each column in its criterion\'s unit; bars are scaled within their column and are not comparable across columns.')}${ESTRECHA.matches && crits.length > 2 ? ` ${t('Desliza la tabla de lado para ver los demás criterios.', 'Swipe the table sideways to see the other criteria.')}` : ''}</span>${negs.length ? `<span><i class="cuad" style="background:${NEG_COL}"></i>${lista2(negs.map(negNom))}</span>` : ''}</div>`);
+  const esc = crits.map((o) => { const vs = paises.map((p) => o.cf.dat.get(p.iso3)?.v).filter((v) => v != null); const lo = Math.min(0, d3.min(vs) ?? 0), hi = Math.max(0, d3.max(vs) ?? 0); return { lo, r: hi - lo || 1 }; });
+  const barra = (o, j, v) => {
+    const e = esc[j], z = (-e.lo / e.r) * 100, w = (Math.abs(v) / e.r) * 100;
+    return `<span class="r-barra">${e.lo < 0 ? `<b style="left:${z.toFixed(2)}%"></b>` : ''}<i style="left:${(v < 0 ? z - w : z).toFixed(2)}%;width:${Math.max(0.8, w).toFixed(2)}%;background:${v < 0 ? NEG_COL : o.c.col}"></i></span>`;
+  };
+  const fams = [...new Set(crits.map((o) => o.c.fa))];
+  const cab1 = fams.map((fa) => `<th scope="colgroup" colspan="${crits.filter((o) => o.c.fa === fa).length}" class="r-th-fam">${simbSvg(fa.crits[0], '#15181e')}${fa.nom}</th>`).join('');
+  const cab2 = crits.map((o) => `<th scope="col"${o === oSel ? ' class="r-sel"' : ''}><span class="r-th-cri">${simbSvg(o.c)}${o.c.corto}</span><span class="r-th-u">${o.u}</span></th>`).join('');
+  const cuerpo = paises.map((p) => `<tr data-iso="${p.iso3}"><th scope="row">${nombre(p)}</th>${crits.map((o, j) => {
+    const d = o.cf.dat.get(p.iso3);
+    return `<td${o === oSel ? ' class="r-sel"' : ''}>${d ? `<span class="r-v">${fmt(d.v)}</span>${d.vb != null && d.va != null ? `<span class="r-rango">${fmt(d.vb)}–${fmt(d.va)}</span>` : ''}${barra(o, j, d.v)}` : '<span class="r-v r-sin">—</span>'}</td>`;
+  }).join('')}</tr>`).join('');
+  plot.innerHTML = `<div class="r-tabla-caja"><table class="r-tabla"><thead><tr><th scope="col" rowspan="2" class="r-th-pais">${t('País', 'Country')}</th>${cab1}</tr><tr>${cab2}</tr></thead><tbody>${cuerpo}</tbody></table></div>`;
+  if (ESTRECHA.matches) plot.style.height = 'auto';
+  plot.querySelectorAll('tbody tr').forEach((tr) => {
+    const p = porIso.get(tr.dataset.iso);
+    tr.addEventListener('mousemove', (e) => tip(fichaTip(p, crits, oSel), e));
+    tr.addEventListener('mouseleave', () => tip(null));
+    tr.addEventListener('click', () => fichaPais(p, crits));
+  });
+  return false;
+}
+// ficha de un país con todos los criterios: al pasar el ratón (corta) y al pulsar (ventana con la tabla entera)
+function fichaTip(p, crits, oSel) {
+  return `<b>${nombre(p)}</b> · ${E.a}` + crits.map((o) => {
+    const d = o.cf.dat.get(p.iso3), nom = o === oSel ? `<b>${o.c.nom}</b>` : o.c.nom;
+    return `<br>${simbSvg(o.c)} ${nom}: ${d ? `<span class="t-num">${fmt(d.v)}</span> ${o.u}${d.cuota != null ? ` · <span class="t-num">${fmt(d.cuota, 1)}&nbsp;%</span>` : ''} · ${puesto(d.rank)}` : `<span class="t-gris">${t('sin cifra', 'no figure')}</span>`}`;
+  }).join('') + `<br><span class="t-gris">${t('Pulsa para abrir la ficha.', 'Click to open the card.')}</span>`;
+}
+function fichaPais(p, crits) {
+  const sel = E.p.includes(p.iso3);
+  const filas = crits.map((o) => {
+    const d = o.cf.dat.get(p.iso3);
+    return `<tr><td>${simbSvg(o.c)} <b>${o.c.nom}</b><br><small>${etqMet(o.mid)}</small></td>`
+      + `<td class="n">${d ? `${fmt(d.v)}<small class="r-u-in">${o.u}</small>${d.vb != null && d.va != null ? `<br><small>${fmt(d.vb)}–${fmt(d.va)}</small>` : ''}` : '—'}</td><td class="r-u">${o.u}</td>`
+      + `<td class="n">${d?.cuota != null ? `${fmt(d.cuota, 2)} %${d.cb != null && d.ca != null ? `<br><small>${fmt(d.cb, 2)}–${fmt(d.ca, 2)} %</small>` : ''}` : '—'}${d ? `<small class="r-u-in">${t('puesto', 'rank')} ${d.rank} ${t('de', 'of')} ${o.cf.n}</small>` : ''}</td>`
+      + `<td class="n r-p">${d ? `${d.rank} ${t('de', 'of')} ${o.cf.n}` : '—'}</td></tr>`;
+  }).join('');
+  ventana(`${nombre(p)} · ${E.a}`, `<p>${t('Cada criterio con su cifra tal cual de la base, en su unidad, su cuota y su puesto entre los países con cifra.', 'Each criterion with its figure as published in the dataset, in its unit, its share and its rank among countries with a figure.')}</p>`
+    + `<table class="che tabla-an v-tabla r-ficha"><thead><tr><th>${t('Criterio', 'Criterion')}</th><th>${t('Cifra', 'Figure')}</th><th class="r-u">${t('Unidad', 'Unit')}</th><th>${t('Cuota', 'Share')}</th><th class="r-p">${t('Puesto', 'Rank')}</th></tr></thead><tbody>${filas}</tbody></table>`
+    + `<p class="nota">${notaCuota(crits)}${PREP.length ? ` ${t('Aún sin cifras', 'No figures yet')}: ${PREP.map((q) => q.nom).join(', ')}.` : ''}</p>`
+    + `<p><button type="button" class="boton" id="r-seguir">${sel ? t('Dejar de seguir este país', 'Stop following this country') : t('Seguir este país en todos los análisis', 'Follow this country in every analysis')}</button></p>`);
+  dlg.querySelector('#r-seguir')?.addEventListener('click', () => { dlg.close(); E.p = sel ? E.p.filter((i) => i !== p.iso3) : [...E.p, p.iso3]; montarOpciones(); dibujar(); });
 }
 
 // ───────── montar ─────────

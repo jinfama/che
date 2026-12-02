@@ -17,21 +17,26 @@
 .an-modos button[aria-pressed="true"] small { opacity: .92; }
 
 /* columna de opciones */
-.an-opc { background: #fff; border-right: 2px solid var(--tinta); padding: .8em .9em 1.4em; overflow-y: auto; font-size: var(--fs-ley); }
+.an-opc { background: #fff; border-right: 2px solid var(--tinta); padding: .8em .9em 1.4em; overflow-y: auto; font-size: calc(var(--fs-ley) - 1px); }
 .an-opc h3 { font: 800 calc(var(--fs-ley) * 1.22)/1 var(--slab); margin: 1.1em 0 .55em; display: flex; gap: .5em; align-items: center; }
 .an-opc h3:first-child { margin-top: .2em; }
 .paso-n { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; background: var(--tinta); color: #fff; font: 800 .9em/1 var(--slab); flex: none; }
-.an-opc .nota { font-size: calc(var(--fs-ley) * .92); line-height: 1.45; margin: .5em 0; }
+.an-opc .nota { font-size: .92em; line-height: 1.45; margin: .5em 0; }
 .an-opc .nota.formula { color: var(--tinta); }
 .an-opc .nota.formula b { white-space: nowrap; }
 .an-campo { display: grid; gap: .3em; margin: .55em 0; font: 600 calc(var(--fs-eje) * .9)/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
 .an-campo select, .an-campo input[type=range] { width: 100%; }
 .an-campo select, .eje-sel { border: 2px solid var(--tinta); padding: .3em .5em; font: 500 var(--fs-ley) var(--txt); text-transform: none; letter-spacing: 0; color: var(--tinta); background: #fff; max-width: 100%; }
 .an-fila { display: flex; gap: .5em; align-items: center; font-size: var(--fs-ley); margin: .3em 0; line-height: 1.3; }
+.an-opc .an-fila, .an-opc .presets button { font-size: inherit; }
 .an-fila input, .chk input { width: 1.05em; height: 1.05em; accent-color: var(--naranja); flex: none; }
-.an-opc .pastillas { display: flex; }
-.an-opc .pastillas button { font-size: var(--fs-ley); padding: .45em .75em; }
-.an-opc .pastillas button:disabled { color: var(--gris-claro); cursor: not-allowed; }
+/* opciones en fichas sueltas que se ajustan a su texto y saltan de línea limpias, sin caja que llegue al borde con huecos
+   (Juan, 2-dic-2026: «que esos cuadrantes siempre se ajusten, y tal vez bajar un punto de texto») */
+.an-opc .pastillas { display: flex; flex-wrap: wrap; gap: 4px; border: 0; background: none; }
+.an-opc .pastillas button { font-size: calc(var(--fs-ley) - 1px); line-height: 1.15; padding: .4em .65em; border: 1.5px solid var(--tinta); background: #fff; text-align: left; }
+.an-opc .pastillas button:last-child { border-right: 1.5px solid var(--tinta); }
+.an-opc .pastillas button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.an-opc .pastillas button:disabled { color: var(--gris-claro); border-color: var(--linea); cursor: not-allowed; }
 .an-opc .pastillas + .pastillas { margin-top: .5em; }
 .presets { display: grid; gap: 0; border: 2px solid var(--tinta); background: #fff; }
 .presets button { text-align: left; border: 0; border-bottom: 1px solid var(--linea); background: none; padding: .5em .7em; cursor: pointer; font: 500 var(--fs-ley)/1.25 var(--txt); }
@@ -293,4 +298,58 @@ svg .pais-mapa:hover { filter: brightness(.92); }
   .an-ventana-cuerpo { padding: .8em 1em 1.6em; overscroll-behavior: contain; }
   .v-tabla { display: block; overflow-x: auto; }
   .che-tip { max-width: calc(100vw - 16px); font-size: 14px; }
+}
+
+/* ───────── responsabilidad histórica: criterio y «todos los criterios» (2-dic-2026) ─────────
+   Juan: «en cada país todas las cantidades emitidas y en porcentajes por criterio o con todos los criterios».
+   Fichas del criterio por familia; los pedidos que aún no están, apagados con borde de trazos (no tachados). Puntos tipo
+   Cleveland con leyenda por familia; tabla de cantidades con la unidad de cada criterio y la columna de países fija. */
+.an-opc .r-prep .pastillas button:disabled { text-decoration: none; border-style: dashed; color: var(--gris); }
+.an-opc .r-prep .nota { margin: .35em 0 0; }
+.r-simb, .grafica svg.r-simb { display: inline-block; width: .95em; height: .95em; flex: none; vertical-align: -.12em; overflow: visible; }
+.che-tip .r-simb { margin-right: .2em; }
+.che-tip .r-simb path { stroke: #fff; stroke-width: 1.6; }
+.an-graf .leyenda.r-ley { flex-direction: column; align-items: flex-start; gap: .3em; }
+.r-ley-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .2em 1.1em; }
+.r-ley-fila > span { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
+.r-ley-fam { font-weight: 700; }
+.r-ley-sel { font-weight: 700; text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.r-ley-nota { color: var(--gris); font-size: .92em; }
+.r-tabla-caja { position: absolute; inset: 0; overflow: auto; }
+.r-tabla { border-collapse: collapse; min-width: 100%; font-size: var(--fs-ley); background: #fff; }
+.r-tabla th, .r-tabla td { padding: .35em .6em; border-bottom: 1px solid var(--linea); text-align: right; vertical-align: top; }
+.r-tabla thead th { font: 600 calc(var(--fs-eje) * .9)/1.25 var(--mono); vertical-align: bottom; border-bottom: 1px solid var(--tinta); }
+.r-tabla thead tr:first-child th { border-top: 2px solid var(--tinta); }
+.r-tabla thead .r-th-fam { text-align: left; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); border-bottom: 1px solid var(--linea); padding-bottom: .2em; white-space: nowrap; }
+.r-tabla thead .r-th-fam .r-simb { margin-right: .35em; }
+.r-th-cri { display: flex; align-items: flex-start; justify-content: flex-end; gap: .35em; min-width: 7.5em; font: 600 var(--fs-eje)/1.2 var(--txt); text-align: right; }
+.r-th-cri .r-simb { margin-top: .1em; }
+.r-th-u { display: block; margin-top: .2em; font-weight: 400; color: var(--gris); white-space: nowrap; }
+.r-tabla tbody th, .r-tabla .r-th-pais { position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; font: 600 var(--fs-ley)/1.25 var(--txt); white-space: nowrap; }
+.r-tabla thead .r-th-pais { z-index: 2; vertical-align: bottom; }
+.r-tabla td { min-width: 6.5em; }
+.r-v { display: block; font: 400 var(--fs-eje)/1.3 var(--mono); white-space: nowrap; }
+.r-rango { display: block; font: 400 calc(var(--fs-eje) * .82)/1.2 var(--mono); color: var(--gris); white-space: nowrap; }
+.r-sin { color: var(--gris-claro); }
+.r-barra { position: relative; display: block; height: .34em; margin-top: .3em; background: #f1ede4; }
+.r-barra i { position: absolute; top: 0; bottom: 0; }
+.r-barra b { position: absolute; top: -.25em; bottom: -.25em; width: 1px; background: var(--tinta); }
+.r-tabla .r-sel { background: #fdf0e9; }
+.r-tabla tbody tr { cursor: pointer; }
+.r-tabla tbody tr:hover > * { background: var(--naranja-claro); }
+.r-ficha th.r-u, .r-ficha td.r-u { text-align: left; white-space: nowrap; }
+.r-ficha small { color: var(--gris); }
+.r-ficha td:first-child .r-simb { margin-right: .15em; }
+.r-ficha td:first-child { min-width: 13em; }
+@media (min-width: 761px) { .an-ventana:has(.r-ficha) { width: min(calc(100vw - 32px), calc(var(--fs-ley) * 58)); } }
+.r-u-in { display: none; }
+@media (max-width: 760px) {
+  .r-tabla-caja { position: static; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .r-tabla td { min-width: 5.6em; }
+  /* ficha del país en el teléfono: la unidad debajo de la cifra, para que quepan la cuota y el puesto */
+  .r-ficha .r-u, .r-ficha .r-p { display: none; }
+  .r-ficha .r-u-in { display: block; color: var(--gris); }
+  .r-ficha td:first-child { min-width: 8.5em; }
+  .r-ficha th, .r-ficha td { padding-left: .35em; padding-right: .35em; }
+  .r-ficha td small { font-size: .82em; line-height: 1.3; }
 }

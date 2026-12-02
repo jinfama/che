@@ -1,0 +1,147 @@
+/* CHE · balance de energía fósil (js/che/balance_energia.js): los estilos de lo que dibuja el módulo, sin depender de la
+   maqueta de ninguna página (ni de .an3 ni de clases de análisis). Todo lo que el módulo escribe lleva clases be-*.
+   Solo pide lo común de css/che.css: las variables (--tinta, --gris, --linea, --naranja, --slab, --mono, --txt, --fs-eje,
+   --fs-ley, que crecen con la pantalla), el aspecto de los ejes de d3 (svg .eje, .rejilla-g, .g-unidad), la tabla
+   table.che y el tooltip .che-tip.
+   Lo que sí decide la página: el tamaño de las cajas donde se dibuja (la gráfica, la columna del CO2, el ranking del
+   mapa) y dónde pone la leyenda y las notas que devuelve el módulo. */
+
+/* ───────── dentro de la caja de dibujo ───────── */
+.be-svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+.be-svg .be-col { font: 600 calc(var(--fs-eje) * .82) var(--mono); letter-spacing: .1em; fill: var(--gris); }
+.be-svg .be-cab { font: 700 calc(var(--fs-ley) * 1.05) var(--slab); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.be-svg .be-seg { font: 500 var(--fs-eje) var(--txt); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.be-svg .be-cab.gris, .be-svg .be-seg.gris { fill: var(--gris); }
+.be-svg .be-nodo { font: 700 var(--fs-ley) var(--slab); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.be-svg .be-lado { font: 800 calc(var(--fs-ley) * 1.05) var(--slab); fill: var(--gris); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.be-svg .be-fin { font: 600 var(--fs-eje) var(--txt); fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.be-svg .be-fin.neto { font-weight: 700; }
+.be-svg .be-pais { cursor: pointer; }
+.be-svg .be-pais:hover { filter: brightness(.92); }
+@media (max-width: 760px) {
+  .be-svg .be-cab { font-size: var(--fs-ley); }
+}
+
+/* varios países en el tiempo: un panel por país */
+.be-panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.be-panel-t { flex: none; font: 800 calc(var(--fs-ley) * 1.05)/1.15 var(--slab); margin: 0 0 2px; }
+.be-panel-plot { flex: 1 1 auto; min-height: 0; position: relative; }
+
+/* sin cifras */
+.be-vacio { padding: 40px 20px; text-align: center; color: var(--gris); font-size: var(--fs-ley); }
+.be-vacio b { display: block; font: 700 calc(var(--fs-ley) * 1.6) var(--slab); color: var(--tinta); margin-bottom: 6px; }
+
+/* ───────── leyenda, lectura y notas (HTML que devuelve el módulo) ───────── */
+.be-leer { margin: 4px 0 0; font-size: var(--fs-ley); line-height: 1.35; }
+.be-ley { display: flex; flex-wrap: wrap; gap: .2em 1em; margin: 3px 0 0; font-size: calc(var(--fs-ley) * .92); line-height: 1.35; }
+.be-ley > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.be-ley > span.be-nota, .be-notas > span { display: block; }
+.be-nota { font-size: 13px; color: var(--gris); }
+.be-ley .be-nota { white-space: normal; font-size: calc(var(--fs-ley) * .92); margin: 0; }
+.be-aviso { color: var(--gris) !important; margin: 0; font-size: calc(var(--fs-ley) * .9) !important; white-space: normal; }
+.be-ley .be-info-txt { white-space: nowrap; }
+.be-cuad { display: inline-block; width: .85em; height: .85em; border: 0; }
+.be-cuad.hueco { background: #fff; border: 1.5px solid #c9c4b8; }
+.be-cuad.rayado { background: repeating-linear-gradient(45deg, #8a8f98 0 2px, #fff 2px 5px); }
+.be-ley svg.be-mues { width: 2.2em; height: .8em; flex: none; }
+.be-clases small { color: var(--gris); font-family: var(--mono); font-size: .85em; }
+.be-clases .be-lado-l { font-weight: 600; color: var(--gris); }
+@media (max-width: 760px) {
+  .be-ley, .be-ley span { white-space: normal; }
+}
+
+/* botón de texto que abre una ventana de definiciones */
+.be-info-txt { border: 0; background: none; padding: 0; font: inherit; color: var(--azul-hondo); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.be-info-txt:hover, .be-info-txt:focus-visible { color: var(--naranja-hondo); }
+/* con tacto (teléfono y tableta): diana invisible más alta, para no romper la línea */
+@media (max-width: 760px), (pointer: coarse) {
+  .be-info-txt { padding: .3em 0; position: relative; }
+  .be-info-txt::after { content: ""; position: absolute; inset: -11px -3px; }
+}
+
+/* ───────── columna del CO2: nombre | qué es | barra | cifra ───────── */
+.be-co2 { min-width: 0; font-size: var(--fs-ley); display: flex; flex-direction: column; }
+.be-co2-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .8em; margin: 0 0 .35em; }
+.be-co2-cab h4 { margin: 0; font: 800 calc(var(--fs-ley) * 1.2)/1.1 var(--slab); }
+.be-co2-cab h4 small { font: 400 calc(var(--fs-eje) * .92) var(--mono); color: var(--gris); margin-left: .25em; }
+.be-co2-ley { display: flex; flex-wrap: wrap; gap: .1em .8em; font-size: calc(var(--fs-ley) * .86); color: var(--gris); }
+.be-co2-ley span { display: inline-flex; align-items: center; gap: .35em; }
+.be-co2-ley .be-cuad, .be-co2 .be-cuad { display: inline-block; width: .75em; height: .75em; flex: none; }
+.be-tabla { display: grid; grid-template-columns: max-content max-content minmax(2em, 1fr) max-content; column-gap: .5em; row-gap: .12em; align-items: center; }
+.be-tabla .n { grid-column: 1; display: flex; align-items: center; gap: .35em; white-space: nowrap; font-weight: 600; }
+.be-tabla .n.dos { grid-row: span 2; align-self: center; }
+.be-tabla .n.ctx { font-weight: 400; color: var(--gris); }
+.be-tabla .ti { grid-column: 2; font: 400 calc(var(--fs-eje) * .9) var(--mono); color: var(--gris); }
+.be-tabla .b { grid-column: 3; height: .82em; position: relative; background: #f3f0e8; }
+.be-tabla .b b { position: absolute; left: 0; top: 0; bottom: 0; }
+.be-tabla .b b.est { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.85) 0 2px, transparent 2px 6px) !important; }
+.be-tabla .v { grid-column: 4; font: 500 var(--fs-eje) var(--mono); text-align: right; }
+.be-tabla .v.ctx { color: var(--gris); }
+.be-tabla .v em { font: italic 400 calc(var(--fs-eje) * .92) var(--txt); color: var(--gris); }
+.be-tabla .sep { grid-column: 1 / -1; border-top: 1px solid var(--tinta); margin: .3em 0 .15em; }
+.be-tabla .sub { grid-column: 1 / -1; margin: .3em 0 0; font: 600 calc(var(--fs-eje) * .78)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.be-co2-nota { margin: .55em 0 0; font-size: calc(var(--fs-ley) * .84); line-height: 1.38; color: var(--gris); }
+.be-co2-nota.lim { color: var(--tinta); border-left: 3px solid var(--naranja); padding-left: .55em; }
+.be-co2-nota .be-info-txt { white-space: nowrap; }
+@media (max-width: 760px) {
+  .be-tabla { column-gap: .4em; }
+  .be-tabla .ti { font-size: calc(var(--fs-eje) * .82); }
+}
+
+/* ───────── ranking del mapa (la caja la pone la página; el módulo le añade la clase be-rank) ───────── */
+.be-rank { font-size: var(--fs-ley); }
+.be-rank h4 { margin: .2em 0 .3em; font: 800 calc(var(--fs-ley) * 1.08)/1.15 var(--slab); }
+.be-rank h4 + .be-r { margin-top: 0; }
+.be-rank h4:not(:first-child) { margin-top: .7em; }
+.be-rank h4 small { display: block; font: 400 calc(var(--fs-ley) * .82)/1.25 var(--txt); color: var(--gris); }
+.be-r { position: relative; display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto; gap: .4em; width: 100%; border: 0; background: none; padding: .16em 0 .3em; cursor: pointer; text-align: left; font: 400 var(--fs-ley)/1.2 var(--txt); }
+.be-r .i { color: var(--gris); font: 400 calc(var(--fs-eje) * .9) var(--mono); }
+.be-r .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.be-r .v { font: 500 var(--fs-eje) var(--mono); }
+.be-r i { position: absolute; left: 1.9em; bottom: .08em; height: .2em; max-width: calc(100% - 1.9em); }
+.be-r:hover { background: var(--naranja-claro); }
+.be-r[aria-current="true"] .nm { font-weight: 700; }
+.be-rank .be-nota { font-size: calc(var(--fs-ley) * .82); margin: .4em 0 0; }
+@media (max-width: 760px), (pointer: coarse) {
+  .be-r { min-height: 40px; align-items: center; }
+  .be-r i { bottom: .3em; }
+}
+
+/* ───────── lectura al pasar el ratón (el tooltip .che-tip es de che.css) ───────── */
+.che-tip .t-num { font: 600 1em var(--mono); }
+.che-tip .t-gris { opacity: .7; }
+.che-tip .t-cuad { display: inline-block; width: .75em; height: .75em; margin-right: .45em; }
+.che-tip .t-fila { margin: 1px 0 0 .4em; }
+
+/* ───────── ventana flotante de definiciones (<dialog>): se cierra con Escape, × o fuera ───────── */
+.be-ventana { width: min(calc(100vw - 32px), calc(var(--fs-ley) * 44)); max-height: min(86vh, 980px); padding: 0; border: 2px solid var(--tinta); background: #fff; color: var(--tinta); box-shadow: 8px 8px 0 var(--naranja); font-size: var(--fs-ley); }
+.be-ventana[open] { display: flex; flex-direction: column; }
+.be-ventana::backdrop { background: rgba(21, 24, 30, .42); }
+.be-ventana-cab { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: .65em .9em .65em 1.1em; border-bottom: 2px solid var(--tinta); background: var(--papel); flex: none; }
+.be-ventana-cab h2 { margin: 0; font: 800 calc(var(--fs-ley) * 1.4)/1.1 var(--slab); }
+.be-ventana-x { flex: none; width: 1.9em; height: 1.9em; padding: 0; border: 2px solid var(--tinta); background: #fff; font: 700 calc(var(--fs-ley) * 1.25)/1 var(--txt); cursor: pointer; }
+.be-ventana-x:hover { background: var(--tinta); color: #fff; }
+.be-ventana button:focus-visible { outline: 3px solid var(--azul); outline-offset: 1px; }
+.be-ventana-cuerpo { padding: .8em 1.1em 1.2em; overflow-y: auto; line-height: 1.5; }
+.be-ventana-cuerpo > p:first-child { margin-top: 0; }
+.be-ventana-cuerpo h3 { font: 800 calc(var(--fs-ley) * 1.12)/1.15 var(--slab); margin: 1em 0 .35em; }
+.be-ventana-cuerpo ul { padding-left: 1.2em; margin: .4em 0; }
+.be-ventana-cuerpo li { margin: .25em 0; }
+.be-ventana-cuerpo .be-nota { color: var(--gris); font-size: calc(var(--fs-ley) * .92); }
+/* tabla de la descomposición */
+.be-ventana .be-desc { width: 100%; margin: .5em 0 .8em; }
+.be-ventana .be-desc td { font-size: var(--fs-ley); padding: .35em .5em; }
+.be-ventana .be-desc th { font-size: calc(var(--fs-eje) * .85); padding: .35em .5em; letter-spacing: .06em; white-space: normal; }
+.be-ventana .be-desc td:first-child { max-width: 30em; }
+.be-ventana .be-desc th:not(:first-child), .be-ventana .be-desc td.n { text-align: right; white-space: nowrap; }
+.be-ventana .be-desc td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 760px), (pointer: coarse) {
+  .be-ventana-x { width: 44px; height: 44px; }
+}
+@media (max-width: 760px) {
+  /* hoja que sube desde abajo, a todo lo ancho */
+  .be-ventana { width: 100%; max-width: 100%; max-height: 88vh; max-height: 88dvh; margin: auto 0 0; border-width: 2px 0 0; box-shadow: 0 -6px 0 var(--naranja); }
+  .be-ventana-cab { padding: .5em .6em .5em 1em; position: sticky; top: 0; }
+  .be-ventana-cuerpo { padding: .8em 1em 1.6em; overscroll-behavior: contain; }
+  .be-ventana .be-desc { display: block; overflow-x: auto; }
+}

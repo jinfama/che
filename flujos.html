@@ -5,25 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Flujos · CHE data</title>
-<link rel="stylesheet" href="css/che.css">
-<link rel="stylesheet" href="css/analisis.css">
-<link rel="stylesheet" href="css/flujos.css">
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<!-- «Flujos» ya no es una sección (Juan, 2-dic-2026: «esa sección como gran sección no… tal vez en series y que se dé
+     opción de Sankey cuando corresponda»). El balance de la energía fósil está en series, Energía › flujo «balance».
+     Esta página solo lleva los enlaces viejos a su sitio nuevo, con el mismo país, año, combustible y vista. -->
+<script>
+  (() => {
+    const q = new URLSearchParams(location.search), n = new URLSearchParams({ tema: 'ene', flujo: 'bal' });
+    const VISTA = { balance: 'sankey', tiempo: 'tiempo', mapa: 'mapa' };
+    n.set('vista', VISTA[q.get('v')] || 'sankey');
+    const pais = /^[A-Z]{3}$/.test(q.get('pais') || '') ? q.get('pais') : 'GBR';
+    n.set('p', pais); n.set('cpais', pais);
+    if (['carbon', 'petroleo', 'gas', 'total'].includes(q.get('comb'))) n.set('comb', q.get('comb'));
+    if (/^\d{4}$/.test(q.get('a') || '')) n.set('a', q.get('a'));
+    if (['neto', 'auto', 'co2'].includes(q.get('med'))) n.set('med', q.get('med'));
+    if (q.get('mt') === 'co2') n.set('medt', 'co2');
+    if (q.get('u') === 'gjh') n.set('pc', '1');
+    if (q.get('est') === '1') n.set('marcar', '1');
+    location.replace('series.html?' + n);
+  })();
+</script>
 </head>
 <body>
-<!-- Juan, 2-dic-2026: «una sección para los flujos de emisiones y energía!» (la casa propia del antiguo «extraer o
-     quemar» de análisis). Vistas en una columna, opciones en otra y la gráfica con sus mandos debajo, todo en una
-     pantalla (alto por CSS: css/flujos.css). Reutiliza el aspecto de análisis (css/analisis.css). -->
-<main class="an3 fl3">
-  <nav class="an-modos" id="modos" aria-label="Vistas"></nav>
-  <aside class="an-opc" id="opc" aria-label="País, combustible y unidades"></aside>
-  <section class="fl-lienzo">
-    <h1 class="an-pregunta" id="pregunta"></h1>
-    <div class="grafica an-graf fl-graf"><div id="grafico" class="lienzo"></div></div>
-    <div class="an-mandos" id="mandos"></div>
-  </section>
-</main>
-<script type="module" src="js/che/flujos.js"></script>
+<p>La sección «flujos» está ahora en <a href="series.html?tema=ene&amp;flujo=bal">series, energía, balance</a>.</p>
 </body>
 </html>

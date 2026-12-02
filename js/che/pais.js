@@ -299,7 +299,7 @@ async function pintarFicha(iso) {
     const f = C.fuentes[id]; const a = [...u.años].sort((x, y) => x - y);
     return `<tr><td><b>${f.corta}</b><br><span class="nota">${f.cita}${f.url ? ` · <a href="${f.url}" target="_blank" rel="noopener">${t('enlace', 'link')}</a>` : ''}</span></td>
       <td>${[...u.series].map((b) => BL[b]).join(', ')}</td><td class="n">${a[0]}–${a[a.length - 1]}</td><td class="n">${a.length}</td>
-      <td><span class="lic ${f.licencia}">${LIC[f.licencia] || f.licencia}</span></td></tr>`;
+      <td><span class="lic ${f.licencia}">${LIC[f.licencia] || f.licencia}</span>${f.condicion ? `<br><span class="nota">${f.condicion}</span>` : ''}</td></tr>`;
   }).join('');
   s6.insertAdjacentHTML('beforeend', `<table class="che"><thead><tr><th>${t('Fuente', 'Source')}</th><th>${t('Bloque', 'Block')}</th><th>${t('Años', 'Years')}</th><th>${t('N.º de años', 'No. of years')}</th><th>${t('Licencia', 'Licence')}</th></tr></thead><tbody>${filasF}</tbody></table>
     <p style="margin-top:18px"><a class="boton naranja" href="metodologia.html?pais=${core.iso3}#pais">${t('Metodología de', 'Methods for')} ${nombre(core)} →</a></p>`);
