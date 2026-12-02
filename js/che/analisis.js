@@ -1644,8 +1644,13 @@ function notaSuma(ok) {
     const s = d3.sum(o.cf.filas, (d) => (d.v > 0 && d.cuota != null ? d.cuota : 0));
     if (!(s > 0) || s >= 99.5) return null;
     const sin = indice.filter((p) => rv(o.cf.mid, p.iso3, o.cf.y) == null && d3.range(1, 31).some((k) => rv(o.cf.mid, p.iso3, o.cf.y - k) != null)).map((p) => nombre(p));
-    const porque = o.c.fam === 'tecnologia' ? t('no tienen PIB ese año', 'have no GDP that year') : t('no tienen cifra ese año', 'have no figure that year');
-    return { nom: o.c.m.nom, y: o.cf.y, s: fmt(s, 2), resto: sin.length ? `${sin.join(', ')} ${porque}; ${t('su parte queda sin asignar.', 'their part is left unassigned.')}` : t('el resto del total mundial no está asignado a ningún país con cifra.', 'the rest of the world total is not assigned to any country with a figure.') };
+    // lo que falta hasta 100 (la base, 2-dic-2026): en tecnología, los países sin PIB ese año (reparte el total mundial sin
+    // búnkeres); en lo demás, los búnkeres internacionales y los incendios de pozos de Kuwait de 1991, que no son de ningún
+    // país, y con reglas que dejan países sin cifra, también lo de esos países
+    let resto;
+    if (o.c.fam === 'tecnologia') resto = sin.length ? `${sin.join(', ')} ${t('no tienen PIB ese año; su parte queda sin asignar.', 'have no GDP that year; their part is left unassigned.')}` : t('el resto queda sin asignar.', 'the rest is left unassigned.');
+    else resto = `${t('el resto son los búnkeres internacionales (barcos y aviones) y los incendios de pozos de Kuwait de 1991, que no se asignan a ningún país', 'the rest is international bunkers (ships and aircraft) and the 1991 Kuwait oil-well fires, which are not assigned to any country')}${sin.length ? t(`, y lo de los países sin cifra con esta regla (${sin.join(', ')})`, `, plus the countries without a figure under this rule (${sin.join(', ')})`) : ''}.`;
+    return { nom: o.c.m.nom, y: o.cf.y, s: fmt(s, 2), resto };
   }).filter(Boolean);
   // los casos iguales (misma suma, mismo motivo), en una sola frase
   return d3.groups(casos, (q) => `${q.y}|${q.s}|${q.resto}`).map(([, l]) => {
