@@ -106,19 +106,16 @@ async function panelPais(sid, iso) {
   const fl = desRLE(p.f[k], p.v[k].length);
   return p.v[k].map((v, i) => ({ y: p.y0 + i, v, fl: fl[i] }));
 }
-// las dos líneas grises del mundo: continua donde los países con cifra suman el umbral de población; punteada y clara donde no
+// la línea gris del mundo, solo donde los países con cifra suman el umbral de población: antes, la media salta cada vez que
+// entra un país (Juan, 3-dic: «vaya salto aquí… esto no puede pasar»), así que no se dibuja
 function refsMundo(A, umbral) {
   const j = A.agr.indexOf(MUNDO);
   if (j < 0) return null;
   const f = A.ph[j].map((p, i) => ({ y: A.y0 + i, p, ok: p != null && A.cob[j][i] != null && A.cob[j][i] >= umbral }));
-  const con = (i) => f[i]?.p != null;
   const solida = f.map((d) => ({ y: d.y, p: d.ok ? d.p : null }));
-  // la punteada llega hasta el primer año de la continua, para que no quede hueco entre las dos
-  const punteada = f.map((d, i) => ({ y: d.y, p: d.p != null && (!d.ok || (con(i - 1) && !f[i - 1].ok)) ? d.p : null }));
   const hayOk = f.some((d) => d.ok), hayPocos = f.some((d) => d.p != null && !d.ok);
   const refs = [];
   if (hayOk) refs.push({ label: t('mundo (media de los países con cifra)', 'world (mean of the countries with a figure)'), filas: solida, color: GRIS, dash: '' });
-  if (hayPocos) refs.push({ label: t('mundo (media de los países con cifra; menos del 80 % de la población)', 'world (mean of the countries with a figure; under 80 % of the population)'), filas: punteada, color: GRIS_CLARO, dash: '1.5 3' });
   return { refs, desde: f.find((d) => d.ok)?.y ?? null, hayPocos, hayOk };
 }
 
@@ -145,9 +142,9 @@ function graficasMundo(padre, ctx, { tituloHab, tituloParte, opciones, cuerpoPar
     const unidadOk = !!A && A.u_tot === op.uTot && A.u_hab === op.uHab;
     const R = A && unidadOk ? refsMundo(A, umbral) : null;
     const mundoTxt = R ? (R.hayOk
-      ? t(`Línea gris: el mundo, media de los países con cifra (su total entre su población, tal como lo da la base de emisiones). Continua desde ${R.desde}, cuando esos países suman al menos el ${umbral} % de la población mundial${R.hayPocos ? '; antes, punteada y clara, porque son pocos y no representan al mundo' : ''}.`,
-        `Grey line: the world, mean of the countries with a figure (their total divided by their population, as given by the emissions dataset). Solid from ${R.desde}, when those countries add up to at least ${umbral} % of the world population${R.hayPocos ? '; before that, dotted and lighter, because they are few and do not represent the world' : ''}.`)
-      : t(`Línea gris punteada y clara: el mundo, media de los países con cifra; en ningún año suman el ${umbral} % de la población mundial.`, `Dotted light grey line: the world, mean of the countries with a figure; in no year do they reach ${umbral} % of the world population.`))
+      ? t(`Línea gris: el mundo, media de los países con cifra (su total entre su población, tal como lo da la base de emisiones). Desde ${R.desde}, cuando esos países suman al menos el ${umbral} % de la población mundial${R.hayPocos ? '; antes no se dibuja, porque son pocos y la media saltaría cada vez que entra un país' : ''}.`,
+        `Grey line: the world, mean of the countries with a figure (their total divided by their population, as given by the emissions dataset). From ${R.desde}, when those countries add up to at least ${umbral} % of the world population${R.hayPocos ? '; not drawn before, because they are few and the mean would jump each time a country enters' : ''}.`)
+      : t(`Sin línea del mundo: en ningún año los países con cifra suman el ${umbral} % de la población mundial.`, `No world line: in no year do the countries with a figure reach ${umbral} % of the world population.`))
       : (A && !unidadOk ? t('Sin línea del mundo: la unidad de la base de emisiones no coincide con la del país.', 'No world line: the unit in the emissions dataset does not match the country\'s.') : t('Sin línea del mundo: la base de emisiones no la da para esta cifra.', 'No world line: the emissions dataset does not give it for this figure.'));
     subH.innerHTML = `${t(`${nombrePais}: su total entre su población (base de población).`, `${nombrePais}: its total divided by its population (population dataset).`)} ${mundoTxt}${op.nota ? ' ' + op.nota : ''}`;
     lineas(cH, {
