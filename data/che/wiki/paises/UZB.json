@@ -3,7 +3,7 @@
  "iso3": "UZB",
  "nombre_es": "Uzbekistán",
  "nombre_en": "Uzbekistan",
- "generado": "2026-12-03T14:36:25+01:00",
+ "generado": "2026-12-03T17:51:21+01:00",
  "entradas": {
   "fossil_fuels_v2_0_fronteras_actuales_long.parquet": "1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053",
   "fossil_fuels_v2_0_long.parquet": "c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780",
@@ -4154,8 +4154,8 @@
     "pj": 2.6076680583475813,
     "pj_repartido": 0.0,
     "identidad_con_cambio_territorial": false,
-    "frase_es": "De 1914 a 1916, la producción de petróleo de Uzbekistán es la suma de sus partes; aquí solo entra Russian Empire (1914-1917). Alguna parte entra solo como fracción de su territorio histórico (hasta 1 años de la fracción conocida más cercana).",
-    "frase_en": "From 1914 to 1916, oil production in Uzbekistan is the sum of its parts; here only Russian Empire (1914-1917) enters. Some part enters only as a fraction of its historical territory (up to 1 years from the nearest known fraction).",
+    "frase_es": "De 1914 a 1916, la producción de petróleo de Uzbekistán es la suma de sus partes; aquí solo entra Russian Empire (1914-1917). Alguna parte entra solo como fracción de su territorio histórico (hasta 1 año de la fracción conocida más cercana).",
+    "frase_en": "From 1914 to 1916, oil production in Uzbekistan is the sum of its parts; here only Russian Empire (1914-1917) enters. Some part enters only as a fraction of its historical territory (up to 1 year from the nearest known fraction).",
     "nota_es": "",
     "nota_en": ""
    },

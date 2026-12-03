@@ -427,7 +427,7 @@ Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el co
 
 #### Si Mitchell no trae comercio
 
-- Petróleo: de los 1 años con energía antes de 1950, Mitchell trae importación en 0 y exportación en 1.
+- Petróleo: del único año con energía antes de 1950, Mitchell trae importación en 0 y exportación en 1.
 
 #### Saltos de la serie del GCP hasta 1960
 

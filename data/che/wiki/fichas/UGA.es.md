@@ -324,8 +324,8 @@ Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el co
 
 #### Si Mitchell no trae comercio
 
-- Carbón: Mitchell no trae comercio de este país en ninguno de los 1 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible en 1 de esos años, de las fuentes de arriba.
-- Petróleo: Mitchell no trae comercio de este país en ninguno de los 1 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible en 1 de esos años, de las fuentes de arriba.
+- Carbón: Mitchell no trae comercio de este país en el único año con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; ese año no lo cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible ese año, de las fuentes de arriba.
+- Petróleo: Mitchell no trae comercio de este país en el único año con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; ese año no lo cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible ese año, de las fuentes de arriba.
 
 #### Saltos de la serie del GCP hasta 1960
 

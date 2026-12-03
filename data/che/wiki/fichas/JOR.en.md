@@ -454,7 +454,7 @@ Before 1950, CHE's CO₂ comes from this database's apparent consumption, with t
 
 #### Where Mitchell gives no trade
 
-- Oil: Mitchell gives no trade for this country in any of the 1 years with energy before 1950, so the GCP cannot have it from that source; it counts 0 of those years as production without trade. CHE does have non-zero trade in that fuel in 1 of those years, from the sources above.
+- Oil: Mitchell gives no trade for this country in the only year with energy before 1950, so the GCP cannot have it from that source; it does not count that year as production without trade. CHE does have non-zero trade in that fuel in that year, from the sources above.
 
 #### Jumps in the GCP series up to 1960
 

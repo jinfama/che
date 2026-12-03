@@ -427,7 +427,7 @@ Before 1950, CHE's CO₂ comes from this database's apparent consumption, with t
 
 #### Where Mitchell gives no trade
 
-- Oil: of the 1 years with energy before 1950, Mitchell gives imports in 0 and exports in 1.
+- Oil: of the only year with energy before 1950, Mitchell gives imports in 0 and exports in 1.
 
 #### Jumps in the GCP series up to 1960
 

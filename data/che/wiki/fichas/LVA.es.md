@@ -333,7 +333,7 @@ Esta serie no tiene años rellenados.
 
 ## Gas · Exportaciones
 
-En Letonia, las exportaciones de gas salen de EIA, International Energy Statistics en 2024. De los 1 años de la serie, todos tienen cifra de fuente.
+En Letonia, las exportaciones de gas salen de EIA, International Energy Statistics en 2024. El único año de la serie tiene cifra de fuente.
 
 ### Fuentes
 

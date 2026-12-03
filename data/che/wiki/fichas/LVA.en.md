@@ -333,7 +333,7 @@ This series has no gap-filled years.
 
 ## Gas · Exports
 
-In Latvia, gas exports come from EIA, International Energy Statistics in 2024. All 1 years in the series have a source figure.
+In Latvia, gas exports come from EIA, International Energy Statistics in 2024. The only year in the series has a source figure.
 
 ### Sources
 

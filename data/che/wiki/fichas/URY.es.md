@@ -490,7 +490,7 @@ Hay 19 saltos más pequeños; todos están en la tabla de líneas anuales del GC
 
 Se comparan, año a año, las ediciones que hay en casa: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022 y CDIAC‑FF 1751-2017. Una cifra es la misma si coincide a menos de media unidad impresa de CDIAC (que publica miles de toneladas de carbono enteras) o, entre ediciones del GCP, a menos de una parte en diez mil.
 
-El GCP 2026v11 cambia la cifra de CDIAC‑FF 1750-2022 en carbón, 5 años (1946-1950; +1,34 Mt en total; hasta un 19,6 %); en esos años su etiqueta de fuente es «Yanez et al. 2013». Frente a la edición anterior (GCP 2025v15), el GCP 2026v11 cambia carbón, 1 años (1956; 0 Mt en total; hasta un 0,1 %) y petróleo, 11 años (1950-1960; −2,32 Mt en total; hasta un 6,9 %); etiqueta de fuente en esos años: «CDIAC2026». Entre sus dos ediciones, CDIAC‑FF 1750-2022 cambia respecto de CDIAC‑FF 1751-2017 en petróleo, 11 años (1950-1960; −2,31 Mt en total; hasta un 6,8 %).
+El GCP 2026v11 cambia la cifra de CDIAC‑FF 1750-2022 en carbón, 5 años (1946-1950; +1,34 Mt en total; hasta un 19,6 %); en esos años su etiqueta de fuente es «Yanez et al. 2013». Frente a la edición anterior (GCP 2025v15), el GCP 2026v11 cambia carbón, 1 año (1956; menos de 0,001 Mt en total; hasta un 0,1 %) y petróleo, 11 años (1950-1960; −2,32 Mt en total; hasta un 6,9 %); etiqueta de fuente en esos años: «CDIAC2026». Entre sus dos ediciones, CDIAC‑FF 1750-2022 cambia respecto de CDIAC‑FF 1751-2017 en petróleo, 11 años (1950-1960; −2,31 Mt en total; hasta un 6,8 %).
 
 | Combustible | Comparación | Años con las dos | Misma cifra | Cifra distinta | Diferencia (Mt) | Mayor diferencia (%) | Años con cifra distinta |
 |---|---|---|---|---|---|---|---|

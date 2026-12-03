@@ -421,7 +421,7 @@ Jump in the GCP series: its figure changes from the previous year by a ratio of 
 
 The editions held at home are compared year by year: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022, and CDIAC‑FF 1751-2017. A figure is the same if it agrees to within half a printed unit of CDIAC (which publishes whole thousands of tonnes of carbon) or, between GCP editions, to within one part in ten thousand.
 
-In these years the GCP 2026v11 gives for Dominican Republic the same figure as CDIAC‑FF 1750-2022 in every year both have: it changes nothing of its own. Against the earlier edition (GCP 2025v15), the GCP 2026v11 changes coal, 3 years (1953-1960; 0 Mt in total; up to 0.6 %) and oil, 11 years (1950-1960; −0.531 Mt in total; up to 7.1 %); source label in those years: «CDIAC2026». Between its two editions, CDIAC‑FF 1750-2022 changes with respect to CDIAC‑FF 1751-2017 in oil, 11 years (1950-1960; −0.528 Mt in total; up to 7.3 %).
+In these years the GCP 2026v11 gives for Dominican Republic the same figure as CDIAC‑FF 1750-2022 in every year both have: it changes nothing of its own. Against the earlier edition (GCP 2025v15), the GCP 2026v11 changes coal, 3 years (1953-1960; less than 0.001 Mt in total; up to 0.6 %) and oil, 11 years (1950-1960; −0.531 Mt in total; up to 7.1 %); source label in those years: «CDIAC2026». Between its two editions, CDIAC‑FF 1750-2022 changes with respect to CDIAC‑FF 1751-2017 in oil, 11 years (1950-1960; −0.528 Mt in total; up to 7.3 %).
 
 | Fuel | Comparison | Years in both | Same figure | Different figure | Difference (Mt) | Largest difference (%) | Years with a different figure |
 |---|---|---|---|---|---|---|---|

@@ -89,7 +89,7 @@ Azerbaiyán: 12 series (combustible por flujo) entre 1860 y 2024; el 29,6 % de l
 
 ## Carbón · Producción
 
-En Azerbaiyán, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1913. De los 1 años de la serie, todos tienen cifra de fuente.
+En Azerbaiyán, la producción de carbón sale de Etemad y Luciani, World Energy Production en 1913. El único año de la serie tiene cifra de fuente.
 
 ### Fuentes
 

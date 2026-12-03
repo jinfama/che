@@ -89,7 +89,7 @@ Azerbaijan: 12 series (fuel by flow) between 1860 and 2024; 29.6 % of the values
 
 ## Coal · Production
 
-In Azerbaijan, coal production comes from Etemad and Luciani, World Energy Production in 1913. All 1 years in the series have a source figure.
+In Azerbaijan, coal production comes from Etemad and Luciani, World Energy Production in 1913. The only year in the series has a source figure.
 
 ### Sources
 
