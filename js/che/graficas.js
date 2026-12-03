@@ -123,10 +123,10 @@ export function procedenciaHTML(f, ficha) {
     h += `<br><span style="opacity:.72">${cf ? cf.corta : ed[0] || ''}${ed[1] ? ' · ' + limpiaRef(ed[1]) : ''}${f.imp[4] ? ' · ' + limpiaRef(f.imp[4]) : ''}</span>`;
   }
   if (f.lo != null && f.hi != null) h += `<br><span style="opacity:.8">${t('Margen', 'Range')}: ${fmt(f.lo)} – ${fmt(f.hi)}</span>`;
-  // las notas de trabajo con códigos internos llegan ya sustituidas por la construcción con una línea neutra (en
-  // español en los datos; aquí, en el idioma de la página)
-  const nr = C?.nota_en_revision, n0 = f.n >= 0 && ficha?.notas?.[f.n];
-  const nota = nr && n0 === nr.es ? t(nr.es, nr.en) : n0;
+  // notas públicas de las bases, en el idioma de la página: la construcción deja la española en «notas» y la inglesa en
+  // «notas_en», con el mismo índice. Sin «notas_en» (datos viejos), la línea neutra en español se traduce aquí.
+  const nr = C?.nota_en_revision, n0 = f.n >= 0 && ficha?.notas?.[f.n], n1 = f.n >= 0 && ficha?.notas_en?.[f.n];
+  const nota = n1 ? t(n0, n1) : nr && n0 === nr.es ? t(nr.es, nr.en) : n0;
   if (nota) h += `<br><span style="opacity:.6;font-size:11.5px">${t('Detalle técnico', 'Technical detail')}: ${nota.length > 230 ? nota.slice(0, 230) + '…' : nota}</span>`;
   return h;
 }

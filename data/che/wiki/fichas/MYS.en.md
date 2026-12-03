@@ -516,6 +516,51 @@ From 1950 on, CHE uses the GCP's national figures, so CHE and the GCP coincide. 
 - Gap between two years with energy: CHE interpolates the CO₂ between two anchor years and in those years the database has no valid energy: 14 years (1915-1919 and 1925-1933), 38.3 Mt.
 - Gap inside this country's energy series in the database: 2 years (1963-1964), 13.1 Mt.
 
+### Why they differ: trade, double counting and GCP steps
+
+Before 1950, the GCP does not measure each country's energy consumption: it starts from the production printed by Etemad and Luciani and from Mitchell's trade figures, with stocks and bunkers set to zero, and it neither subtracts nor adds the trade of countries where Mitchell does not give it. From 1950 it uses the United Nations energy statistics. CHE starts instead from our apparent consumption: production plus imports minus exports, minus bunkers and stock changes, with the trade of the best available source for each country and year. This subsection splits, by fuel, how much of the difference between CHE and the GCP comes from the trade the GCP lacks, from bunkers and stocks, and from factors and other causes, and it points out the steps that the GCP's method leaves. The classes are deduced from the data: the GCP, converted to energy with CHE's factors, is compared with four readings of our energy for each year (production; production plus imports; production minus exports; and consumption with trade) and the closest one is kept.
+
+#### What the GCP counts before 1950
+
+| Period | Fuel | What the GCP counts | GCP/reading ratio | Mitchell has (years with energy) | CHE trade |
+|---|---|---|---|---|---|
+| 1930-1949 | Coal | Consumption with trade (production plus imports minus exports) | 1.21 | imports 0 of 4; exports 0 of 4 | imports: BGS, World Mineral Statistics (100 %); exports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Oil | Production, with no trade netted | 1.02 | imports 0 of 4; exports 1 of 4 | imports: BGS, World Mineral Statistics (100 %); exports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Gas | Production, with no trade netted | 1.00 | Mitchell has no gas trade | imports: BGS, World Mineral Statistics (100 %) |
+
+Each row says which reading of our energy best reproduces the GCP series in that stretch. «GCP/reading ratio» is the median ratio between the GCP and that reading with CHE's factors (one means it matches; the GCP's factors may differ by a few points from ours). «Mitchell has» counts the years with energy of its own in which the Mitchell capture used by CHE prints imports or exports for this country and fuel. «CHE trade» is the source that supplies the most energy to our imports and our exports in that stretch, with its weight.
+
+#### CHE's variation against the GCP and its causes
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Trade the GCP lacks (Mt) | Bunkers and stocks (Mt) | Factors and others (Mt) | Years without energy, splice and allocation (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1850-1899 | Coal | 22.2 | 0.707 | +21.5 | +3,042.4 | 0 | 0 | 0 | +21.5 |
+| 1850-1899 | Total | 22.2 | 0.707 | +21.5 | +3,042.4 | 0 | 0 | 0 | +21.5 |
+| 1900-1929 | Coal | 58.4 | 13.4 | +45.1 | +336.7 | 0 | 0 | 0 | +45.1 |
+| 1900-1929 | Oil | 9.97 | 17.9 | −7.91 | −44.2 | 0 | 0 | 0 | −7.91 |
+| 1900-1929 | Total | 68.4 | 31.3 | +37.2 | +118.9 | 0 | 0 | 0 | +37.2 |
+| 1930-1949 | Coal | 21.7 | 22.3 | −0.568 | −2.5 | 0 | −0.113 | −0.297 | −0.158 |
+| 1930-1949 | Oil | 31.2 | 11.2 | +20.1 | +179.4 | +11.0 | −4.50 | −0.036 | +13.6 |
+| 1930-1949 | Gas | 0.821 | 0 | +0.821 | - | +0.796 | 0 | 0 | +0.025 |
+| 1930-1949 | Total | 53.8 | 33.5 | +20.3 | +60.7 | +11.8 | −4.61 | −0.333 | +13.5 |
+
+The last four columns add up to the CHE − GCP difference. «Trade the GCP lacks» is our production plus imports minus exports against what the GCP counts, according to the class in the previous table; if the class cannot be told apart, trade is not attributed and goes to «factors and others». «Bunkers and stocks» is our apparent consumption minus that sum, only where the database has the three flows. «Factors and others» is what is left in the years with energy: the difference in factors, production or territory, and the consumption that the database does not break down into flows. «Years without energy, splice and allocation» gathers the years in which CHE has CO₂ without energy for the country and the allocations and chaining of the splice with the GCP.
+
+#### What explains each large difference
+
+- 1850-1899, coal: CHE gives 22.2 Mt and the GCP 0.707 Mt, 3,042.4 % above. CHE has no energy of its own for Malaysia's coal in this whole stretch: its CO₂ comes from an allocation or a chaining, and the previous section gives the reason year by year. By part: years without energy, splice and allocation +21.5 Mt.
+- 1900-1929, coal: CHE gives 58.4 Mt and the GCP 13.4 Mt, 336.7 % above. CHE has no energy of its own for Malaysia's coal in this whole stretch: its CO₂ comes from an allocation or a chaining, and the previous section gives the reason year by year. By part: years without energy, splice and allocation +45.1 Mt.
+- 1900-1929, oil: CHE gives 9.97 Mt and the GCP 17.9 Mt, 44.2 % below. CHE has no energy of its own for Malaysia's oil in this whole stretch: its CO₂ comes from an allocation or a chaining, and the previous section gives the reason year by year. By part: years without energy, splice and allocation −7.91 Mt.
+- 1930-1949, oil: CHE gives 31.2 Mt and the GCP 11.2 Mt, 179.4 % above. The GCP counts as oil consumption of Malaysia all of its production, because its trade source, Mitchell, does not give this country's imports in most years; we add the imports printed in BGS, World Mineral Statistics (100 %), and that is why our oil CO₂ is 179.4 % above the GCP. By part: years without energy, splice and allocation +13.6 Mt and trade the GCP lacks +11.0 Mt.
+- 1930-1949, gas: CHE gives 0.821 Mt and the GCP gives nothing. The GCP counts as gas consumption of Malaysia its production, which is nil, because its trade source, Mitchell, does not give this country's imports in most years; we add the imports printed in BGS, World Mineral Statistics (100 %). By part: trade the GCP lacks +0.796 Mt.
+
+#### GCP steps
+
+- Oil: between 1949 and 1950 the GCP goes from 0.179 Mt to 3.64 Mt (+1,932.3 %). Our energy changes by +6.2 % between those two years.
+- Total: between 1949 and 1950 the GCP goes from 1.22 Mt to 4.13 Mt (+238.5 %).
+- Oil: between 1950 and 1951 the GCP goes from 3.64 Mt to 4.95 Mt (+36.0 %). Our energy changes by +48.7 % between those two years.
+- Total: between 1950 and 1951 the GCP goes from 4.13 Mt to 5.45 Mt (+32.0 %).
+
 ### Sources of this section
 
 GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.

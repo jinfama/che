@@ -455,6 +455,52 @@ From 1950 on, CHE uses the GCP's national figures, so CHE and the GCP coincide. 
 - The energy exists for a historical territory larger than this country (USSR) and has not been split to today's country; CHE's CO₂ is split using the GCP's national shares of each year: 7 years (1919-1925), 2.65 Mt.
 - Gap between two years with energy: CHE interpolates the CO₂ between two anchor years and in those years the database has no valid energy: 8 years (1830-1833, 1850, 1858, and 1917-1918), 1.19 Mt.
 
+### Why they differ: trade, double counting and GCP steps
+
+Before 1950, the GCP does not measure each country's energy consumption: it starts from the production printed by Etemad and Luciani and from Mitchell's trade figures, with stocks and bunkers set to zero, and it neither subtracts nor adds the trade of countries where Mitchell does not give it. From 1950 it uses the United Nations energy statistics. CHE starts instead from our apparent consumption: production plus imports minus exports, minus bunkers and stock changes, with the trade of the best available source for each country and year. This subsection splits, by fuel, how much of the difference between CHE and the GCP comes from the trade the GCP lacks, from bunkers and stocks, and from factors and other causes, and it points out the steps that the GCP's method leaves. The classes are deduced from the data: the GCP, converted to energy with CHE's factors, is compared with four readings of our energy for each year (production; production plus imports; production minus exports; and consumption with trade) and the closest one is kept.
+
+#### What the GCP counts before 1950
+
+| Period | Fuel | What the GCP counts | GCP/reading ratio | Mitchell has (years with energy) | CHE trade |
+|---|---|---|---|---|---|
+| 1900-1929 | Coal | Matches neither production nor consumption (territory or another cause) | - | imports 0 of 4; exports 0 of 4 | imports: BGS, World Mineral Statistics (53 %); exports: BGS, World Mineral Statistics (100 %) |
+| 1900-1929 | Oil | Matches neither production nor consumption (territory or another cause) | - | imports 0 of 2; exports 0 of 2 | imports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Coal | Matches neither production nor consumption (territory or another cause) | - | imports 0 of 20; exports 0 of 20 | imports: BGS, World Mineral Statistics (100 %); exports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Oil | Matches neither production nor consumption (territory or another cause) | - | imports 0 of 20; exports 0 of 20 | imports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Gas | Cannot be told apart: trade is small relative to use | 0.85 | Mitchell has no gas trade | - |
+
+Each row says which reading of our energy best reproduces the GCP series in that stretch. «GCP/reading ratio» is the median ratio between the GCP and that reading with CHE's factors (one means it matches; the GCP's factors may differ by a few points from ours). «Mitchell has» counts the years with energy of its own in which the Mitchell capture used by CHE prints imports or exports for this country and fuel. «CHE trade» is the source that supplies the most energy to our imports and our exports in that stretch, with its weight.
+
+#### CHE's variation against the GCP and its causes
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Trade the GCP lacks (Mt) | Bunkers and stocks (Mt) | Factors and others (Mt) | Years without energy, splice and allocation (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1800-1849 | Coal | 0.001 | 0.001 | 0 | −1.2 | 0 | 0 | 0 | 0 |
+| 1800-1849 | Total | 0.001 | 0.001 | 0 | −1.2 | 0 | 0 | 0 | 0 |
+| 1850-1899 | Coal | 4.79 | 5.90 | −1.12 | −18.9 | 0 | 0 | 0 | −1.12 |
+| 1850-1899 | Oil | 1.08 | 1.23 | −0.155 | −12.6 | 0 | 0 | 0 | −0.155 |
+| 1850-1899 | Total | 5.87 | 7.14 | −1.27 | −17.8 | 0 | 0 | 0 | −1.27 |
+| 1900-1929 | Coal | 17.4 | 20.4 | −3.02 | −14.8 | 0 | −0.198 | −1.10 | −1.72 |
+| 1900-1929 | Oil | 3.48 | 3.93 | −0.457 | −11.6 | 0 | 0 | −0.134 | −0.323 |
+| 1900-1929 | Gas | 0.004 | 0.004 | 0 | +9.8 | 0 | 0 | 0 | 0 |
+| 1900-1929 | Total | 20.9 | 24.3 | −3.47 | −14.3 | 0 | −0.198 | −1.23 | −2.04 |
+| 1930-1949 | Coal | 67.2 | 62.7 | +4.55 | +7.3 | 0 | −0.370 | +0.287 | +4.63 |
+| 1930-1949 | Oil | 7.64 | 9.38 | −1.74 | −18.5 | 0 | −0.043 | −3.18 | +1.48 |
+| 1930-1949 | Gas | 0.099 | 0.087 | +0.011 | +13.0 | 0 | 0 | +0.010 | +0.001 |
+| 1930-1949 | Total | 75.0 | 72.2 | +2.82 | +3.9 | 0 | −0.413 | −2.88 | +6.11 |
+
+The last four columns add up to the CHE − GCP difference. «Trade the GCP lacks» is our production plus imports minus exports against what the GCP counts, according to the class in the previous table; if the class cannot be told apart, trade is not attributed and goes to «factors and others». «Bunkers and stocks» is our apparent consumption minus that sum, only where the database has the three flows. «Factors and others» is what is left in the years with energy: the difference in factors, production or territory, and the consumption that the database does not break down into flows. «Years without energy, splice and allocation» gathers the years in which CHE has CO₂ without energy for the country and the allocations and chaining of the splice with the GCP.
+
+#### What explains each large difference
+
+- 1850-1899, coal: CHE gives 4.79 Mt and the GCP 5.90 Mt, 18.9 % below. CHE has no energy of its own for Estonia's coal in this whole stretch: its CO₂ comes from an allocation or a chaining, and the previous section gives the reason year by year. By part: years without energy, splice and allocation −1.12 Mt.
+- 1900-1929, coal: CHE gives 17.4 Mt and the GCP 20.4 Mt, 14.8 % below. The GCP matches neither the production nor the consumption of Estonia's coal (the best reading is, on average, 47 % away): the most likely cause is the territory each series covers, not trade. By part: years without energy, splice and allocation −1.72 Mt and factors and other causes −1.10 Mt.
+- 1930-1949, oil: CHE gives 7.64 Mt and the GCP 9.38 Mt, 18.5 % below. The GCP matches neither the production nor the consumption of Estonia's oil (the best reading is, on average, 66 % away): the most likely cause is the territory each series covers, not trade. By part: factors and other causes −3.18 Mt and years without energy, splice and allocation +1.48 Mt.
+
+#### GCP steps
+
+There are no GCP steps for Estonia to explain: neither at the switch to the United Nations statistics in 1950 nor in the years when Mitchell starts or stops giving trade.
+
 ### Sources of this section
 
 GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.

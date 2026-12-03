@@ -89,7 +89,7 @@ async function pintarFicha(iso) {
   const cargando = document.createElement('p'); cargando.className = 'cargando envoltura'; cargando.textContent = t('Cargando la ficha…', 'Loading…');
   caja.append(cargando);
   const [core, det] = await Promise.all([cargar(`paises/${iso}.json`), cargar(`paises/${iso}.det.json`).catch(() => null)]);
-  const F = { ...core, notas: det?.notas || [], unidades: det?.unidades || [], ediciones: det?.ediciones || [] };
+  const F = { ...core, notas: det?.notas || [], notas_en: det?.notas_en || null, unidades: det?.unidades || [], ediciones: det?.ediciones || [] };
   const S = {};
   for (const [k, s] of Object.entries(core.series)) S[k] = filas({ ...s, imp: det?.imp?.[k] });
   const lab = (k) => (core.series[k] ? t(core.series[k].es, core.series[k].en) : k);

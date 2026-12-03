@@ -433,6 +433,47 @@ Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden.
 - La energía existe para un territorio histórico mayor que este país (Europa centro-oriental) y no se ha repartido al país de hoy; el CO₂ de CHE sí se reparte con las cuotas nacionales del GCP de cada año: 25 años (1885 y 1890-1913), 3,03 Mt.
 - El CO₂ de CHE sale de encadenar hacia atrás la variación del GCP, porque la base no tiene energía de este país ni de su unidad hasta años después: un año (1919), 0,510 Mt.
 
+### Por qué difieren: comercio, doble cómputo y saltos del GCP
+
+Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la producción que imprimen Etemad y Luciani y de las cifras de comercio de Mitchell, con las existencias y los búnkeres a cero, y no resta ni suma el comercio de los países en los que Mitchell no lo trae. Desde 1950 usa las estadísticas de energía de la ONU. CHE parte, en cambio, de nuestro consumo aparente: producción más importación menos exportación, menos búnkeres y existencias, con el comercio de la mejor fuente disponible de cada país y año. Esta subsección separa, por combustible, cuánto de la diferencia entre CHE y el GCP viene del comercio que el GCP no tiene, de los búnkeres y las existencias, y de los factores y otras causas, y señala los saltos que deja el método del GCP. Las clases se deducen de los datos: se compara el GCP, pasado a energía con los factores de CHE, con cuatro lecturas de nuestra energía de cada año (la producción; la producción más la importación; la producción menos la exportación; y el consumo con comercio) y se queda la que más se le parece.
+
+#### Qué cuenta el GCP antes de 1950
+
+| Periodo | Combustible | Qué cuenta el GCP | Razón GCP/lectura | Mitchell trae (años con energía) | Comercio de CHE |
+|---|---|---|---|---|---|
+| 1930-1949 | Carbón | No casa con producción ni consumo (territorio u otra causa) | - | importación 0 de 3; exportación 0 de 3 | - |
+| 1930-1949 | Petróleo | No casa con producción ni consumo (territorio u otra causa) | - | importación 0 de 3; exportación 0 de 3 | - |
+
+Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
+
+#### Variación de CHE frente al GCP y sus causas
+
+| Periodo | Combustible | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Comercio que el GCP no tiene (Mt) | Búnkeres y existencias (Mt) | Factores y otras (Mt) | Años sin energía, empalme y reparto (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1850-1899 | Carbón | 0,426 | 0,530 | −0,104 | −19,5 | 0 | 0 | 0 | −0,104 |
+| 1850-1899 | Total | 0,426 | 0,530 | −0,104 | −19,5 | 0 | 0 | 0 | −0,104 |
+| 1900-1929 | Carbón | 10,3 | 11,4 | −1,04 | −9,2 | 0 | 0 | 0 | −1,04 |
+| 1900-1929 | Petróleo | 1,49 | 3,74 | −2,25 | −60,3 | 0 | 0 | 0 | −2,25 |
+| 1900-1929 | Gas | 0,006 | 0,006 | 0 | 0,0 | 0 | 0 | 0 | 0 |
+| 1900-1929 | Total | 11,8 | 15,1 | −3,30 | −21,8 | 0 | 0 | 0 | −3,30 |
+| 1930-1949 | Carbón | 19,5 | 15,4 | +4,05 | +26,3 | 0 | 0 | −3,76 | +7,81 |
+| 1930-1949 | Petróleo | 6,38 | 4,71 | +1,68 | +35,6 | 0 | 0 | +0,703 | +0,972 |
+| 1930-1949 | Gas | 0,149 | 0,149 | 0 | 0,0 | 0 | 0 | 0 | 0 |
+| 1930-1949 | Total | 26,0 | 20,3 | +5,73 | +28,3 | 0 | 0 | −3,06 | +8,78 |
+
+Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
+
+#### Qué explica cada diferencia grande
+
+- 1900-1929, petróleo: CHE da 1,49 Mt y el GCP 3,74 Mt, un 60,3 % por debajo. CHE no tiene energía propia de petróleo de Croacia en todo este tramo: su CO₂ sale de un reparto o de un encadenado, y la sección anterior da el motivo año a año. Por partes: años sin energía, empalme y reparto −2,25 Mt.
+- 1930-1949, carbón: CHE da 19,5 Mt y el GCP 15,4 Mt, un 26,3 % por encima. El GCP no casa con la producción ni con el consumo de carbón de Croacia (la mejor lectura queda, de media, un 299 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: años sin energía, empalme y reparto +7,81 Mt y factores y otras causas −3,76 Mt.
+- 1930-1949, petróleo: CHE da 6,38 Mt y el GCP 4,71 Mt, un 35,6 % por encima. El GCP no casa con la producción ni con el consumo de petróleo de Croacia (la mejor lectura queda, de media, un 114 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: años sin energía, empalme y reparto +0,972 Mt y factores y otras causas +0,703 Mt.
+
+#### Saltos del GCP
+
+- Carbón: entre 1949 y 1950 el GCP pasa de 1,90 Mt a 1,02 Mt (−46,4 %). Nuestra energía varía un +14,1 % entre esos dos años.
+- Petróleo: entre 1949 y 1950 el GCP pasa de 0,283 Mt a 1,37 Mt (+383,9 %). Nuestra energía varía un +29,5 % entre esos dos años.
+
 ### Fuentes de la sección
 
 GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licencia: CC BY 4.0, se cita la fuente. CHE: Comparative Historical Emissions, v1 (candidata sin sello), CO₂ de combustibles fósiles por país y año. Energía: la serie sellada de combustibles fósiles históricos de esta ficha.

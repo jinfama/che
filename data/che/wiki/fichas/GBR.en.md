@@ -201,12 +201,12 @@ For each work the method, the primary sources, the territory, the basis and the 
 
 **Etemad and Luciani (1991), World Energy Production 1800-1985.**
 
-- Method and primary sources: not read in the study; the work's notes are not in what was read (earlier study by the fossil-fuels unit, 14 Oct 2026, as quoted in the study's baseline). It is in the base: its production figures for the United Kingdom, printed in thousand metric tons, run from 1800 to 1985, and the CHE series chooses them in 4 years.
-- Territory: United Kingdom (in 1800, Great Britain, according to the base's territory). Basis: metric tons. Years: those of the base, from 1800. The unit's earlier study saw that its figures before 1830 lie below Flinn's and grouped them in a low family (earlier study by the fossil-fuels unit, 14 Oct 2026, as quoted in the study's baseline).
+- Method and primary sources: not read in the study; the work's notes are not in what was read (earlier study by the fossil-fuels unit, as quoted in the study's baseline). It is in the base: its production figures for the United Kingdom, printed in thousand metric tons, run from 1800 to 1985, and the CHE series chooses them in 4 years.
+- Territory: United Kingdom (in 1800, Great Britain, according to the base's territory). Basis: metric tons. Years: those of the base, from 1800. The unit's earlier study saw that its figures before 1830 lie below Flinn's and grouped them in a low family (earlier study by the fossil-fuels unit, as quoted in the study's baseline).
 
 **Mohr and colleagues (2015), "Projection of world fossil fuels by country".**
 
-- Method and primary sources: not read; the publisher places an anti-robot challenge and it has to be downloaded from the browser (state-of-the-art study on British coal, version 0.1). The unit's earlier study saw that its parts give Great Britain and not the United Kingdom, with zeros for Ireland until 1877 that are not real zeros, and that before 1854 they are straight stretches between years ending in 5, with a level 20 % to 28 % below Flinn (earlier study by the fossil-fuels unit, 14 Oct 2026, as quoted in the study's baseline).
+- Method and primary sources: not read; the publisher places an anti-robot challenge and it has to be downloaded from the browser (state-of-the-art study on British coal, version 0.1). The unit's earlier study saw that its parts give Great Britain and not the United Kingdom, with zeros for Ireland until 1877 that are not real zeros, and that before 1854 they are straight stretches between years ending in 5, with a level 20 % to 28 % below Flinn (earlier study by the fossil-fuels unit, as quoted in the study's baseline).
 - In the base: the layer has no figure from this source for the coal of the United Kingdom or of Great Britain; it has only the zeros of Ireland within the United Kingdom, from 1800 to 1920, of which the series uses 23.
 
 ### The base's series, from the nineteenth to the twenty-first century
@@ -350,7 +350,7 @@ These are the stretches of the CHE series for United Kingdom coal, by flow: cons
 | 2024 | Observed, rescaled to splice with the next source | EIA, International Energy Statistics |
 
 
-Between 1829 and 1830 CHE's production changes source, from Etemad and Luciani, World Energy Production to Mitchell, International Historical Statistics (earlier reading), and rises 24.9 %. In an earlier version of the series, the unit's earlier study attributed the drop of 1829 to a failure in the chain of sources (earlier study by the fossil-fuels unit, 14 Oct 2026, as quoted in the study's baseline); the Warde and Aire and Calder series rise between 1829 and 1830, which is compatible with treating it as an artefact, although it is not a direct check of national production (Warde 2007, p. 120; Zylberberg 2014, p. 276). Before 1800 the base has no production figure, and between 1800 and 1830 the years 1804-1814 are missing; the eighteenth century is outside the series.
+Between 1829 and 1830 CHE's production changes source, from Etemad and Luciani, World Energy Production to Mitchell, International Historical Statistics (earlier reading), and rises 24.9 %. In an earlier version of the series, the unit's earlier study attributed the drop of 1829 to a failure in the chain of sources (earlier study by the fossil-fuels unit, as quoted in the study's baseline); the Warde and Aire and Calder series rise between 1829 and 1830, which is compatible with treating it as an artefact, although it is not a direct check of national production (Warde 2007, p. 120; Zylberberg 2014, p. 276). Before 1800 the base has no production figure, and between 1800 and 1830 the years 1804-1814 are missing; the eighteenth century is outside the series.
 
 ### Sources of the base and why they are chosen or not
 
@@ -896,6 +896,57 @@ No difference by period and fuel exceeds 10 % with more than 1.0 Mt.
 66 years have fuel CO₂ in CHE and no apparent-consumption energy for this country in the database; they add up to 1,373 Mt of CHE CO₂, between 1750 and 1815. By reason:
 
 - CHE's CO₂ comes from chaining the GCP's variation backwards, because the database has no energy for this country or its unit until later years: 66 years (1750-1815), 1,373 Mt.
+
+### Why they differ: trade, double counting and GCP steps
+
+Before 1950, the GCP does not measure each country's energy consumption: it starts from the production printed by Etemad and Luciani and from Mitchell's trade figures, with stocks and bunkers set to zero, and it neither subtracts nor adds the trade of countries where Mitchell does not give it. From 1950 it uses the United Nations energy statistics. CHE starts instead from our apparent consumption: production plus imports minus exports, minus bunkers and stock changes, with the trade of the best available source for each country and year. This subsection splits, by fuel, how much of the difference between CHE and the GCP comes from the trade the GCP lacks, from bunkers and stocks, and from factors and other causes, and it points out the steps that the GCP's method leaves. The classes are deduced from the data: the GCP, converted to energy with CHE's factors, is compared with four readings of our energy for each year (production; production plus imports; production minus exports; and consumption with trade) and the closest one is kept.
+
+#### What the GCP counts before 1950
+
+| Period | Fuel | What the GCP counts | GCP/reading ratio | Mitchell has (years with energy) | CHE trade |
+|---|---|---|---|---|---|
+| 1800-1849 | Coal | Cannot be told apart: trade is small relative to use | 0.87 | imports 0 of 34; exports 34 of 34 | exports: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Coal | Consumption with trade (production plus imports minus exports) | 0.99 | imports 0 of 50; exports 50 of 50 | exports: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Oil | Consumption with trade (production plus imports minus exports) | 1.01 | imports 21 of 21; exports 0 of 21 | imports: Mitchell, International Historical Statistics (100 %) |
+| 1900-1929 | Coal | Consumption with trade (production plus imports minus exports) | 0.96 | imports 0 of 30; exports 30 of 30 | imports: BGS, World Mineral Statistics (100 %); exports: BGS, World Mineral Statistics (52 %) |
+| 1900-1929 | Oil | Consumption with trade (production plus imports minus exports) | 1.02 | imports 30 of 30; exports 10 of 30 | imports: Mitchell, International Historical Statistics (58 %); exports: Mitchell, International Historical Statistics (51 %) |
+| 1900-1929 | Gas | The GCP gives no CO₂ and CHE does | - | Mitchell has no gas trade | - |
+| 1930-1949 | Coal | Consumption with trade (production plus imports minus exports) | 1.00 | imports 0 of 20; exports 20 of 20 | imports: BGS, World Mineral Statistics (100 %); exports: BGS, World Mineral Statistics (93 %) |
+| 1930-1949 | Oil | Consumption with trade (production plus imports minus exports) | 0.90 | imports 20 of 20; exports 20 of 20 | imports: BGS, World Mineral Statistics (100 %); exports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Gas | Cannot be told apart: trade is small relative to use | 0.88 | Mitchell has no gas trade | - |
+
+Each row says which reading of our energy best reproduces the GCP series in that stretch. «GCP/reading ratio» is the median ratio between the GCP and that reading with CHE's factors (one means it matches; the GCP's factors may differ by a few points from ours). «Mitchell has» counts the years with energy of its own in which the Mitchell capture used by CHE prints imports or exports for this country and fuel. «CHE trade» is the source that supplies the most energy to our imports and our exports in that stretch, with its weight.
+
+#### CHE's variation against the GCP and its causes
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Trade the GCP lacks (Mt) | Bunkers and stocks (Mt) | Factors and others (Mt) | Years without energy, splice and allocation (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1750-1799 | Coal | 804.9 | 754.9 | +50.0 | +6.6 | 0 | 0 | 0 | +50.0 |
+| 1750-1799 | Total | 804.9 | 754.9 | +50.0 | +6.6 | 0 | 0 | 0 | +50.0 |
+| 1800-1849 | Coal | 3,192 | 2,835 | +357.3 | +12.6 | 0 | −13.9 | +411.0 | −39.8 |
+| 1800-1849 | Total | 3,192 | 2,835 | +357.3 | +12.6 | 0 | −13.9 | +411.0 | −39.8 |
+| 1850-1899 | Coal | 13,151 | 12,709 | +442.6 | +3.5 | 0 | −682.4 | +959.1 | +166.0 |
+| 1850-1899 | Oil | 31.0 | 31.8 | −0.812 | −2.6 | 0 | −0.731 | −0.280 | +0.199 |
+| 1850-1899 | Total | 13,182 | 12,740 | +441.8 | +3.5 | 0 | −683.2 | +958.8 | +166.2 |
+| 1900-1929 | Coal | 12,689 | 13,285 | −595.4 | −4.5 | 0 | −1,371 | +661.3 | +114.5 |
+| 1900-1929 | Oil | 263.1 | 274.2 | −11.1 | −4.1 | 0 | −37.0 | +24.9 | +0.995 |
+| 1900-1929 | Gas | 0.001 | 0 | +0.001 | - | 0 | 0 | +0.001 | 0 |
+| 1900-1929 | Total | 12,953 | 13,559 | −606.5 | −4.5 | 0 | −1,408 | +686.1 | +115.5 |
+| 1930-1949 | Coal | 8,543 | 8,748 | −205.2 | −2.3 | 0 | −489.5 | +390.6 | −106.3 |
+| 1930-1949 | Oil | 678.2 | 611.4 | +66.8 | +10.9 | 0 | −50.6 | +140.2 | −22.8 |
+| 1930-1949 | Gas | 0.007 | 0.011 | −0.004 | −39.4 | 0 | 0 | −0.002 | −0.003 |
+| 1930-1949 | Total | 9,222 | 9,360 | −138.4 | −1.5 | 0 | −540.1 | +530.8 | −129.0 |
+
+The last four columns add up to the CHE − GCP difference. «Trade the GCP lacks» is our production plus imports minus exports against what the GCP counts, according to the class in the previous table; if the class cannot be told apart, trade is not attributed and goes to «factors and others». «Bunkers and stocks» is our apparent consumption minus that sum, only where the database has the three flows. «Factors and others» is what is left in the years with energy: the difference in factors, production or territory, and the consumption that the database does not break down into flows. «Years without energy, splice and allocation» gathers the years in which CHE has CO₂ without energy for the country and the allocations and chaining of the splice with the GCP.
+
+#### What explains each large difference
+
+- 1800-1849, coal: CHE gives 3,192 Mt and the GCP 2,835 Mt, 12.6 % above. The GCP matches both the production and the consumption of United Kingdom's coal, because trade is small relative to use, so the difference cannot be attributed to trade. By part: factors and other causes +411.0 Mt. According to the GCP's source label, this series does not come only from CDIAC but from «GCP».
+- 1930-1949, oil: CHE gives 678.2 Mt and the GCP 611.4 Mt, 10.9 % above. The GCP counts as oil consumption of United Kingdom its production plus imports minus exports. The GCP does count trade, so the difference does not come from there but from factors and other causes +140.2 Mt. According to the GCP's source label, this series does not come only from CDIAC but from «GCP».
+
+#### GCP steps
+
+- Oil: between 1950 and 1951 the GCP goes from 42.4 Mt to 53.9 Mt (+27.3 %). Our energy changes by +28.1 % between those two years.
 
 ### Sources of this section
 

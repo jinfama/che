@@ -228,8 +228,15 @@ const REGLA_GAN = {
   primap_shape_bridged_gap: t('en un hueco entre cifras de cabezas, sigue la forma de PRIMAP-hist', 'in a gap between head figures, it follows the PRIMAP-hist shape'),
   anchor_1961_from_heads_growth: t('el nivel de 1961 se enlaza con el crecimiento de las cabezas', 'the 1961 level is linked with head growth'),
 };
+// la nota pública inglesa de la base de emisiones dice la regla en palabras («rule: livestock heads observed»); la nota de
+// trabajo la daba con su clave («rule heads_observed»)
+const REGLA_GAN_EN = {
+  'livestock heads observed': 'heads_observed', 'livestock heads interpolated': 'heads_interpolated',
+  'PRIMAP shape before the first year': 'primap_shape_before_first', 'PRIMAP shape bridged over a gap': 'primap_shape_bridged_gap',
+  'anchor of 1961 from the growth of the heads': 'anchor_1961_from_heads_growth',
+};
 function reglaGanado(x) {
-  const r = (x.match(/rule (\w+)/) || [])[1];
+  const r = REGLA_GAN_EN[(x.match(/rule: ([^;.]+)/) || [])[1]?.trim()] || (x.match(/rule (\w+)/) || [])[1];
   let s = REGLA_GAN[r] || '';
   const m = x.match(/observed heads: (\d+) species, (\d+) % of the 1961 CH4 weights/);
   if (s && m && r === 'heads_observed') s += t(` (${m[1]} especies con cifra, que pesan el ${m[2]} % del CH4 de 1961)`, ` (${m[1]} species with figures, weighing ${m[2]} % of 1961 CH4)`);
@@ -253,7 +260,9 @@ function notaAFOLU(clave, f, x) {
   return etiquetaMetodo(f.m);
 }
 function notaPublica(clave, f, det) {
-  const x = f.n >= 0 ? det?.notas?.[f.n] || '' : '';
+  // las reglas de abajo leen la nota en inglés: la pública de emisiones en «notas_en»; las de PIB e IDH, que la base
+  // escribe en inglés, van iguales en las dos listas
+  const x = f.n >= 0 ? det?.notas_en?.[f.n] || det?.notas?.[f.n] || '' : '';
   if (clave === 'pib_pc') return x ? notaPIB(x) : '';
   if (['idh', 'idha', 'vida', 'escuela'].includes(clave)) return x ? notaIDH(x) : '';
   if (/^(co2|ch4|n2o)_/.test(clave)) return notaAFOLU(clave, f, x);
@@ -421,7 +430,9 @@ function fichaHTML(md) {
   const tabla = (rows) => {
     const celdas = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
     const [cab, , ...cuerpo] = rows;
-    const num = (c) => /^-?[\d.,\s]+$/.test(c);
+    // cifras con signo (+51,9, −799,5), intervalos (6,22-6,42) y el guion de «sin cifra», alineados a la derecha; los
+    // periodos (1750-1799) no
+    const num = (c) => (/^[−+-]?[\d.,\s]+(?:\s*[-–]\s*[\d.,]+)?$/.test(c) && !/^\d{4}\s*[-–]\s*\d{4}$/.test(c)) || c === '-' || c === '—';
     return `<div class="tabla-desliza"><table class="che"><thead><tr>${celdas(cab).map((c) => `<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${cuerpo.map((r) => `<tr>${celdas(r).map((c) => `<td${num(c) ? ' class="n"' : ''}>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   const out = [];
@@ -434,7 +445,10 @@ function fichaHTML(md) {
     if (tab) { out.push(tabla(tab)); tab = null; }
     if ((m = s.match(/^#\s+(.*)/))) { cierra(); return; }
     if ((m = s.match(/^##\s+(.*)/))) { cierra(); if (abierto) out.push('</div></details>'); out.push(`<details><summary>${inl(m[1])}</summary><div class="cuerpo">`); abierto = true; return; }
-    if ((m = s.match(/^#{3,}\s+(.*)/))) { cierra(); out.push(`<h5>${inl(m[1])}</h5>`); return; }
+    // ### apartado (rótulo en versalitas) y #### subapartado (rótulo en negrita, más pequeño que el apartado), como
+    // «Correcciones que hacemos: el doble cómputo…» › «La prueba»
+    if ((m = s.match(/^###\s+(.*)/))) { cierra(); out.push(`<h5>${inl(m[1])}</h5>`); return; }
+    if ((m = s.match(/^#{4,}\s+(.*)/))) { cierra(); out.push(`<h6>${inl(m[1])}</h6>`); return; }
     if ((m = s.match(/^[-*]\s+(.*)/))) { if (!lista) { out.push('<ul>'); lista = true; } out.push(`<li>${inl(m[1])}</li>`); return; }
     if (!s) { if (lista) { out.push('</ul>'); lista = false; } return; }
     if (lista) { out.push('</ul>'); lista = false; }
@@ -443,6 +457,21 @@ function fichaHTML(md) {
   cierra();
   if (abierto) out.push('</div></details>');
   return out.join('');
+}
+
+// recuadro del doble cómputo del GCP con frases de la ficha del mundo (sus cifras no se escriben a mano): el titular es
+// la primera frase de «### Correcciones que hacemos…» hasta los dos puntos; las cifras, el primer párrafo de
+// «#### Cuánto pesa». Si la ficha cambia esos rótulos, no hay recuadro.
+function resumenDoble(md) {
+  const parrafo = (re) => {
+    const m = md.match(re);
+    const p = m ? (md.slice(m.index + m[0].length).trimStart().split(/\n\s*\n/)[0] || '').trim() : '';
+    return /^[#|-]/.test(p) ? '' : p.replace(/\s*\n\s*/g, ' ');
+  };
+  const intro = parrafo(/^###\s+(?:Correcciones que hacemos|Corrections we make)\b.*$/m);
+  const cifras = parrafo(/^####\s+(?:Cuánto pesa|How much it weighs)\b.*$/m);
+  const k = intro.indexOf(': ');
+  return k > 0 && cifras ? { titular: `${intro.slice(0, k)}.`, cifras } : null;
 }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════
@@ -1706,6 +1735,12 @@ async function parteGeneral(cont) {
   const detEhp = docsEhp.flatMap(([iso, d]) => (d?.comparacion_ehp?.periodos || []).filter((r) => r.n_anios > 0 && r.razon_mediana != null).map((r) => ({ ...r, iso })));
   // países donde la propia ficha avisa de que el consumo publicado del proyecto entra en cifras de CHE
   const noIndep = docsEhp.filter(([, d]) => (d?.bloques_es || []).some((b) => /no son independientes/.test(b.contenido_es || ''))).map(([iso]) => nombrePais(iso));
+  // ficha del mundo (WLD) de la wiki de fósiles: por qué difieren CHE y el GCP en el mundo, con el doble cómputo de
+  // Europa central. Se pinta como la ficha escrita de un país, y el recuadro la resume con sus propias frases.
+  const mdMundo = await fetch(`data/che/wiki/fichas/WLD.${EN ? 'en' : 'es'}.md`).then((r) => (r.ok ? r.text() : null)).catch(() => null);
+  const wldMD = mdMundo ? limpiaFicha(mdMundo) : null;
+  const doble = wldMD ? resumenDoble(wldMD) : null;
+  const tituloMundo = (wldMD?.match(/^#\s+(.+)$/m) || [])[1] || t('Ficha del mundo', 'World sheet');
   cont.innerHTML = `${cabParte(t('general: lo que vale para todos los países', 'general: what applies to every country'), t(`Una regla gobierna todo el proyecto: cada cifra dice de dónde sale. Si se leyó en una fuente, se dice en cuál; si se estimó, con qué método; si no hay dato, queda un hueco, nunca un cero inventado. La energía fósil sale de la base de combustibles fósiles históricos del proyecto (versión 2.1.0), con más de treinta fuentes y ${fmt(CIF.celdas_fuente_fosiles, 0)} cifras de fuente, todas en petajulios de poder calorífico inferior.`, `One rule governs the whole project: every figure says where it comes from. If it was read in a source, the source is named; if it was estimated, the method is given; if there is no figure, a gap is left, never an invented zero. Fossil energy comes from the project's historical fossil fuels dataset (version 2.1.0), with over thirty sources and ${fmt(CIF.celdas_fuente_fosiles, 0)} source figures, all in petajoules of net calorific value.`), secs)}
     ${secH('g1', 1, t('Cómo leer cada cifra', 'How to read every figure'))}
     <div class="tabla-desliza"><table class="che estados"><thead><tr><th>${t('Etiqueta', 'Label')}</th><th>${t('Dibujo', 'Drawing')}</th><th>${t('Qué quiere decir', 'What it means')}</th></tr></thead><tbody>
@@ -1721,9 +1756,10 @@ async function parteGeneral(cont) {
       ${figura({ id: 'g-mco2', titulo: t('CO2 fósil antes de 1950: CHE y el GCP', 'Fossil CO2 before 1950: CHE and GCP'), sub: t('Suma de los países con cifra en las dos bases ese año (al menos cinco). Mt CO2.', 'Sum of countries with a figure in both datasets that year (at least five). Mt CO2.') })}
       ${figura({ id: 'g-mch4', titulo: t('CH4 del ganado: CHE y PRIMAP-hist', 'Livestock CH4: CHE and PRIMAP-hist'), sub: t('Suma de los países con cifra nueva de CHE, 1850-1960. Mt CH4.', 'Sum of countries with a new CHE figure, 1850-1960. Mt CH4.') })}
     </div>
-    <div class="caja-hallazgo"><p><b>${t('El Global Carbon Project cuenta dos veces parte de Europa central antes de 1919.', 'The Global Carbon Project counts part of Central Europe twice before 1919.')}</b></p>
-      <p>${t('La Alta Silesia va en Alemania y también en Polonia: la serie de Polonia del GCP casa con la producción de Polonia del Congreso, Galitzia y toda la Alta Silesia prusiana, con un error medio del 0,7 % en los 27 años de 1887 a 1913 en que se puede comprobar con la estadística minera impresa de la Alta Silesia. Las tierras checas van en Austria hasta 1916 y también en Chequia y Eslovaquia; las notas de Etemad y Luciani (pp. 97, 100, 117 y 119) dicen que su Austria las incluye. En 1913 lo contado dos veces suma entre 146 y 156 Mt de CO2, el 4,1-4,4 % del total mundial del GCP. Afecta a la Silesia de 1800 a 1918 (y, con menos seguridad, a 1920-1921) y a las tierras checas de 1860 a 1915.', 'Upper Silesia is in Germany and also in Poland: the GCP series for Poland matches the output of Congress Poland, Galicia and all of Prussian Upper Silesia, with a mean error of 0.7% over the 27 years from 1887 to 1913 that can be checked against the printed mining statistics of Upper Silesia. The Czech lands are in Austria until 1916 and also in Czechia and Slovakia; the notes of Etemad and Luciani (pp. 97, 100, 117 and 119) say their Austria includes them. In 1913 the double-counted part adds up to 146-156 Mt CO2, 4.1-4.4% of the GCP world total. It affects Silesia from 1800 to 1918 (and, less certainly, 1920-1921) and the Czech lands from 1860 to 1915.')}</p>
-      <p>${t('El total de CHE no lo arrastra, porque sale de su propia energía. Las cuotas de Polonia, Alemania, Austria y Chequia antes de 1919 sí salen torcidas en esta versión, porque se reparten con las del GCP; se corrigen en la siguiente.', 'The CHE total does not carry it, because it comes from CHE\'s own energy. The shares of Poland, Germany, Austria and Czechia before 1919 are skewed in this version, because they are split with the GCP\'s; they are corrected in the next one.')}</p></div>
+    ${doble ? `<div class="caja-hallazgo"><p><b>${esc(doble.titular)}</b></p>
+      <p>${esc(doble.cifras)} <a href="#wld-doble" class="a-wld">${t('Lo explica la ficha del mundo, abajo.', 'The world sheet below explains it.')}</a></p></div>` : ''}
+    ${wldMD ? `<details class="wiki-pais" id="wld" open><summary>${esc(tituloMundo)}</summary>${fichaHTML(wldMD)}</details>`
+    : `<div class="caja-pendiente">${t('La ficha del mundo está por completar.', 'The world sheet is still to be completed.')}</div>`}
     ${secH('g5', 4, t('CHE frente a las series de los historiadores de la energía', 'CHE against the energy historians\' series'))}
     ${presentaEhp()}
     ${detEhp.length ? `<figure class="grafica"><p class="g-titulo">${t(`Razón mediana CHE ÷ Energy History Project, en ${new Set(detEhp.map((r) => r.iso)).size} países`, `Median ratio CHE ÷ Energy History Project, in ${new Set(detEhp.map((r) => r.iso)).size} countries`)}</p>
@@ -1733,6 +1769,18 @@ async function parteGeneral(cont) {
     ${secH('g4', 5, t('Responsabilidad histórica: muchas medidas', 'Historical responsibility: many measures'))}
     <div id="g-resp"></div>`;
   enlazaIndice(cont);
+  // ficha del mundo: abierto el resumen; el enlace del recuadro abre la sección de emisiones y baja a las correcciones
+  const wld = cont.querySelector('#wld');
+  wld?.querySelector('details')?.setAttribute('open', '');
+  const hDoble = wld && [...wld.querySelectorAll('h5')].find((h) => /^(Correcciones|Corrections)\b/.test(h.textContent));
+  if (hDoble) hDoble.id = 'wld-doble';
+  cont.querySelector('.a-wld')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!hDoble) return wld?.scrollIntoView({ block: 'start' });
+    wld.open = true;
+    hDoble.closest('details').open = true;
+    hDoble.scrollIntoView({ block: 'start' });
+  });
   if (detEhp.length) grafEhpGeneral(document.getElementById('g-ehp-gen'), document.getElementById('ley-ehp-gen'), detEhp);
   const cmpCapa = (cmp, ys, i) => ys.map((y) => ({ y, v: cmp[y][i], e: i === 0 ? 'est' : 'pub', s: '', m: '' }));
   const dibM = (id, cmp, ys, refLabel, unidad) => {

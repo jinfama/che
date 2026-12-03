@@ -567,6 +567,56 @@ Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden.
 - El CO₂ de CHE sale de encadenar hacia atrás la variación del GCP, porque la base no tiene energía de este país ni de su unidad hasta años después: un año (1919), 3,85 Mt.
 - Hueco entre dos años con energía: CHE interpola el CO₂ entre dos años de anclaje y en esos años la base no tiene energía válida: un año (1918), 2,99 Mt.
 
+### Por qué difieren: comercio, doble cómputo y saltos del GCP
+
+Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la producción que imprimen Etemad y Luciani y de las cifras de comercio de Mitchell, con las existencias y los búnkeres a cero, y no resta ni suma el comercio de los países en los que Mitchell no lo trae. Desde 1950 usa las estadísticas de energía de la ONU. CHE parte, en cambio, de nuestro consumo aparente: producción más importación menos exportación, menos búnkeres y existencias, con el comercio de la mejor fuente disponible de cada país y año. Esta subsección separa, por combustible, cuánto de la diferencia entre CHE y el GCP viene del comercio que el GCP no tiene, de los búnkeres y las existencias, y de los factores y otras causas, y señala los saltos que deja el método del GCP. Las clases se deducen de los datos: se compara el GCP, pasado a energía con los factores de CHE, con cuatro lecturas de nuestra energía de cada año (la producción; la producción más la importación; la producción menos la exportación; y el consumo con comercio) y se queda la que más se le parece.
+
+#### Qué cuenta el GCP antes de 1950
+
+| Periodo | Combustible | Qué cuenta el GCP | Razón GCP/lectura | Mitchell trae (años con energía) | Comercio de CHE |
+|---|---|---|---|---|---|
+| 1850-1899 | Carbón | No casa con producción ni consumo (territorio u otra causa) | - | importación 18 de 40; exportación 0 de 40 | importación: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Petróleo | Producción, sin restar comercio | 1,03 | importación 0 de 39; exportación 17 de 39 | exportación: Mitchell, International Historical Statistics (100 %) |
+| 1900-1929 | Carbón | Consumo con comercio (producción más importación menos exportación) | 0,96 | importación 21 de 28; exportación 0 de 28 | importación: Mitchell, International Historical Statistics (78 %); exportación: BGS, World Mineral Statistics (60 %) |
+| 1900-1929 | Petróleo | Producción, sin restar comercio | 1,03 | importación 0 de 28; exportación 25 de 28 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (65 %) |
+| 1930-1949 | Carbón | No se distingue: el comercio pesa poco frente al uso | 1,14 | importación 9 de 17; exportación 0 de 17 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Petróleo | Producción, sin restar comercio | 1,00 | importación 0 de 20; exportación 9 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+
+Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
+
+#### Variación de CHE frente al GCP y sus causas
+
+| Periodo | Combustible | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Comercio que el GCP no tiene (Mt) | Búnkeres y existencias (Mt) | Factores y otras (Mt) | Años sin energía, empalme y reparto (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1850-1899 | Carbón | 9,67 | 12,0 | −2,33 | −19,4 | 0 | 0 | +5,43 | −7,75 |
+| 1850-1899 | Petróleo | 3,69 | 4,52 | −0,827 | −18,3 | −1,73 | 0 | −0,578 | +1,48 |
+| 1850-1899 | Total | 13,4 | 16,5 | −3,15 | −19,1 | −1,73 | 0 | +4,85 | −6,27 |
+| 1900-1929 | Carbón | 37,8 | 45,9 | −8,04 | −17,5 | 0 | −2,02 | +0,278 | −6,30 |
+| 1900-1929 | Petróleo | 95,9 | 141,2 | −45,3 | −32,1 | −56,8 | −2,18 | −5,80 | +19,5 |
+| 1900-1929 | Gas | 7,14 | 7,14 | 0 | 0,0 | 0 | 0 | 0 | 0 |
+| 1900-1929 | Total | 140,9 | 194,2 | −53,3 | −27,4 | −56,8 | −4,21 | −5,52 | +13,2 |
+| 1930-1949 | Carbón | 50,9 | 52,4 | −1,43 | −2,7 | 0 | −0,892 | −6,12 | +5,58 |
+| 1930-1949 | Petróleo | 118,3 | 368,2 | −249,8 | −67,9 | −243,4 | −6,20 | −0,708 | +0,507 |
+| 1930-1949 | Gas | 62,7 | 62,7 | 0 | 0,0 | 0 | 0 | 0 | 0 |
+| 1930-1949 | Total | 231,9 | 483,2 | −251,3 | −52,0 | −243,4 | −7,09 | −6,83 | +6,09 |
+
+Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
+
+#### Qué explica cada diferencia grande
+
+- 1850-1899, carbón: CHE da 9,67 Mt y el GCP 12,0 Mt, un 19,4 % por debajo. El GCP no casa con la producción ni con el consumo de carbón de Rumanía (la mejor lectura queda, de media, un 133 % lejos): la causa más probable es el territorio que cubre cada serie, no el comercio. Por partes: años sin energía, empalme y reparto −7,75 Mt y factores y otras causas +5,43 Mt.
+- 1850-1899, petróleo: CHE da 3,69 Mt y el GCP 4,52 Mt, un 18,3 % por debajo. El GCP cuenta como consumo de petróleo de Rumanía toda su producción, porque su fuente de comercio, Mitchell, no trae la exportación de este país en la mayoría de los años; nosotros restamos la exportación impresa en Mitchell, International Historical Statistics (100 %), y por eso nuestro CO₂ de petróleo queda un 18,3 % por debajo del GCP. Por partes: comercio que el GCP no tiene −1,73 Mt y años sin energía, empalme y reparto +1,48 Mt.
+- 1900-1929, carbón: CHE da 37,8 Mt y el GCP 45,9 Mt, un 17,5 % por debajo. El GCP cuenta como consumo de carbón de Rumanía su producción más la importación menos la exportación. El GCP sí cuenta el comercio, así que la diferencia no viene de ahí sino de años sin energía, empalme y reparto −6,30 Mt.
+- 1900-1929, petróleo: CHE da 95,9 Mt y el GCP 141,2 Mt, un 32,1 % por debajo. El GCP cuenta como consumo de petróleo de Rumanía toda su producción, aunque la captura de Mitchell que usa CHE trae la exportación en 25 de 28 años y el GCP no la resta; nosotros restamos la exportación impresa en BGS, World Mineral Statistics (65 %), y por eso nuestro CO₂ de petróleo queda un 32,1 % por debajo del GCP. Por partes: comercio que el GCP no tiene −56,8 Mt.
+- 1930-1949, petróleo: CHE da 118,3 Mt y el GCP 368,2 Mt, un 67,9 % por debajo. El GCP cuenta como consumo de petróleo de Rumanía toda su producción, porque su fuente de comercio, Mitchell, no trae la exportación de este país en la mayoría de los años; nosotros restamos la exportación impresa en BGS, World Mineral Statistics (100 %), y por eso nuestro CO₂ de petróleo queda un 67,9 % por debajo del GCP. Por partes: comercio que el GCP no tiene −243,4 Mt.
+
+#### Saltos del GCP
+
+- Carbón: entre 1948 y 1949 el GCP pasa de 6,24 Mt a 0 Mt (−100,0 %). Nuestra energía no permite comparar esos dos años.
+- Gas: entre 1948 y 1949 el GCP pasa de 4,18 Mt a 8,42 Mt (+101,2 %). Nuestra energía no permite comparar esos dos años.
+- Carbón: el GCP no tiene cifra en 1949 y da 6,72 Mt en 1950. Nuestra energía no permite comparar esos dos años.
+- Petróleo: entre 1949 y 1950 el GCP pasa de 14,4 Mt a 6,43 Mt (−55,4 %). Nuestra energía varía un +16,6 % entre esos dos años.
+
 ### Fuentes de la sección
 
 GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licencia: CC BY 4.0, se cita la fuente. CHE: Comparative Historical Emissions, v1 (candidata sin sello), CO₂ de combustibles fósiles por país y año. Energía: la serie sellada de combustibles fósiles históricos de esta ficha.

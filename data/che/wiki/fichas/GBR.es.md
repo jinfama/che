@@ -201,12 +201,12 @@ Para cada obra se da el método, las fuentes primarias, el territorio, la base y
 
 **Etemad y Luciani (1991), World Energy Production 1800-1985.**
 
-- Método y fuentes primarias: no leído en el estudio; las notas de la obra no están en lo leído (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio). Está en la base: sus cifras de producción del Reino Unido, impresas en miles de toneladas métricas, van de 1800 a 1985, y la serie de CHE las elige en 4 años.
-- Territorio: Reino Unido (en 1800, Gran Bretaña, según el territorio de la base). Base: toneladas métricas. Años: los de la base, desde 1800. El estudio previo de la unidad vio que sus cifras antes de 1830 quedan por debajo de las de Flinn y las agrupó en una familia baja (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio).
+- Método y fuentes primarias: no leído en el estudio; las notas de la obra no están en lo leído (estudio previo de la unidad de fósiles, según la línea base del estudio). Está en la base: sus cifras de producción del Reino Unido, impresas en miles de toneladas métricas, van de 1800 a 1985, y la serie de CHE las elige en 4 años.
+- Territorio: Reino Unido (en 1800, Gran Bretaña, según el territorio de la base). Base: toneladas métricas. Años: los de la base, desde 1800. El estudio previo de la unidad vio que sus cifras antes de 1830 quedan por debajo de las de Flinn y las agrupó en una familia baja (estudio previo de la unidad de fósiles, según la línea base del estudio).
 
 **Mohr y colaboradores (2015), «Projection of world fossil fuels by country».**
 
-- Método y fuentes primarias: no leído; el editor pone un desafío antirrobots y hay que bajarlo desde el navegador (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). El estudio previo de la unidad vio que sus partes dan Gran Bretaña y no el Reino Unido, con ceros de Irlanda hasta 1877 que no son ceros reales, y que antes de 1854 son tramos rectos entre años acabados en 5, con un nivel de un 20 % a un 28 % por debajo de Flinn (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio).
+- Método y fuentes primarias: no leído; el editor pone un desafío antirrobots y hay que bajarlo desde el navegador (estudio del estado de la cuestión sobre el carbón británico, versión 0.1). El estudio previo de la unidad vio que sus partes dan Gran Bretaña y no el Reino Unido, con ceros de Irlanda hasta 1877 que no son ceros reales, y que antes de 1854 son tramos rectos entre años acabados en 5, con un nivel de un 20 % a un 28 % por debajo de Flinn (estudio previo de la unidad de fósiles, según la línea base del estudio).
 - En la base: la capa no tiene ninguna cifra de esta fuente para el carbón del Reino Unido ni de Gran Bretaña; solo tiene los ceros de Irlanda dentro del Reino Unido, de 1800 a 1920, de los que la serie usa 23.
 
 ### Las series de la base, del siglo XIX al siglo XXI
@@ -350,7 +350,7 @@ Estos son los tramos de la serie de CHE para el carbón del Reino Unido, por flu
 | 2024 | Observado, reescalado para empalmar con la fuente siguiente | EIA, International Energy Statistics |
 
 
-Entre 1829 y 1830 la producción de CHE cambia de fuente, de Etemad y Luciani, World Energy Production a Mitchell, International Historical Statistics (lectura anterior), y sube un 24,9 %. En una versión anterior de la serie, el estudio previo de la unidad atribuyó la caída de 1829 a un fallo de la cadena de fuentes (estudio previo de la unidad de fósiles, 14-oct-2026, según la línea base del estudio); las series de Warde y de la Aire and Calder suben entre 1829 y 1830, lo que es compatible con tratarla como un artefacto, aunque no es una comprobación directa de la producción nacional (Warde 2007, p. 120; Zylberberg 2014, p. 276). Antes de 1800 la base no tiene cifra de producción, y entre 1800 y 1830 le faltan los años 1804-1814; el siglo XVIII queda fuera de la serie.
+Entre 1829 y 1830 la producción de CHE cambia de fuente, de Etemad y Luciani, World Energy Production a Mitchell, International Historical Statistics (lectura anterior), y sube un 24,9 %. En una versión anterior de la serie, el estudio previo de la unidad atribuyó la caída de 1829 a un fallo de la cadena de fuentes (estudio previo de la unidad de fósiles, según la línea base del estudio); las series de Warde y de la Aire and Calder suben entre 1829 y 1830, lo que es compatible con tratarla como un artefacto, aunque no es una comprobación directa de la producción nacional (Warde 2007, p. 120; Zylberberg 2014, p. 276). Antes de 1800 la base no tiene cifra de producción, y entre 1800 y 1830 le faltan los años 1804-1814; el siglo XVIII queda fuera de la serie.
 
 ### Fuentes de la base y por qué se eligen o no
 
@@ -896,6 +896,57 @@ Ninguna diferencia por periodo y combustible pasa del 10 % con más de 1,0 Mt.
 66 años tienen CO₂ de combustibles en CHE y ninguna energía de consumo aparente de este país en la base; suman 1.373 Mt de CO₂ de CHE, entre 1750 y 1815. Por motivo:
 
 - El CO₂ de CHE sale de encadenar hacia atrás la variación del GCP, porque la base no tiene energía de este país ni de su unidad hasta años después: 66 años (1750-1815), 1.373 Mt.
+
+### Por qué difieren: comercio, doble cómputo y saltos del GCP
+
+Antes de 1950, el GCP no mide el consumo de energía de cada país: parte de la producción que imprimen Etemad y Luciani y de las cifras de comercio de Mitchell, con las existencias y los búnkeres a cero, y no resta ni suma el comercio de los países en los que Mitchell no lo trae. Desde 1950 usa las estadísticas de energía de la ONU. CHE parte, en cambio, de nuestro consumo aparente: producción más importación menos exportación, menos búnkeres y existencias, con el comercio de la mejor fuente disponible de cada país y año. Esta subsección separa, por combustible, cuánto de la diferencia entre CHE y el GCP viene del comercio que el GCP no tiene, de los búnkeres y las existencias, y de los factores y otras causas, y señala los saltos que deja el método del GCP. Las clases se deducen de los datos: se compara el GCP, pasado a energía con los factores de CHE, con cuatro lecturas de nuestra energía de cada año (la producción; la producción más la importación; la producción menos la exportación; y el consumo con comercio) y se queda la que más se le parece.
+
+#### Qué cuenta el GCP antes de 1950
+
+| Periodo | Combustible | Qué cuenta el GCP | Razón GCP/lectura | Mitchell trae (años con energía) | Comercio de CHE |
+|---|---|---|---|---|---|
+| 1800-1849 | Carbón | No se distingue: el comercio pesa poco frente al uso | 0,87 | importación 0 de 34; exportación 34 de 34 | exportación: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Carbón | Consumo con comercio (producción más importación menos exportación) | 0,99 | importación 0 de 50; exportación 50 de 50 | exportación: Mitchell, International Historical Statistics (100 %) |
+| 1850-1899 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 1,01 | importación 21 de 21; exportación 0 de 21 | importación: Mitchell, International Historical Statistics (100 %) |
+| 1900-1929 | Carbón | Consumo con comercio (producción más importación menos exportación) | 0,96 | importación 0 de 30; exportación 30 de 30 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (52 %) |
+| 1900-1929 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 1,02 | importación 30 de 30; exportación 10 de 30 | importación: Mitchell, International Historical Statistics (58 %); exportación: Mitchell, International Historical Statistics (51 %) |
+| 1900-1929 | Gas | El GCP no da CO₂ y CHE sí | - | Mitchell no trae comercio de gas | - |
+| 1930-1949 | Carbón | Consumo con comercio (producción más importación menos exportación) | 1,00 | importación 0 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (93 %) |
+| 1930-1949 | Petróleo | Consumo con comercio (producción más importación menos exportación) | 0,90 | importación 20 de 20; exportación 20 de 20 | importación: BGS, World Mineral Statistics (100 %); exportación: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Gas | No se distingue: el comercio pesa poco frente al uso | 0,88 | Mitchell no trae comercio de gas | - |
+
+Cada fila dice qué lectura de nuestra energía reproduce mejor la serie del GCP en ese tramo. «Razón GCP/lectura» es la razón mediana entre el GCP y esa lectura con los factores de CHE (uno significa que coincide; los factores del GCP pueden diferir unos puntos de los nuestros). «Mitchell trae» cuenta los años con energía propia en los que la captura de Mitchell que usa CHE imprime importación o exportación de este país y combustible. «Comercio de CHE» es la fuente que más energía pone en nuestra importación y nuestra exportación de ese tramo, con su peso.
+
+#### Variación de CHE frente al GCP y sus causas
+
+| Periodo | Combustible | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Comercio que el GCP no tiene (Mt) | Búnkeres y existencias (Mt) | Factores y otras (Mt) | Años sin energía, empalme y reparto (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1750-1799 | Carbón | 804,9 | 754,9 | +50,0 | +6,6 | 0 | 0 | 0 | +50,0 |
+| 1750-1799 | Total | 804,9 | 754,9 | +50,0 | +6,6 | 0 | 0 | 0 | +50,0 |
+| 1800-1849 | Carbón | 3.192 | 2.835 | +357,3 | +12,6 | 0 | −13,9 | +411,0 | −39,8 |
+| 1800-1849 | Total | 3.192 | 2.835 | +357,3 | +12,6 | 0 | −13,9 | +411,0 | −39,8 |
+| 1850-1899 | Carbón | 13.151 | 12.709 | +442,6 | +3,5 | 0 | −682,4 | +959,1 | +166,0 |
+| 1850-1899 | Petróleo | 31,0 | 31,8 | −0,812 | −2,6 | 0 | −0,731 | −0,280 | +0,199 |
+| 1850-1899 | Total | 13.182 | 12.740 | +441,8 | +3,5 | 0 | −683,2 | +958,8 | +166,2 |
+| 1900-1929 | Carbón | 12.689 | 13.285 | −595,4 | −4,5 | 0 | −1.371 | +661,3 | +114,5 |
+| 1900-1929 | Petróleo | 263,1 | 274,2 | −11,1 | −4,1 | 0 | −37,0 | +24,9 | +0,995 |
+| 1900-1929 | Gas | 0,001 | 0 | +0,001 | - | 0 | 0 | +0,001 | 0 |
+| 1900-1929 | Total | 12.953 | 13.559 | −606,5 | −4,5 | 0 | −1.408 | +686,1 | +115,5 |
+| 1930-1949 | Carbón | 8.543 | 8.748 | −205,2 | −2,3 | 0 | −489,5 | +390,6 | −106,3 |
+| 1930-1949 | Petróleo | 678,2 | 611,4 | +66,8 | +10,9 | 0 | −50,6 | +140,2 | −22,8 |
+| 1930-1949 | Gas | 0,007 | 0,011 | −0,004 | −39,4 | 0 | 0 | −0,002 | −0,003 |
+| 1930-1949 | Total | 9.222 | 9.360 | −138,4 | −1,5 | 0 | −540,1 | +530,8 | −129,0 |
+
+Las cuatro últimas columnas suman la diferencia CHE − GCP. «Comercio que el GCP no tiene» es nuestra producción más importación menos exportación frente a lo que el GCP cuenta, según la clase de la tabla anterior; si la clase no se distingue, el comercio no se atribuye y va a «factores y otras». «Búnkeres y existencias» es nuestro consumo aparente menos esa suma, solo donde la base trae los tres flujos. «Factores y otras» es lo que queda en los años con energía: la diferencia de factores, de producción o de territorio, y el consumo que la base no desglosa en flujos. «Años sin energía, empalme y reparto» recoge los años en que CHE tiene CO₂ sin energía del país y los repartos y encadenados del empalme con el GCP.
+
+#### Qué explica cada diferencia grande
+
+- 1800-1849, carbón: CHE da 3.192 Mt y el GCP 2.835 Mt, un 12,6 % por encima. El GCP casa a la vez con la producción y con el consumo de carbón de Reino Unido, porque el comercio pesa poco frente al uso, y por eso la diferencia no se puede atribuir al comercio. Por partes: factores y otras causas +411,0 Mt. Según la etiqueta de fuente del GCP, esta serie no sale solo de CDIAC sino de «GCP».
+- 1930-1949, petróleo: CHE da 678,2 Mt y el GCP 611,4 Mt, un 10,9 % por encima. El GCP cuenta como consumo de petróleo de Reino Unido su producción más la importación menos la exportación. El GCP sí cuenta el comercio, así que la diferencia no viene de ahí sino de factores y otras causas +140,2 Mt. Según la etiqueta de fuente del GCP, esta serie no sale solo de CDIAC sino de «GCP».
+
+#### Saltos del GCP
+
+- Petróleo: entre 1950 y 1951 el GCP pasa de 42,4 Mt a 53,9 Mt (+27,3 %). Nuestra energía varía un +28,1 % entre esos dos años.
 
 ### Fuentes de la sección
 

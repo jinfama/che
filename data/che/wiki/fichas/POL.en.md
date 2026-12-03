@@ -481,6 +481,158 @@ No difference by period and fuel exceeds 10 % with more than 1.0 Mt.
 - Gap between two years with energy: CHE interpolates the CO₂ between two anchor years and in those years the database has no valid energy: 34 years (1820-1850, 1858, and 1917-1918), 241.2 Mt.
 - CHE's CO₂ comes from chaining the GCP's variation backwards, because the database has no energy for this country or its unit until later years: 17 years (1800-1815 and 1919), 14.0 Mt.
 
+### Why they differ: trade, double counting and GCP steps
+
+Before 1950, the GCP does not measure each country's energy consumption: it starts from the production printed by Etemad and Luciani and from Mitchell's trade figures, with stocks and bunkers set to zero, and it neither subtracts nor adds the trade of countries where Mitchell does not give it. From 1950 it uses the United Nations energy statistics. CHE starts instead from our apparent consumption: production plus imports minus exports, minus bunkers and stock changes, with the trade of the best available source for each country and year. This subsection splits, by fuel, how much of the difference between CHE and the GCP comes from the trade the GCP lacks, from bunkers and stocks, and from factors and other causes, and it points out the steps that the GCP's method leaves. The classes are deduced from the data: the GCP, converted to energy with CHE's factors, is compared with four readings of our energy for each year (production; production plus imports; production minus exports; and consumption with trade) and the closest one is kept.
+
+#### What the GCP counts before 1950
+
+| Period | Fuel | What the GCP counts | GCP/reading ratio | Mitchell has (years with energy) | CHE trade |
+|---|---|---|---|---|---|
+| 1900-1929 | Coal | Matches neither production nor consumption (territory or another cause) and double counting in central Europe (see below) | - | imports 10 of 10; exports 10 of 10 | imports: BGS, World Mineral Statistics (71 %); exports: BGS, World Mineral Statistics (80 %) |
+| 1900-1929 | Oil | Consumption with trade (production plus imports minus exports) | 1.11 | imports 9 of 10; exports 10 of 10 | imports: BGS, World Mineral Statistics (98 %); exports: BGS, World Mineral Statistics (90 %) |
+| 1930-1949 | Coal | Consumption with trade (production plus imports minus exports) | 1.01 | imports 11 of 20; exports 12 of 20 | imports: BGS, World Mineral Statistics (88 %); exports: BGS, World Mineral Statistics (86 %) |
+| 1930-1949 | Oil | Consumption with trade (production plus imports minus exports) | 1.07 | imports 8 of 20; exports 8 of 20 | imports: Mitchell, International Historical Statistics (51 %); exports: BGS, World Mineral Statistics (100 %) |
+
+Each row says which reading of our energy best reproduces the GCP series in that stretch. «GCP/reading ratio» is the median ratio between the GCP and that reading with CHE's factors (one means it matches; the GCP's factors may differ by a few points from ours). «Mitchell has» counts the years with energy of its own in which the Mitchell capture used by CHE prints imports or exports for this country and fuel. «CHE trade» is the source that supplies the most energy to our imports and our exports in that stretch, with its weight.
+
+#### CHE's variation against the GCP and its causes
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Trade the GCP lacks (Mt) | Bunkers and stocks (Mt) | Factors and others (Mt) | Years without energy, splice and allocation (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1800-1849 | Coal | 62.6 | 60.2 | +2.48 | +4.1 | 0 | 0 | 0 | +2.48 |
+| 1800-1849 | Total | 62.6 | 60.2 | +2.48 | +4.1 | 0 | 0 | 0 | +2.48 |
+| 1850-1899 | Coal | 992.5 | 1,204 | −211.3 | −17.6 | 0 | 0 | 0 | −211.3 |
+| 1850-1899 | Oil | 7.00 | 8.12 | −1.12 | −13.8 | 0 | 0 | 0 | −1.12 |
+| 1850-1899 | Total | 999.5 | 1,212 | −212.4 | −17.5 | 0 | 0 | 0 | −212.4 |
+| 1900-1929 | Coal | 1,812 | 2,243 | −430.8 | −19.2 | 0 | −17.6 | −108.1 | −305.1 |
+| 1900-1929 | Oil | 66.5 | 75.6 | −9.08 | −12.0 | 0 | +12.0 | −13.1 | −7.97 |
+| 1900-1929 | Gas | 6.15 | 6.15 | 0 | 0.0 | 0 | 0 | 0 | 0 |
+| 1900-1929 | Total | 1,885 | 2,325 | −439.9 | −18.9 | 0 | −5.62 | −121.2 | −313.1 |
+| 1930-1949 | Coal | 1,747 | 1,816 | −68.9 | −3.8 | 0 | −68.9 | +24.9 | −24.9 |
+| 1930-1949 | Oil | 24.2 | 25.4 | −1.25 | −4.9 | 0 | +11.5 | −12.3 | −0.432 |
+| 1930-1949 | Gas | 7.59 | 7.59 | 0 | 0.0 | 0 | 0 | 0 | 0 |
+| 1930-1949 | Total | 1,779 | 1,849 | −70.1 | −3.8 | 0 | −57.4 | +12.6 | −25.3 |
+
+The last four columns add up to the CHE − GCP difference. «Trade the GCP lacks» is our production plus imports minus exports against what the GCP counts, according to the class in the previous table; if the class cannot be told apart, trade is not attributed and goes to «factors and others». «Bunkers and stocks» is our apparent consumption minus that sum, only where the database has the three flows. «Factors and others» is what is left in the years with energy: the difference in factors, production or territory, and the consumption that the database does not break down into flows. «Years without energy, splice and allocation» gathers the years in which CHE has CO₂ without energy for the country and the allocations and chaining of the splice with the GCP.
+
+#### What explains each large difference
+
+- 1850-1899, coal: CHE gives 992.5 Mt and the GCP 1,204 Mt, 17.6 % below. CHE has no energy of its own for Poland's coal in this whole stretch: its CO₂ comes from an allocation or a chaining, and the previous section gives the reason year by year. By part: years without energy, splice and allocation −211.3 Mt.
+- 1850-1899, oil: CHE gives 7.00 Mt and the GCP 8.12 Mt, 13.8 % below. CHE has no energy of its own for Poland's oil in this whole stretch: its CO₂ comes from an allocation or a chaining, and the previous section gives the reason year by year. By part: years without energy, splice and allocation −1.12 Mt.
+- 1900-1929, coal: CHE gives 1,812 Mt and the GCP 2,243 Mt, 19.2 % below. The GCP matches neither the production nor the consumption of Poland's coal (the best reading is, on average, 42 % away): the most likely cause is the territory each series covers, not trade. By part: years without energy, splice and allocation −305.1 Mt and factors and other causes −108.1 Mt.
+- 1900-1929, oil: CHE gives 66.5 Mt and the GCP 75.6 Mt, 12.0 % below. The GCP counts as oil consumption of Poland its production plus imports minus exports. The GCP does count trade, so the difference does not come from there but from factors and other causes −13.1 Mt and bunkers and stocks +12.0 Mt.
+
+#### GCP steps
+
+There are no GCP steps for Poland to explain: neither at the switch to the United Nations statistics in 1950 nor in the years when Mitchell starts or stops giving trade.
+
+### Corrections we make: the GCP's double counting in central Europe
+
+Up to 1922 (up to 1916 for the Czech lands), the GCP counts part of central Europe's coal twice: the Poland series carries the whole of Prussian Upper Silesia, which the Germany series (the Reich) also carries, and the Austria series carries the Czech lands, which also count in the Czechia and Slovakia series. This is not a decision of the GCP but a consequence of how the source series are built: Etemad and Luciani print each country within the borders of its time and the GCP multiplies them by factors without splitting the territory. Because the GCP's world total is the sum of its countries, the copy passes into the total.
+
+In the GCP, the coal series of Poland carries the whole of Prussian Upper Silesia, plus western Galicia and the Russian part of Poland, from 1860, the first year the proof measures, to 1918, and again in 1920-1921, with the eastern part of Upper Silesia; the Germany series also carries it. In 1922 that eastern part moves from the Germany series to the Poland series and the copy ends.
+
+#### The proof
+
+The coal series of Poland in the GCP is, year after year, the hard-coal production printed by Etemad and Luciani multiplied by a constant: 2.149 t of CO₂ per t of hard coal, with no trade. The four parts of the Upper Silesian basin are printed in the Statistik der Oberschlesischen Berg- und Hüttenwerke and add up to the printed basin total in the 27 years read (1887-1913). Prussian Upper Silesia plus western Galicia plus the Russian part of Poland matches the GCP of Poland with a mean error of 0.7 % over those 27 years, and 24 of them fall within one percent. The readings «Congress Poland only» and «Congress plus Galicia» give only 14 % and 17 % of the GCP figure, and adding Austrian Silesia overshoots it by 20 %.
+
+For the Czech lands, the printed notes of Etemad and Luciani say that the Austria column includes Czechoslovakia up to 1916 and that the lignite of Bohemia, Moravia and Silesia is already in Austria's output.
+
+#### How much it weighs
+
+In 1913, the copy is 94.1 Mt of CO₂ for Upper Silesia and 52.3 to 61.9 Mt for the Czech lands: 146.4 to 156.0 Mt in all, 4.1 to 4.4 % of the GCP's world total (3,533 Mt).
+
+| Year | Upper Silesia (Mt) | Czech lands (Mt, range) | Total (Mt, range) | % of the GCP world total |
+|---|---|---|---|---|
+| 1870 | 15.7 | 6.22-6.42 | 21.9-22.1 | 4.1 |
+| 1880 | 23.2 | 19.9-20.6 | 43.2-43.8 | 5.0-5.1 |
+| 1890 | 36.2 | 11.0-34.5 | 47.2-70.7 | 3.6-5.4 |
+| 1900 | 53.3 | 23.6-44.6 | 76.9-97.9 | 3.9-5.0 |
+| 1910 | 74.0 | 51.0-54.9 | 125.1-129.0 | 4.1-4.2 |
+| 1913 | 94.1 | 52.3-61.9 | 146.4-156.0 | 4.1-4.4 |
+| 1914 | 80.4 | 42.9-56.4 | 123.3-136.8 | 3.8-4.3 |
+| 1915 | 82.5 | 30.6-56.3 | 113.1-138.8 | 3.6-4.4 |
+| 1916 | 90.4 | 0 | 90.4 | 2.7 |
+| 1918 | 85.9 | 0 | 85.9 | 2.4 |
+| 1919 | 0 | 0 | 0 | 0.0 |
+| 1920 | 51.2 | 0 | 51.2 | 1.4 |
+| 1921 | 48.0 | 0 | 48.0 | 1.5 |
+
+Between 1860 and 1921 the copy of Upper Silesia adds up to 2,483 Mt of CO₂ and that of the two zones together to 3,434 to 4,129 Mt. In 1919 there is no copy, because the Poland series almost disappears; it returns in 1920 and 1921 with the eastern part of Upper Silesia. The ranges for the Czech lands are bounds: the GCP of Czechia and Slovakia is larger than the production of Etemad and Luciani, probably because it carries imports of Silesian coal.
+
+#### This country's coal and the copy
+
+Coal of Poland: difference between CHE and the GCP and the part of the GCP series that the GCP also counts in another country, by period (Mt of CO₂ of the country itself).
+
+| Period | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Copy in this country's GCP (Mt) | Copy over the GCP's coal (%) | Affected years |
+|---|---|---|---|---|---|---|
+| 1850-1899 | 992.5 | 1,204 | −211.3 | 997.3 | 82.9 | 40 |
+| 1900-1929 | 1,812 | 2,243 | −430.8 | 1,485 | 66.2 | 21 |
+
+The copy is measured only from the first figure of the proof and for the affected years given in the last column; the difference with CHE is not all copy: the rest is the factors, trade and territory of the previous sections.
+
+#### GCP steps in those years
+
+GCP coal, in Mt of CO₂, from 1912 to 1923:
+
+| Year | Germany | Poland | Austria | Czechia | Slovakia |
+|---|---|---|---|---|---|
+| 1912 | 495.3 | 107.4 | 51.7 | 44.7 | 14.5 |
+| 1913 | 531.5 | 112.8 | 61.0 | 46.7 | 15.2 |
+| 1914 | 497.6 | 94.3 | 49.7 | 42.6 | 13.8 |
+| 1915 | 462.6 | 92.4 | 35.3 | 42.5 | 13.8 |
+| 1916 | 500.4 | 106.0 | 9.09 | 45.2 | 14.7 |
+| 1917 | 524.3 | 118.4 | 3.45 | 42.5 | 13.8 |
+| 1918 | 503.3 | 99.2 | 3.34 | 36.3 | 11.8 |
+| 1919 | 387.3 | 0.176 | 3.02 | 34.2 | 11.1 |
+| 1920 | 429.1 | 73.8 | 14.3 | 34.0 | 11.0 |
+| 1921 | 473.1 | 72.9 | 19.0 | 32.6 | 10.6 |
+| 1922 | 455.3 | 69.9 | 18.3 | 29.1 | 9.45 |
+| 1923 | 331.8 | 50.7 | 17.5 | 30.8 | 10.00 |
+
+Ratio between the GCP and our reading (production plus imports minus exports, with CHE's factors); a dash means that CHE has no energy for that country and year:
+
+| Year | Germany | Poland | Austria | Czechia | Slovakia |
+|---|---|---|---|---|---|
+| 1912 | 1.03 | - | 5.39 | 0.65 | 4.76 |
+| 1913 | 1.06 | - | 3.22 | 0.65 | 4.65 |
+| 1914 | 1.16 | - | 3.60 | 0.66 | 4.75 |
+| 1915 | 1.12 | - | 3.35 | 0.66 | 4.72 |
+| 1916 | 1.14 | - | 0.57 | 0.66 | 5.09 |
+| 1917 | 1.11 | - | 0.32 | 0.57 | 4.94 |
+| 1918 | 1.10 | - | 0.22 | 0.77 | 7.44 |
+| 1919 | 1.14 | 0.01 | 0.30 | 0.77 | 7.44 |
+| 1920 | 1.10 | 3.63 | 1.17 | 0.67 | 6.48 |
+| 1921 | 1.12 | 3.01 | 1.26 | 0.62 | 5.93 |
+| 1922 | 1.00 | 1.45 | 1.09 | 0.63 | 6.02 |
+| 1923 | 1.04 | 0.96 | 1.19 | 0.65 | 6.28 |
+
+- Austria, 1915-1916: the GCP goes from 35.3 Mt to 9.09 Mt (−74.3 %); this is the year the series loses the Czech lands.
+- Poland, 1918-1919: from 99.2 Mt to 0.176 Mt (−99.8 %); Etemad and Luciani print no hard coal for Poland in 1919.
+- Germany, 1918-1919: from 503.3 Mt to 387.3 Mt (−23.0 %).
+- Poland, 1919-1920: from 0.176 Mt to 73.8 Mt; the copy of the eastern part of Upper Silesia returns.
+- Poland, 1921-1922: from 72.9 Mt to 69.9 Mt (−4.1 %).
+- Germany, 1921-1922: from 473.1 Mt to 455.3 Mt (−3.7 %); in 1922 the eastern part of Upper Silesia moves from the Germany series to the Poland series.
+
+#### Does it reach today?
+
+The copy of Upper Silesia ends between 1921 and 1923: the ratio between the GCP of Poland and our reading falls from 3.0 in 1921 to 1.45 in 1922 and to 0.96 in 1923, and stays at a median of 0.96 between 1923 and 1938 (16 years with energy).
+
+The copy of the Czech lands ends in 1916: the ratio between the GCP of Austria and our reading goes from 3.4 in 1915 to 0.57 in 1916, and between 1920 and 1938 its median is 1.17 (19 years with energy).
+
+The double counting does not reach today: the copy of Upper Silesia ends around 1922 and that of the Czech lands in 1916. Since then the series of the five countries do not overlap, although each keeps the territorial steps seen above.
+
+#### How CHE avoids it
+
+In CHE the total does not carry the copy, because it comes from our energy: in 1913 the total of the central European block is 688.6 Mt of CO₂ from our energy times factors, against 880.1 Mt for the sum of the GCP series of its countries, a ratio of 0.78.
+
+In this version, the split among the countries of the region before 1919 still uses the GCP's shares, so Poland comes out somewhat low and Austria high: with today's borders, the coal of 1913 goes from 88.2 to 105.9 Mt of CO₂ in Poland and from 47.7 to 8.2 Mt in Austria. In the next version Upper Silesia counts in Poland and Bohemia in Czechia, and the split is made with our own energy figures.
+
+#### Sources of this subsection
+
+Etemad, Bouda; Luciani, Jean (1991). World Energy Production 1800-1985 / Production mondiale d'énergie 1800-1985. Librairie Droz, Ginebra. Statistik der Oberschlesischen Berg- und Hüttenwerke, volumes 1892 to 1913, basin series by part. Statistisches Jahrbuch für das Deutsche Reich, editions 1925 to 1927, coal production tables. Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Andrew, R. M. and Peters, G. P. (2026) and Andres, R. J. et al. (1999), for the GCP's method before 1950.
+
 ### Sources of this section
 
 GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.

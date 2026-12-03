@@ -288,6 +288,42 @@ From 1950 on, CHE uses the GCP's national figures, so CHE and the GCP coincide. 
 
 Every year with fuel CO₂ in CHE has energy for this country in the database.
 
+### Why they differ: trade, double counting and GCP steps
+
+Before 1950, the GCP does not measure each country's energy consumption: it starts from the production printed by Etemad and Luciani and from Mitchell's trade figures, with stocks and bunkers set to zero, and it neither subtracts nor adds the trade of countries where Mitchell does not give it. From 1950 it uses the United Nations energy statistics. CHE starts instead from our apparent consumption: production plus imports minus exports, minus bunkers and stock changes, with the trade of the best available source for each country and year. This subsection splits, by fuel, how much of the difference between CHE and the GCP comes from the trade the GCP lacks, from bunkers and stocks, and from factors and other causes, and it points out the steps that the GCP's method leaves. The classes are deduced from the data: the GCP, converted to energy with CHE's factors, is compared with four readings of our energy for each year (production; production plus imports; production minus exports; and consumption with trade) and the closest one is kept.
+
+#### What the GCP counts before 1950
+
+| Period | Fuel | What the GCP counts | GCP/reading ratio | Mitchell has (years with energy) | CHE trade |
+|---|---|---|---|---|---|
+| 1900-1929 | Coal | Production, with no trade netted | 1.00 | imports 0 of 8; exports 0 of 8 | imports: BGS, World Mineral Statistics (92 %) |
+| 1900-1929 | Oil | Production, with no trade netted | 1.00 | imports 0 of 8; exports 0 of 8 | imports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Coal | Production, with no trade netted | 1.00 | imports 0 of 20; exports 0 of 20 | imports: BGS, World Mineral Statistics (100 %) |
+| 1930-1949 | Oil | Production, with no trade netted | 1.00 | imports 0 of 20; exports 0 of 20 | imports: BGS, World Mineral Statistics (100 %) |
+
+Each row says which reading of our energy best reproduces the GCP series in that stretch. «GCP/reading ratio» is the median ratio between the GCP and that reading with CHE's factors (one means it matches; the GCP's factors may differ by a few points from ours). «Mitchell has» counts the years with energy of its own in which the Mitchell capture used by CHE prints imports or exports for this country and fuel. «CHE trade» is the source that supplies the most energy to our imports and our exports in that stretch, with its weight.
+
+#### CHE's variation against the GCP and its causes
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Trade the GCP lacks (Mt) | Bunkers and stocks (Mt) | Factors and others (Mt) | Years without energy, splice and allocation (Mt) |
+|---|---|---|---|---|---|---|---|---|---|
+| 1900-1929 | Coal | 0.021 | 0 | +0.021 | - | +0.021 | 0 | 0 | 0 |
+| 1900-1929 | Oil | 0.012 | 0 | +0.012 | - | +0.014 | 0 | −0.002 | 0 |
+| 1900-1929 | Total | 0.032 | 0 | +0.032 | - | +0.035 | 0 | −0.002 | 0 |
+| 1930-1949 | Coal | 0.019 | 0 | +0.019 | - | +0.019 | 0 | 0 | 0 |
+| 1930-1949 | Oil | 0.036 | 0 | +0.036 | - | +0.042 | 0 | −0.006 | 0 |
+| 1930-1949 | Total | 0.055 | 0 | +0.055 | - | +0.061 | 0 | −0.006 | 0 |
+
+The last four columns add up to the CHE − GCP difference. «Trade the GCP lacks» is our production plus imports minus exports against what the GCP counts, according to the class in the previous table; if the class cannot be told apart, trade is not attributed and goes to «factors and others». «Bunkers and stocks» is our apparent consumption minus that sum, only where the database has the three flows. «Factors and others» is what is left in the years with energy: the difference in factors, production or territory, and the consumption that the database does not break down into flows. «Years without energy, splice and allocation» gathers the years in which CHE has CO₂ without energy for the country and the allocations and chaining of the splice with the GCP.
+
+#### What explains each large difference
+
+No difference by fuel exceeds both 10 % and 0.5 Mt before the splice.
+
+#### GCP steps
+
+There are no GCP steps for Solomon Islands to explain: neither at the switch to the United Nations statistics in 1950 nor in the years when Mitchell starts or stops giving trade.
+
 ### Sources of this section
 
 GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.

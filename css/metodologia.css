@@ -164,6 +164,12 @@ details.wiki-pais details { border-top: 1px solid var(--linea); }
 details.wiki-pais details summary { cursor: pointer; padding: 8px 0; font: 700 17px/1.15 var(--slab); }
 details.wiki-pais .cuerpo { padding: 0 0 12px; }
 details.wiki-pais h5 { font: 600 11.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 4px; color: var(--gris); }
+/* apartado ### con subapartados #### debajo (emisiones frente al GCP): una raya lo separa del anterior */
+details.wiki-pais .cuerpo > h5:not(:first-child) { border-top: 1px solid var(--linea); padding-top: 12px; margin-top: 18px; color: var(--tinta); }
+/* subapartado (#### de la ficha), debajo de un apartado ###: «La prueba», «Cuánto pesa»… */
+details.wiki-pais h6 { font: 700 16px/1.25 var(--slab); margin: 14px 0 2px; color: var(--tinta); }
+details.wiki-pais h5 + h6 { margin-top: 6px; }
+details.wiki-pais h5, details.wiki-pais h6 { scroll-margin-top: calc(var(--nav) + 16px); }
 details.wiki-pais p, details.wiki-pais li { font-size: 14px; max-width: 86ch; }
 details.wiki-pais a { color: var(--azul-hondo); word-break: break-all; }
 
@@ -348,5 +354,6 @@ svg.rango { display: block; }
 .aviso-rev b { color: var(--naranja); margin-right: 4px; }
 
 /* hallazgo probado, en tono descriptivo (doble cómputo del GCP en Europa central; visto bueno del coordinador, 3-dic) */
-.caja-hallazgo { border-left: 4px solid var(--azul); background: #eef4fb; padding: 10px 14px; margin: 14px 0; max-width: 72ch; }
-.caja-hallazgo p { margin: 6px 0; }
+/* resumen corto (titular y una frase de cifras) de la ficha del mundo que va debajo */
+.caja-hallazgo { border-left: 4px solid var(--azul); background: #eef4fb; padding: 8px 14px; margin: 14px 0; max-width: 118ch; }
+.caja-hallazgo p { margin: 4px 0; max-width: none; }
