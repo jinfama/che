@@ -94,6 +94,8 @@ const MUNDO = 'mundo|World';
 const GRIS = '#8a8f98', GRIS_CLARO = '#c3c0b8';
 // media mundial de la base del IDH (IDH, AHDI, PNUD, esperanza de vida y escolaridad), copiada tal cual (mundo_idh.json)
 const MUNDO_IDH = await cargar('mundo_idh.json').catch(() => null);
+// densidad del mundo: población de los países con superficie ÷ su suma (mundo_pob.json, de la construcción)
+const MUNDO_POB = await cargar('mundo_pob.json').catch(() => null);
 const refIdh = (k) => { const m = MUNDO_IDH?.[k]; return m ? [{ label: t('mundo (media de la base del IDH)', 'world (HDI dataset mean)'), filas: m.v.map((v, i) => ({ y: m.y0 + i, p: v })), color: GRIS, dash: '' }] : []; };
 const umbralCobertura = async () => (await cargar('agregados/meta.json').catch(() => null))?.umbral_cobertura ?? 80;   // % de la población mundial
 // serie de un país en un panel de la base (panel/<id>.json): [{y, v, fl}], con la bandera de la base
@@ -370,7 +372,18 @@ async function pintarFicha(iso) {
   s3.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'der', 'est']));
   const par3 = document.createElement('div'); par3.className = 'par'; s3.append(par3);
   if (S.pib_pc) lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011'), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], unidad: 'int$', ficha: F, alto: 240 });
-  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base sellada population v0.2.0', 'Sealed population v0.2.0'), `<p class="nota">${t('Sin línea del mundo: la comparación será por densidad (habitantes por km²), no por total, y la densidad llegará cuando la base de población dé la superficie.', 'No world line: the comparison will be by density (people per km²), not by total, and density will arrive when the population dataset provides the area.')}</p>`), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
+  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base sellada population v0.2.0', 'Sealed population v0.2.0'), `<p class="nota">${S.dens ? t('Sin línea del mundo: la comparación con el mundo va en la densidad.', 'No world line: the comparison with the world is in the density chart.') : t('Sin densidad ni línea del mundo: este país no tiene todavía superficie de tierra en la base de población (FAOSTAT la da para otro territorio); la comparación con el mundo irá en la densidad cuando la tenga.', 'No density and no world line: this country has no land area in the population dataset yet (FAOSTAT gives it for a different territory); the comparison with the world will be by density once it has one.')}</p>`), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
+  if (S.dens) {
+    const sd = core.series.dens || {}, md = MUNDO_POB?.dens;
+    const fD = md ? md.v.map((v, i) => ({ y: md.y0 + i, p: v, ok: v != null && (md.cob?.[i] ?? 1) >= 0.8 })) : [];
+    const pocosD = fD.some((d) => d.p != null && !d.ok);
+    const refDens = [];
+    if (fD.some((d) => d.ok)) refDens.push({ label: t('mundo (población de los países con cifra ÷ su superficie)', 'world (population of the countries with a figure ÷ their area)'), filas: fD.map((d) => ({ y: d.y, p: d.ok ? d.p : null })), color: GRIS, dash: '' });
+    if (pocosD) refDens.push({ label: t('mundo (menos del 80 % de la superficie)', 'world (under 80 % of the area)'), filas: fD.map((d, i) => ({ y: d.y, p: d.p != null && (!d.ok || (fD[i - 1]?.p != null && !fD[i - 1].ok)) ? d.p : null })), color: GRIS_CLARO, dash: '1.5 3' });
+    const notaD = t(`Población sellada (v0.2.0) entre la superficie de tierra de ${nombre(core)} que da la base de población, tomada de FAO, FAOSTAT, Land Use (RL), consultado el 17-ago-2026, CC BY 4.0 (${fmt(sd.km2, 0)} km² en ${sd.km2_y}, sin aguas interiores): una cifra fija en fronteras de hoy, así que la línea sigue a la población.${md ? ` En gris, el mundo: cada año, la población de los países con cifra y superficie entre la suma de sus superficies (los ${md.n_sup} países con superficie suman ${fmt(md.km2, 0)} km²)${pocosD ? '; punteada y clara donde esos países no llegan al 80 % de esa superficie' : ''}.` : ''} Es un cociente que declaramos aquí.`,
+      `Sealed population (v0.2.0) divided by the land area of ${nombre(core)} given by the population dataset, taken from FAO, FAOSTAT, Land Use (RL), accessed 17 Aug 2026, CC BY 4.0 (${fmt(sd.km2, 0)} km² in ${sd.km2_y}, excluding inland water): a fixed figure within today's borders, so the line follows population.${md ? ` In grey, the world: each year, the population of the countries with a figure and an area divided by the sum of their areas (the ${md.n_sup} countries with an area add up to ${fmt(md.km2, 0)} km²)${pocosD ? '; dotted and light where those countries cover less than 80 % of that area' : ''}.` : ''} This is a ratio declared here.`);
+    lineas(graf(par3, t('Densidad de población', 'Population density'), t('Habitantes por km² de tierra', 'People per km² of land'), `<p class="nota">${notaD}</p>`), { series: [{ id: 'dens', label: lab('dens'), color: '#2d6ab0', filas: S.dens }], referencia: refDens, unidad: t('hab./km²', 'people/km²'), ficha: F, alto: 240 });
+  }
 
   // ── 04 IDH ──
   const s4 = sec('f-idh', '04', t('índice de desarrollo humano', 'human development index'),
