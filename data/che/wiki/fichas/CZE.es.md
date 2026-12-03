@@ -407,9 +407,140 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 Esta serie no tiene años rellenados.
 
+## Datos que tenemos en casa
+
+Fuentes con datos de energía de Chequia que tenemos en casa, entren ya en la serie o no: los años, qué traen, en qué estado están y, si aún no entran, por qué.
+
+| Fuente | Años | Qué trae | En casa | ¿Entra ya en la serie? | Estado en la serie, o por qué no todavía |
+|---|---|---|---|---|---|
+| Statistisches Jahrbuch des k.k. Ackerbau-Ministeriums, Heft «Der Bergwerksbetrieb Österreichs» | 1885 | energía de carbón | Originales sin extraer (en casa solo en parte) | No | Falta extraerla. |
+| Statistický přehled / Statistická ročenka Republiky Československé (1920-1938) | 1920-1938 | producción de carbón | Originales sin extraer (en casa solo en parte) | No | Falta extraerla. |
+
+Además, el Statistical Abstract británico trae cuadros de comercio de países extranjeros de 1895-1912, de producción de países extranjeros de 1804-1998 y de las colonias de 1800-1918, ya extraídos pero sin el país codificado: aún no se pueden asignar a cada país.
+
+Lista generada desde el inventario de series nacionales de la base, el estado de lectura de esas series y las extracciones del Statistical Abstract británico y del comercio de EE. UU. que hay en casa; el estado se comprueba en cada corrida.
+
+## Genealogía de las fuentes
+
+Qué fuentes con cifras de Chequia son copia de otra y cuántas familias independientes hay. Una familia reúne una fuente y las que la copian o derivan de ella, según las pruebas documentales (quién cita a quién) y numéricas (la misma cifra o una razón constante por cambio de unidad) del análisis de genealogía de la base. Cuentan los territorios históricos de los que salen las cifras de este país.
+
+### Fuentes y familias
+
+Hay 19 fuentes con cifras de este país, en 12 familias independientes.
+
+| Fuente | Familia | Copia o deriva de |
+|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| AIE, World Energy Balances Highlights | AIE | — |
+| Energy Institute, Statistical Review of World Energy | Energy Institute (antes BP) | — |
+| Our World in Data, Energy | Energy Institute (antes BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+| Mitchell, International Historical Statistics | Mitchell | — |
+| Mitchell, International Historical Statistics (lectura anterior) | Mitchell | — |
+| Etemad y Luciani, World Energy Production | Etemad y Luciani | — |
+| Darmstadter y otros, Energy in the World Economy | Darmstadter | — |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | Darmstadter | — |
+| BGS, World Mineral Statistics | BGS | — |
+| Imperial Institute, Statistical Summary (lectura anterior) | BGS | — |
+| USBM, Minerals Yearbook | USBM y USGS | — |
+| USGS, Mineral Resources of the United States | USBM y USGS | — |
+| Mohr y colaboradores, proyección de combustibles fósiles | Mohr | Mitchell, International Historical Statistics, BGS, World Mineral Statistics, EIA, International Energy Statistics y Energy Institute, Statistical Review of World Energy |
+| World Mining Data | World Mining Data | — |
+| UN Comtrade | Aduanas y Comtrade | — |
+
+### Familias por flujo y tramo
+
+Cada fila suma, para ese flujo y tramo, los años con cifra de cada combustible y territorio histórico (series-año), y cuántos tienen una sola familia o dos o más, después de quitar las fuentes que copian la cifra de otra.
+
+| Flujo | Tramo | Series-año con cifra | Con una sola familia | Con dos o más familias | Familias |
+|---|---|---|---|---|---|
+| Producción | 1800-1913 | 177 | 81 | 1 | Mitchell y BGS |
+| Producción | 1914-1949 | 86 | 25 | 51 | ONU, Mitchell, Etemad y Luciani, Darmstadter, BGS y USBM y USGS |
+| Producción | 1950-1969 | 61 | 6 | 54 | ONU, Mitchell, Etemad y Luciani, Darmstadter, BGS y USBM y USGS |
+| Producción | 1970-2024 | 244 | 75 | 168 | ONU, AIE, Energy Institute (antes BP), EIA, Mitchell, Etemad y Luciani, BGS y World Mining Data |
+| Importaciones | 1800-1913 | 118 | 117 | 1 | Mitchell y BGS |
+| Importaciones | 1914-1949 | 48 | 27 | 21 | Mitchell y BGS |
+| Importaciones | 1950-1969 | 43 | 16 | 27 | ONU, Mitchell, Darmstadter y BGS |
+| Importaciones | 1970-2024 | 230 | 84 | 146 | ONU, AIE, EIA, Mitchell, BGS y Aduanas y Comtrade |
+| Exportaciones | 1800-1913 | 118 | 118 | 0 | Mitchell |
+| Exportaciones | 1914-1949 | 49 | 25 | 24 | Mitchell, Darmstadter y BGS |
+| Exportaciones | 1950-1969 | 42 | 12 | 30 | ONU, Mitchell, Darmstadter y BGS |
+| Exportaciones | 1970-2024 | 230 | 94 | 136 | ONU, AIE, EIA, Mitchell, BGS y Aduanas y Comtrade |
+| Consumo publicado | 1914-1949 | 4 | 4 | 0 | ONU |
+| Consumo publicado | 1950-1969 | 75 | 75 | 0 | ONU y Energy Institute (antes BP) |
+| Consumo publicado | 1970-2024 | 299 | 177 | 122 | ONU, AIE, Energy Institute (antes BP) y EIA |
+| Búnkeres | 1970-2024 | 37 | 37 | 0 | ONU |
+| Variación de existencias | 1950-1969 | 29 | 29 | 0 | ONU |
+| Variación de existencias | 1970-2024 | 156 | 156 | 0 | ONU |
+
+En 26 series (territorio, combustible, flujo y tramo) una fuente repite la cifra de otra; esa no cuenta como familia aparte.
+
 ## Emisiones: CHE frente al Global Carbon Project
 
 Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Chequia que publica CHE (Comparative Historical Emissions, versión candidata sin sello) con el que da el Global Carbon Project (GCP, edición 2026v11). Antes de 1950, el CO₂ de CHE sale de la energía de esta ficha (consumo aparente, en las fronteras de hoy) multiplicada por factores de emisión; desde 1950, CHE usa las cifras nacionales del GCP, de modo que ahí la comparación es un control de nuestra energía y de los factores. Los factores del método son: carbón 94,6 t/TJ por 1, petróleo 73,3 t/TJ por 0,985 y gas 56,1 t/TJ por 0,98 (el factor de emisión por defecto del IPCC de 2006 por el factor de definición del método), es decir 94,6, 72,2 y 55,0 t/TJ. El cemento, las antorchas y otros procesos no se comparan, porque en las dos series los pone el GCP. Las cifras están en millones de toneladas de CO₂ (Mt) y salen por código de los ficheros fijados.
+
+### Hasta 1960: cómo se hace cada serie, saltos y ediciones
+
+Esta parte se centra en 1960 y antes, como el artículo de datos de CHE: cómo construye el GCP su serie, cómo la construye CHE, dónde salta la serie del GCP y si las ediciones del GCP cambian algo propio respecto de CDIAC.
+
+#### Cómo hace el GCP la serie
+
+Antes de 1950 el GCP toma CDIAC‑FF (Gilfillan y Marland 2021, 2), la base de su CO₂ fósil (Friedlingstein et al. 2026, 9). Andres y coautores la llevaron hasta 1751 con la producción de Etemad y Luciani y el comercio de Mitchell (Andrew y Peters 2026, 23), y la unieron a la serie moderna en 1950 (Andres et al. 1999, 5). Dos términos del consumo aparente, las existencias y los búnkeres, van a cero; desde 1950 el GCP usa las estadísticas de energía de la ONU y, donde son mejores, los inventarios oficiales (Andrew y Peters 2026, 6, 23, 27, 32; Andres et al. 1999, 3).
+
+En Chequia, según cómo casa el GCP con nuestras lecturas de producción y comercio en cada tramo, y según su propia etiqueta de fuente, su cifra antes de 1950 es:
+
+- Carbón: CDIAC: los datos no dejan saber si lleva comercio en 1860-1949.
+- Petróleo: CDIAC: los datos no dejan saber si lleva comercio en 1860-1949.
+- Gas: CDIAC: los datos no dejan saber si lleva comercio en 1860-1949.
+
+#### Cómo lo hace CHE
+
+Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el comercio: producción más importaciones menos exportaciones, búnkeres y variación de existencias, por los factores de emisión; desde 1950 toma, en general, el GCP. Nuestro comercio antes de 1950 sale, por tramos, de:
+
+- Carbón: importación, sin cifras con fuente en la base; exportación, sin cifras con fuente en la base.
+- Petróleo: importación, sin cifras con fuente en la base; exportación, sin cifras con fuente en la base.
+- Gas: importación, sin cifras con fuente en la base; exportación, sin cifras con fuente en la base.
+
+#### Si Mitchell no trae comercio
+
+- Carbón: Mitchell no trae comercio de este país en ninguno de los 91 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE tampoco tiene comercio de ese combustible distinto de cero en esos años.
+- Petróleo: Mitchell no trae comercio de este país en ninguno de los 61 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE tampoco tiene comercio de ese combustible distinto de cero en esos años.
+- Gas: Mitchell no trae comercio de este país en ninguno de los 14 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE tampoco tiene comercio de ese combustible distinto de cero en esos años.
+
+#### Saltos de la serie del GCP hasta 1960
+
+Salto en la serie del GCP: su cifra cambia respecto del año anterior en un cociente de al menos 1,25 o de como mucho 0,80 (o sale de cero), con al menos 1 Mt en alguno de los dos años. El tipo dice con qué coincide. Hasta 1960 hay 12 saltos en este país (carbón 5, petróleo 1, gas 1 y total de carbón, petróleo y gas 5). Los mayores:
+
+| Año | Combustible | Cambio (Mt) | Cambio (%) | Coincide con | Origen de la cifra del GCP |
+|---|---|---|---|---|---|
+| 1862 | Carbón | +0,465 | +70,0 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1862 | Total de carbón, petróleo y gas | +0,465 | +70,0 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1863 | Carbón | +0,465 | +41,2 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1864 | Carbón | +0,465 | +29,2 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1864 | Total de carbón, petróleo y gas | +0,465 | +29,2 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1876 | Carbón | +5,22 | +72,9 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1876 | Total de carbón, petróleo y gas | +5,22 | +72,9 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1945 | Carbón | −30,8 | −46,9 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1945 | Total de carbón, petróleo y gas | −30,9 | −46,9 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1950 | Petróleo | +1,09 | +899,0 | Cambio de fuente del GCP en el paso a las estadísticas de la ONU | CDIAC con las estadísticas de energía de la ONU |
+
+Hay 2 saltos más pequeños; todos están en la tabla de líneas anuales del GCP.
+
+#### Ediciones del GCP y de CDIAC‑FF, 1750-1960
+
+Se comparan, año a año, las ediciones que hay en casa: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022 y CDIAC‑FF 1751-2017. Una cifra es la misma si coincide a menos de media unidad impresa de CDIAC (que publica miles de toneladas de carbono enteras) o, entre ediciones del GCP, a menos de una parte en diez mil.
+
+Frente a la edición anterior (GCP 2025v15), el GCP 2026v11 cambia carbón, 101 años (1860-1960; −8,58 Mt en total; hasta un 0,3 %), petróleo, 47 años (1914-1960; +2,18 Mt en total; hasta un 19,0 %) y gas, 20 años (1929-1960; −0,009 Mt en total; hasta un 0,3 %); etiqueta de fuente en esos años: «CDIAC2026». CDIAC‑FF 1750-2022 no da este país por separado en 1750-1960. CDIAC‑FF 1751-2017 no da este país por separado en 1750-1960.
+
+| Combustible | Comparación | Años con las dos | Misma cifra | Cifra distinta | Diferencia (Mt) | Mayor diferencia (%) | Años con cifra distinta |
+|---|---|---|---|---|---|---|---|
+| Carbón | GCP 2026v11 frente a GCP 2025v15 | 101 | 0 | 101 | −8,58 | 0,3 | 1860-1960 |
+| Petróleo | GCP 2026v11 frente a GCP 2025v15 | 101 | 54 | 47 | +2,18 | 19,0 | 1914-1960 |
+| Gas | GCP 2026v11 frente a GCP 2025v15 | 101 | 81 | 20 | −0,009 | 0,3 | 1929-1960 |
+
+Ediciones: Andrew, R. M.; Peters, G. P. (2025): The Global Carbon Project's fossil CO2 emissions dataset (2025v15). Zenodo. 10.5281/zenodo.17417124; Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912; Erb, M. y Marland, G. (2026). Carbon emissions from 1750-2022 - the CDIAC‑FF project. figshare, doi:10.6084/m9.figshare.31449082.v2; Gilfillan, D., Marland, G., Boden, T. y Andres, R. (2020). Global, Regional, and National Fossil-Fuel CO2 Emissions: 1751-2017. Zenodo, doi:10.5281/zenodo.4281271.
 
 ### Antes de 1950: la energía de CHE frente al GCP
 

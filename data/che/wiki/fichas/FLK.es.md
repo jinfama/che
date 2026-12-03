@@ -257,6 +257,51 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 Esta serie no tiene años rellenados.
 
+## Datos que tenemos en casa
+
+Fuentes con datos de energía de Islas Malvinas que tenemos en casa, entren ya en la serie o no: los años, qué traen, en qué estado están y, si aún no entran, por qué.
+
+En las listas de datos en casa (series nacionales, Statistical Abstract británico y espejo del comercio de EE. UU.) no hay fuentes de este país.
+
+Además, el Statistical Abstract británico trae cuadros de comercio de países extranjeros de 1895-1912, de producción de países extranjeros de 1804-1998 y de las colonias de 1800-1918, ya extraídos pero sin el país codificado: aún no se pueden asignar a cada país.
+
+Lista generada desde el inventario de series nacionales de la base, el estado de lectura de esas series y las extracciones del Statistical Abstract británico y del comercio de EE. UU. que hay en casa; el estado se comprueba en cada corrida.
+
+## Genealogía de las fuentes
+
+Qué fuentes con cifras de Islas Malvinas son copia de otra y cuántas familias independientes hay. Una familia reúne una fuente y las que la copian o derivan de ella, según las pruebas documentales (quién cita a quién) y numéricas (la misma cifra o una razón constante por cambio de unidad) del análisis de genealogía de la base. Cuentan los territorios históricos de los que salen las cifras de este país.
+
+### Fuentes y familias
+
+Hay 5 fuentes con cifras de este país, en 4 familias independientes.
+
+| Fuente | Familia | Copia o deriva de |
+|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| Our World in Data, Energy | Energy Institute (antes BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+| BGS, World Mineral Statistics | BGS | — |
+
+### Familias por flujo y tramo
+
+Cada fila suma, para ese flujo y tramo, los años con cifra de cada combustible y territorio histórico (series-año), y cuántos tienen una sola familia o dos o más, después de quitar las fuentes que copian la cifra de otra.
+
+| Flujo | Tramo | Series-año con cifra | Con una sola familia | Con dos o más familias | Familias |
+|---|---|---|---|---|---|
+| Producción | 1970-2024 | 145 | 77 | 44 | ONU y EIA |
+| Importaciones | 1914-1949 | 12 | 12 | 0 | BGS |
+| Importaciones | 1950-1969 | 40 | 20 | 20 | ONU y BGS |
+| Importaciones | 1970-2024 | 134 | 95 | 39 | ONU y EIA |
+| Exportaciones | 1950-1969 | 9 | 9 | 0 | BGS |
+| Exportaciones | 1970-2024 | 119 | 119 | 0 | EIA |
+| Consumo publicado | 1914-1949 | 2 | 2 | 0 | ONU |
+| Consumo publicado | 1950-1969 | 20 | 20 | 0 | ONU |
+| Consumo publicado | 1970-2024 | 154 | 111 | 43 | ONU y EIA |
+| Búnkeres | 1950-1969 | 20 | 14 | 6 | ONU y BGS |
+| Búnkeres | 1970-2024 | 21 | 21 | 0 | ONU |
+| Variación de existencias | 1970-2024 | 14 | 14 | 0 | ONU |
+
 ## Emisiones: CHE frente al Global Carbon Project
 
 Ni CHE ni el GCP publican CO₂ de combustibles fósiles propio de Islas Malvinas: no hay nada que comparar.

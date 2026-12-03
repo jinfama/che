@@ -486,9 +486,162 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 Esta serie no tiene años rellenados.
 
+## Datos que tenemos en casa
+
+Fuentes con datos de energía de Estados Unidos que tenemos en casa, entren ya en la serie o no: los años, qué traen, en qué estado están y, si aún no entran, por qué.
+
+| Fuente | Años | Qué trae | En casa | ¿Entra ya en la serie? | Estado en la serie, o por qué no todavía |
+|---|---|---|---|---|---|
+| Historical Statistics of the United States, Colonial Times to 1970 (Bicentennial Edition) | 1610-1970 | producción, comercio y consumo de carbón y gas | Extraída en parte: otros cuadros, la energía aún no | No | Falta leer sus cuadros de energía. |
+| EIA, Monthly Energy Review, tabla D1: consumo de energía primaria, años seleccionados 1635-1945 (datos de Schurr y Netschert 1960) | 1635-1945 | consumo de carbón y gas | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
+| Historical Statistics of the United States 1789-1945 (supplement to the Statistical Abstract, 1949), cap. G minerales y energía | 1789-1945 | energía de carbón y gas | Extraída en parte: otros cuadros, la energía aún no | No | Falta leer sus cuadros de energía. |
+| Commerce and Navigation of the United States (Register of the Treasury) | 1850-1941 | comercio de carbón | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
+| Statistical Abstract of the United States | 1878-2012 | producción y comercio de carbón, petróleo y gas | Extraída (en casa solo en parte) | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
+| Mineral Resources of the United States (USGS 1882-1923; USBM 1924-1931) y Minerals Yearbook (USBM 1932-) | 1882-1977 | producción y comercio de carbón y gas | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. |
+| Statistical Abstract for the Principal and Other Foreign Countries (Reino Unido): cuadros de comercio | 1861-1912 | exportación y importación de carbón y petróleo | Extraída | Sí | Entra ya en la serie, con una versión anterior de la extracción. |
+| Commerce and Navigation of the United States: comercio exterior de combustibles | 1901-1924 | comercio de carbón y petróleo | Extraída | Sí | Entra ya en la serie, con una versión anterior de la extracción. |
+
+Además, el Statistical Abstract británico trae cuadros de comercio de países extranjeros de 1895-1912, de producción de países extranjeros de 1804-1998 y de las colonias de 1800-1918, ya extraídos pero sin el país codificado: aún no se pueden asignar a cada país.
+
+Lista generada desde el inventario de series nacionales de la base, el estado de lectura de esas series y las extracciones del Statistical Abstract británico y del comercio de EE. UU. que hay en casa; el estado se comprueba en cada corrida.
+
+## Genealogía de las fuentes
+
+Qué fuentes con cifras de Estados Unidos son copia de otra y cuántas familias independientes hay. Una familia reúne una fuente y las que la copian o derivan de ella, según las pruebas documentales (quién cita a quién) y numéricas (la misma cifra o una razón constante por cambio de unidad) del análisis de genealogía de la base. Cuentan los territorios históricos de los que salen las cifras de este país.
+
+### Fuentes y familias
+
+Hay 25 fuentes con cifras de este país, en 16 familias independientes.
+
+| Fuente | Familia | Copia o deriva de |
+|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| AIE, World Energy Balances Highlights | AIE | — |
+| Energy Institute, Statistical Review of World Energy | Energy Institute (antes BP) | — |
+| Our World in Data, Energy | Energy Institute (antes BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+| EIA, Monthly Energy Review, tabla D1 | Consumo histórico de EE. UU. (EIA y Visualizing Energy) | — |
+| Visualizing Energy (O'Connor y Cleveland) | Consumo histórico de EE. UU. (EIA y Visualizing Energy) | EIA, International Energy Statistics |
+| Mitchell, International Historical Statistics | Mitchell | — |
+| Mitchell, International Historical Statistics (lectura anterior) | Mitchell | — |
+| Etemad y Luciani, World Energy Production | Etemad y Luciani | — |
+| Darmstadter y otros, Energy in the World Economy | Darmstadter | — |
+| Darmstadter y otros, Energy in the World Economy (lectura anterior) | Darmstadter | — |
+| BGS, World Mineral Statistics | BGS | — |
+| Imperial Institute, Statistical Summary (lectura anterior) | BGS | — |
+| USBM, Minerals Yearbook | USBM y USGS | — |
+| USGS, Mineral Resources of the United States | USBM y USGS | — |
+| Mohr y colaboradores, proyección de combustibles fósiles | Mohr | Mitchell, International Historical Statistics, BGS, World Mineral Statistics, EIA, International Energy Statistics y Energy Institute, Statistical Review of World Energy |
+| World Mining Data | World Mining Data | — |
+| Sociedad de Naciones, materias primas 1939 | Sociedad de Naciones | BGS, World Mineral Statistics y USBM, Minerals Yearbook |
+| Statistical Abstract del Reino Unido, países extranjeros | Statistical Abstract británico (países extranjeros y colonias) | — |
+| Commerce and Navigation of the United States | Comercio y producción de EE. UU. (oficial) | — |
+| Statistical Abstract of the United States | Comercio y producción de EE. UU. (oficial) | Commerce and Navigation of the United States y USGS, Mineral Resources of the United States |
+| UN Comtrade | Aduanas y Comtrade | — |
+
+### Familias por flujo y tramo
+
+Cada fila suma, para ese flujo y tramo, los años con cifra de cada combustible y territorio histórico (series-año), y cuántos tienen una sola familia o dos o más, después de quitar las fuentes que copian la cifra de otra.
+
+| Flujo | Tramo | Series-año con cifra | Con una sola familia | Con dos o más familias | Familias |
+|---|---|---|---|---|---|
+| Producción | 1800-1913 | 243 | 123 | 64 | Mitchell, Etemad y Luciani, BGS, USBM y USGS y Comercio y producción de EE. UU. (oficial) |
+| Producción | 1914-1949 | 216 | 15 | 93 | ONU, Mitchell, Etemad y Luciani, Darmstadter, BGS, USBM y USGS y Sociedad de Naciones |
+| Producción | 1950-1969 | 87 | 0 | 60 | ONU, Mitchell, Etemad y Luciani, Darmstadter, BGS y USBM y USGS |
+| Producción | 1970-2024 | 165 | 0 | 165 | ONU, AIE, Energy Institute (antes BP), EIA, Mitchell, Etemad y Luciani, BGS, USBM y USGS y World Mining Data |
+| Importaciones | 1800-1913 | 73 | 55 | 18 | Mitchell, BGS, USBM y USGS y Comercio y producción de EE. UU. (oficial) |
+| Importaciones | 1914-1949 | 84 | 17 | 67 | Mitchell, Darmstadter, BGS, USBM y USGS y Comercio y producción de EE. UU. (oficial) |
+| Importaciones | 1950-1969 | 60 | 0 | 60 | ONU, Mitchell, Darmstadter y BGS |
+| Importaciones | 1970-2024 | 164 | 2 | 162 | ONU, AIE, EIA, Mitchell, BGS y Aduanas y Comtrade |
+| Exportaciones | 1800-1913 | 96 | 40 | 56 | Mitchell, BGS, USBM y USGS, Statistical Abstract británico (países extranjeros y colonias) y Comercio y producción de EE. UU. (oficial) |
+| Exportaciones | 1914-1949 | 80 | 36 | 44 | Mitchell, Darmstadter, BGS, USBM y USGS y Comercio y producción de EE. UU. (oficial) |
+| Exportaciones | 1950-1969 | 60 | 4 | 56 | ONU, Mitchell, Darmstadter, BGS y USBM y USGS |
+| Exportaciones | 1970-2024 | 164 | 2 | 162 | ONU, AIE, EIA, Mitchell, BGS y Aduanas y Comtrade |
+| Consumo publicado | 1800-1913 | 333 | 32 | 0 | Consumo histórico de EE. UU. (EIA y Visualizing Energy) y USBM y USGS |
+| Consumo publicado | 1914-1949 | 111 | 27 | 0 | ONU y Consumo histórico de EE. UU. (EIA y Visualizing Energy) |
+| Consumo publicado | 1950-1969 | 62 | 47 | 15 | ONU y Energy Institute (antes BP) |
+| Consumo publicado | 1970-2024 | 165 | 3 | 162 | ONU, AIE, Energy Institute (antes BP) y EIA |
+| Búnkeres | 1914-1949 | 39 | 39 | 0 | ONU y BGS |
+| Búnkeres | 1950-1969 | 41 | 20 | 21 | ONU y BGS |
+| Búnkeres | 1970-2024 | 74 | 74 | 0 | ONU |
+| Variación de existencias | 1914-1949 | 1 | 1 | 0 | ONU |
+| Variación de existencias | 1950-1969 | 41 | 41 | 0 | ONU |
+| Variación de existencias | 1970-2024 | 162 | 162 | 0 | ONU |
+
+En 51 series (territorio, combustible, flujo y tramo) una fuente repite la cifra de otra; esa no cuenta como familia aparte.
+
 ## Emisiones: CHE frente al Global Carbon Project
 
 Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Estados Unidos que publica CHE (Comparative Historical Emissions, versión candidata sin sello) con el que da el Global Carbon Project (GCP, edición 2026v11). Antes de 1950, el CO₂ de CHE sale de la energía de esta ficha (consumo aparente, en las fronteras de hoy) multiplicada por factores de emisión; desde 1950, CHE usa las cifras nacionales del GCP, de modo que ahí la comparación es un control de nuestra energía y de los factores. Los factores del método son: carbón 94,6 t/TJ por 1, petróleo 73,3 t/TJ por 0,985 y gas 56,1 t/TJ por 0,98 (el factor de emisión por defecto del IPCC de 2006 por el factor de definición del método), es decir 94,6, 72,2 y 55,0 t/TJ. El cemento, las antorchas y otros procesos no se comparan, porque en las dos series los pone el GCP. Las cifras están en millones de toneladas de CO₂ (Mt) y salen por código de los ficheros fijados.
+
+### Hasta 1960: cómo se hace cada serie, saltos y ediciones
+
+Esta parte se centra en 1960 y antes, como el artículo de datos de CHE: cómo construye el GCP su serie, cómo la construye CHE, dónde salta la serie del GCP y si las ediciones del GCP cambian algo propio respecto de CDIAC.
+
+#### Cómo hace el GCP la serie
+
+Antes de 1950 el GCP toma CDIAC‑FF (Gilfillan y Marland 2021, 2), la base de su CO₂ fósil (Friedlingstein et al. 2026, 9). Andres y coautores la llevaron hasta 1751 con la producción de Etemad y Luciani y el comercio de Mitchell (Andrew y Peters 2026, 23), y la unieron a la serie moderna en 1950 (Andres et al. 1999, 5). Dos términos del consumo aparente, las existencias y los búnkeres, van a cero; desde 1950 el GCP usa las estadísticas de energía de la ONU y, donde son mejores, los inventarios oficiales (Andrew y Peters 2026, 6, 23, 27, 32; Andres et al. 1999, 3).
+
+En Estados Unidos, según cómo casa el GCP con nuestras lecturas de producción y comercio en cada tramo, y según su propia etiqueta de fuente, su cifra antes de 1950 es:
+
+- Carbón: CDIAC: los datos no dejan saber si lleva comercio en 1800-1949.
+- Petróleo: CDIAC: los datos no dejan saber si lleva comercio en 1800-1849 y 1900-1949; CDIAC: producción de Etemad y Luciani, sin comercio en 1850-1899.
+- Gas: CDIAC: los datos no dejan saber si lleva comercio en 1800-1949.
+
+#### Cómo lo hace CHE
+
+Antes de 1950, el CO₂ de CHE sale del consumo aparente de esta base, con el comercio: producción más importaciones menos exportaciones, búnkeres y variación de existencias, por los factores de emisión; desde 1950 toma, en general, el GCP. Nuestro comercio antes de 1950 sale, por tramos, de:
+
+- Carbón: importación, Mitchell, International Historical Statistics (1850-1899 y 1930-1949) y BGS, World Mineral Statistics (1900-1929); exportación, Mitchell, International Historical Statistics (1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
+- Petróleo: importación, Statistical Abstract of the United States (1850-1899), Mitchell, International Historical Statistics (1900-1929) y BGS, World Mineral Statistics (1930-1949); exportación, Statistical Abstract del Reino Unido, países extranjeros (1850-1899) y BGS, World Mineral Statistics (1900-1929 y 1930-1949).
+- Gas: importación, BGS, World Mineral Statistics (1930-1949); exportación, BGS, World Mineral Statistics (1930-1949).
+
+#### Si Mitchell no trae comercio
+
+- Carbón: de los 147 años con energía antes de 1950, Mitchell trae importación en 82 y exportación en 81.
+- Petróleo: de los 91 años con energía antes de 1950, Mitchell trae importación en 37 y exportación en 79.
+- Gas: Mitchell no trae comercio de este país en ninguno de los 16 años con energía antes de 1950, así que el GCP no puede tenerlo de esa fuente; 0 de esos años los cuenta como producción sin comercio. CHE sí tiene comercio distinto de cero de ese combustible en 16 de esos años, de las fuentes de arriba.
+
+#### Saltos de la serie del GCP hasta 1960
+
+Salto en la serie del GCP: su cifra cambia respecto del año anterior en un cociente de al menos 1,25 o de como mucho 0,80 (o sale de cero), con al menos 1 Mt en alguno de los dos años. El tipo dice con qué coincide. Hasta 1960 hay 32 saltos en este país (carbón 6, petróleo 14, gas 9 y total de carbón, petróleo y gas 3). Los mayores:
+
+| Año | Combustible | Cambio (Mt) | Cambio (%) | Coincide con | Origen de la cifra del GCP |
+|---|---|---|---|---|---|
+| 1888 | Gas | +4,99 | +42,3 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1902 | Petróleo | +7,75 | +28,6 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1907 | Petróleo | +16,4 | +32,7 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1920 | Petróleo | +51,4 | +28,7 | Ese año Mitchell empieza o deja de dar comercio del país (coincidencia en el tiempo, no prueba) | CDIAC: los datos no dejan saber si lleva comercio |
+| 1921 | Carbón | −322,9 | −22,0 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1923 | Carbón | +396,6 | +35,6 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1923 | Total de carbón, petróleo y gas | +460,7 | +32,1 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1923 | Gas | +12,2 | +32,1 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1938 | Carbón | −238,2 | −20,8 | Otro cambio brusco, sin causa identificada aquí | CDIAC: los datos no dejan saber si lleva comercio |
+| 1949 | Carbón | −370,1 | −25,8 | Cambio de fuente del GCP en el paso a las estadísticas de la ONU | CDIAC: los datos no dejan saber si lleva comercio |
+
+Hay 22 saltos más pequeños; todos están en la tabla de líneas anuales del GCP.
+
+#### Ediciones del GCP y de CDIAC‑FF, 1750-1960
+
+Se comparan, año a año, las ediciones que hay en casa: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022 y CDIAC‑FF 1751-2017. Una cifra es la misma si coincide a menos de media unidad impresa de CDIAC (que publica miles de toneladas de carbono enteras) o, entre ediciones del GCP, a menos de una parte en diez mil.
+
+En estos años el GCP 2026v11 da para Estados Unidos la misma cifra que CDIAC‑FF 1750-2022 en todos los años que tienen los dos: no cambia nada propio. Frente a la edición anterior (GCP 2025v15), el GCP 2026v11 cambia petróleo, 11 años (1950-1960; +122,3 Mt en total; hasta un 2,1 %); etiqueta de fuente en esos años: «CDIAC2026». Entre sus dos ediciones, CDIAC‑FF 1750-2022 cambia respecto de CDIAC‑FF 1751-2017 en petróleo, 11 años (1950-1960; +122,3 Mt en total; hasta un 2,1 %).
+
+| Combustible | Comparación | Años con las dos | Misma cifra | Cifra distinta | Diferencia (Mt) | Mayor diferencia (%) | Años con cifra distinta |
+|---|---|---|---|---|---|---|---|
+| Carbón | GCP 2026v11 frente a CDIAC‑FF 1750-2022 | 161 | 161 | 0 | 0 | — | — |
+| Petróleo | GCP 2026v11 frente a CDIAC‑FF 1750-2022 | 161 | 161 | 0 | 0 | — | — |
+| Gas | GCP 2026v11 frente a CDIAC‑FF 1750-2022 | 161 | 161 | 0 | 0 | — | — |
+| Carbón | GCP 2026v11 frente a GCP 2025v15 | 161 | 161 | 0 | 0 | — | — |
+| Petróleo | GCP 2026v11 frente a GCP 2025v15 | 161 | 150 | 11 | +122,3 | 2,1 | 1950-1960 |
+| Gas | GCP 2026v11 frente a GCP 2025v15 | 161 | 161 | 0 | 0 | — | — |
+| Carbón | CDIAC‑FF 1750-2022 frente a CDIAC‑FF 1751-2017 | 161 | 161 | 0 | 0 | — | — |
+| Petróleo | CDIAC‑FF 1750-2022 frente a CDIAC‑FF 1751-2017 | 161 | 150 | 11 | +122,3 | 2,1 | 1950-1960 |
+| Gas | CDIAC‑FF 1750-2022 frente a CDIAC‑FF 1751-2017 | 161 | 161 | 0 | 0 | — | — |
+
+Ediciones: Andrew, R. M.; Peters, G. P. (2025): The Global Carbon Project's fossil CO2 emissions dataset (2025v15). Zenodo. 10.5281/zenodo.17417124; Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912; Erb, M. y Marland, G. (2026). Carbon emissions from 1750-2022 - the CDIAC‑FF project. figshare, doi:10.6084/m9.figshare.31449082.v2; Gilfillan, D., Marland, G., Boden, T. y Andres, R. (2020). Global, Regional, and National Fossil-Fuel CO2 Emissions: 1751-2017. Zenodo, doi:10.5281/zenodo.4281271.
 
 ### Antes de 1950: la energía de CHE frente al GCP
 
@@ -615,32 +768,32 @@ GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2
 - United States. Department of the Treasury, Register of the Treasury (hasta 1865); United States. Department of the Treasury, Bureau of Statistics (1866-1903); United States. Department of Commerce and Labor, Bureau of Statistics (1903-1912); United States. Department of Commerce, Bureau of Foreign and Domestic Commerce (1912-1941); United States. Department of Commerce, Bureau of the Census (desde 1941) (1850-1941). Commerce and Navigation of the United States (informes anuales del Register of the Treasury y del Bureau of Statistics) / The Foreign Commerce and Navigation of the United States. Government Printing Office, Washington.
 - U.S. Geological Survey (por completar). Mineral Resources of the United States, Part 2: Nonmetals.
 
-## Comparación con el Energy History Project
+## Comparación con Visualizing Energy (O'Connor y Cleveland)
 
-Comparamos nuestro consumo aparente de Estados Unidos, con las fronteras de hoy, con el consumo de energía que reconstruyen los historiadores del Energy History Project para el mismo país. Para este país la serie es la de Visualizing Energy (O'Connor y Cleveland), que está en el mismo módulo de fuentes, pasada a PJ por la base. Razón = nuestra serie dividida por la del proyecto (1,00 = iguales).
+Comparamos nuestro consumo aparente de Estados Unidos, con las fronteras de hoy, con el consumo de energía primaria por fuente de Visualizing Energy, la serie de O'Connor y Cleveland, para el mismo país. Para este país la serie es la de Visualizing Energy (O'Connor y Cleveland), que está en el mismo módulo de fuentes, pasada a PJ por la base y del poder calorífico superior al inferior (carbón 0,95, petróleo 0,95 y gas 0,90), como en la cadena de la energía. Razón = nuestra serie dividida por la de Visualizing Energy (1,00 = iguales).
 
-Carbón: 1803-1849: razón mediana 1,00 (cuadra); 1850-1899: razón mediana 0,95 (cuadra); 1900-1949: razón mediana 0,95 (cuadra); 1950-2021: razón mediana 0,96 (cuadra).
+Carbón: 1803-1849: razón mediana 1,05 (difiere menos del 15 %); 1850-1899: razón mediana 1,00 (cuadra); 1900-1949: razón mediana 1,00 (cuadra); 1950-2021: razón mediana 1,02 (cuadra).
 
-Petróleo: 1850-1899: razón mediana 1,00 (cuadra); 1900-1949: razón mediana 0,93 (difiere menos del 15 %); 1950-2021: razón mediana 0,91 (difiere menos del 15 %).
+Petróleo: 1850-1899: razón mediana 1,05 (difiere menos del 15 %); 1900-1949: razón mediana 0,98 (cuadra); 1950-2021: razón mediana 0,96 (cuadra).
 
-Gas: 1900-1949: razón mediana 0,90 (difiere menos del 15 %); 1950-2021: razón mediana 0,89 (difiere menos del 15 %).
+Gas: 1900-1949: razón mediana 1,00 (cuadra); 1950-2021: razón mediana 0,98 (cuadra).
 
 | Combustible | Periodo | Años comparados | Razón mediana | Mínima | Máxima |
 |---|---|---|---|---|---|
-| Carbón | 1803-1849 | 47 | 1,00 | 1,00 | 1,00 |
-| Carbón | 1850-1899 | 50 | 0,95 | 0,88 | 1,00 |
-| Carbón | 1900-1949 | 50 | 0,95 | 0,80 | 1,00 |
-| Carbón | 1950-2021 | 72 | 0,96 | 0,94 | 1,03 |
-| Gas | 1900-1949 | 16 | 0,90 | 0,88 | 0,94 |
-| Gas | 1950-2021 | 72 | 0,89 | 0,83 | 0,93 |
-| Petróleo | 1850-1899 | 41 | 1,00 | 0,16 | 2,76 |
-| Petróleo | 1900-1949 | 50 | 0,93 | 0,75 | 1,07 |
-| Petróleo | 1950-2021 | 72 | 0,91 | 0,85 | 0,98 |
+| Carbón | 1803-1849 | 47 | 1,05 | 1,05 | 1,05 |
+| Carbón | 1850-1899 | 50 | 1,00 | 0,92 | 1,05 |
+| Carbón | 1900-1949 | 50 | 1,00 | 0,84 | 1,06 |
+| Carbón | 1950-2021 | 72 | 1,02 | 0,99 | 1,08 |
+| Gas | 1900-1949 | 16 | 1,00 | 0,98 | 1,04 |
+| Gas | 1950-2021 | 72 | 0,98 | 0,92 | 1,03 |
+| Petróleo | 1850-1899 | 41 | 1,05 | 0,17 | 2,90 |
+| Petróleo | 1900-1949 | 50 | 0,98 | 0,79 | 1,12 |
+| Petróleo | 1950-2021 | 72 | 0,96 | 0,90 | 1,03 |
 
 Causa probable de las diferencias: sin explicar con los datos de la base.
 
-Ojo: en 440 cifras (combustible y año) esta serie del proyecto es la fuente de nuestro consumo publicado, así que en esas cifras las dos series no son independientes.
+Ojo: en 440 cifras (combustible y año) la serie de Visualizing Energy es la fuente de nuestro consumo publicado, así que en esas cifras las dos series no son independientes.
 
-Las cifras del proyecto se citan pero no se redistribuyen: aquí van solo los resúmenes por periodo.
+La serie de Visualizing Energy tiene licencia CC BY 4.0: se publica citando a Visualizing Energy y a O'Connor y Cleveland; aquí van los resúmenes por periodo y sus líneas anuales van en la tabla de líneas comparadas.
 
-Fuente del proyecto: O’Connor and Cleveland (2014), revised by Visualizing Energy
+Fuente: O’Connor and Cleveland (2014), revised by Visualizing Energy

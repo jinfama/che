@@ -399,9 +399,147 @@ There are no PDF reading examples for this series.
 
 This series has no gap-filled years.
 
+## Data we hold
+
+Sources with energy data for Belgium that we hold, whether or not they already enter the series: the years, what they contain, their state and, if they do not enter yet, why.
+
+| Source | Years | What it has | Held as | Already in the series? | Status in the series, or why not yet |
+|---|---|---|---|---|---|
+| Tableau général du commerce de la Belgique avec les pays étrangers | 1853-1914 | trade of coal | Partly extracted: other tables, not yet the energy | No | Its energy tables still have to be read. |
+| Annuaire statistique de la Belgique (et du Congo belge) | 1870-1989 | production and trade of several fuels | Originals, not extracted (held only in part) | No | It still has to be extracted. |
+| Annales des Mines de Belgique (Statistique des industries extractives et métallurgiques) | 1896-1950 | production and trade of coal | Extracted (held only in part) | No | Extracted; not yet compared with the series: it is queued for version 2.3. |
+| Statistical Abstract for the Principal and Other Foreign Countries (United Kingdom): trade tables | 1860-1912 | exports and imports of coal and oil | Extracted | No | Extracted; not yet compared with the series: it is queued for version 2.3. 29 % of its fuel figures remain with a reading doubt. |
+| Commerce and Navigation of the United States: US exports to this country, a mirror of its imports | 1890-1938 | US exports of coal and oil | Extracted | No | Extracted; not yet compared with the series: it is queued for version 2.3. 30 % of its fuel figures remain with a reading doubt. |
+
+In addition, the British Statistical Abstract has trade tables for foreign countries for 1895-1912, production tables for foreign countries for 1804-1998 and for the colonies for 1800-1918, already extracted but without the country coded: they cannot yet be assigned to each country.
+
+List generated from the database's inventory of national series, the reading status of those series and the extractions of the British Statistical Abstract and of US trade held at home; the status is checked on every run.
+
+## Genealogy of the sources
+
+Which sources with figures for Belgium copy another and how many independent families there are. A family groups a source with those that copy or derive from it, by the documentary evidence (who cites whom) and the numerical evidence (the same figure or a constant ratio from a change of unit) of the database's genealogy analysis. The historical territories from which this country's figures come are counted.
+
+### Sources and families
+
+There are 17 sources with figures for this country, in 14 independent families.
+
+| Source | Family | Copies or derives from |
+|---|---|---|
+| UN Energy Statistics (from 1950) | United Nations | — |
+| IEA, World Energy Balances Highlights | IEA | — |
+| Energy Institute, Statistical Review of World Energy | Energy Institute (formerly BP) | — |
+| Our World in Data, Energy | Energy Institute (formerly BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+| Mitchell, International Historical Statistics | Mitchell | — |
+| Mitchell, International Historical Statistics (earlier reading) | Mitchell | — |
+| Etemad and Luciani, World Energy Production | Etemad and Luciani | — |
+| BGS, World Mineral Statistics | BGS | — |
+| Imperial Institute, Statistical Summary (earlier reading) | BGS | — |
+| USBM, Minerals Yearbook | USBM and USGS | — |
+| Mohr and colleagues, projection of fossil fuels | Mohr | Mitchell, International Historical Statistics, BGS, World Mineral Statistics, EIA, International Energy Statistics, and Energy Institute, Statistical Review of World Energy |
+| UK Statistical Abstract, foreign countries | British Statistical Abstract (foreign countries and colonies) | — |
+| UK Statistical Abstract | British national statistics | — |
+| CBS, coal of the Netherlands | CBS (Netherlands) | — |
+| Annales des Mines de Belgique | Belgian mining statistics | — |
+| UN Comtrade | Customs and Comtrade | — |
+
+### Families by flow and period
+
+Each row adds up, for that flow and period, the years with a figure of each fuel and historical territory (series-years), and how many have a single family or two or more, after removing the sources that copy another's figure.
+
+| Flow | Period | Series-years with a figure | With a single family | With two or more families | Families |
+|---|---|---|---|---|---|
+| Production | 1800-1913 | 111 | 110 | 1 | Mitchell, Etemad and Luciani, BGS, British national statistics, and CBS (Netherlands) |
+| Production | 1914-1949 | 36 | 17 | 19 | Mitchell, Etemad and Luciani, BGS, and USBM and USGS |
+| Production | 1950-1969 | 40 | 6 | 34 | United Nations, Mitchell, Etemad and Luciani, BGS, and USBM and USGS |
+| Production | 1970-2024 | 164 | 36 | 128 | United Nations, IEA, EIA, Mitchell, Etemad and Luciani, and BGS |
+| Imports | 1800-1913 | 108 | 92 | 16 | Mitchell, British Statistical Abstract (foreign countries and colonies), and CBS (Netherlands) |
+| Imports | 1914-1949 | 48 | 44 | 4 | Mitchell, BGS, and Belgian mining statistics |
+| Imports | 1950-1969 | 44 | 4 | 40 | United Nations and Mitchell |
+| Imports | 1970-2024 | 164 | 1 | 163 | United Nations, IEA, EIA, Mitchell, BGS, and Customs and Comtrade |
+| Exports | 1800-1913 | 107 | 91 | 16 | Mitchell, British Statistical Abstract (foreign countries and colonies), and CBS (Netherlands) |
+| Exports | 1914-1949 | 33 | 30 | 3 | Mitchell, BGS, and Belgian mining statistics |
+| Exports | 1950-1969 | 41 | 1 | 40 | United Nations and Mitchell |
+| Exports | 1970-2024 | 164 | 23 | 141 | United Nations, IEA, EIA, Mitchell, BGS, and Customs and Comtrade |
+| Reported consumption | 1800-1913 | 24 | 24 | 0 | CBS (Netherlands) |
+| Reported consumption | 1950-1969 | 60 | 45 | 15 | United Nations and Energy Institute (formerly BP) |
+| Reported consumption | 1970-2024 | 165 | 1 | 164 | United Nations, IEA, Energy Institute (formerly BP), and EIA |
+| Bunkers | 1914-1949 | 6 | 6 | 0 | BGS |
+| Bunkers | 1950-1969 | 40 | 40 | 0 | United Nations |
+| Bunkers | 1970-2024 | 82 | 82 | 0 | United Nations |
+| Stock changes | 1950-1969 | 41 | 41 | 0 | United Nations |
+| Stock changes | 1970-2024 | 162 | 162 | 0 | United Nations |
+
+In 27 series (territory, fuel, flow and period) one source repeats another's figure; it does not count as a separate family.
+
 ## Emissions: CHE compared with the Global Carbon Project
 
 This section compares the CO₂ from burning coal, oil and gas in Belgium published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
+
+### Up to 1960: how each series is built, jumps and editions
+
+This part focuses on 1960 and earlier, as the CHE data paper does: how the GCP builds its series, how CHE builds its own, where the GCP series jumps and whether the GCP editions change anything of their own with respect to CDIAC.
+
+#### How the GCP builds its series
+
+Before 1950 the GCP takes CDIAC‑FF (Gilfillan and Marland 2021, 2), the foundation of its fossil CO₂ (Friedlingstein et al. 2026, 9). Andres and coauthors extended it to 1751 with Etemad and Luciani's production and Mitchell's trade (Andrew and Peters 2026, 23), and joined it to the modern series in 1950 (Andres et al. 1999, 5). Two terms of apparent consumption, stock changes and bunkers, are set to zero; from 1950 the GCP uses United Nations energy statistics and, where they are better, official inventories (Andrew and Peters 2026, 6, 23, 27, 32; Andres et al. 1999, 3).
+
+In Belgium, by how the GCP matches our readings of production and trade in each period, and by its own source label, its figure before 1950 is:
+
+- Coal: CDIAC: production and Mitchell's trade in 1802 and 1830-1899; CDIAC: the data cannot tell whether trade is included in 1900-1949.
+- Oil: CDIAC: the data cannot tell whether trade is included in 1802 and 1830-1949.
+- Gas: CDIAC: the data cannot tell whether trade is included in 1802 and 1830-1949.
+
+#### How CHE builds its series
+
+Before 1950, CHE's CO₂ comes from this database's apparent consumption, with trade: production plus imports minus exports, bunkers and stock changes, times the emission factors; from 1950 it generally takes the GCP. Our trade before 1950 comes, by period, from:
+
+- Coal: imports, Mitchell, International Historical Statistics (1800-1849, 1850-1899, 1900-1929, and 1930-1949); exports, Mitchell, International Historical Statistics (1800-1849, 1850-1899, 1900-1929, and 1930-1949).
+- Oil: imports, Mitchell, International Historical Statistics (1900-1929 and 1930-1949); exports, BGS, World Mineral Statistics (1900-1929) and Mitchell, International Historical Statistics (1930-1949).
+
+#### Where Mitchell gives no trade
+
+- Coal: of the 134 years with energy before 1950, Mitchell gives imports in 105 and exports in 105.
+- Oil: of the 25 years with energy before 1950, Mitchell gives imports in 20 and exports in 4.
+
+#### Jumps in the GCP series up to 1960
+
+Jump in the GCP series: its figure changes from the previous year by a ratio of at least 1.25 or at most 0.80 (or rises from zero), with at least 1 Mt in one of the two years. The type says what it coincides with. Up to 1960 there are 25 jumps in this country (coal 10, oil 6, and total of coal, oil and gas 9). The largest:
+
+| Year | Fuel | Change (Mt) | Change (%) | Coincides with | Origin of the GCP figure |
+|---|---|---|---|---|---|
+| 1914 | Coal | −26.2 | −39.3 | That year Mitchell starts or stops giving the country's trade (coincidence in time, not proof) | CDIAC: the data cannot tell whether trade is included |
+| 1914 | Total of coal, oil and gas | −27.4 | −40.3 | That year Mitchell starts or stops giving the country's trade (coincidence in time, not proof) | CDIAC: the data cannot tell whether trade is included |
+| 1923 | Total of coal, oil and gas | +16.0 | +28.6 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1932 | Coal | −16.4 | −20.4 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1944 | Coal | −24.8 | −43.0 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1944 | Total of coal, oil and gas | −24.8 | −43.0 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1946 | Coal | +17.0 | +44.3 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1946 | Total of coal, oil and gas | +17.0 | +44.3 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1947 | Coal | +18.8 | +34.0 | That year Mitchell starts or stops giving the country's trade (coincidence in time, not proof) | CDIAC: the data cannot tell whether trade is included |
+| 1947 | Total of coal, oil and gas | +25.3 | +45.5 | That year Mitchell starts or stops giving the country's trade (coincidence in time, not proof) | CDIAC: the data cannot tell whether trade is included |
+
+There are 15 smaller jumps; all are in the table of annual GCP lines.
+
+#### GCP and CDIAC‑FF editions, 1750-1960
+
+The editions held at home are compared year by year: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022, and CDIAC‑FF 1751-2017. A figure is the same if it agrees to within half a printed unit of CDIAC (which publishes whole thousands of tonnes of carbon) or, between GCP editions, to within one part in ten thousand.
+
+In these years the GCP 2026v11 gives for Belgium the same figure as CDIAC‑FF 1750-2022 in every year both have: it changes nothing of its own. Against the earlier edition (GCP 2025v15), the GCP 2026v11 changes oil, 11 years (1950-1960; −4.13 Mt in total; up to 3.5 %); source label in those years: «CDIAC2026». Between its two editions, CDIAC‑FF 1750-2022 changes with respect to CDIAC‑FF 1751-2017 in oil, 11 years (1950-1960; −4.13 Mt in total; up to 3.5 %).
+
+| Fuel | Comparison | Years in both | Same figure | Different figure | Difference (Mt) | Largest difference (%) | Years with a different figure |
+|---|---|---|---|---|---|---|---|
+| Coal | GCP 2026v11 against CDIAC‑FF 1750-2022 | 132 | 132 | 0 | 0 | — | — |
+| Oil | GCP 2026v11 against CDIAC‑FF 1750-2022 | 132 | 132 | 0 | 0 | — | — |
+| Gas | GCP 2026v11 against CDIAC‑FF 1750-2022 | 132 | 132 | 0 | 0 | — | — |
+| Coal | GCP 2026v11 against GCP 2025v15 | 132 | 132 | 0 | 0 | — | — |
+| Oil | GCP 2026v11 against GCP 2025v15 | 132 | 121 | 11 | −4.13 | 3.5 | 1950-1960 |
+| Gas | GCP 2026v11 against GCP 2025v15 | 132 | 132 | 0 | 0 | — | — |
+| Coal | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 132 | 132 | 0 | 0 | — | — |
+| Oil | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 132 | 121 | 11 | −4.13 | 3.5 | 1950-1960 |
+| Gas | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 132 | 132 | 0 | 0 | — | — |
+
+Editions: Andrew, R. M.; Peters, G. P. (2025): The Global Carbon Project's fossil CO2 emissions dataset (2025v15). Zenodo. 10.5281/zenodo.17417124; Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912; Erb, M. and Marland, G. (2026). Carbon emissions from 1750-2022 - the CDIAC‑FF project. figshare, doi:10.6084/m9.figshare.31449082.v2; Gilfillan, D., Marland, G., Boden, T. and Andres, R. (2020). Global, Regional, and National Fossil-Fuel CO2 Emissions: 1751-2017. Zenodo, doi:10.5281/zenodo.4281271.
 
 ### Before 1950: CHE's energy against the GCP
 

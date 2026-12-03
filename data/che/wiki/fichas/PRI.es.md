@@ -240,6 +240,49 @@ No hay ejemplos de lectura en un PDF para esta serie.
 
 Esta serie no tiene años rellenados.
 
+## Datos que tenemos en casa
+
+Fuentes con datos de energía de Puerto Rico que tenemos en casa, entren ya en la serie o no: los años, qué traen, en qué estado están y, si aún no entran, por qué.
+
+| Fuente | Años | Qué trae | En casa | ¿Entra ya en la serie? | Estado en la serie, o por qué no todavía |
+|---|---|---|---|---|---|
+| Commerce and Navigation of the United States: exportaciones de EE. UU. a este país, espejo de sus importaciones | 1890-1899 | exportaciones de EE. UU. de carbón y petróleo | Extraída | No | Extraída; aún no comparada con la serie: está en la cola de la versión 2.3. El 17 % de sus cifras de combustibles queda con duda de lectura. |
+
+Además, el Statistical Abstract británico trae cuadros de comercio de países extranjeros de 1895-1912, de producción de países extranjeros de 1804-1998 y de las colonias de 1800-1918, ya extraídos pero sin el país codificado: aún no se pueden asignar a cada país.
+
+Lista generada desde el inventario de series nacionales de la base, el estado de lectura de esas series y las extracciones del Statistical Abstract británico y del comercio de EE. UU. que hay en casa; el estado se comprueba en cada corrida.
+
+## Genealogía de las fuentes
+
+Qué fuentes con cifras de Puerto Rico son copia de otra y cuántas familias independientes hay. Una familia reúne una fuente y las que la copian o derivan de ella, según las pruebas documentales (quién cita a quién) y numéricas (la misma cifra o una razón constante por cambio de unidad) del análisis de genealogía de la base. Cuentan los territorios históricos de los que salen las cifras de este país.
+
+### Fuentes y familias
+
+Hay 5 fuentes con cifras de este país, en 3 familias independientes.
+
+| Fuente | Familia | Copia o deriva de |
+|---|---|---|
+| ONU, Estadísticas de energía (desde 1950) | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| ONU, World Energy Supplies 1929-1950 | ONU | — |
+| Our World in Data, Energy | Energy Institute (antes BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+
+### Familias por flujo y tramo
+
+Cada fila suma, para ese flujo y tramo, los años con cifra de cada combustible y territorio histórico (series-año), y cuántos tienen una sola familia o dos o más, después de quitar las fuentes que copian la cifra de otra.
+
+| Flujo | Tramo | Series-año con cifra | Con una sola familia | Con dos o más familias | Familias |
+|---|---|---|---|---|---|
+| Producción | 1970-2024 | 135 | 111 | 0 | EIA |
+| Importaciones | 1970-2024 | 119 | 95 | 24 | ONU y EIA |
+| Exportaciones | 1970-2024 | 119 | 119 | 0 | EIA |
+| Consumo publicado | 1914-1949 | 3 | 3 | 0 | ONU |
+| Consumo publicado | 1950-1969 | 1 | 1 | 0 | ONU |
+| Consumo publicado | 1970-2024 | 90 | 66 | 24 | ONU y EIA |
+| Búnkeres | 1914-1949 | 1 | 1 | 0 | ONU |
+| Búnkeres | 1950-1969 | 1 | 1 | 0 | ONU |
+
 ## Emisiones: CHE frente al Global Carbon Project
 
 Ni CHE ni el GCP publican CO₂ de combustibles fósiles propio de Puerto Rico: no hay nada que comparar.

@@ -96,6 +96,37 @@ There are no PDF reading examples for this series.
 
 This series has no gap-filled years.
 
+## Data we hold
+
+Sources with energy data for Isle of Man that we hold, whether or not they already enter the series: the years, what they contain, their state and, if they do not enter yet, why.
+
+The lists of data we hold (national series, British Statistical Abstract and the mirror of US trade) have no sources for this country.
+
+In addition, the British Statistical Abstract has trade tables for foreign countries for 1895-1912, production tables for foreign countries for 1804-1998 and for the colonies for 1800-1918, already extracted but without the country coded: they cannot yet be assigned to each country.
+
+List generated from the database's inventory of national series, the reading status of those series and the extractions of the British Statistical Abstract and of US trade held at home; the status is checked on every run.
+
+## Genealogy of the sources
+
+Which sources with figures for Isle of Man copy another and how many independent families there are. A family groups a source with those that copy or derive from it, by the documentary evidence (who cites whom) and the numerical evidence (the same figure or a constant ratio from a change of unit) of the database's genealogy analysis. The historical territories from which this country's figures come are counted.
+
+### Sources and families
+
+There are 1 sources with figures for this country, in 1 independent families.
+
+| Source | Family | Copies or derives from |
+|---|---|---|
+| UN Energy Statistics (from 1950) | United Nations | — |
+
+### Families by flow and period
+
+Each row adds up, for that flow and period, the years with a figure of each fuel and historical territory (series-years), and how many have a single family or two or more, after removing the sources that copy another's figure.
+
+| Flow | Period | Series-years with a figure | With a single family | With two or more families | Families |
+|---|---|---|---|---|---|
+| Imports | 1970-2024 | 22 | 22 | 0 | United Nations |
+| Reported consumption | 1970-2024 | 22 | 22 | 0 | United Nations |
+
 ## Emissions: CHE compared with the Global Carbon Project
 
 Neither CHE nor the GCP publishes fossil-fuel CO₂ of its own for Isle of Man: there is nothing to compare.

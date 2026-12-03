@@ -497,9 +497,147 @@ There are no PDF reading examples for this series.
 
 This series has no gap-filled years.
 
+## Data we hold
+
+Sources with energy data for Egypt that we hold, whether or not they already enter the series: the years, what they contain, their state and, if they do not enter yet, why.
+
+| Source | Years | What it has | Held as | Already in the series? | Status in the series, or why not yet |
+|---|---|---|---|---|---|
+| Statistical Handbook of Middle Eastern Countries (Jewish Agency, 1945) | 1943 | production and trade of several fuels | Originals, not extracted | No | It still has to be extracted. |
+| Statistical Abstract for the Principal and Other Foreign Countries (United Kingdom): trade tables | 1887-1912 | imports of coal and oil | Extracted | No | Extracted; not yet compared with the series: it is queued for version 2.3. 23 % of its fuel figures remain with a reading doubt. |
+| Commerce and Navigation of the United States: US exports to this country, a mirror of its imports | 1906-1938 | US exports of coal and oil | Extracted | No | Extracted; not yet compared with the series: it is queued for version 2.3. 48 % of its fuel figures remain with a reading doubt. |
+
+In addition, the British Statistical Abstract has trade tables for foreign countries for 1895-1912, production tables for foreign countries for 1804-1998 and for the colonies for 1800-1918, already extracted but without the country coded: they cannot yet be assigned to each country.
+
+List generated from the database's inventory of national series, the reading status of those series and the extractions of the British Statistical Abstract and of US trade held at home; the status is checked on every run.
+
+## Genealogy of the sources
+
+Which sources with figures for Egypt copy another and how many independent families there are. A family groups a source with those that copy or derive from it, by the documentary evidence (who cites whom) and the numerical evidence (the same figure or a constant ratio from a change of unit) of the database's genealogy analysis. The historical territories from which this country's figures come are counted.
+
+### Sources and families
+
+There are 19 sources with figures for this country, in 12 independent families.
+
+| Source | Family | Copies or derives from |
+|---|---|---|
+| UN Energy Statistics (from 1950) | United Nations | — |
+| UN, World Energy Supplies 1929-1950 | United Nations | — |
+| UN, World Energy Supplies 1929-1950 | United Nations | — |
+| IEA, World Energy Balances Highlights | IEA | — |
+| Energy Institute, Statistical Review of World Energy | Energy Institute (formerly BP) | — |
+| Our World in Data, Energy | Energy Institute (formerly BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+| Mitchell, International Historical Statistics | Mitchell | — |
+| Mitchell, International Historical Statistics (earlier reading) | Mitchell | — |
+| Etemad and Luciani, World Energy Production | Etemad and Luciani | — |
+| Darmstadter and others, Energy in the World Economy | Darmstadter | — |
+| Darmstadter and others, Energy in the World Economy (earlier reading) | Darmstadter | — |
+| BGS, World Mineral Statistics | BGS | — |
+| Imperial Institute, Statistical Summary (earlier reading) | BGS | — |
+| USBM, Minerals Yearbook | USBM and USGS | — |
+| USGS, Mineral Resources of the United States | USBM and USGS | — |
+| Mohr and colleagues, projection of fossil fuels | Mohr | Mitchell, International Historical Statistics, BGS, World Mineral Statistics, EIA, International Energy Statistics, and Energy Institute, Statistical Review of World Energy |
+| World Mining Data | World Mining Data | — |
+| UN Comtrade | Customs and Comtrade | — |
+
+### Families by flow and period
+
+Each row adds up, for that flow and period, the years with a figure of each fuel and historical territory (series-years), and how many have a single family or two or more, after removing the sources that copy another's figure.
+
+| Flow | Period | Series-years with a figure | With a single family | With two or more families | Families |
+|---|---|---|---|---|---|
+| Production | 1800-1913 | 32 | 3 | 1 | Mitchell, Etemad and Luciani, and BGS |
+| Production | 1914-1949 | 109 | 2 | 35 | Mitchell, Etemad and Luciani, Darmstadter, BGS, and USBM and USGS |
+| Production | 1950-1969 | 87 | 14 | 27 | United Nations, Mitchell, Etemad and Luciani, Darmstadter, BGS, and USBM and USGS |
+| Production | 1970-2024 | 183 | 26 | 144 | United Nations, IEA, Energy Institute (formerly BP), EIA, Mitchell, Etemad and Luciani, BGS, USBM and USGS, and World Mining Data |
+| Imports | 1800-1913 | 1 | 1 | 0 | BGS |
+| Imports | 1914-1949 | 65 | 55 | 10 | Darmstadter and BGS |
+| Imports | 1950-1969 | 40 | 0 | 40 | United Nations, Darmstadter, and BGS |
+| Imports | 1970-2024 | 143 | 4 | 139 | United Nations, IEA, EIA, BGS, and Customs and Comtrade |
+| Exports | 1914-1949 | 35 | 25 | 10 | Mitchell, Darmstadter, and BGS |
+| Exports | 1950-1969 | 32 | 9 | 23 | United Nations, Mitchell, Darmstadter, and BGS |
+| Exports | 1970-2024 | 134 | 11 | 123 | United Nations, IEA, EIA, Mitchell, BGS, and Customs and Comtrade |
+| Reported consumption | 1914-1949 | 3 | 3 | 0 | United Nations |
+| Reported consumption | 1950-1969 | 61 | 61 | 0 | United Nations and Energy Institute (formerly BP) |
+| Reported consumption | 1970-2024 | 192 | 56 | 136 | United Nations, IEA, Energy Institute (formerly BP), and EIA |
+| Bunkers | 1914-1949 | 3 | 3 | 0 | BGS |
+| Bunkers | 1950-1969 | 28 | 28 | 0 | United Nations and BGS |
+| Bunkers | 1970-2024 | 53 | 53 | 0 | United Nations |
+| Stock changes | 1970-2024 | 39 | 39 | 0 | United Nations |
+
+In 27 series (territory, fuel, flow and period) one source repeats another's figure; it does not count as a separate family.
+
 ## Emissions: CHE compared with the Global Carbon Project
 
 This section compares the CO₂ from burning coal, oil and gas in Egypt published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
+
+### Up to 1960: how each series is built, jumps and editions
+
+This part focuses on 1960 and earlier, as the CHE data paper does: how the GCP builds its series, how CHE builds its own, where the GCP series jumps and whether the GCP editions change anything of their own with respect to CDIAC.
+
+#### How the GCP builds its series
+
+Before 1950 the GCP takes CDIAC‑FF (Gilfillan and Marland 2021, 2), the foundation of its fossil CO₂ (Friedlingstein et al. 2026, 9). Andres and coauthors extended it to 1751 with Etemad and Luciani's production and Mitchell's trade (Andrew and Peters 2026, 23), and joined it to the modern series in 1950 (Andres et al. 1999, 5). Two terms of apparent consumption, stock changes and bunkers, are set to zero; from 1950 the GCP uses United Nations energy statistics and, where they are better, official inventories (Andrew and Peters 2026, 6, 23, 27, 32; Andres et al. 1999, 3).
+
+In Egypt, by how the GCP matches our readings of production and trade in each period, and by its own source label, its figure before 1950 is:
+
+- Coal: CDIAC: Etemad and Luciani production, no trade in 1911-1949.
+- Oil: CDIAC: Etemad and Luciani production, no trade in 1911-1949.
+- Gas: CDIAC: the data cannot tell whether trade is included in 1911-1949.
+
+#### How CHE builds its series
+
+Before 1950, CHE's CO₂ comes from this database's apparent consumption, with trade: production plus imports minus exports, bunkers and stock changes, times the emission factors; from 1950 it generally takes the GCP. Our trade before 1950 comes, by period, from:
+
+- Coal: imports, BGS, World Mineral Statistics (1900-1929 and 1930-1949); exports, Darmstadter and others, Energy in the World Economy (1900-1929 and 1930-1949).
+- Oil: imports, BGS, World Mineral Statistics (1900-1929 and 1930-1949); exports, BGS, World Mineral Statistics (1900-1929 and 1930-1949).
+- Gas: imports, no sourced figures in the database; exports, no sourced figures in the database.
+
+#### Where Mitchell gives no trade
+
+- Coal: Mitchell gives no trade for this country in any of the 75 years with energy before 1950, so the GCP cannot have it from that source; it counts 38 of those years as production without trade. CHE does have non-zero trade in that fuel in 75 of those years, from the sources above.
+- Oil: of the 63 years with energy before 1950, Mitchell gives imports in 0 and exports in 5.
+- Gas: Mitchell gives no trade for this country in any of the 14 years with energy before 1950, so the GCP cannot have it from that source; it counts 0 of those years as production without trade. CHE has no non-zero trade in that fuel in those years either.
+
+#### Jumps in the GCP series up to 1960
+
+Jump in the GCP series: its figure changes from the previous year by a ratio of at least 1.25 or at most 0.80 (or rises from zero), with at least 1 Mt in one of the two years. The type says what it coincides with. Up to 1960 there are 11 jumps in this country (oil 5 and total of coal, oil and gas 6). The largest:
+
+| Year | Fuel | Change (Mt) | Change (%) | Coincides with | Origin of the GCP figure |
+|---|---|---|---|---|---|
+| 1939 | Total of coal, oil and gas | +1.35 | +194.8 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1939 | Oil | +1.35 | +194.8 | Another sharp change, with no cause identified here | CDIAC: Etemad and Luciani production, no trade |
+| 1940 | Oil | +0.809 | +39.7 | Another sharp change, with no cause identified here | CDIAC: Etemad and Luciani production, no trade |
+| 1941 | Total of coal, oil and gas | +0.894 | +31.4 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1941 | Oil | +0.894 | +31.4 | Another sharp change, with no cause identified here | CDIAC: Etemad and Luciani production, no trade |
+| 1948 | Total of coal, oil and gas | +1.68 | +41.0 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1948 | Oil | +1.68 | +41.0 | Another sharp change, with no cause identified here | CDIAC: Etemad and Luciani production, no trade |
+| 1950 | Total of coal, oil and gas | +2.31 | +32.9 | Change of GCP source at the switch to United Nations statistics | CDIAC with United Nations energy statistics |
+| 1950 | Oil | +1.80 | +25.7 | Change of GCP source at the switch to United Nations statistics | CDIAC with United Nations energy statistics |
+| 1960 | Total of coal, oil and gas | +2.95 | +25.8 | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
+
+There are 1 smaller jumps; all are in the table of annual GCP lines.
+
+#### GCP and CDIAC‑FF editions, 1750-1960
+
+The editions held at home are compared year by year: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022, and CDIAC‑FF 1751-2017. A figure is the same if it agrees to within half a printed unit of CDIAC (which publishes whole thousands of tonnes of carbon) or, between GCP editions, to within one part in ten thousand.
+
+In these years the GCP 2026v11 gives for Egypt the same figure as CDIAC‑FF 1750-2022 in every year both have: it changes nothing of its own. Against the earlier edition (GCP 2025v15), the GCP 2026v11 changes coal, 3 years (1950-1954; 0 Mt in total; up to 0.0 %) and oil, 11 years (1950-1960; −5.23 Mt in total; up to 5.7 %); source label in those years: «CDIAC2026». Between its two editions, CDIAC‑FF 1750-2022 changes with respect to CDIAC‑FF 1751-2017 in oil, 11 years (1950-1960; −5.23 Mt in total; up to 5.7 %).
+
+| Fuel | Comparison | Years in both | Same figure | Different figure | Difference (Mt) | Largest difference (%) | Years with a different figure |
+|---|---|---|---|---|---|---|---|
+| Coal | GCP 2026v11 against CDIAC‑FF 1750-2022 | 50 | 50 | 0 | 0 | — | — |
+| Oil | GCP 2026v11 against CDIAC‑FF 1750-2022 | 50 | 50 | 0 | 0 | — | — |
+| Gas | GCP 2026v11 against CDIAC‑FF 1750-2022 | 39 | 39 | 0 | 0 | — | — |
+| Coal | GCP 2026v11 against GCP 2025v15 | 50 | 47 | 3 | 0 | 0.0 | 1950-1954 |
+| Oil | GCP 2026v11 against GCP 2025v15 | 50 | 39 | 11 | −5.23 | 5.7 | 1950-1960 |
+| Gas | GCP 2026v11 against GCP 2025v15 | 39 | 39 | 0 | 0 | — | — |
+| Coal | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 50 | 50 | 0 | 0 | — | — |
+| Oil | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 50 | 39 | 11 | −5.23 | 5.7 | 1950-1960 |
+| Gas | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 39 | 39 | 0 | 0 | — | — |
+
+Editions: Andrew, R. M.; Peters, G. P. (2025): The Global Carbon Project's fossil CO2 emissions dataset (2025v15). Zenodo. 10.5281/zenodo.17417124; Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912; Erb, M. and Marland, G. (2026). Carbon emissions from 1750-2022 - the CDIAC‑FF project. figshare, doi:10.6084/m9.figshare.31449082.v2; Gilfillan, D., Marland, G., Boden, T. and Andres, R. (2020). Global, Regional, and National Fossil-Fuel CO2 Emissions: 1751-2017. Zenodo, doi:10.5281/zenodo.4281271.
 
 ### Before 1950: CHE's energy against the GCP
 

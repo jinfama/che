@@ -1,7 +1,7 @@
 {
  "schema": "fossil_fuels_historical/wiki_pais@1/detalle",
  "iso3": "GBR",
- "generado": "2026-12-03T13:29:50+01:00",
+ "generado": "2026-12-03T14:36:25+01:00",
  "entradas": {
   "fossil_fuels_v2_0_fronteras_actuales_long.parquet": "1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053",
   "fossil_fuels_v2_0_long.parquet": "c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780",
@@ -13,7 +13,8 @@
   "articulo/uk_v2_compare_ratios.csv": "99d1bfe953acb4717ef8e76f1b6425c85643680a6f9295c7d3879b7a96ca5742",
   "articulo/uk_v2_coal_sources_by_period.csv": "cda11f6931172b6a00736ffef2bf740cdc45e2e123647652df1840744fa92897",
   "articulo/uk_v2_warde_concept_test.csv": "a6ef92d70579783aa6fd7f1f99ed08d67e509dde7dfe15b162f14cea0dd9bb5c",
-  "energy_history_project/source.sqlite (capa armonizada v2)": "e5b87a72832b5c44f8862255499ee4e35180fb3d901209df00f8d2bdfd501fc7"
+  "energy_history_project/source.sqlite (capa armonizada v2)": "e5b87a72832b5c44f8862255499ee4e35180fb3d901209df00f8d2bdfd501fc7",
+  "config/serie_nueva_base_calorifica.csv (rama v22-datos, commit 14a3fc8; factores de Visualizing Energy a poder calorífico inferior)": "8c7f0d5c2b6588891246f8dd3a126c7fad0c46b048ed6be437bf652d9e5c079a"
  },
  "bloques_es": [
   {
@@ -206,7 +207,7 @@
   },
   {
    "tipo": "p",
-   "contenido_es": "Para el Reino Unido se dibujan las dos series, citando al proyecto; no hay fichero de descarga con sus cifras."
+   "contenido_es": "Las dos series se dibujan citando al proyecto, como en todos sus países; no hay fichero de descarga con sus cifras."
   },
   {
    "tipo": "p",
@@ -429,7 +430,7 @@
   },
   {
    "tipo": "p",
-   "contenido_en": "For the United Kingdom both series are drawn, citing the project; there is no download file with its figures."
+   "contenido_en": "Both series are drawn citing the project, as in all its countries; there is no download file with its figures."
   },
   {
    "tipo": "p",
@@ -467,7 +468,7 @@
   "territorio_en": "England and Wales",
   "cita_es": "Fuente del proyecto: Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Nápoles: Consiglio Nazionale delle Ricerche.",
   "cita_en": "Source of the project: Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Naples: Consiglio Nazionale delle Ricerche.",
-  "licencia_clase": "citar_sin_redistribuir",
+  "licencia_clase": "publicable_solo_grafica_citando",
   "periodos": [
    {
     "iso3": "GBR",
@@ -564,7 +565,7 @@
    "Petróleo: 1857-1899: razón mediana 1,07 (difiere menos del 15 %); 1900-1949: razón mediana 1,00 (cuadra); 1950-2001: razón mediana 0,96 (cuadra).",
    "Gas: 1958-2001: razón mediana 1,01 (cuadra).",
    "Causa probable de las diferencias: el territorio (el proyecto cubre Inglaterra y Gales y nuestra serie, el país con las fronteras de hoy) y la definición en carbón: el proyecto se parece más a nuestra producción más importaciones menos exportaciones, sin restar los búnkeres ni la variación de existencias (razón mediana 0,99 frente a 0,94).",
-   "Para el Reino Unido se dibujan las dos series, citando al proyecto; no hay fichero de descarga con sus cifras.",
+   "Las dos series se dibujan citando al proyecto, como en todos sus países; no hay fichero de descarga con sus cifras.",
    "Fuente del proyecto: Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Nápoles: Consiglio Nazionale delle Ricerche."
   ],
   "resumen_en": [
@@ -573,7 +574,7 @@
    "Oil: 1857-1899: median ratio 1.07 (differs by less than 15 %); 1900-1949: median ratio 1.00 (matches); 1950-2001: median ratio 0.96 (matches).",
    "Gas: 1958-2001: median ratio 1.01 (matches).",
    "Likely cause of the differences: the territory (the project covers England and Wales and our series the country with today's borders) and the definition for coal: the project is closer to our production plus imports minus exports, without deducting bunkers or stock changes (median ratio 0.99 against 0.94).",
-   "For the United Kingdom both series are drawn, citing the project; there is no download file with its figures.",
+   "Both series are drawn citing the project, as in all its countries; there is no download file with its figures.",
    "Source of the project: Warde, P. (2007). Energy Consumption in England and Wales, 1560-2000. Naples: Consiglio Nazionale delle Ricerche."
   ],
   "anual": [

@@ -362,9 +362,148 @@ There are no PDF reading examples for this series.
 
 This series has no gap-filled years.
 
+## Data we hold
+
+Sources with energy data for Portugal that we hold, whether or not they already enter the series: the years, what they contain, their state and, if they do not enter yet, why.
+
+| Source | Years | What it has | Held as | Already in the series? | Status in the series, or why not yet |
+|---|---|---|---|---|---|
+| Estatísticas Históricas Portuguesas (2001, coord. N. Valério) | 1800-2000 | production and consumption of coal | Originals, not extracted | No | It still has to be extracted. |
+| Teives Henriques, Energy consumption in Portugal 1856-2006 | 1856-2006 | consumption of several fuels | Producer's digital files | No | It still has to be brought into the database's common table and compared with the series; it is queued for version 2.3. |
+| Statistical Abstract for the Principal and Other Foreign Countries (United Kingdom): trade tables | 1871-1912 | imports of coal and oil | Extracted | No | Extracted; not yet compared with the series: it is queued for version 2.3. 2 % of its fuel figures remain with a reading doubt. |
+| Commerce and Navigation of the United States: US exports to this country, a mirror of its imports | 1890-1938 | US exports of coal and oil | Extracted | No | Extracted; not yet compared with the series: it is queued for version 2.3. 30 % of its fuel figures remain with a reading doubt. |
+
+In addition, the British Statistical Abstract has trade tables for foreign countries for 1895-1912, production tables for foreign countries for 1804-1998 and for the colonies for 1800-1918, already extracted but without the country coded: they cannot yet be assigned to each country.
+
+List generated from the database's inventory of national series, the reading status of those series and the extractions of the British Statistical Abstract and of US trade held at home; the status is checked on every run.
+
+## Genealogy of the sources
+
+Which sources with figures for Portugal copy another and how many independent families there are. A family groups a source with those that copy or derive from it, by the documentary evidence (who cites whom) and the numerical evidence (the same figure or a constant ratio from a change of unit) of the database's genealogy analysis. The historical territories from which this country's figures come are counted.
+
+### Sources and families
+
+There are 18 sources with figures for this country, in 12 independent families.
+
+| Source | Family | Copies or derives from |
+|---|---|---|
+| UN Energy Statistics (from 1950) | United Nations | — |
+| UN, World Energy Supplies 1929-1950 | United Nations | — |
+| UN, World Energy Supplies 1929-1950 | United Nations | — |
+| IEA, World Energy Balances Highlights | IEA | — |
+| Energy Institute, Statistical Review of World Energy | Energy Institute (formerly BP) | — |
+| Our World in Data, Energy | Energy Institute (formerly BP) | Energy Institute, Statistical Review of World Energy |
+| EIA, International Energy Statistics | EIA | — |
+| Mitchell, International Historical Statistics | Mitchell | — |
+| Mitchell, International Historical Statistics (earlier reading) | Mitchell | — |
+| Etemad and Luciani, World Energy Production | Etemad and Luciani | — |
+| Darmstadter and others, Energy in the World Economy | Darmstadter | — |
+| Darmstadter and others, Energy in the World Economy (earlier reading) | Darmstadter | — |
+| BGS, World Mineral Statistics | BGS | — |
+| Imperial Institute, Statistical Summary (earlier reading) | BGS | — |
+| USBM, Minerals Yearbook | USBM and USGS | — |
+| Mohr and colleagues, projection of fossil fuels | Mohr | Mitchell, International Historical Statistics, BGS, World Mineral Statistics, EIA, International Energy Statistics, and Energy Institute, Statistical Review of World Energy |
+| Muñoz and Rubio, energy in Europe | EHP and European compilations | Energy History Project |
+| UN Comtrade | Customs and Comtrade | — |
+
+### Families by flow and period
+
+Each row adds up, for that flow and period, the years with a figure of each fuel and historical territory (series-years), and how many have a single family or two or more, after removing the sources that copy another's figure.
+
+| Flow | Period | Series-years with a figure | With a single family | With two or more families | Families |
+|---|---|---|---|---|---|
+| Production | 1800-1913 | 114 | 29 | 4 | Mitchell and Etemad and Luciani |
+| Production | 1914-1949 | 36 | 1 | 35 | United Nations, Mitchell, Etemad and Luciani, Darmstadter, BGS, and USBM and USGS |
+| Production | 1950-1969 | 20 | 0 | 20 | United Nations, Mitchell, Etemad and Luciani, Darmstadter, BGS, and USBM and USGS |
+| Production | 1970-2024 | 163 | 60 | 103 | United Nations, IEA, EIA, Mitchell, Etemad and Luciani, and BGS |
+| Imports | 1800-1913 | 74 | 73 | 1 | Mitchell and BGS |
+| Imports | 1914-1949 | 72 | 16 | 56 | Mitchell, Darmstadter, and BGS |
+| Imports | 1950-1969 | 40 | 0 | 40 | United Nations, Mitchell, Darmstadter, and BGS |
+| Imports | 1970-2024 | 163 | 19 | 144 | United Nations, IEA, EIA, Mitchell, BGS, and Customs and Comtrade |
+| Exports | 1914-1949 | 44 | 36 | 8 | Darmstadter and BGS |
+| Exports | 1950-1969 | 40 | 0 | 40 | United Nations, Darmstadter, and BGS |
+| Exports | 1970-2024 | 163 | 23 | 140 | United Nations, IEA, EIA, BGS, and Customs and Comtrade |
+| Reported consumption | 1800-1913 | 111 | 0 | 0 |  |
+| Reported consumption | 1914-1949 | 72 | 4 | 0 | United Nations |
+| Reported consumption | 1950-1969 | 45 | 35 | 10 | United Nations and Energy Institute (formerly BP) |
+| Reported consumption | 1970-2024 | 165 | 2 | 163 | United Nations, IEA, Energy Institute (formerly BP), and EIA |
+| Bunkers | 1914-1949 | 41 | 40 | 1 | United Nations and BGS |
+| Bunkers | 1950-1969 | 40 | 23 | 17 | United Nations and BGS |
+| Bunkers | 1970-2024 | 62 | 62 | 0 | United Nations |
+| Stock changes | 1914-1949 | 1 | 1 | 0 | United Nations |
+| Stock changes | 1950-1969 | 40 | 40 | 0 | United Nations |
+| Stock changes | 1970-2024 | 135 | 135 | 0 | United Nations |
+
+In 23 series (territory, fuel, flow and period) one source repeats another's figure; it does not count as a separate family.
+
 ## Emissions: CHE compared with the Global Carbon Project
 
 This section compares the CO₂ from burning coal, oil and gas in Portugal published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
+
+### Up to 1960: how each series is built, jumps and editions
+
+This part focuses on 1960 and earlier, as the CHE data paper does: how the GCP builds its series, how CHE builds its own, where the GCP series jumps and whether the GCP editions change anything of their own with respect to CDIAC.
+
+#### How the GCP builds its series
+
+Before 1950 the GCP takes CDIAC‑FF (Gilfillan and Marland 2021, 2), the foundation of its fossil CO₂ (Friedlingstein et al. 2026, 9). Andres and coauthors extended it to 1751 with Etemad and Luciani's production and Mitchell's trade (Andrew and Peters 2026, 23), and joined it to the modern series in 1950 (Andres et al. 1999, 5). Two terms of apparent consumption, stock changes and bunkers, are set to zero; from 1950 the GCP uses United Nations energy statistics and, where they are better, official inventories (Andrew and Peters 2026, 6, 23, 27, 32; Andres et al. 1999, 3).
+
+In Portugal, by how the GCP matches our readings of production and trade in each period, and by its own source label, its figure before 1950 is:
+
+- Coal: CDIAC: the data cannot tell whether trade is included in 1870-1899; CDIAC: production and Mitchell's trade in 1900-1919 and 1921-1949; another source, by the GCP's own label («GCP») in 1920.
+- Oil: CDIAC: production and Mitchell's trade in 1870-1919 and 1921-1949; another source, by the GCP's own label («GCP») in 1920.
+- Gas: CDIAC: the data cannot tell whether trade is included in 1870-1919 and 1921-1949; another source, by the GCP's own label («GCP») in 1920.
+
+#### How CHE builds its series
+
+Before 1950, CHE's CO₂ comes from this database's apparent consumption, with trade: production plus imports minus exports, bunkers and stock changes, times the emission factors; from 1950 it generally takes the GCP. Our trade before 1950 comes, by period, from:
+
+- Coal: imports, Mitchell, International Historical Statistics (1850-1899 and 1900-1929) and BGS, World Mineral Statistics (1930-1949); exports, BGS, World Mineral Statistics (1900-1929 and 1930-1949).
+- Oil: imports, Mitchell, International Historical Statistics (1850-1899 and 1900-1929) and BGS, World Mineral Statistics (1930-1949); exports, BGS, World Mineral Statistics (1900-1929 and 1930-1949).
+
+#### Where Mitchell gives no trade
+
+- Coal: of the 94 years with energy before 1950, Mitchell gives imports in 78 and exports in 0.
+- Oil: of the 68 years with energy before 1950, Mitchell gives imports in 67 and exports in 0.
+
+#### Jumps in the GCP series up to 1960
+
+Jump in the GCP series: its figure changes from the previous year by a ratio of at least 1.25 or at most 0.80 (or rises from zero), with at least 1 Mt in one of the two years. The type says what it coincides with. Up to 1960 there are 22 jumps in this country (coal 11, oil 3, and total of coal, oil and gas 8). The largest:
+
+| Year | Fuel | Change (Mt) | Change (%) | Coincides with | Origin of the GCP figure |
+|---|---|---|---|---|---|
+| 1917 | Coal | −1.33 | −46.0 | Another sharp change, with no cause identified here | CDIAC: production and Mitchell's trade |
+| 1917 | Total of coal, oil and gas | −1.33 | −44.6 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1919 | Coal | +1.00 | +94.1 | Another sharp change, with no cause identified here | CDIAC: production and Mitchell's trade |
+| 1919 | Total of coal, oil and gas | +1.06 | +97.0 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1922 | Coal | +0.755 | +36.2 | Another sharp change, with no cause identified here | CDIAC: production and Mitchell's trade |
+| 1922 | Total of coal, oil and gas | +0.813 | +37.9 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1940 | Coal | −0.872 | −22.0 | Another sharp change, with no cause identified here | CDIAC: production and Mitchell's trade |
+| 1947 | Coal | +0.967 | +36.8 | Another sharp change, with no cause identified here | CDIAC: production and Mitchell's trade |
+| 1947 | Total of coal, oil and gas | +1.60 | +42.9 | Another sharp change, with no cause identified here | Several origins: see each fuel |
+| 1951 | Coal | −0.969 | −30.4 | Change of GCP source at the switch to United Nations statistics | CDIAC with United Nations energy statistics |
+
+There are 12 smaller jumps; all are in the table of annual GCP lines.
+
+#### GCP and CDIAC‑FF editions, 1750-1960
+
+The editions held at home are compared year by year: GCP 2026v11, GCP 2025v15, CDIAC‑FF 1750-2022, and CDIAC‑FF 1751-2017. A figure is the same if it agrees to within half a printed unit of CDIAC (which publishes whole thousands of tonnes of carbon) or, between GCP editions, to within one part in ten thousand.
+
+In these years the GCP 2026v11 gives for Portugal the same figure as CDIAC‑FF 1750-2022 in every year both have: it changes nothing of its own. Against the earlier edition (GCP 2025v15), the GCP 2026v11 changes coal, 2 years (1955-1960; 0 Mt in total; up to 0.1 %) and oil, 11 years (1950-1960; −2.69 Mt in total; up to 6.9 %); source label in those years: «CDIAC2026». Between its two editions, CDIAC‑FF 1750-2022 changes with respect to CDIAC‑FF 1751-2017 in oil, 11 years (1950-1960; −2.69 Mt in total; up to 6.9 %).
+
+| Fuel | Comparison | Years in both | Same figure | Different figure | Difference (Mt) | Largest difference (%) | Years with a different figure |
+|---|---|---|---|---|---|---|---|
+| Coal | GCP 2026v11 against CDIAC‑FF 1750-2022 | 91 | 91 | 0 | 0 | — | — |
+| Oil | GCP 2026v11 against CDIAC‑FF 1750-2022 | 91 | 91 | 0 | 0 | — | — |
+| Gas | GCP 2026v11 against CDIAC‑FF 1750-2022 | 80 | 80 | 0 | 0 | — | — |
+| Coal | GCP 2026v11 against GCP 2025v15 | 91 | 89 | 2 | 0 | 0.1 | 1955-1960 |
+| Oil | GCP 2026v11 against GCP 2025v15 | 91 | 80 | 11 | −2.69 | 6.9 | 1950-1960 |
+| Gas | GCP 2026v11 against GCP 2025v15 | 80 | 80 | 0 | 0 | — | — |
+| Coal | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 91 | 91 | 0 | 0 | — | — |
+| Oil | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 91 | 80 | 11 | −2.69 | 6.9 | 1950-1960 |
+| Gas | CDIAC‑FF 1750-2022 against CDIAC‑FF 1751-2017 | 80 | 80 | 0 | 0 | — | — |
+
+Editions: Andrew, R. M.; Peters, G. P. (2025): The Global Carbon Project's fossil CO2 emissions dataset (2025v15). Zenodo. 10.5281/zenodo.17417124; Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912; Erb, M. and Marland, G. (2026). Carbon emissions from 1750-2022 - the CDIAC‑FF project. figshare, doi:10.6084/m9.figshare.31449082.v2; Gilfillan, D., Marland, G., Boden, T. and Andres, R. (2020). Global, Regional, and National Fossil-Fuel CO2 Emissions: 1751-2017. Zenodo, doi:10.5281/zenodo.4281271.
 
 ### Before 1950: CHE's energy against the GCP
 
@@ -502,6 +641,6 @@ Gas: 1950-2008: median ratio 1.00 (matches).
 
 Likely cause of the differences: unexplained with the data of the database.
 
-The project's figures are cited but not redistributed: only the summaries by period are given here.
+The project's series are shown only in charts, with their citation, and are not offered for download; the summaries by period are given here as well.
 
 Source of the project: Henriques, S, Energy Transitions, Economic Growth and Structural Change: Portugal in a Long-run Comparative Perspective, Lund Studies in Economic History (2011)
