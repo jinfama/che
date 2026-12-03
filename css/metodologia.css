@@ -346,3 +346,7 @@ svg.rango { display: block; }
 /* tramo que la base corrige en su próxima versión (codigos.json > en_revision) */
 .aviso-rev { border-left: 4px solid var(--naranja); background: #fff4ec; padding: 8px 12px; margin: 10px 0; font-size: var(--fs-ley, 14px); }
 .aviso-rev b { color: var(--naranja); margin-right: 4px; }
+
+/* hallazgo probado, en tono descriptivo (doble cómputo del GCP en Europa central; visto bueno del coordinador, 3-dic) */
+.caja-hallazgo { border-left: 4px solid var(--azul); background: #eef4fb; padding: 10px 14px; margin: 14px 0; max-width: 72ch; }
+.caja-hallazgo p { margin: 6px 0; }

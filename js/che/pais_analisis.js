@@ -1,8 +1,8 @@
 // CHE · ficha de país, sección «análisis». Juan, 2-dic-2026: «en países poner también gráficos de los análisis … y de
 // responsabilidad histórica con todos métodos para ver si emite más o menos; y de carbon intensity, Kaya, y explicar en
 // total y periodos clave cuándo eficiencia compensa… Tapio; recesiones, paper…; y lo de IDH con emisiones, etc.».
-// Cinco bloques, cada uno con su gráfica, una lectura escrita con las cifras del país y un enlace a analisis.html con el
-// país y el modo ya elegidos. Las cuentas son las de js/che/analisis.js, copiadas aquí porque esa página arranca sola y no
+// Seis bloques (el primero, «su lugar en el mundo», CHE-43 B, 3-dic-2026), cada uno con su gráfica y una lectura escrita
+// con las cifras del país; los cinco de análisis llevan un enlace a analisis.html con el país y el modo ya elegidos. Las cuentas son las de js/che/analisis.js, copiadas aquí porque esa página arranca sola y no
 // se puede importar (si un día pasan a un módulo común, este fichero lo usa sin cambiar nada más). El visor no estima: lee
 // data/che/panel y data/che/resp tal como los deja la base. Operaciones de presentación, todas dichas al lector en la nota
 // de cada bloque: cocientes de dos series del mismo año, variaciones y tasas entre dos años con cifra, descomposición LMDI,
@@ -20,6 +20,8 @@ const VENT = {};                          // ventanas flotantes de la sección, 
 
 // ───────── paneles de la base (mismas reglas que js/che/analisis.js) ─────────
 const EST = 1, PARC = 2, MAL = 4, COTA = 8, COTAX = 16, COT = COTA | COTAX, NUL = [null, 0], SINP = [null, PARC], SINM = [null, MAL];
+// COB: un agregado de la base que ese año cubre menos del 80 % de su población (se dibuja a puntos y apagado)
+const COB = 32;
 const nada = (e) => (e & PARC ? SINP : e & MAL ? SINM : NUL);
 // cota (como en análisis): un total de energía al que le falta algún combustible (la base aún no tiene su cifra, ni un
 // cero) es una cota mínima (COTA); dividir por él da una cota máxima (COTAX). En Kaya y Tapio una cota deformaría el
@@ -63,7 +65,8 @@ const MAS = '#a0572f', MENOS = '#2d6ab0';
 const pc = (v, d) => (v == null || !Number.isFinite(v) ? '—' : `${fmt(v, d ?? (Math.abs(v) >= 10 ? 1 : Math.abs(v) >= 0.1 ? 2 : Math.abs(v) >= 0.001 ? 3 : 4))} %`);
 const conSigno = (v, d) => (v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmt(Math.abs(v), d)}`);
 const marcaTxt = (e) => (e & EST ? ` <span class="t-est">${t('con cifra estimada', 'with an estimated figure')}</span>` : '')
-  + (e & COTA ? ` <span class="t-parcial">${COTA_TXT.min}</span>` : '') + (e & COTAX ? ` <span class="t-parcial">${COTA_TXT.max}</span>` : '');
+  + (e & COTA ? ` <span class="t-parcial">${COTA_TXT.min}</span>` : '') + (e & COTAX ? ` <span class="t-parcial">${COTA_TXT.max}</span>` : '')
+  + (e & COB ? ` <span class="t-parcial">${t('el agregado cubre menos del 80 % de su población', 'the aggregate covers less than 80 % of its population')}</span>` : '');
 // tramos de años con cota de una serie [{y, v, e}], en texto: «1850–1912, 2024»
 function tramosCota(f) {
   const out = [];
@@ -159,12 +162,14 @@ function lineaTiempo(cont, o) {
   }
   if (y.domain()[0] < 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#15181e');
   // la línea firme solo donde la cifra no es una cota; los tramos que tocan una cota, punteados del mismo color
-  const linea = d3.line().defined((d) => vis(d) && !(d.e & COT)).x((d) => x(d.y)).y((d) => y(d.v));
+  const linea = d3.line().defined((d) => vis(d) && !(d.e & (COT | COB))).x((d) => x(d.y)).y((d) => y(d.v));
   const tramo = d3.line().x((d) => x(d.y)).y((d) => y(d.v));
   o.series.forEach((s) => {
     const f = s.f.filter(dentro), w = s.ancho || 2.4;
     svg.append('path').datum(f).attr('d', linea).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', w).attr('stroke-dasharray', s.dash || null).attr('stroke-linejoin', 'round');
     tramosCon(f, vis, COT).forEach((q) => svg.append('path').attr('d', tramo(q)).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', w).attr('stroke-linecap', 'round').attr('stroke-dasharray', `${(w * 0.35).toFixed(1)} ${(w * 1.5).toFixed(1)}`));
+    // agregado con poca cobertura de población: a puntos y apagado
+    tramosCon(f, vis, COB).forEach((q) => svg.append('path').attr('d', tramo(q)).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', w * 0.8).attr('opacity', 0.45).attr('stroke-linecap', 'round').attr('stroke-dasharray', `${(w * 0.3).toFixed(1)} ${(w * 1.6).toFixed(1)}`));
     f.forEach((d, i) => { if (vis(d) && !vis(f[i - 1]) && !vis(f[i + 1])) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.v)).attr('r', w * 1.2).attr('fill', (ESTADO.est && d.e & EST) || d.e & COT ? '#fff' : s.col).attr('stroke', s.col).attr('stroke-width', w * 0.7); });
     if (ESTADO.est && !s.dash) tramosCon(f, vis, EST).forEach((q) => svg.append('path').attr('d', tramo(q)).attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', w * 0.5).attr('stroke-dasharray', `${w * 1.7} ${w * 1.7}`));
   });
@@ -199,6 +204,186 @@ VENT.est = () => ventana(t('Lo estimado', 'Estimated figures'), `<p>${t('Cada ci
   + `<p>${t('Con <b>señalar lo estimado</b>, lo que tiene alguna cifra estimada se ve distinto: trazos blancos en las líneas, rayado en las barras y puntos huecos. El PIB total y el IDH (CHE) la base los marca enteros como estimados, así que con ellos todo sale señalado.', 'With <b>mark estimated figures</b>, anything with an estimated figure looks different: white dashes on lines, hatching on bars and hollow points. The dataset flags total GDP and HDI (CHE) as estimates throughout, so with them everything is marked.')}</p>`
   + `<p>${t('Las cifras de responsabilidad no traen esa marca año a año: cómo trata cada medida los años sin cifra se explica en «¿Qué mide cada medida?».', 'Responsibility figures carry no year-by-year flag: how each measure treats years without a figure is explained in «What does each measure measure?».')}</p>`
   + `<p>${t('Los años sin cifra siguen sin cifra: el visor no rellena ni interpola.', 'Years without a figure stay without one: the viewer never fills or interpolates.')}</p>`);
+
+// ═════════ 0 · su lugar en el mundo: por habitante frente al mundo, su continente, su región y su grupo de renta ═════════
+// Juan, CHE-43 B, 3-dic-2026: «que el país [salga] con gráfica en comparación a región, grupos de renta y sobre todo el
+// promedio global … qué posición ocupan en el mundo». Los agregados son de la base de emisiones (data/che/agregados/,
+// copiados sin sumar nada). Cuentas del visor, dichas en la nota: la cifra por habitante del país (÷ la población de la base
+// del mismo año), el cociente país ÷ agregado del mismo año y el puesto: los países de la base con cifra y población ese año,
+// ordenados de mayor a menor cifra por habitante (en la energía, sin los que tienen solo una cota mínima).
+const AGV = {
+  co2_fosil: { sid: 'co2_fosil', corto: t('CO2 fósil', 'fossil CO2'), u: 't CO2' },
+  co2_fosil_suelo: { sid: 'blq_co2_total', corto: t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2'), u: 't CO2' },
+  gei_co2e: { sid: 'co2e_total', corto: t('todos los gases (CO2e)', 'all gases (CO2e)'), u: 't CO2e' },
+  energia_fosil: { sid: 'ene_total_cons', corto: t('energía fósil', 'fossil energy'), u: 'GJ' },
+};
+const AG_COL = { pais: '#ee5a24', mundo: '#15181e', region_continente: '#2d6ab0', region_banco_mundial: '#6f8f3a', grupo_renta: '#8c7aa8' };
+const AG = {};
+const agCargar = (k) => (AG[k] ||= cargar(`agregados/${k}.json`).catch(() => null));
+// los grandes bloques de GEI (blq_*) llevan su propia bandera: todo lo que no es 0 (publicado) cuenta como estimado
+function valAg(sid, iso, y) {
+  if (!sid.startsWith('blq_')) return val(sid, iso, y);
+  const q = PP[sid], k = q?.idx.get(iso); if (k == null) return NUL;
+  const j = y - q.p.y0; if (j < 0 || j >= q.p.v[k].length || q.p.v[k][j] == null) return NUL;
+  return [q.p.v[k][j], q.fl[k][j] > 0 ? EST : 0];
+}
+const porHabAg = (sid) => (i, y) => { const [a, ea] = valAg(sid, i, y); if (a == null) return nada(ea); const [p, ep] = val('pob', i, y); return p > 0 ? [a * 1e6 / p, ea | ep] : nada(ep); };
+// tramos de años con una bandera, en texto: «1800–1889, 1915»
+function tramosBit(f, bit) {
+  const out = [];
+  f.forEach((d) => { if (d.v == null || !(d.e & bit)) return; const u = out[out.length - 1]; if (u && u[1] === d.y - 1) u[1] = d.y; else out.push([d.y, d.y]); });
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+}
+// el puesto del país cada año: orden de mayor a menor de la cifra por habitante de los países de la base con cifra y población
+function puestos(fx, isos, iso, a0, a1) {
+  const out = [];
+  for (let y = a0; y <= a1; y++) {
+    const vs = [];
+    let mio = null;
+    for (const i of isos) {
+      const [v, e] = fx(i, y);
+      if (v == null || !Number.isFinite(v) || e & COT) continue;
+      vs.push(v);
+      if (i === iso) mio = v;
+    }
+    if (mio == null) { out.push({ y, r: null, M: vs.length }); continue; }
+    out.push({ y, r: 1 + vs.filter((v) => v > mio).length, M: vs.length });
+  }
+  return out;
+}
+function graficaPuesto(cont, filas, a0, a1, N) {
+  cont.innerHTML = '';
+  const fs = tamLetra(), W = Math.max(260, cont.clientWidth), H = 230;
+  const conR = filas.filter((d) => d.r != null);
+  if (!conR.length) { cont.innerHTML = `<p class="nota">${t('Sin puesto.', 'No rank.')}</p>`; return; }
+  const maxM = d3.max(filas, (d) => d.M) || 1;
+  const y = d3.scaleLinear().domain([1, maxM]);
+  const ty = [...new Set([1, ...y.ticks(nTicks(H, fs)).filter((v) => v > Math.max(1, maxM * 0.06) && v < maxM * 0.92), maxM])].sort((a, b) => a - b);
+  const wA = anchoTexto('0000', fs.eje);
+  const m = { t: Math.ceil(fs.eje * 1.25 + 8), r: Math.ceil(wA / 2 + 4), b: Math.ceil(fs.eje * 1.3 + 10), l: Math.ceil(Math.max(d3.max(ty, (v) => anchoTexto(fmt(v), fs.eje)) + 12, wA / 2 + 2)) };
+  y.range([m.t, H - m.b]);
+  const x = d3.scaleLinear([a0, a1], [m.l, W - m.r]);
+  const svg = d3.select(cont).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+  ejeY(svg, y, ty, m, W, (v) => fmt(v, 0));
+  ejeAnios(svg, x, H - m.b, fs.eje);
+  svg.append('text').attr('class', 'pa-u').attr('x', 0).attr('y', Math.ceil(fs.eje)).text(t('puesto (1 = el que más emite por habitante)', 'rank (1 = highest per person)'));
+  // el último puesto de cada año (cuántos países hay en el orden), en gris
+  svg.append('path').datum(filas).attr('d', d3.line().defined((d) => d.M > 0).x((d) => x(d.y)).y((d) => y(d.M))).attr('fill', 'none').attr('stroke', '#b5b0a5').attr('stroke-width', 1.2).attr('stroke-dasharray', '4 3');
+  svg.append('path').datum(filas).attr('d', d3.line().defined((d) => d.r != null).x((d) => x(d.y)).y((d) => y(d.r))).attr('fill', 'none').attr('stroke', AG_COL.pais).attr('stroke-width', 2.4).attr('stroke-linejoin', 'round');
+  filas.forEach((d, i) => { if (d.r != null && filas[i - 1]?.r == null && filas[i + 1]?.r == null) svg.append('circle').attr('cx', x(d.y)).attr('cy', y(d.r)).attr('r', 2.6).attr('fill', AG_COL.pais); });
+  const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#15181e').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(1, W - m.l - m.r)).attr('height', Math.max(1, H - m.t - m.b)).attr('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const yr = Math.max(a0, Math.min(a1, Math.round(x.invert(d3.pointer(ev)[0])))), d = filas.find((q) => q.y === yr);
+      regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
+      tip(`<b>${yr}</b><div class="t-proc">${d?.r != null ? t(`${N}: puesto <span class="t-num">${d.r}</span> de <span class="t-num">${d.M}</span>`, `${N}: rank <span class="t-num">${d.r}</span> of <span class="t-num">${d.M}</span>`) : t('Sin puesto ese año', 'No rank that year')}</div>`, ev);
+    })
+    .on('mouseleave', () => { regla.style('display', 'none'); tip(null); });
+}
+async function bloqueMundo(caja, ctx) {
+  const N = ctx.nom, iso = ctx.iso;
+  const meta = await agCargar('meta');
+  if (!ctx.vivo()) return;
+  const mio = meta?.miembros?.[iso];
+  if (!meta || !mio) { caja.innerHTML = sinCifras(t(`${N} no está en los agregados de la base (mundo, regiones y grupos de renta).`, `${N} is not in the dataset's aggregates (world, regions and income groups).`)); return; }
+  let vk = 'co2_fosil';
+  const nomBase = (k) => { const a = meta.agregados[k]; return a ? t(a.es, a.en) : k.split('|')[1]; };
+  // si el continente y la región del Banco Mundial se llaman igual (América del Norte), se dice cuál es cuál
+  const TIPO_CORTO = { region_continente: t('continente', 'continent'), region_banco_mundial: t('región del Banco Mundial', 'World Bank region') };
+  const nombres = mio.slice(0, 3).map(nomBase);
+  const nomAg0 = (k) => { const n = nomBase(k), tp = TIPO_CORTO[k.split('|')[0]]; return tp && nombres.filter((x) => x === n).length > 1 ? `${n} (${tp})` : n; };
+  const nomAg = nomAg0;
+  caja.innerHTML = `<div class="controles"><span class="pa-ctl-t">${t('Qué cifra', 'Which figure')}</span>${pastillas('agv', Object.entries(AGV).map(([k, a]) => [k, a.corto]), vk)}</div><div class="pa-zona"></div>`;
+  const zona = caja.querySelector('.pa-zona');
+  let dibujo = null;
+  const isos = Object.keys(meta.miembros);
+  const montar = async () => {
+    const V = AGV[vk], Mv = meta.variables[vk];
+    const [A] = await Promise.all([agCargar(vk), paneles([V.sid, 'pob'])]);
+    if (!ctx.vivo()) return;
+    if (!A) { zona.innerHTML = sinCifras(t('Sin agregados para esta cifra.', 'No aggregates for this figure.')); dibujo = null; return; }
+    const fx = porHabAg(V.sid);
+    const anios = d3.range(A.y0, Math.min(2024, A.y1) + 1);
+    const fPais = anios.map((y) => { const [v, e] = fx(iso, y); return { y, v, e }; });
+    const conV = fPais.filter((d) => d.v != null);
+    if (!conV.length) { zona.innerHTML = sinCifras(t(`Sin cifra por habitante de ${V.corto} para ${N}.`, `No per-person figure of ${V.corto} for ${N}.`)); dibujo = null; return; }
+    const a0 = conV[0].y, a1 = conV.at(-1).y;
+    const umbral = meta.umbral_cobertura ?? 80;
+    // agregados del país: el mundo, su continente, su región del Banco Mundial y su grupo de renta (claves «tipo|agregado»)
+    const claves = ['mundo|World', mio[0], mio[1], mio[2]];
+    const serieAg = (k) => {
+      const j = A.agr.indexOf(k); if (j < 0) return null;
+      return anios.map((y) => { const q = y - A.y0, v = A.ph[j][q] ?? null, c = A.cob[j][q]; return { y, v, e: v != null && (c == null || c < umbral) ? COB : 0, cob: c, n: A.n[j][q], N: A.N[j] }; });
+    };
+    const ags = claves.map((k) => ({ k, tipo: k.split('|')[0], f: serieAg(k) })).filter((a) => a.f);
+    const series = [
+      ...ags.map((a) => ({ nom: nomAg(a.k), col: AG_COL[a.tipo], f: a.f, ancho: a.tipo === 'mundo' ? 2.2 : 1.7 })),
+      { nom: N, col: AG_COL.pais, f: fPais, ancho: 2.6 },
+    ];
+    const P = puestos(fx, isos, iso, a0, a1);
+    // lectura: el último año con las dos cifras (país y mundo, sin cota ni poca cobertura) y el puesto de ese año
+    const W0 = ags.find((a) => a.tipo === 'mundo');
+    const ok = (d) => d && d.v != null && !(d.e & (COT | COB));
+    const yU = [...fPais].reverse().find((d) => ok(d) && ok(W0?.f.find((w) => w.y === d.y)))?.y;
+    const veces = (d, w) => (d && w && w.v > 0 ? d.v / w.v : null);
+    const enY = (f, y) => f.find((d) => d.y === y);
+    let l1 = '', l2 = '';
+    if (yU != null) {
+      const d = enY(fPais, yU);
+      // el puesto se da en el último año en que el orden tiene a casi todos los países (en la energía, los totales que son
+      // solo una cota mínima quedan fuera y el último año puede tener pocos): si no es el mismo año, se dice cuál
+      const maxM = d3.max(P, (q) => q.M) || 0, pu = [...P].reverse().find((q) => q.r != null && q.M >= 0.8 * maxM);
+      const conQ = V.u === 'GJ' ? t('entre los países con los tres combustibles con cifra', 'among countries with figures for all three fuels') : t('entre los países con cifra', 'among countries with a figure');
+      const puTxt = !pu ? '' : pu.y === yU ? t(`; <b>puesto ${pu.r} de ${pu.M}</b> ${conQ}`, `; <b>rank ${pu.r} of ${pu.M}</b> ${conQ}`)
+        : t(`; en ${pu.y}, <b>puesto ${pu.r} de ${pu.M}</b> ${conQ}`, `; in ${pu.y}, <b>rank ${pu.r} of ${pu.M}</b> ${conQ}`);
+      const otros = ags.filter((a) => a.tipo !== 'mundo').map((a) => ({ a, r: veces(d, enY(a.f, yU)), w: enY(a.f, yU) })).filter((o) => o.r != null && !(o.w.e & COB));
+      // el grupo de renta, dicho como tal («su grupo de renta, ingreso alto»)
+      const nomAg = (k) => (k.startsWith('grupo_renta|') ? `${t('su grupo de renta', 'its income group')} (${nomAg0(k).toLowerCase()})` : nomAg0(k));
+      const vM = veces(d, enY(W0.f, yU));
+      l1 = t(`En ${yU}, ${N} ${V.u === 'GJ' ? 'consumía' : 'emitía'} ${fmt(d.v)} ${V.u === 'GJ' ? 'GJ de energía fósil' : V.u} por habitante: <b>${fmt(vM, 2)} veces la media mundial</b> (${fmt(enY(W0.f, yU).v)})${otros.length ? `, ${otros.map((o) => `${fmt(o.r, 2)} la de ${nomAg(o.a.k)}`).join(', ')}` : ''}${puTxt}.`,
+        `In ${yU}, ${N} ${V.u === 'GJ' ? 'used' : 'emitted'} ${fmt(d.v)} ${V.u === 'GJ' ? 'GJ of fossil energy' : V.u} per person: <b>${fmt(vM, 2)} times the world average</b> (${fmt(enY(W0.f, yU).v)})${otros.length ? `, ${otros.map((o) => `${fmt(o.r, 2)} that of ${nomAg(o.a.k)}`).join(', ')}` : ''}${puTxt}.`);
+      const rs = fPais.map((q) => ({ y: q.y, r: ok(q) ? veces(q, enY(W0.f, q.y)) : null })).filter((q) => q.r != null && ok(enY(W0.f, q.y)));
+      // el mejor puesto, solo en los años en que la media mundial está bien cubierta (antes, con pocos países, no dice nada)
+      // ni en los años en que el orden se queda con pocos países frente a los años anteriores (la energía de 2024)
+      const bien = new Set(rs.map((q) => q.y));
+      let mAcum = 0;
+      const ordenAmplio = new Set(P.filter((q) => { mAcum = Math.max(mAcum, q.M); return q.M >= 0.8 * mAcum; }).map((q) => q.y));
+      const mx = d3.greatest(rs, (q) => q.r), best = d3.least(P.filter((q) => q.r != null && bien.has(q.y) && ordenAmplio.has(q.y)), (q) => q.r);
+      if (mx && rs.length > 1) l2 = t(`Con la media mundial bien cubierta (desde ${rs[0].y}), su cifra más alta frente a ella fue en ${mx.y}: ${fmt(mx.r, 2)} veces.${best ? ` Su mejor puesto fue el ${best.r} de ${best.M}, en ${best.y}.` : ''}`,
+        `With the world average well covered (from ${rs[0].y}), its highest figure against it was in ${mx.y}: ${fmt(mx.r, 2)} times.${best ? ` Its highest rank was ${best.r} of ${best.M}, in ${best.y}.` : ''}`);
+    }
+    const bajos = ags.map((a) => ({ a, tr: tramosBit(a.f.filter((d) => d.y >= a0 && d.y <= a1), COB) })).filter((o) => o.tr);
+    const cotaT = tramosCota(fPais);
+    const notaCob = bajos.length ? t(`A puntos y apagado, los años en que el agregado cubre menos del ${umbral} % de su población (la de sus países con población en la base) y su cifra no representa al conjunto: ${bajos.map((o) => `${nomAg(o.a.k)}, ${o.tr}`).join('; ')}. `, `Dotted and faded: years in which the aggregate covers less than ${umbral} % of its population (that of its countries with population in the dataset), so its figure does not represent the whole: ${bajos.map((o) => `${nomAg(o.a.k)}, ${o.tr}`).join('; ')}. `) : '';
+    const notaCota = cotaT ? t(`Punteado, ${cotaT}: algún combustible del país aún no tiene cifra en la base, así que su energía es solo una cota mínima; esos años no tienen puesto. `, `Dotted, ${cotaT}: some fuel of the country has no figure yet in the dataset, so its energy is only a lower bound; those years have no rank. `) : '';
+    const tipos = (k) => (meta.tipos[k.split('|')[0]] ? t(meta.tipos[k.split('|')[0]].es, meta.tipos[k.split('|')[0]].en) : '');
+    zona.innerHTML = `<div class="par">${grafica(t(`${mayus(V.corto)} por habitante`, `${mayus(V.corto)} per person`), `${t(`${N} frente al mundo, su continente, su región y su grupo de renta`, `${N} against the world, its continent, its region and its income group`)} · ${Mv ? t(Mv.u_hab, Mv.u_hab.replace('por habitante', 'per person')) : V.u}`,
+      `<div class="leyenda">${series.slice().reverse().map((s) => `<span><i style="border-top:${Math.max(2.4, s.ancho)}px solid ${s.col}"></i>${s.nom}</span>`).join('')}</div>`)}`
+      + `${grafica(t('Su puesto entre los países, año a año', 'Its rank among countries, year by year'), t('1 = el que más emite por habitante; a trazos grises, el número de países con cifra', '1 = highest per person; grey dashes, the number of countries with a figure'))}</div>`
+      + `<div class="pa-leer">${l1 ? `<p>${l1}</p>` : ''}${l2 ? `<p>${l2}</p>` : ''}</div>`
+      + `<p class="nota pa-nota">${t('Agregados de la base de emisiones, copiados tal cual: cada uno es la suma de los países que tienen cifra ese año, y su cifra por habitante, la de esos países entre su población. ', 'Aggregates from the emissions dataset, copied as they are: each is the sum of the countries that have a figure that year, and its per-person figure, that of those countries divided by their population. ')}${t('Regiones y grupos de renta del Banco Mundial con la clasificación de hoy aplicada a todos los años, no la histórica. ', 'World Bank regions and income groups use today\'s classification applied to all years, not the historical one. ')}${t('Cuentas del visor: la cifra por habitante del país (÷ la población de la base del mismo año), el cociente país ÷ agregado del mismo año y el puesto, que ordena de mayor a menor la cifra por habitante de los países de la base con cifra y población ese año. ', 'Viewer computations: the country\'s per-person figure (÷ the dataset population of the same year), the country ÷ aggregate ratio for the same year, and the rank, which sorts from highest to lowest the per-person figures of the dataset\'s countries with a figure and population that year. ')}${notaCob}${notaCota}</p>`
+      + `<p class="pa-pie">${botonV('mundo:como', t('¿De dónde sale cada agregado?', 'Where does each aggregate come from?'))}</p>`;
+    const conts = [...zona.querySelectorAll('.lienzo')];
+    dibujo = () => {
+      pintar(conts[0], () => lineaTiempo(conts[0], { a0, a1, unidad: V.u, series, alto: 230 }));
+      pintar(conts[1], () => graficaPuesto(conts[1], P, a0, a1, N));
+    };
+    dibujo();
+    VENT['mundo:como'] = () => ventana(t('Los agregados: mundo, regiones y grupos de renta', 'The aggregates: world, regions and income groups'),
+      `<p>${t(`${N} pertenece a:`, `${N} belongs to:`)}</p><ul>${claves.slice(1).map((k) => `<li><b>${nomAg(k)}</b> · ${tipos(k)}</li>`).join('')}</ul>`
+      + (Mv ? `<p><b>${t(Mv.es, Mv.en)}</b>: ${t(Mv.linea.es, Mv.linea.en)}</p>` : '')
+      + `<ul>${['suma_paises_con_cifra', 'por_habitante_misma_poblacion', 'mundo_de_la_base', 'cobertura', 'frontera_y_renta_de_hoy', 'sin_clasificar'].filter((k) => meta.reglas[k]).map((k) => `<li>${t(meta.reglas[k].es, meta.reglas[k].en)}</li>`).join('')}</ul>`
+      + `<p>${t('El puesto lo calcula el visor: cada año ordena de mayor a menor la cifra por habitante (la cifra de la base ÷ la población de la base) de los países de la base que tienen cifra y población ese año; 1 es el que más emite por habitante. En la energía no entran los países con un total que es solo una cota mínima (algún combustible aún sin cifra en la base). Los territorios sin población en la base no tienen puesto.', 'The rank is computed by the viewer: each year it sorts from highest to lowest the per-person figure (the dataset figure ÷ the dataset population) of the dataset\'s countries with a figure and population that year; 1 is the highest per person. In energy, countries whose total is only a lower bound (some fuel still without a figure in the dataset) are left out. Territories without population in the dataset have no rank.')}</p>`
+      + `<p>${t(`Cuando un agregado cubre menos del ${umbral} % de su población, su cifra no representa al conjunto: se dibuja a puntos y apagado, y la lectura no lo usa.`, `When an aggregate covers less than ${umbral} % of its population, its figure does not represent the whole: it is drawn dotted and faded, and the reading leaves it out.`)}</p>`);
+  };
+  caja.querySelector('[data-pa="agv"]').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.dataset.k === vk) return;
+    vk = b.dataset.k; caja.querySelectorAll('[data-pa="agv"] button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    montar();
+  });
+  await montar();
+  return () => dibujo && dibujo();
+}
 
 // ═════════ 1 · responsabilidad histórica con todas las medidas (como «todos los criterios» de análisis) ═════════
 // Las medidas se leen de la tabla de métodos de la base (resp/metodos.json): una medida es una familia y sus columnas de
@@ -1029,7 +1214,8 @@ async function bloqueIDH(caja, ctx) {
 
 // ═════════ montaje de la sección ═════════
 const BLOQUES = [
-  { id: 'pa-resp', kick: t('Responsabilidad histórica', 'Historical responsibility'), preg: t('¿Ha emitido más o menos de lo que le tocaría?', 'Has it emitted more or less than its share?'), fn: bloqueResp },
+  { id: 'pa-mundo', kick: t('Su lugar en el mundo', 'Its place in the world'), preg: t('¿Emite más o menos por habitante que el mundo, su región y su grupo de renta?', 'Does it emit more or less per person than the world, its region and its income group?'), fn: bloqueMundo },
+  { id: 'pa-resp',kick: t('Responsabilidad histórica', 'Historical responsibility'), preg: t('¿Ha emitido más o menos de lo que le tocaría?', 'Has it emitted more or less than its share?'), fn: bloqueResp },
   { id: 'pa-int', kick: t('Intensidad de carbono', 'Carbon intensity'), preg: t('¿Cuánto CO2 por unidad de PIB y de energía?', 'How much CO2 per unit of GDP and of energy?'), fn: bloqueInt },
   { id: 'pa-kaya', kick: t('Factores (Kaya) y desacoplamiento (Tapio)', 'Drivers (Kaya) and decoupling (Tapio)'), preg: t('¿Qué movió sus emisiones y cuándo compensó la eficiencia el crecimiento?', 'What drove its emissions, and when did efficiency offset growth?'), fn: bloqueKaya },
   { id: 'pa-rec', kick: t('Recesiones y crisis', 'Recessions and crises'), preg: t('¿Cuánto bajaron sus emisiones en recesión y cuánto creciendo?', 'How much did its emissions fall in recessions, and how much while growing?'), fn: bloqueRec },

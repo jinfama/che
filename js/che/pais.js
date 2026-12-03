@@ -266,11 +266,11 @@ async function pintarFicha(iso) {
     sComp.forEach(([k, c]) => lineas(graf(g, lab(k), core.series[k].u), { series: [{ id: k, label: lab(k), color: c, filas: S[k] }], unidad: core.series[k].u, ficha: F, alto: 105 }));
   }
 
-  // ── 05 análisis (js/che/pais_analisis.js): la sección y sus cinco bloques se montan ya; los datos se piden solo cuando
+  // ── 05 análisis (js/che/pais_analisis.js): la sección y sus seis bloques se montan ya; los datos se piden solo cuando
   // la sección se acerca a la pantalla ──
   const sA = sec('f-ana', '05', t('análisis', 'analysis'),
-    t(`Cinco análisis con las cifras de ${nombre(core)}: su responsabilidad histórica según cada medida, la intensidad de carbono de su economía, qué movió sus emisiones y cuándo compensó la eficiencia el crecimiento, qué pasó con ellas en las recesiones y cómo van con su desarrollo humano. Cada bloque abre el análisis completo con ${nombre(core)} ya elegido.`,
-      `Five analyses of ${nombre(core)}'s figures: its historical responsibility under each measure, the carbon intensity of its economy, what drove its emissions and when efficiency offset growth, what happened to them in recessions, and how they relate to human development. Each block opens the full analysis with ${nombre(core)} already selected.`));
+    t(`Seis análisis con las cifras de ${nombre(core)}: su lugar en el mundo por habitante, su responsabilidad histórica según cada medida, la intensidad de carbono de su economía, qué movió sus emisiones y cuándo compensó la eficiencia el crecimiento, qué pasó con ellas en las recesiones y cómo van con su desarrollo humano. Casi todos los bloques abren el análisis completo con ${nombre(core)} ya elegido.`,
+      `Six analyses of ${nombre(core)}'s figures: its place in the world per person, its historical responsibility under each measure, the carbon intensity of its economy, what drove its emissions and when efficiency offset growth, what happened to them in recessions, and how they relate to human development. Most blocks open the full analysis with ${nombre(core)} already selected.`));
   montarAnalisis(sA, { iso, core, indice });
 
   // ── 06 calidad ──

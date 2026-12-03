@@ -307,24 +307,36 @@ const crisisDe = (y) => CRISIS.find((c) => c.tramos.some(([a, b]) => y >= a && y
 // 50 % de probabilidad de 1850 a 2050 entre la población de esos años) y 0,4 t (lo que queda de hoy a 2050). El visor no
 // los recalcula (codigos.json > calculos_del_visor): compara con ellos y cuenta países.
 const SOS = { lim: { hist: 3.5, hoy: 0.4 } };
-// La franja año a año (lo que queda del presupuesto cada año entre quienes viven de ese año a 2050) es una estimación
-// nueva: pedida a la base de emisiones. Cuando exista, aquí el nombre de su fichero en data/che y se activa «año a año».
-const BANDA_DIN = null;
+// La franja año a año (Juan, CHE-58 A, 3-dic-2026): lo que queda del presupuesto cada año repartido entre quienes viven de
+// ese año a 2050. La publica la base de emisiones (franja_espacio_long, reparto principal) y el visor la copia tal cual
+// (data/che/franja_espacio.json): CO2 total y CO2e, bordes de 1,5 °C con 67 % y con 50 % y la línea de 2 °C con 67 %.
+const BANDA_DIN = await cargar('franja_espacio.json').catch(() => null);
 const ES_A0 = 1870, ES_A1 = 2023;
 const ES_EMI = {
   // el límite del artículo se rotula en CO2e, pero sale con la historia de CO2: con las series de CHE, 3,8 t con CO2 y 4,9 t
-  // con CO2e (la unidad de datos, 3-dic-2026, CHE-58); por eso la franja fija va con el CO2 total y no con todos los gases
-  co2: { sid: 'blq_co2_total', corto: t('CO2 total (fósil, cemento y usos del suelo), con el que sale el límite del artículo', 'total CO2 (fossil, cement and land use), the basis of the paper\'s limit'), eje: t('CO2 total', 'Total CO2'), u: 't CO2', franja: true },
-  gei: { sid: 'co2e_total', corto: t('todos los gases con usos del suelo (CO2e)', 'all gases with land use (CO2e)'), eje: t('Todos los gases con usos del suelo', 'All gases with land use'), u: 't CO2e', franja: false },
-  fosil: { sid: 'co2_fosil', corto: t('CO2 fósil', 'fossil CO2'), eje: t('CO2 fósil', 'Fossil CO2'), u: 't CO2', franja: false },
+  // con CO2e (la unidad de datos, 3-dic-2026, CHE-58); por eso la franja fija va con el CO2 total y no con todos los gases.
+  // La franja año a año tiene cesta propia en las dos medidas (din): el CO2 total y el CO2e; agr: la media mundial por
+  // habitante de los agregados de la base que se dibuja con ella
+  co2: { sid: 'blq_co2_total', corto: t('CO2 total (fósil, cemento y usos del suelo), con el que sale el límite del artículo', 'total CO2 (fossil, cement and land use), the basis of the paper\'s limit'), eje: t('CO2 total', 'Total CO2'), u: 't CO2', franja: true, din: 'co2_total', agr: 'co2_fosil_suelo' },
+  gei: { sid: 'co2e_total', corto: t('todos los gases con usos del suelo (CO2e)', 'all gases with land use (CO2e)'), eje: t('Todos los gases con usos del suelo', 'All gases with land use'), u: 't CO2e', franja: false, din: 'co2e', agr: 'gei_co2e' },
+  fosil: { sid: 'co2_fosil', corto: t('CO2 fósil', 'fossil CO2'), eje: t('CO2 fósil', 'Fossil CO2'), u: 't CO2', franja: false, din: null },
 };
+// límites que valen con cada medida: los fijos del artículo solo con el CO2 total; el de año a año, con la cesta de la base
+const limOk = (M) => [...(M.franja ? ['hist', 'hoy'] : []), ...(M.din && BANDA_DIN?.cestas?.[M.din] ? ['din'] : [])];
+// el límite que manda: el elegido si vale con esta medida; si solo vale uno (todos los gases: año a año), ese
+const limK = () => { const ok = limOk(ES_EMI[E.eem]); return ok.includes(E.elim) ? E.elim : ok.length === 1 ? ok[0] : null; };
+// un borde de la franja año a año (t por habitante), copiado de la base; null si ese año no tiene cifra
+function bordeDin(borde, y, cesta = ES_EMI[E.eem].din) {
+  const b = BANDA_DIN?.cestas?.[cesta]?.bordes?.[borde], j = y - (BANDA_DIN?.y0 ?? 0);
+  return b && j >= 0 && j < b.v.length ? b.v[j] : null;
+}
 const UMB_IDH = (await cargar('codigos.json').catch(() => ({}))).umbral_bienestar || null;
 const ES_BIEN = {
   idha_sr: { sid: 'idha_sr', corto: t('IDH aumentado sin renta (Prados), como el artículo', 'augmented HDI without income (Prados), as in the paper'), eje: t('IDH aumentado sin renta (Prados)', 'Augmented HDI without income (Prados)'), umbral: 0.69 },
   // umbral del IDH (CHE): el que da la base del IDH con la regla del artículo (codigos.json > umbral_bienestar)
   idh: { sid: 'idh', corto: t('IDH (CHE)', 'HDI (CHE)'), eje: t('IDH (CHE)', 'HDI (CHE)'), umbral: UMB_IDH?.idh ?? null },
 };
-const ES_LIM = { hist: t('3,5 t: de 1850 a 2050', '3.5 t: 1850 to 2050'), hoy: t('0,4 t: de hoy a 2050', '0.4 t: today to 2050'), din: t('año a año (en preparación)', 'year by year (in preparation)') };
+const ES_LIM = { hist: t('3,5 t: de 1850 a 2050', '3.5 t: 1850 to 2050'), hoy: t('0,4 t: de hoy a 2050', '0.4 t: today to 2050'), din: BANDA_DIN ? t('año a año: lo que queda cada año hasta 2050', 'year by year: what remains each year to 2050') : t('año a año (en preparación)', 'year by year (in preparation)') };
 const ZONAS = {
   dentro: { col: '#2f8a4e', es: t('Dentro de la franja', 'Inside the band') },
   justo: { col: '#ee5a24', es: t('Bienestar alto, emisiones por encima', 'High wellbeing, emissions above') },
@@ -720,10 +732,13 @@ function montarOpciones() {
     h += paso(t('Bienestar', 'Wellbeing'), 'esp:franja') + grupo('ebi', Object.entries(ES_BIEN).map(([k, b]) => [k, b.corto]), E.ebi)
       + (B.umbral == null ? `<p class="nota">${t('El artículo no da en el texto el umbral de bienestar de este índice: se ve el límite de emisiones; el umbral está pedido a la base del IDH.', 'The paper does not state the wellbeing threshold for this index: the emissions limit is shown; the threshold has been requested from the HDI dataset.')}</p>`
         : E.ebi === 'idh' && UMB_IDH ? `<p class="nota">${t(`Umbral del IDH (CHE): ${fmt(B.umbral, 3)}, con la regla del artículo: ${UMB_IDH.es}. Lo da la base del IDH; con la misma regla, el índice del artículo da ${fmt(UMB_IDH.control_idha_sr, 3)} (el artículo: 0,69).`, `HDI (CHE) threshold: ${fmt(B.umbral, 3)}, with the paper's rule: ${UMB_IDH.en}. Given by the HDI dataset; with the same rule, the paper's index gives ${fmt(UMB_IDH.control_idha_sr, 3)} (the paper: 0.69).`)}</p>` : '');
+    const okL = limOk(M), kL = limK();
     h += paso(t('Emisiones por habitante', 'Emissions per person')) + grupo('eem', Object.entries(ES_EMI).map(([k, m]) => [k, m.corto]), E.eem)
-      + (!M.franja ? `<p class="nota">${t('El artículo rotula su límite en CO2e, pero sale con el CO2 (con las series de CHE: 3,8 t con CO2 y 4,9 t con todos los gases). Con esta medida no vale y se ve solo el umbral de bienestar; la franja año a año con todos los gases está en preparación.', 'The paper labels its limit in CO2e, but it is computed with CO2 (with CHE\'s series: 3.8 t with CO2 and 4.9 t with all gases). It does not apply to this measure, so only the wellbeing threshold is shown; a year-by-year band with all gases is in preparation.')}</p>` : '');
-    h += paso(t('Límite de emisiones', 'Emissions limit'), 'esp:franja') + grupo('elim', Object.entries(ES_LIM).map(([k, l]) => [k, l, !M.franja || (k === 'din' && !BANDA_DIN)]), M.franja ? E.elim : '')
-      + `<p class="nota">${t('El límite elegido decide qué cuenta como dentro; en la gráfica se ven los dos, como en el artículo. La franja año a año está en preparación en la base de emisiones.', 'The chosen limit decides what counts as inside; the chart shows both, as in the paper. The year-by-year band is in preparation in the emissions dataset.')} ${btnTxt('esp:franja', t('¿Cómo se fija la franja?', 'How is the band set?'))}</p>`;
+      + (!M.franja && okL.length ? `<p class="nota">${t('El límite fijo del artículo sale con el CO2 (con las series de CHE: 3,8 t con CO2 y 4,9 t con todos los gases), así que con esta medida no vale. Vale la franja año a año con todos los gases (CO2e), que la base de emisiones calcula con su propio presupuesto.', 'The paper\'s fixed limit is computed with CO2 (with CHE\'s series: 3.8 t with CO2 and 4.9 t with all gases), so it does not apply to this measure. The year-by-year band with all gases (CO2e), which the emissions dataset computes with its own budget, does.')}</p>`
+        : !okL.length ? `<p class="nota">${t('Con el CO2 fósil solo no hay límite de emisiones: la franja es para el CO2 total o para todos los gases. Se ve solo el umbral de bienestar.', 'With fossil CO2 alone there is no emissions limit: the band is for total CO2 or for all gases. Only the wellbeing threshold is shown.')}</p>` : '');
+    h += paso(t('Límite de emisiones', 'Emissions limit'), 'esp:franja') + grupo('elim', Object.entries(ES_LIM).map(([k, l]) => [k, l, !okL.includes(k)]), kL || '')
+      + `<p class="nota">${kL === 'din' ? t('Año a año, la franja de cada año va del borde de 1,5 °C con un 67 % de probabilidad al de 1,5 °C con un 50 %; dentro cuenta contra el borde de 50 %. La línea de 2 °C va aparte.', 'Year by year, each year\'s band runs from the 1.5 °C edge with 67 % probability to the 1.5 °C edge with 50 %; inside is counted against the 50 % edge. The 2 °C line is shown separately.')
+        : t('El límite elegido decide qué cuenta como dentro; en la gráfica se ven los dos, como en el artículo.', 'The chosen limit decides what counts as inside; the chart shows both, as in the paper.')} ${btnTxt('esp:franja', t('¿Cómo se fija la franja?', 'How is the band set?'))}</p>`;
     h += paso(t('Presentación', 'Display')) + casilla('elog', E.elog, t('emisiones en escala logarítmica', 'emissions on a log scale')) + casEst();
   }
   if (E.am === 'factores') {
@@ -1597,25 +1612,27 @@ function valEsp(sid, iso, y) {
   return [q.p.v[k][j], q.fl[k][j] > 0 ? EST : 0];
 }
 const porHabEsp = (sid) => (i, y) => { const [a, ea] = valEsp(sid, i, y); if (a == null) return nada(ea); const [p, ep] = val('pob', i, y); return p > 0 ? [a * 1e6 / p, ea | ep] : nada(ep); };
-// el límite elegido (t por habitante), o null si no vale con esta medida de emisiones (el del artículo es para todos los gases)
-const limEsp = () => (ES_EMI[E.eem].franja && SOS.lim[E.elim] != null ? SOS.lim[E.elim] : null);
+// el límite (t por habitante) del año y: uno de los fijos del artículo, o, año a año, el borde de 1,5 °C con un 50 % de la
+// franja que publica la base; null si no vale con esta medida de emisiones (o si la franja no tiene cifra ese año)
+const limEsp = (y = E.a) => { const k = limK(); return k === 'din' ? bordeDin('sup_15_50', y) : k ? SOS.lim[k] : null; };
 let ES_CACHE = null;
 function datosEspacio() {
-  const B = ES_BIEN[E.ebi], M = ES_EMI[E.eem], h = B.umbral, L = limEsp();
-  const clave = `${E.ebi}|${E.eem}|${L}`;
+  const B = ES_BIEN[E.ebi], M = ES_EMI[E.eem], h = B.umbral, k = limK();
+  const clave = `${E.ebi}|${E.eem}|${k}`;
   if (ES_CACHE?.clave === clave) return ES_CACHE;
-  const fx = porHabEsp(M.sid), fy = serie(B.sid), zs = zonasDe(h, L), anios = d3.range(ES_A0, ES_A1 + 1);
+  const fx = porHabEsp(M.sid), fy = serie(B.sid), zs = zonasDe(h, k ? 0 : null), anios = d3.range(ES_A0, ES_A1 + 1);
+  const Ls = anios.map((y) => limEsp(y));
   const porAnio = anios.map((y) => ({ y, n: 0, z: Object.fromEntries(zs.map((z) => [z, 0])) }));
   const porPais = new Map(), csv = [], dentro = [];
   for (const p of indice) {
     let nD = 0, a = null, b = null;
     const fil = anios.map((y, j) => {
-      const [x, ex] = fx(p.iso3, y), [v, ev] = fy(p.iso3, y);
-      if (x == null || v == null || !Number.isFinite(x) || !Number.isFinite(v)) return null;
+      const [x, ex] = fx(p.iso3, y), [v, ev] = fy(p.iso3, y), L = Ls[j];
+      if (x == null || v == null || !Number.isFinite(x) || !Number.isFinite(v) || (k && L == null)) return null;
       const z = zonaDe(x, v, h, L), A = porAnio[j];
       A.n++; if (z) A.z[z]++;
       if (z === 'dentro') { nD++; a ??= y; b = y; }
-      csv.push({ pais: p.es, iso3: p.iso3, anio: y, bienestar: B.sid, valor_bienestar: v, umbral_bienestar: h ?? '', emisiones: `${M.sid}_por_hab`, emisiones_por_hab: x, unidad: M.u, limite_por_hab: L ?? '', zona: z ? ZONAS[z].es : '', estimado: (ex | ev) & EST ? 'sí' : 'no' });
+      csv.push({ pais: p.es, iso3: p.iso3, anio: y, bienestar: B.sid, valor_bienestar: v, umbral_bienestar: h ?? '', emisiones: `${M.sid}_por_hab`, emisiones_por_hab: x, unidad: M.u, limite: k === 'din' ? 'franja año a año: borde de 1,5 °C con 50 % (base de emisiones)' : k ? ES_LIM[k] : '', limite_por_hab: L ?? '', zona:z ? ZONAS[z].es : '', estimado: (ex | ev) & EST ? 'sí' : 'no' });
       return { x, v, e: ex | ev, z };
     });
     if (!fil.some(Boolean)) continue;
@@ -1623,14 +1640,15 @@ function datosEspacio() {
     if (nD) dentro.push({ iso: p.iso3, p, n: nD, a, b });
   }
   dentro.sort((u, w) => w.n - u.n || u.a - w.a);
-  ES_CACHE = { clave, h, L, zs, porAnio, porPais, csv, dentro };
+  ES_CACHE = { clave, h, k, zs, porAnio, porPais, csv, dentro };
   return ES_CACHE;
 }
-// marcas del eje logarítmico simétrico: el 0, los dos límites del artículo y potencias, sin que se pisen
-function marcasSim(sc, conLim) {
+// marcas del eje logarítmico simétrico: el 0, los límites que se ven (los del artículo o los bordes de la franja del año)
+// y potencias, sin que se pisen
+function marcasSim(sc, lims = []) {
   const [lo, hi] = sc.domain(), w = (v) => anchoTxt(fmt(v), F.fe) + F.fe;
   const vals = [];
-  [0, ...(conLim ? [SOS.lim.hist, SOS.lim.hoy] : []), 10, 1, 30, 100, -1, -10, 3, -3, 0.3, 0.1, 20, 50, 2, 5, -5].forEach((v) => {
+  [0, ...lims.filter((v) => v != null), 10, 1, 30, 100, -1, -10, 3, -3, 0.3, 0.1, 20, 50, 2, 5, -5].forEach((v) => {
     if (v < lo || v > hi) return;
     if (vals.every((u) => Math.abs(sc(u) - sc(v)) >= (w(u) + w(v)) / 2)) vals.push(v);
   });
@@ -1647,14 +1665,26 @@ function dispersionEsp(cont, pts, D) {
   // emisiones: escala logarítmica simétrica (caben las emisiones netas negativas por los usos del suelo) o lineal; lo que
   // pase de −10 o de 100 t por habitante se dibuja en el borde (la cifra exacta, al pasar el ratón)
   const ex = d3.extent(pts, (d) => d.x);
-  const lo = Math.max(-10, Math.min(0, ex[0])), hi = Math.min(100, Math.max(ex[1], M.franja ? SOS.lim.hist * 1.3 : 1));
+  // año a año: los tres bordes del año elegido, copiados de la base (el de 50 % es el que cuenta para estar dentro)
+  const din = D.k === 'din', fijo = M.franja && !din && D.k != null;
+  const Bd = din ? { inf: bordeDin('inf_15_67', E.a), sup: bordeDin('sup_15_50', E.a), l2: bordeDin('l2_67', E.a) } : null;
+  const lo = Math.max(-10, Math.min(0, ex[0])), hi = Math.min(100, Math.max(ex[1], din ? (Bd.l2 ?? 1) * 1.3 : fijo ? SOS.lim.hist * 1.3 : 1));
   const x = E.elog ? d3.scaleSymlog().constant(0.25).domain([lo, hi]) : d3.scaleLinear().domain([lo, hi]).nice();
   x.clamp(true);
   m.r = margenDer(x, m.r); x.range([m.l, W - m.r]);
-  const mx = E.elog ? marcasSim(x, M.franja) : marcas(x, false, W - m.l - m.r, true);
-  // la franja: la histórica (3,5 t) clara y la de hoy (0,4 t) oscura, como en el artículo; la elegida, con borde
+  const mx = E.elog ? marcasSim(x, din ? [Bd.sup, Bd.l2] : fijo ? [SOS.lim.hist, SOS.lim.hoy] : []) : marcas(x, false, W - m.l - m.r, true);
   const yTop = y(1), yb = h != null ? y(h) : H - m.b;
-  if (M.franja) {
+  if (din && Bd.sup != null) {
+    // la franja del año: clara por debajo del borde de 67 % (dentro con los dos bordes), más oscura entre el de 67 % y el de
+    // 50 % (la franja), con borde verde hasta el de 50 %, que es el que cuenta; la línea de 2 °C, a trazos
+    const g = svg.append('g').attr('pointer-events', 'none'), alto = Math.max(0, yb - yTop), op = h != null ? 1 : 0.6;
+    if (Bd.inf != null) g.append('rect').attr('x', m.l).attr('y', yTop).attr('width', Math.max(0, x(Bd.inf) - m.l)).attr('height', alto).attr('fill', FR_HIST).attr('opacity', op);
+    g.append('rect').attr('x', Bd.inf != null ? x(Bd.inf) : m.l).attr('y', yTop).attr('width', Math.max(0, x(Bd.sup) - (Bd.inf != null ? x(Bd.inf) : m.l))).attr('height', alto).attr('fill', FR_HOY).attr('opacity', op);
+    g.append('rect').attr('x', m.l).attr('y', yTop).attr('width', Math.max(0, x(Bd.sup) - m.l)).attr('height', alto).attr('fill', 'none').attr('stroke', ZONAS.dentro.col).attr('stroke-width', 2);
+    if (Bd.l2 != null) g.append('line').attr('x1', x(Bd.l2)).attr('x2', x(Bd.l2)).attr('y1', yTop).attr('y2', H - m.b).attr('stroke', ZONAS.dentro.col).attr('stroke-width', 1.6).attr('stroke-dasharray', '6 4');
+  }
+  // la franja fija: la histórica (3,5 t) clara y la de hoy (0,4 t) oscura, como en el artículo; la elegida, con borde
+  if (fijo) {
     const g = svg.append('g').attr('pointer-events', 'none');
     [[SOS.lim.hist, FR_HIST], [SOS.lim.hoy, FR_HOY]].forEach(([lim, col]) => g.append('rect').attr('x', m.l).attr('y', yTop).attr('width', Math.max(0, x(lim) - m.l)).attr('height', Math.max(0, yb - yTop)).attr('fill', col).attr('opacity', h != null ? 1 : 0.6));
     if (L != null) g.append('rect').attr('x', m.l).attr('y', yTop).attr('width', Math.max(0, x(L) - m.l)).attr('height', Math.max(0, yb - yTop)).attr('fill', 'none').attr('stroke', ZONAS.dentro.col).attr('stroke-width', 2);
@@ -1666,7 +1696,18 @@ function dispersionEsp(cont, pts, D) {
     // a la izquierda, bajo la raya: ahí casi nunca hay puntos (poco bienestar con pocas emisiones queda más abajo)
     svg.append('text').attr('class', 'es-etq').attr('x', m.l + 6).attr('y', y(h) + F.fe * 1.15).text(`${t('umbral de bienestar', 'wellbeing threshold')} ${fmt(h)}`);
   }
-  if (M.franja) {
+  if (din && Bd.sup != null) {
+    // rótulos: la franja del año en el borde derecho de su caja (si no cabe, solo el borde de 50 %); la de 2 °C, junto a su raya
+    const yy = h != null ? yb - 5 : yTop + F.fe * 1.2;
+    const largo = `${t('1,5 °C', '1.5 °C')} ${E.a}: ${Bd.inf != null ? `${fmt(Bd.inf)}–` : ''}${fmt(Bd.sup)} t`, corto = `${fmt(Bd.sup)} t`;
+    svg.append('text').attr('class', 'es-etq').attr('x', x(Bd.sup) - 4).attr('y', yy).attr('text-anchor', 'end').text(anchoTxt(largo, F.fe, 'txt', 700) <= x(Bd.sup) - m.l - 8 ? largo : corto);
+    if (Bd.l2 != null) {
+      const t2 = `2 °C: ${fmt(Bd.l2)} t`, w2 = anchoTxt(t2, F.fe, 'txt', 700), der = x(Bd.l2) + 5 + w2 <= W - m.r;
+      svg.append('text').attr('class', 'es-etq').attr('x', der ? x(Bd.l2) + 5 : x(Bd.l2) - 5).attr('y', yTop + F.fe * 1.2).attr('text-anchor', der ? 'start' : 'end').text(t2);
+    }
+    if (h != null && anchoTxt(t('Espacio seguro y justo', 'Safe and just space'), F.fe, 'txt', 700) < x(Bd.sup) - m.l - 10) svg.append('text').attr('class', 'es-etq').attr('x', m.l + 6).attr('y', yTop + F.fe * 1.2).text(t('Espacio seguro y justo', 'Safe and just space'));
+  }
+  if (fijo) {
     // los dos límites, en el borde derecho de su caja (el de 3,5 t sin entrar en la de 0,4 t; si no cabe, solo la cifra):
     // abajo de la caja si hay umbral; si no, arriba
     [[SOS.lim.hist, t('3,5 t: de 1850 a 2050', '3.5 t: 1850 to 2050'), x(SOS.lim.hoy)], [SOS.lim.hoy, t('0,4 t: hoy', '0.4 t: today'), m.l]].forEach(([lim, txt, desde]) => {
@@ -1771,6 +1812,72 @@ function carrilesEsp(cont, D) {
   svg.append('line').attr('x1', x(E.a + 0.5)).attr('x2', x(E.a + 0.5)).attr('y1', 0).attr('y2', yEje).attr('stroke', '#15181e').attr('stroke-width', 1.4).attr('pointer-events', 'none');
   ejeAnios(svg, x, yEje, ES_A0, ES_A1);
 }
+// la franja en el tiempo (1850-2050): los tres bordes copiados de la base y, si la base lo da, la media mundial por habitante
+// de sus agregados (suma de los países con cifra ÷ su población; a puntos donde cubre menos del 80 % de la población)
+const AGR_ESP = {};
+async function agrEsp(v) { if (v && !(v in AGR_ESP)) AGR_ESP[v] = await cargar(`agregados/${v}.json`).catch(() => null); return AGR_ESP[v] || null; }
+function mundoEsp(v) {
+  const A = AGR_ESP[v], k = A ? A.agr.indexOf('mundo|World') : -1;
+  return k < 0 ? [] : A.ph[k].map((x, j) => ({ y: A.y0 + j, v: x, cob: A.cob[k][j] }));
+}
+function franjaTiempo(cont, M) {
+  const { svg, W, H } = svgEn(cont);
+  const C = BANDA_DIN.cestas[M.din], y0 = BANDA_DIN.y0, y1 = BANDA_DIN.y1;
+  const fila = (b) => C.bordes[b].v.map((v, j) => ({ y: y0 + j, v }));
+  const inf = fila('inf_15_67'), sup = fila('sup_15_50'), l2 = fila('l2_67');
+  const mun = mundoEsp(M.agr).filter((d) => d.y >= y0 && d.y <= y1);
+  const ult = d3.max(sup.filter((d) => d.v != null), (d) => d.y) ?? y1;
+  const maxV = d3.max([...l2, ...mun].map((d) => d.v).filter((v) => v != null)) || 1;
+  const m = { t: Math.round(F.fe * 1.7), r: Math.ceil(anchoTxt('0000', F.fe) / 2 + 6), b: Math.round(F.fe * 2.3), l: 40 };
+  const y = d3.scaleLinear([0, maxV * 1.08], [H - m.b, m.t]).nice();
+  const my = marcas(y, false, H - m.t - m.b, false); m.l = margenIzq(my);
+  const x = d3.scaleLinear([y0, y1], [m.l, W - m.r]);
+  // años sin emisiones del año anterior todavía: la franja queda vacía (no se inventan emisiones futuras)
+  if (ult < y1) {
+    svg.append('rect').attr('x', x(ult + 0.5)).attr('y', m.t).attr('width', Math.max(0, x(y1) - x(ult + 0.5))).attr('height', Math.max(0, H - m.b - m.t)).attr('fill', '#f1ede4');
+    const txt = t('sin datos aún', 'no data yet');
+    if (anchoTxt(txt, F.fe, 'txt', 500) < x(y1) - x(ult + 0.5) - 6) svg.append('text').attr('class', 'rotulo gris').attr('x', x(y1) - 3).attr('y', H - m.b - 5).attr('text-anchor', 'end').text(txt);
+  }
+  rejillaY(svg, y, my, m, W);
+  const hay = (d) => d && d.v != null;
+  svg.append('path').datum(d3.zip(inf, sup)).attr('fill', FR_HOY).attr('opacity', 0.95)
+    .attr('d', d3.area().defined(([a, b]) => hay(a) && hay(b)).x(([a]) => x(a.y)).y0(([a]) => y(a.v)).y1(([, b]) => y(b.v)));
+  const linea = d3.line().defined(hay).x((d) => x(d.y)).y((d) => y(d.v));
+  svg.append('path').datum(inf).attr('d', linea).attr('fill', 'none').attr('stroke', ZONAS.dentro.col).attr('stroke-width', 1.1);
+  svg.append('path').datum(sup).attr('d', linea).attr('fill', 'none').attr('stroke', ZONAS.dentro.col).attr('stroke-width', 2.2);
+  svg.append('path').datum(l2).attr('d', linea).attr('fill', 'none').attr('stroke', ZONAS.dentro.col).attr('stroke-width', 1.6).attr('stroke-dasharray', '6 4');
+  if (mun.length) {
+    const bien = (d) => hay(d) && d.cob != null && d.cob >= 80, flojo = (d) => hay(d) && !(d.cob != null && d.cob >= 80);
+    svg.append('path').datum(mun).attr('d', d3.line().defined(bien).x((d) => x(d.y)).y((d) => y(d.v))).attr('fill', 'none').attr('stroke', '#15181e').attr('stroke-width', 1.8);
+    // a puntos, los años con poca cobertura (y el tramo que los une con los buenos)
+    const tramosF = []; let cur = null;
+    mun.forEach((d, i) => { const ant = mun[i - 1]; if (flojo(d) || (flojo(ant) && hay(d))) { if (!cur) { cur = hay(ant) ? [ant] : []; tramosF.push(cur); } cur.push(d); } else cur = null; });
+    tramosF.forEach((q) => svg.append('path').attr('d', d3.line().x((d) => x(d.y)).y((d) => y(d.v))(q.filter(hay))).attr('fill', 'none').attr('stroke', '#8a8f98').attr('stroke-width', 1.6).attr('stroke-dasharray', '1.5 3').attr('stroke-linecap', 'round'));
+  }
+  ejeAnios(svg, x, H - m.b, y0, y1);
+  svg.append('text').attr('class', 'rotulo').attr('x', m.l + 4).attr('y', m.t - F.fe * 0.6).text(`${M.u} ${t('por habitante y año', 'per person per year')}`);
+  // rótulos al final de los datos, sin pisarse: 2 °C, la franja de 1,5 °C y el mundo
+  const enU = (s) => s.find((d) => d.y === ult)?.v;
+  const mu = mun.filter(hay).at(-1);
+  const etqs = [[enU(l2), '2 °C'], [enU(inf) != null && enU(sup) != null ? (enU(inf) + enU(sup)) / 2 : null, t('1,5 °C', '1.5 °C')], [mu?.v, t('mundo', 'world')]]
+    .filter(([v]) => v != null).map(([v, txt]) => ({ yy: y(v), txt })).sort((a, b) => a.yy - b.yy);
+  for (let i = 1; i < etqs.length; i++) etqs[i].yy = Math.max(etqs[i].yy, etqs[i - 1].yy + F.fe * 1.05);
+  const xe = x(ult) + 4, cabe = etqs.every((e) => xe + anchoTxt(e.txt, F.fe, 'txt', 700) <= W - 2);
+  etqs.forEach((e) => svg.append('text').attr('class', 'es-etq').attr('x', cabe ? xe : x(ult) - 4).attr('y', e.yy).attr('dy', '0.35em').attr('text-anchor', cabe ? 'start' : 'end').text(e.txt));
+  svg.append('line').attr('x1', x(E.a)).attr('x2', x(E.a)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#15181e').attr('stroke-width', 1.4);
+  const regla = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', '#8a8f98').style('display', 'none');
+  const est = (yr) => { const e = C.bordes.sup_15_50.est, j = yr - y0; let n = 0; for (let i = 0; i < e.length; i += 2) { n += e[i]; if (j < n) return e[i + 1]; } return null; };
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(1, W - m.l - m.r)).attr('height', Math.max(1, H - m.t - m.b)).attr('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const yr = Math.max(y0, Math.min(y1, Math.round(x.invert(d3.pointer(ev)[0])))), j = yr - y0, w = mun.find((d) => d.y === yr);
+      regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
+      const dic = BANDA_DIN.dicc?.estado?.[est(yr)];
+      const fila2 = (nom, v) => `<div class="t-proc">${nom}: <span class="t-num">${v != null ? fmt(v) : '—'}</span> ${M.u}</div>`;
+      tip(`<b>${yr}</b>${inf[j]?.v != null || sup[j]?.v != null ? fila2(t('1,5 °C, 67 %', '1.5 °C, 67 %'), inf[j]?.v) + fila2(t('1,5 °C, 50 % (cuenta para estar dentro)', '1.5 °C, 50 % (counts for inside)'), sup[j]?.v) + fila2(t('2 °C, 67 %', '2 °C, 67 %'), l2[j]?.v)
+        : `<div class="t-proc">${dic ? t(dic.es, dic.en) : t('Sin franja ese año', 'No band that year')}</div>`}${w && w.v != null ? fila2(t('media mundial', 'world average'), w.v) + (w.cob != null && w.cob < 80 ? `<div class="t-proc t-gris">${t(`cubre el ${fmt(w.cob, 2)} % de la población`, `covers ${fmt(w.cob, 2)} % of the population`)}</div>` : '') : ''}`, ev);
+    })
+    .on('mouseleave', () => { regla.style('display', 'none'); tip(null); });
+}
 function infoEspacio() {
   const sec = (h, c) => `<h3>${h}</h3>${c}`;
   ventana(t('Cómo se fija la franja', 'How the band is set'),
@@ -1781,41 +1888,64 @@ function infoEspacio() {
     + sec(t('Lo que hace este análisis', 'What this analysis does'), `<p>${t('Toma esos umbrales tal cual, sin recalcularlos, y los compara con las series de CHE: para cada país y año, el IDH y las emisiones de la base divididas por la población de ese año. Dentro de la franja quiere decir bienestar por encima del umbral y emisiones por habitante iguales o menores que el límite elegido, el mismo año. Las series de CHE no son las del artículo, así que el resultado puede no coincidir.', 'It takes those thresholds as they are, without recomputing them, and compares them with CHE series: for each country and year, the HDI and the dataset\'s emissions divided by that year\'s population. Inside the band means wellbeing above the threshold and per-person emissions equal to or below the chosen limit, in the same year. CHE series are not the paper\'s, so the result may differ.')}</p>`
       + `<p>${t('El artículo rotula el límite en CO2e, pero con las series de CHE sale con la historia de CO2 (3,8 t por habitante con CO2; con todos los gases serían 4,9 t), y el presupuesto restante que usa es solo de CO2. Por eso la franja fija se dibuja con el CO2 total. Para el IDH (CHE), el artículo no da en el texto el umbral de bienestar; con su misma regla (la media de los países occidentales desde 2000), la base del IDH lo calcula para este índice.', 'The paper labels the limit in CO2e, but with CHE\'s series it comes from the CO2 history (3.8 t per person with CO2; with all gases it would be 4.9 t), and the remaining budget it uses is CO2-only. So the fixed band is drawn with total CO2. For the HDI (CHE), the paper does not state the wellbeing threshold; with its same rule (the mean of Western countries since 2000), the HDI dataset computes it for this index.')}</p>`
       + `<p>${t('Prados de la Escosura publica su índice en años sueltos (1870, 1880… 2020); los años de entre medias son estimaciones de la base del IDH y salen señalados con «señalar lo estimado».', 'Prados de la Escosura publishes his index for benchmark years (1870, 1880… 2020); the years in between are estimates by the HDI dataset and are flagged with «mark estimated figures».')}</p>`)
-    + sec(t('La franja año a año', 'The band year by year'), `<p>${t('Los dos límites del artículo son dos momentos del mismo cálculo: en 1850 tocaban 3,5 t a cada persona y año; hoy, después de lo emitido, quedan 0,4 t. Año a año, el límite sería lo que queda del presupuesto ese año repartido entre todos los que viven de ese año a 2050. Pide las emisiones mundiales de cada año, el presupuesto que queda y la población prevista hasta 2050: está en preparación en la base de emisiones. Cuando llegue, se podrá elegir en «Límite de emisiones».', 'The paper\'s two limits are two moments of the same calculation: in 1850 each person was entitled to 3.5 t a year; today, after what has been emitted, 0.4 t remain. Year by year, the limit would be what remains of the budget that year, shared among everyone living from that year to 2050. It needs world emissions for each year, the remaining budget and projected population to 2050: it is in preparation in the emissions dataset. When it arrives, it can be chosen under «Emissions limit».')}</p>`));
+    + sec(t('La franja año a año', 'The band year by year'), infoDin()));
+}
+// la franja año a año, explicada con las líneas que escribe la base (diccionario de franja_espacio) y las citas que da
+function infoDin() {
+  if (!BANDA_DIN) return `<p>${t('Los dos límites del artículo son dos momentos del mismo cálculo: en 1850 tocaban 3,5 t a cada persona y año; hoy, después de lo emitido, quedan 0,4 t. Año a año, el límite sería lo que queda del presupuesto ese año repartido entre todos los que viven de ese año a 2050. Está en preparación en la base de emisiones.', 'The paper\'s two limits are two moments of the same calculation: in 1850 each person was entitled to 3.5 t a year; today, after what has been emitted, 0.4 t remain. Year by year, the limit would be what remains of the budget that year, shared among everyone living from that year to 2050. It is in preparation in the emissions dataset.')}</p>`;
+  const Dc = BANDA_DIN.dicc || {}, lin = (c, k) => (Dc[c]?.[k] ? t(Dc[c][k].es, Dc[c][k].en) : '');
+  const s2 = BANDA_DIN.secundario?.co2_total;
+  return `<p>${t('Los dos límites del artículo son dos momentos del mismo cálculo: en 1850 tocaban 3,5 t a cada persona y año; hoy, después de lo emitido, quedan 0,4 t. Año a año, el límite es lo que queda del presupuesto cada año, repartido entre todos los que viven de ese año a 2050. Así se ve cómo se estrecha el espacio seguro a medida que se emite.', 'The paper\'s two limits are two moments of the same calculation: in 1850 each person was entitled to 3.5 t a year; today, after what has been emitted, 0.4 t remain. Year by year, the limit is what remains of the budget each year, shared among everyone living from that year to 2050. This shows how the safe space narrows as emissions accumulate.')}</p>`
+    + `<p>${t('Es una construcción de la base de emisiones de CHE (ninguna obra publicada da una franja por habitante que baje cada año con las emisiones), con sus propias emisiones mundiales, los presupuestos restantes del IPCC desde el 1 de enero de 2020 y la población de la base hasta 2023 y la de Naciones Unidas (variante media) de 2024 a 2050. El visor la copia tal cual, sin recalcularla.', 'It is a construction of the CHE emissions dataset (no published work gives a per-person band that falls each year with emissions), with its own world emissions, the IPCC remaining budgets from 1 January 2020, and the dataset\'s population up to 2023 and the United Nations\' (medium variant) from 2024 to 2050. The viewer copies it as it is, without recomputing it.')}</p>`
+    + `<ul><li>${lin('reparto', 'vivos_t_2050')}</li><li>${lin('borde', 'inf_15_67')}</li><li>${lin('borde', 'sup_15_50')}</li><li>${lin('borde', 'l2_67')}</li><li>${lin('cesta', 'co2_total')}</li><li>${lin('cesta', 'co2e')}</li><li>${lin('estado', 'agotado')}</li><li>${lin('estado', 'sin_emisiones_de_t_menos_1')}</li></ul>`
+    + `<p>${t('Dentro de la franja cuenta contra el borde de 1,5 °C con un 50 % de probabilidad, el del artículo: emisiones por habitante iguales o menores que ese borde, el mismo año. La franja entre el 67 % y el 50 % es la incertidumbre del presupuesto; la línea de 2 °C va aparte.', 'Inside the band is counted against the 1.5 °C edge with 50 % probability, the paper\'s: per-person emissions equal to or below that edge, in the same year. The band between 67 % and 50 % is the uncertainty of the budget; the 2 °C line is shown separately.')}</p>`
+    + `<p>${t(`La franja reproduce las 3,5 t del artículo solo de forma aproximada: en 1850, con el CO2, salen ${s2 ? fmt(s2.v0) : '3,9'} t con el presupuesto del IPCC y unas 3,8 t con el del artículo, un 9 % más; con todos los gases (CO2e) saldrían 4,9 t, un 40 % más. Se acerca con el CO2, no con el CO2e.`, `The band reproduces the paper's 3.5 t only approximately: in 1850, with CO2, it gives ${s2 ? fmt(s2.v0) : '3.9'} t with the IPCC budget and about 3.8 t with the paper's, 9 % more; with all gases (CO2e) it would be 4.9 t, 40 % more. It comes close with CO2, not with CO2e.`)}</p>`
+    + (s2 ? `<p>${lin('reparto', 'todos_1850_2050')} ${t(`Con ese reparto, la franja de CO2 a 1,5 °C con un 50 % vale ${fmt(s2.v1, 2)} t en ${s2.y1}: es el 0,4 t del artículo. No se dibuja: el reparto principal es el de quienes viven de cada año a 2050.`, `With that allocation, the CO2 band at 1.5 °C with 50 % is ${fmt(s2.v1, 2)} t in ${s2.y1}: the paper's 0.4 t. It is not drawn: the main allocation is that of those living from each year to 2050.`)}</p>` : '')
+    + `<p class="nota">${t('Fuentes: Infante-Amate, Travieso y Aguilera (2024), <i>World Development</i> 184, 106754, p. 5 (el presupuesto y su reparto entre la población de 1850 a 2050); IPCC, Sexto Informe de Evaluación, Grupo de Trabajo I, resumen para responsables de políticas, tabla SPM.2 (presupuestos restantes de CO2 desde el 1 de enero de 2020: 500, 400 y 1150 Gt); IPCC, Sexto Informe de Evaluación, Grupo de Trabajo III, resumen para responsables de políticas, C.1.2 (reducciones medianas de los gases que no son CO2, para la cesta CO2e).', 'Sources: Infante-Amate, Travieso and Aguilera (2024), <i>World Development</i> 184, 106754, p. 5 (the budget and its allocation among the population of 1850–2050); IPCC, Sixth Assessment Report, Working Group I, Summary for Policymakers, Table SPM.2 (remaining CO2 budgets from 1 January 2020: 500, 400 and 1150 Gt); IPCC, Sixth Assessment Report, Working Group III, Summary for Policymakers, C.1.2 (median reductions of non-CO2 gases, for the CO2e basket).')}</p>`;
 }
 async function espacio() {
   const B = ES_BIEN[E.ebi], M = ES_EMI[E.eem];
-  await cargarPaneles([B.sid, M.sid, 'pob']);
+  const din = limK() === 'din';
+  await Promise.all([cargarPaneles([B.sid, M.sid, 'pob']), din ? agrEsp(M.agr) : null]);
   titulo(`${t('¿Qué países han estado en el', 'Which countries have been in the')} <b>${t('espacio seguro y justo', 'safe and just space')}</b>? ${E.a}`);
-  const D = datosEspacio();
+  const D = { ...datosEspacio(), L: limEsp(E.a) };
   CSV = D.csv;
   const pts = [];
   D.porPais.forEach((q, iso) => { const d = q.fil[E.a - ES_A0]; if (d) pts.push({ ...d, iso, p: porIso.get(iso), pob: val('pob', iso, E.a)[0] }); });
   if (pts.length < 3) return vacio(t('Pocos países con las dos cifras ese año', 'Too few countries with both figures that year'), t('Prueba otro año u otra medida.', 'Try another year or another measure.'));
   const A = D.porAnio[E.a - ES_A0];
-  const cita = citaWD(t('Franja y umbrales de', 'Band and thresholds from'), t('figura 8 y p. 5', 'Fig. 8 and p. 5'),
-    `${t('El IDH, las emisiones y la población son las series de CHE.', 'HDI, emissions and population are CHE series.')} <button type="button" class="an-nov" data-info="esp:franja" aria-haspopup="dialog">${t('Cómo se fija la franja', 'How the band is set')}</button>`);
+  const cita = citaWD(din ? t('Umbrales de', 'Thresholds from') : t('Franja y umbrales de', 'Band and thresholds from'), t('figura 8 y p. 5', 'Fig. 8 and p. 5'),
+    `${din ? `${t('Franja año a año: base de emisiones de CHE, con los presupuestos restantes del IPCC (Grupo I, tabla SPM.2) y, en CO2e, lo que no es CO2 según el Grupo III (C.1.2).', 'Year-by-year band: CHE emissions dataset, with the IPCC remaining budgets (Working Group I, Table SPM.2) and, in CO2e, the non-CO2 share from Working Group III (C.1.2).')} ` : ''}${t('El IDH, las emisiones y la población son las series de CHE.', 'HDI, emissions and population are CHE series.')} <button type="button" class="an-nov" data-info="esp:franja" aria-haspopup="dialog">${t('Cómo se fija la franja', 'How the band is set')}</button>`);
+  const fijo = M.franja && !din && D.k != null;
   const ley = `<div class="leyenda ley-centro">${D.zs.length ? D.zs.map((z) => `<span><i class="cuad" style="background:${ZONAS[z].col}"></i>${ZONAS[z].es} · <b>${A.z[z]}</b></span>`).join('') : REGS.map((rg) => `<span><i class="cuad" style="background:${colReg(rg)}"></i>${rg}</span>`).join('')}`
-    + (M.franja ? `<span><i class="cuad" style="background:${FR_HIST}"></i>${t('franja de 1850 a 2050 (3,5 t)', 'band for 1850–2050 (3.5 t)')}</span><span><i class="cuad" style="background:${FR_HOY}"></i>${t('franja de hoy a 2050 (0,4 t)', 'band from today to 2050 (0.4 t)')}</span>` : '')
+    + (fijo ? `<span><i class="cuad" style="background:${FR_HIST}"></i>${t('franja de 1850 a 2050 (3,5 t)', 'band for 1850–2050 (3.5 t)')}</span><span><i class="cuad" style="background:${FR_HOY}"></i>${t('franja de hoy a 2050 (0,4 t)', 'band from today to 2050 (0.4 t)')}</span>` : '')
+    + (din ? `<span><i class="cuad" style="background:${FR_HOY}"></i>${t(`franja de 1,5 °C en ${E.a}: del 67 % al 50 % de probabilidad`, `1.5 °C band in ${E.a}: from 67 % to 50 % probability`)}</span><span><i style="border-top:2px dashed ${ZONAS.dentro.col}"></i>${t('2 °C (67 %)', '2 °C (67 %)')}</span>` : '')
     + (E.est ? `<span><i class="cuad hueco"></i>${t('alguna cifra estimada', 'an estimated figure')}</span>` : '')
     + `<span class="nota">${t('Tamaño: población.', 'Size: population.')}</span></div>${cita}`;
   const plot = armar('', ley);
-  plot.innerHTML = `<div class="es-split"><div class="es-main"></div><div class="es-lado"><h4>${t('Países en cada zona, año a año', 'Countries in each zone, year by year')}</h4><div class="es-cuenta"></div><h4>${t('Los países elegidos', 'The chosen countries')}</h4><div class="es-carriles"></div></div></div>`;
+  // año a año, arriba del lado: la franja en el tiempo (cómo se estrecha) con la media mundial por habitante
+  const conMundo = din && mundoEsp(M.agr).some((d) => d.v != null);
+  const hFr = din ? `<h4>${conMundo ? t('La franja, año a año, y la media mundial', 'The band, year by year, and the world average') : t('La franja, año a año', 'The band, year by year')}</h4><div class="es-cuenta es-franja"></div>` : '';
+  plot.innerHTML = `<div class="es-split"><div class="es-main"></div><div class="es-lado">${hFr}<h4>${t('Países en cada zona, año a año', 'Countries in each zone, year by year')}</h4><div class="es-cuenta es-zonas"></div><h4>${t('Los países elegidos', 'The chosen countries')}</h4><div class="es-carriles"></div></div></div>`;
   if (ESTRECHA.matches) plot.style.height = 'auto';
   dispersionEsp(plot.querySelector('.es-main'), pts, D);
   carrilesEsp(plot.querySelector('.es-carriles'), D);
-  cuentaEsp(plot.querySelector('.es-cuenta'), D);
+  cuentaEsp(plot.querySelector('.es-zonas'), D);
+  if (din) franjaTiempo(plot.querySelector('.es-franja'), M);
   // lectura
   const lista = (l, max = 12) => `${l.slice(0, max).map((d) => nombre(d.p)).join(', ')}${l.length > max ? ` ${t('y', 'and')} ${l.length - max} ${t('más', 'more')}` : ''}`;
   const enA = pts.filter((d) => d.z === 'dentro').sort((a, b) => (b.pob || 0) - (a.pob || 0));
   let p1;
+  // año a año, qué límite cuenta: el borde de 50 % de ese año (y, para comparar, el de 67 % y la línea de 2 °C)
+  const bInf = din ? bordeDin('inf_15_67', E.a) : null, bL2 = din ? bordeDin('l2_67', E.a) : null;
+  const limTxt = din ? t(` Dentro cuenta contra el borde de 1,5 °C con un 50 % de probabilidad de la franja de ${E.a}: ${fmt(D.L)} ${M.u} por habitante (el de 67 %, ${fmt(bInf)}; la línea de 2 °C, ${fmt(bL2)}).`, ` Inside is counted against the 1.5 °C edge with 50 % probability of the ${E.a} band: ${fmt(D.L)} ${M.u} per person (the 67 % edge, ${fmt(bInf)}; the 2 °C line, ${fmt(bL2)}).`) : '';
   if (D.zs[0] === 'dentro') {
-    p1 = t(`En ${E.a}, de ${pts.length} países con las dos cifras, <b>${enA.length}</b> estaban dentro de la franja${enA.length ? `: ${lista(enA)}` : ''}. ${A.z.justo} tenían el bienestar por encima del umbral pero emitían por encima del límite; ${A.z.seguro} emitían dentro del límite, pero con el bienestar por debajo; ${A.z.fuera} no cumplían ni lo uno ni lo otro.`,
-      `In ${E.a}, of ${pts.length} countries with both figures, <b>${enA.length}</b> were inside the band${enA.length ? `: ${lista(enA)}` : ''}. ${A.z.justo} had wellbeing above the threshold but emitted above the limit; ${A.z.seguro} emitted within the limit, but with wellbeing below the threshold; ${A.z.fuera} met neither.`);
+    p1 = t(`En ${E.a}, de ${pts.length} países con las dos cifras, <b>${enA.length}</b> estaban dentro de la franja${enA.length ? `: ${lista(enA)}` : ''}.${limTxt} ${A.z.justo} tenían el bienestar por encima del umbral pero emitían por encima del límite; ${A.z.seguro} emitían dentro del límite, pero con el bienestar por debajo; ${A.z.fuera} no cumplían ni lo uno ni lo otro.`,
+      `In ${E.a}, of ${pts.length} countries with both figures, <b>${enA.length}</b> were inside the band${enA.length ? `: ${lista(enA)}` : ''}.${limTxt} ${A.z.justo} had wellbeing above the threshold but emitted above the limit; ${A.z.seguro} emitted within the limit, but with wellbeing below the threshold; ${A.z.fuera} met neither.`);
   } else if (D.zs[0] === 'arriba') {
-    p1 = t(`En ${E.a}, <b>${A.z.arriba}</b> de ${pts.length} países con las dos cifras tenían el bienestar por encima del umbral del artículo (${fmt(D.h)}). Con el CO2 solo no hay límite de emisiones: el del artículo es para todos los gases con usos del suelo.`, `In ${E.a}, <b>${A.z.arriba}</b> of ${pts.length} countries with both figures had wellbeing above the paper's threshold (${fmt(D.h)}). With CO2 alone there is no emissions limit: the paper's is for all gases with land use.`);
+    p1 = t(`En ${E.a}, <b>${A.z.arriba}</b> de ${pts.length} países con las dos cifras tenían el bienestar por encima del umbral del artículo (${fmt(D.h)}). Con el CO2 fósil solo no hay límite de emisiones: la franja es para el CO2 total o para todos los gases.`, `In ${E.a}, <b>${A.z.arriba}</b> of ${pts.length} countries with both figures had wellbeing above the paper's threshold (${fmt(D.h)}). With fossil CO2 alone there is no emissions limit: the band is for total CO2 or for all gases.`);
   } else if (D.zs[0] === 'bajo') {
-    p1 = t(`En ${E.a}, <b>${A.z.bajo}</b> de ${pts.length} países con las dos cifras emitían por debajo del límite elegido (${fmt(D.L)} t CO2e por habitante). Sin umbral de bienestar para el IDH (CHE), no se puede decir quién estaba dentro de la franja.`, `In ${E.a}, <b>${A.z.bajo}</b> of ${pts.length} countries with both figures emitted below the chosen limit (${fmt(D.L)} t CO2e per person). Without a wellbeing threshold for the HDI (CHE), it cannot be said who was inside the band.`);
+    p1 = t(`En ${E.a}, <b>${A.z.bajo}</b> de ${pts.length} países con las dos cifras emitían por debajo del límite elegido (${fmt(D.L)} ${M.u} por habitante).${limTxt} Sin umbral de bienestar para el IDH (CHE), no se puede decir quién estaba dentro de la franja.`, `In ${E.a}, <b>${A.z.bajo}</b> of ${pts.length} countries with both figures emitted below the chosen limit (${fmt(D.L)} ${M.u} per person).${limTxt} Without a wellbeing threshold for the HDI (CHE), it cannot be said who was inside the band.`);
   } else {
     p1 = t('Con esta combinación no hay franja: la del artículo se define con el IDH aumentado sin renta y con todos los gases y usos del suelo.', 'With this combination there is no band: the paper\'s is defined with the augmented HDI without income and with all gases and land use.');
   }
@@ -1831,6 +1961,7 @@ async function espacio() {
   const p4 = E.ebi === 'idha_sr' && E.eem === 'co2' ? `<p>${t('El artículo, con sus propias series de emisiones y de población y solo en los años de referencia de Prados, no encuentra ningún país ni región dentro de la franja en ningún momento (p. 11).', 'The paper, with its own emissions and population series and only for Prados\' benchmark years, finds no country or region inside the band at any time (p. 11).')}</p>` : '';
   leer(`<p>${p1}</p>${p2 ? `<p>${p2}</p>` : ''}${p3}${p4}`,
     hueco() + t('Por habitante: las emisiones de la base ÷ la población de la base del mismo año. Los umbrales son los del artículo, fijos y sin recalcular (IDH aumentado sin renta mayor de 0,69; 3,5 o 0,4 t CO2e por habitante y año); el artículo los saca de sus propias series de emisiones y de población, que no son las de CHE. Dentro de la franja: bienestar por encima del umbral y emisiones por habitante iguales o menores que el límite elegido, el mismo año. ', 'Per person: the dataset\'s emissions ÷ the dataset\'s population of the same year. The thresholds are the paper\'s, fixed and not recomputed (augmented HDI without income above 0.69; 3.5 or 0.4 t CO2e per person per year); the paper derives them from its own emissions and population series, which are not CHE\'s. Inside the band: wellbeing above the threshold and per-person emissions equal to or below the chosen limit, in the same year. ')
+    + (din ? t('Año a año, el límite de cada año es el borde de 1,5 °C con un 50 % de probabilidad de la franja que publica la base de emisiones, copiado sin recalcular; la franja va de ese borde al de 67 %, y la línea de 2 °C va aparte. La media mundial es la de los agregados de la base (la suma de los países con cifra ÷ su población; sin búnkeres internacionales), a puntos donde cubre menos del 80 % de la población. El reparto del artículo (todas las personas-año de 1850 a 2050), que da su 0,4 t, no se dibuja. ', 'Year by year, each year\'s limit is the 1.5 °C edge with 50 % probability of the band published by the emissions dataset, copied without recomputing; the band runs from that edge to the 67 % one, and the 2 °C line is separate. The world average is that of the dataset\'s aggregates (the sum of countries with a figure ÷ their population; no international bunkers), dotted where it covers less than 80 % of the population. The paper\'s allocation (all person-years from 1850 to 2050), which gives its 0.4 t, is not drawn. ') : '')
     + (E.elog ? t('El flujo neto de los usos del suelo puede ser negativo: la escala logarítmica es simétrica para que quepan esos países. ', 'The net land-use flux can be negative: the log scale is symmetric so that those countries fit. ') : '')
     + t('Lo que pasa de −10 o de 100 t por habitante se dibuja en el borde (la cifra exacta, al pasar el ratón). Un país sin las dos cifras un año no tiene punto ni zona ese año: nada se interpola ni se rellena. Emisiones territoriales, fronteras de hoy.', 'Anything beyond −10 or 100 t per person sits on the edge (exact value on hover). A country without both figures in a year has no point or zone that year: nothing is interpolated or filled. Territorial emissions, present-day borders.'));
 }
