@@ -470,8 +470,9 @@ function resumenDoble(md) {
   };
   const intro = parrafo(/^###\s+(?:Correcciones que hacemos|Corrections we make)\b.*$/m);
   const cifras = parrafo(/^####\s+(?:Cuánto pesa|How much it weighs)\b.*$/m);
-  const k = intro.indexOf(': ');
-  return k > 0 && cifras ? { titular: `${intro.slice(0, k)}.`, cifras } : null;
+  // el titular es la primera frase entera de la base, con sus fechas (la Alta Silesia y las tierras checas, 3-dic)
+  const titular = (intro.match(/^.*?[.)](?:\.)?(?=\s|$)/) || [''])[0].replace(/\)$/, ').');
+  return titular && cifras ? { titular: /\.$/.test(titular) ? titular : `${titular}.`, cifras } : null;
 }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════

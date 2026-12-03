@@ -127,7 +127,7 @@ Of 123 changes in the availability of Mitchell's trade for coal and oil before t
 
 ### Corrections we make: the GCP's double counting in central Europe
 
-Up to 1922 (up to 1916 for the Czech lands), the GCP counts part of central Europe's coal twice: the Poland series carries the whole of Prussian Upper Silesia, which the Germany series (the Reich) also carries, and the Austria series carries the Czech lands, which also count in the Czechia and Slovakia series. This is not a decision of the GCP but a consequence of how the source series are built: Etemad and Luciani print each country within the borders of its time and the GCP multiplies them by factors without splitting the territory. Because the GCP's world total is the sum of its countries, the copy passes into the total.
+The GCP counts part of central Europe's coal twice: Upper Silesia, from 1800 to 1918 and again in 1920-1921 (in 1919 there is no copy and from 1922 on there is none), and the Czech lands, from 1860 to 1915 (from 1916 on there is none). The Poland series carries the whole of Prussian Upper Silesia, which the Germany series (the Reich) also carries, and the Austria series carries the Czech lands, which also count in the Czechia and Slovakia series. This is not a decision of the GCP but a consequence of how the source series are built: Etemad and Luciani print each country within the borders of its time and the GCP multiplies them by factors without splitting the territory. Because the GCP's world total is the sum of its countries, the copy passes into the total. The copy of Upper Silesia is measured from 1860; before that year it was not measured.
 
 #### The proof
 

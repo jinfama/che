@@ -127,7 +127,7 @@ De 123 cambios en la disponibilidad de comercio de Mitchell en carbón y petról
 
 ### Correcciones que hacemos: el doble cómputo del GCP en Europa central
 
-Hasta 1922 (hasta 1916 en el caso de las tierras checas), el GCP cuenta dos veces parte del carbón de Europa central: la serie de Polonia lleva la Alta Silesia prusiana entera, que la serie de Alemania (el Reich) también lleva, y la serie de Austria lleva las tierras checas, que cuentan además en las series de Chequia y Eslovaquia. No es una decisión del GCP sino una consecuencia de cómo están hechas las series de origen: Etemad y Luciani imprimen cada país con las fronteras de su época y el GCP las multiplica por factores sin repartir el territorio. Como el total mundial del GCP es la suma de sus países, la copia pasa al total.
+El GCP cuenta dos veces parte del carbón de Europa central: la Alta Silesia, de 1800 a 1918 y otra vez en 1920-1921 (en 1919 no hay copia y desde 1922 ya no la hay), y las tierras checas, de 1860 a 1915 (desde 1916 ya no la hay). La serie de Polonia lleva la Alta Silesia prusiana entera, que la serie de Alemania (el Reich) también lleva, y la serie de Austria lleva las tierras checas, que cuentan además en las series de Chequia y Eslovaquia. No es una decisión del GCP sino una consecuencia de cómo están hechas las series de origen: Etemad y Luciani imprimen cada país con las fronteras de su época y el GCP las multiplica por factores sin repartir el territorio. Como el total mundial del GCP es la suma de sus países, la copia pasa al total. La copia de la Alta Silesia se mide desde 1860; antes de ese año no se midió.
 
 #### La prueba
 
