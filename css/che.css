@@ -355,3 +355,13 @@ table.che td.n { text-align: right; font-family: var(--mono); white-space: nowra
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .cargando { font: 500 14px var(--mono); color: var(--gris); padding: 30px 0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* CHE-57 B (Juan, 3-dic-2026): el cuadrado «CHE» cielo/infierno ocupa el alto de la barra y al lado va el nombre en tinta;
+   en el móvil queda solo el cuadrado */
+.che-marca .m-logo { height: 100%; display: flex; flex: none; }
+.che-marca .m-logo svg { height: 100%; width: auto; display: block; }
+.che-marca .m-nombre { padding: 0 18px 0 14px; font: 400 19px/1 var(--slab); color: var(--tinta); white-space: nowrap; }
+.che-marca .m-nombre b { font-weight: 800; }
+.che-marca:hover .m-nombre { color: var(--naranja-hondo, var(--naranja)); }
+@media (max-width: 1180px) { .che-marca .m-nombre { font-size: 16px; padding: 0 12px 0 10px; } }
+@media (max-width: 1020px) { .che-marca .m-nombre { display: none; } }

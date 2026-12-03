@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T00:22:45+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T01:10:33+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Energía fósil en Bielorrusia: cómo se reconstruye
 
 Esta ficha se genera desde la serie sellada de combustibles fósiles históricos, en PJ y en las fronteras de hoy. Todas las cifras salen de los datos; las citas de las fuentes salen de sus fichas y, si falta una, se escribe «por completar».
@@ -362,6 +362,80 @@ No hay ejemplos de lectura en un PDF para esta serie.
 ### Relleno de huecos
 
 Esta serie no tiene años rellenados.
+
+## Emisiones: CHE frente al Global Carbon Project
+
+Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Bielorrusia que publica CHE (Comparative Historical Emissions, versión candidata sin sello) con el que da el Global Carbon Project (GCP, edición 2026v11). Antes de 1950, el CO₂ de CHE sale de la energía de esta ficha (consumo aparente, en las fronteras de hoy) multiplicada por factores de emisión; desde 1950, CHE usa las cifras nacionales del GCP, de modo que ahí la comparación es un control de nuestra energía y de los factores. Los factores del método son: carbón 94,6 t/TJ por 1, petróleo 73,3 t/TJ por 0,985 y gas 56,1 t/TJ por 0,98 (el factor de emisión por defecto del IPCC de 2006 por el factor de definición del método), es decir 94,6, 72,2 y 55,0 t/TJ. El cemento, las antorchas y otros procesos no se comparan, porque en las dos series los pone el GCP. Las cifras están en millones de toneladas de CO₂ (Mt) y salen por código de los ficheros fijados.
+
+### Antes de 1950: la energía de CHE frente al GCP
+
+Para cada periodo se suman los años. La diferencia es CHE menos GCP y el porcentaje es esa diferencia sobre el GCP. La tabla reparte la diferencia en tres partes que suman exactamente: los años en que este país no tiene energía en la base; los años con energía, donde el CO₂ de CHE no coincide con la energía por los factores; y los años con energía, donde la energía por los factores no coincide con el GCP.
+
+Entre 1800 y 1949, CHE suma 243,5 Mt y el GCP 276,5 Mt: CHE queda un 11,9 % por debajo del GCP.
+
+| Periodo | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Diferencia (%) | Años sin energía (Mt) | CHE frente a energía × factores (Mt) | Energía × factores frente al GCP (Mt) |
+|---|---|---|---|---|---|---|---|
+| 1800-1849 | 0,002 | 0,002 | 0 | −1,2 | 0 | 0 | 0 |
+| 1850-1899 | 16,2 | 19,1 | −2,89 | −15,1 | −2,89 | 0 | 0 |
+| 1900-1929 | 57,0 | 65,1 | −8,09 | −12,4 | −8,09 | 0 | 0 |
+| 1930-1949 | 170,3 | 192,3 | −22,0 | −11,4 | −16,7 | +31,0 | −36,2 |
+
+En los 10 años previos a 1950, CHE ajusta el factor para empalmar con el GCP de 1950; esa parte cae en «CHE frente a energía × factores».
+
+#### Por combustible
+
+| Periodo | Combustible | CHE (Mt) | GCP (Mt) | Energía × factores (Mt) | CHE − GCP (Mt) | Diferencia (%) |
+|---|---|---|---|---|---|---|
+| 1800-1849 | Carbón | 0,002 | 0,002 | 0 | 0 | −1,2 |
+| 1850-1899 | Carbón | 3,88 | 4,73 | 0 | −0,848 | −17,9 |
+| 1850-1899 | Petróleo | 12,3 | 14,4 | 0 | −2,05 | −14,2 |
+| 1900-1929 | Carbón | 11,9 | 14,0 | 0 | −2,08 | −14,9 |
+| 1900-1929 | Petróleo | 45,0 | 51,0 | 0 | −6,01 | −11,8 |
+| 1900-1929 | Gas | 0,061 | 0,055 | 0 | +0,005 | +9,8 |
+| 1930-1949 | Carbón | 53,5 | 51,0 | 26,2 | +2,55 | +5,0 |
+| 1930-1949 | Petróleo | 114,9 | 139,6 | 49,0 | −24,7 | −17,7 |
+| 1930-1949 | Gas | 1,93 | 1,70 | 1,18 | +0,227 | +13,3 |
+
+#### Por qué hay diferencias grandes
+
+- 1850-1899: CHE queda un 15,1 % por debajo del GCP (16,2 Mt frente a 19,1 Mt). De la diferencia, −2,89 Mt vienen de los años sin energía de este país en la base (44 en el periodo): la energía existe para un territorio histórico mayor que este país (Europa centro-oriental) y no se ha repartido al país de hoy; el CO₂ de CHE sí se reparte con las cuotas nacionales del GCP de cada año.
+- 1900-1929: CHE queda un 12,4 % por debajo del GCP (57,0 Mt frente a 65,1 Mt). De la diferencia, −8,09 Mt vienen de los años sin energía de este país en la base (30 en el periodo): la energía existe para un territorio histórico mayor que este país (Europa centro-oriental) y no se ha repartido al país de hoy; el CO₂ de CHE sí se reparte con las cuotas nacionales del GCP de cada año.
+- 1930-1949: CHE queda un 11,4 % por debajo del GCP (170,3 Mt frente a 192,3 Mt). De la diferencia, −36,1 Mt vienen de la energía y de los factores: en los años con energía, la energía por los factores da 76,4 Mt y el GCP 112,5 Mt; en petróleo, con nuestra energía el GCP implica 116,6 t/TJ, más que el de cualquier combustible del método (como máximo 94,6 t/TJ). La diferencia no puede ser solo de factor: la energía de la base es menor que la que haría falta para el CO₂ del GCP. De la diferencia, +31,0 Mt vienen de los años con energía, donde el CO₂ de CHE no es la energía por los factores: CHE reparte entre sus países el CO₂ de un territorio mayor (URSS) con las cuotas nacionales del GCP de cada año, mientras que la energía de este país es la que le llega en las fronteras de hoy. Además, en ese periodo el 100,0 % de la energía de este país llega a las fronteras de hoy por reparto de un territorio histórico mayor (USSR (1945-1991); USSR (1940-1945)); el GCP puede usar otras fronteras para esos años.
+
+### Desde 1950: control de la energía de CHE
+
+Desde 1950, CHE usa las cifras nacionales del GCP, así que CHE y GCP coinciden. Lo que se controla es si la energía de esta ficha por los factores del método reproduce el GCP. Solo cuentan los años con energía de este país y cifra del GCP. El factor que implica el GCP es su CO₂ dividido por nuestra energía.
+
+| Periodo | Combustible | GCP, igual que CHE (Mt) | Energía × factores (Mt) | Energía × factores − GCP (Mt) | Diferencia (%) | Factor que implica el GCP (t/TJ) | Factor del método (t/TJ) | Años comparados |
+|---|---|---|---|---|---|---|---|---|
+| 1950-1974 | Carbón | 194,5 | 181,1 | −13,4 | −6,9 | 101,6 | 94,6 | 25 |
+| 1950-1974 | Petróleo | 807,7 | 691,7 | −116,1 | −14,4 | 84,3 | 72,2 | 25 |
+| 1950-1974 | Gas | 81,2 | 121,0 | +39,8 | +49,0 | 36,9 | 55,0 | 25 |
+| 1975-1999 | Carbón | 201,2 | 215,1 | +13,9 | +6,9 | 88,5 | 94,6 | 25 |
+| 1975-1999 | Petróleo | 1.461 | 1.512 | +51,5 | +3,5 | 69,7 | 72,2 | 25 |
+| 1975-1999 | Gas | 476,6 | 626,0 | +149,4 | +31,3 | 41,9 | 55,0 | 25 |
+| 2000-2024 | Carbón | 82,8 | 69,8 | −13,0 | −15,7 | 112,2 | 94,6 | 23 |
+| 2000-2024 | Petróleo | 399,2 | 554,9 | +155,6 | +39,0 | 51,9 | 72,2 | 23 |
+| 2000-2024 | Gas | 845,4 | 886,2 | +40,8 | +4,8 | 52,4 | 55,0 | 24 |
+
+- 1950-1974, petróleo: la energía por los factores da 691,7 Mt, un 14,4 % por debajo del GCP (807,7 Mt); con nuestra energía, el GCP implica 84,3 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
+- 1950-1974, gas: la energía por los factores da 121,0 Mt, un 49,0 % por encima del GCP (81,2 Mt); con nuestra energía, el GCP implica 36,9 t/TJ frente a los 55,0 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
+- 1975-1999, gas: la energía por los factores da 626,0 Mt, un 31,3 % por encima del GCP (476,6 Mt); con nuestra energía, el GCP implica 41,9 t/TJ frente a los 55,0 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
+- 2000-2024, carbón: la energía por los factores da 69,8 Mt, un 15,7 % por debajo del GCP (82,8 Mt); con nuestra energía, el GCP implica 112,2 t/TJ, más que el de cualquier combustible del método (como máximo 94,6 t/TJ), así que la diferencia no es solo de factor.
+- 2000-2024, petróleo: la energía por los factores da 554,9 Mt, un 39,0 % por encima del GCP (399,2 Mt); con nuestra energía, el GCP implica 51,9 t/TJ frente a los 72,2 t/TJ del método. Con los datos de esta base no se puede separar la diferencia de energía de la de factor.
+
+### Años con CO₂ y sin energía
+
+89 años tienen CO₂ de combustibles en CHE y ninguna energía de consumo aparente de este país en la base; suman 187,2 Mt de CO₂ de CHE, entre 1830 y 2024. Por motivo:
+
+- La energía existe para un territorio histórico mayor que este país (URSS) y no se ha repartido al país de hoy; el CO₂ de CHE sí se reparte con las cuotas nacionales del GCP de cada año: 21 años (1919-1939), 80,0 Mt.
+- La energía existe para un territorio histórico mayor que este país (Europa centro-oriental) y no se ha repartido al país de hoy; el CO₂ de CHE sí se reparte con las cuotas nacionales del GCP de cada año: 59 años (1855 y 1859-1916), 52,6 Mt.
+- El GCP llega a los últimos años y la energía de este país en la base acaba antes: un año (2024), 51,2 Mt.
+- Hueco entre dos años con energía: CHE interpola el CO₂ entre dos años de anclaje y en esos años la base no tiene energía válida: 8 años (1830-1833, 1850, 1858 y 1917-1918), 3,45 Mt.
+
+### Fuentes de la sección
+
+GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licencia: CC BY 4.0, se cita la fuente. CHE: Comparative Historical Emissions, v1 (candidata sin sello), CO₂ de combustibles fósiles por país y año. Energía: la serie sellada de combustibles fósiles históricos de esta ficha.
 
 ## Bibliografía
 

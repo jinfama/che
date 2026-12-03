@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T00:22:45+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T01:10:33+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in Yemen: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -346,6 +346,66 @@ There are no PDF reading examples for this series.
 ### Gap filling
 
 This series has no gap-filled years.
+
+## Emissions: CHE compared with the Global Carbon Project
+
+This section compares the CO₂ from burning coal, oil and gas in Yemen published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
+
+### Before 1950: CHE's energy against the GCP
+
+Years are added up within each period. The difference is CHE minus the GCP and the percentage is that difference over the GCP. The table splits the difference into three parts that add up exactly: the years in which this country has no energy in the database; the years with energy, where CHE's CO₂ does not match energy times factors; and the years with energy, where energy times factors does not match the GCP.
+
+Between 1850 and 1949, CHE adds up to 1.45 Mt; the GCP gives no fuel CO₂ for this country in those years.
+
+| Period | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Years without energy (Mt) | CHE against energy × factors (Mt) | Energy × factors against the GCP (Mt) |
+|---|---|---|---|---|---|---|---|
+| 1850-1899 | 1.45 | 0 | +1.45 | - | +1.45 | 0 | 0 |
+| 1930-1949 | 0 | 0 | 0 | - | 0 | −25.2 | +25.2 |
+
+In the 10 years before 1950, CHE adjusts the factor to splice with the GCP of 1950; that part falls under “CHE against energy × factors”.
+
+There are 13 years with energy for this country and without fuel CO₂ in CHE (1937-1949); with the factors they would give 25.2 Mt.
+
+#### By fuel
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | Energy × factors (Mt) | CHE − GCP (Mt) | Difference (%) |
+|---|---|---|---|---|---|---|
+| 1850-1899 | Coal | 1.45 | 0 | 0 | +1.45 | - |
+| 1930-1949 | Coal | 0 | 0 | 23.4 | 0 | - |
+| 1930-1949 | Oil | 0 | 0 | 1.78 | 0 | - |
+
+#### Why some differences are large
+
+- 1850-1899: CHE gives 1.45 Mt and the GCP gives no fuel CO₂ in those years. Of the difference, +1.45 Mt come from the years in which this country has no energy in the database (10 in the period): the energy exists as a historical territory of its own and does not reach today's borders.
+
+### From 1950: a check on CHE's energy
+
+From 1950 on, CHE uses the GCP's national figures, so CHE and the GCP coincide. What is checked is whether the energy in this sheet times the method's factors reproduces the GCP. Only years with both energy for this country and a GCP figure count. The factor implied by the GCP is its CO₂ divided by our energy.
+
+| Period | Fuel | GCP, same as CHE (Mt) | Energy × factors (Mt) | Energy × factors − GCP (Mt) | Difference (%) | Factor implied by the GCP (t/TJ) | Method factor (t/TJ) | Years compared |
+|---|---|---|---|---|---|---|---|---|
+| 1950-1974 | Coal | 0 | 119.9 | +119.9 | - | 0.0 | 94.6 | 18 |
+| 1950-1974 | Oil | 66.5 | 77.8 | +11.4 | +17.1 | 61.7 | 72.2 | 25 |
+| 1975-1999 | Oil | 176.8 | 196.5 | +19.6 | +11.1 | 65.0 | 72.2 | 25 |
+| 2000-2024 | Coal | 8.25 | 7.65 | −0.602 | −7.3 | 102.0 | 94.6 | 20 |
+| 2000-2024 | Oil | 397.4 | 349.2 | −48.3 | −12.2 | 82.2 | 72.2 | 23 |
+| 2000-2024 | Gas | 12.4 | 13.4 | +1.00 | +8.1 | 50.9 | 55.0 | 15 |
+
+- 1950-1974, coal: energy times factors gives 119.9 Mt and the GCP gives zero.
+- 1950-1974, oil: energy times factors gives 77.8 Mt, 17.1 % above the GCP (66.5 Mt); with our energy, the GCP implies 61.7 t/TJ against the method's 72.2 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference.
+- 1975-1999, oil: energy times factors gives 196.5 Mt, 11.1 % above the GCP (176.8 Mt); with our energy, the GCP implies 65.0 t/TJ against the method's 72.2 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference.
+- 2000-2024, oil: energy times factors gives 349.2 Mt, 12.2 % below the GCP (397.4 Mt); with our energy, the GCP implies 82.2 t/TJ against the method's 72.2 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference.
+
+### Years with CO₂ and without energy
+
+11 years have fuel CO₂ in CHE and no apparent-consumption energy for this country in the database; they add up to 18.9 Mt of CHE CO₂, between 1860 and 2024. By reason:
+
+- The GCP reaches the latest years and this country's energy in the database ends earlier: one year (2024), 17.4 Mt.
+- The energy exists as a historical territory of its own and does not reach today's borders: 10 years (1860-1869), 1.45 Mt.
+
+### Sources of this section
+
+GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.
 
 ## Bibliography
 

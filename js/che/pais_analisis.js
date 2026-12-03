@@ -10,6 +10,7 @@
 // Rendimiento: los datos se piden solo cuando la sección se acerca a la pantalla, un bloque detrás de otro.
 import { cargar, t, fmt, nombre, desRLE, tip } from './comun.js';
 import { tamLetra, anchoTexto, ejeAnios } from './graficas.js';
+import { COL_DESCR, noAplica, armarListado, piezasFila, estadoTxt, fmtL, cuotaL, uL, lineaDe } from './resp_listado.js';
 
 // ───────── estado ─────────
 let turno = 0, obsSec = null;
@@ -202,7 +203,7 @@ VENT.est = () => ventana(t('Lo estimado', 'Estimated figures'), `<p>${t('Cada ci
 // ═════════ 1 · responsabilidad histórica con todas las medidas (como «todos los criterios» de análisis) ═════════
 // Las medidas se leen de la tabla de métodos de la base (resp/metodos.json): una medida es una familia y sus columnas de
 // variante; un criterio, una medida con unos gases. Mismos nombres, colores y formas que en análisis.
-const COL_REGLA = new Set(['metodo_id', 'label_es', 'label_en', 'texto_es', 'texto_en', 'unidad', 'inicio', 'alcance', 'por_habitante', 'huecos', 'familia', 'referencia', 'familia_es', 'familia_en', 'criterio_es', 'criterio_en']);
+const COL_REGLA = new Set(['metodo_id', 'label_es', 'label_en', 'texto_es', 'texto_en', 'unidad', 'inicio', 'alcance', 'por_habitante', 'huecos', 'familia', 'referencia', 'familia_es', 'familia_en', 'criterio_es', 'criterio_en', ...COL_DESCR]);
 const esIdent = (v) => typeof v === 'string' && /^[a-z0-9_.-]{1,48}$/i.test(v);
 const gasDe = (fam, alc) => { const al = alc.startsWith(`${fam}_`) ? alc.slice(fam.length + 1) : alc; return al === 'gei_co2e' ? 'gei' : al; };
 const GAS_NOM = { co2_fosil: t('CO2 fósil', 'fossil CO2'), co2_fosil_suelo: t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2'), gei: t('todos los gases', 'all gases') };
@@ -371,13 +372,66 @@ function puntosResp(cont, filas, ref) {
   });
 }
 
+// ───── 1b · todas las estimaciones, en compacto (Juan, CHE-36 B, 3-dic-2026) ─────
+// La misma lista que la vista «todas las estimaciones» de análisis (js/che/resp_listado.js), para este país: cada estimación
+// posible con su cifra, la cuota que da la base y el puesto entre los países con cifra; lo que la base no da, en gris. Se
+// carga al abrirla, porque lleva todos los métodos de la base (decenas de ficheros, unos 40 MB): no pesa en cada ficha.
+const escA = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function listaPais(det, LIS, ctx) {
+  const cuerpo = det.querySelector('.pa-lista-cuerpo');
+  det.addEventListener('toggle', async () => {
+    if (!det.open || det.dataset.hecho) return;
+    det.dataset.hecho = '1';
+    cuerpo.innerHTML = `<p class="cargando">${t('Cargando todas las estimaciones…', 'Loading every estimate…')}</p>`;
+    const con = LIS.filas.filter((r) => r.estado === 'da');
+    const Q = new Map(await Promise.all(con.map(async (r) => [r.mid, await resp(r.mid)])));
+    if (!ctx.vivo()) return;
+    // el año: el último que tienen todos los métodos, como mucho 2023 (como en el resto del bloque)
+    const Y = Math.min(2023, d3.min([...Q.values()].filter(Boolean), (q) => q.p.y1) ?? 2023);
+    const CF = new Map();
+    con.forEach((r) => {
+      const q = Q.get(r.mid); if (!q || CF.has(r.mid)) return;
+      const cf = cifrasMetodo(q, r.m, Y, ctx.indice);
+      if (cf.propia) cf.filas.forEach((d) => { d.cuota = null; });   // aquí solo la cuota que da la base
+      CF.set(r.mid, cf);
+    });
+    const est = (r) => (r.estado === 'da' ? (CF.has(r.mid) ? 'da' : 'falta') : r.estado);
+    const fila = (r) => {
+      const e = est(r), [gas, ...resto] = piezasFila(r);
+      const desc = `<td class="pl-est"><b>${r.nom}</b> · ${gas}<small>${resto.join(' · ')}</small></td>`;
+      if (e !== 'da') return `<tr class="pl-gris">${desc}<td colspan="3">${estadoTxt(r, e)}</td></tr>`;
+      const cf = CF.get(r.mid), d = cf.dat.get(ctx.iso);
+      return `<tr title="${escA(lineaDe(r.m))}">${desc}<td class="n">${d ? `${fmtL(d.v)}<small>${uL(r.u, r.m)}</small>` : '—'}</td><td class="n">${d ? cuotaL(d) || '—' : '—'}</td><td class="n">${d ? `${d.rank}<small>${t('de', 'of')} ${cf.n}</small>` : '—'}</td></tr>`;
+    };
+    let h = '';
+    LIS.familias.forEach((F) => {
+      h += `<tr class="pl-fam"><th colspan="4">${F.nom}${F.linea ? `<span>${F.linea}</span>` : ''}</th></tr>`;
+      let s = -1;
+      F.filas.forEach((r) => { if (F.subs.length && r.sub !== s) { s = r.sub; h += `<tr class="pl-sub"><td colspan="4">${F.subs[s]}</td></tr>`; } h += fila(r); });
+    });
+    const nDa = LIS.filas.filter((r) => est(r) === 'da').length, hayCred = LIS.filas.some((r) => r.credito && est(r) === 'da');
+    const href = `analisis.html?am=responsabilidad&rvis=listado&a=${Y}&p=${ctx.iso}${qEst()}`;
+    cuerpo.innerHTML = `<p class="pa-lista-y">${t(`${ctx.nom} en ${Y}: la base da ${nDa} de las ${LIS.filas.length} estimaciones posibles.`, `${ctx.nom} in ${Y}: the dataset gives ${nDa} of the ${LIS.filas.length} possible estimates.`)}</p>`
+      + `<div class="pa-lista-caja"><table class="che pa-t pa-lista-t"><thead><tr><th>${t('Estimación', 'Estimate')}</th><th>${t('Cifra', 'Figure')}</th><th>${t('Cuota', 'Share')}</th><th>${t('Puesto', 'Rank')}</th></tr></thead><tbody>${h}</tbody></table></div>`
+      + `<p class="nota pa-nota">${t('Cifras de la base, tal cual (versión provisional), en la unidad de cada fila y en fronteras de hoy. Cuota: la del total mundial que da la base; por habitante no hay cuota. ', 'Dataset figures as published (provisional version), in each row\'s unit and present-day borders. Share: of the world total, as given by the dataset; per person there is no share. ')}`
+      + (hayCred ? t('En el exceso, la cuota es sobre la suma de los excesos del mismo signo; un crédito (exceso negativo) lleva signo negativo. ', 'For the excess, the share is of the sum of excesses of the same sign; a credit (negative excess) carries a negative sign. ') : '')
+      + t('Puesto: lo calcula el visor, ordenando de mayor a menor las cifras de la base entre los países con cifra ese año. En gris, lo que la base aún no da: el visor no lo calcula.', 'Rank: computed by the viewer, sorting the dataset figures from highest to lowest among countries with a figure that year. Greyed out: what the dataset does not give yet; the viewer does not compute it.')
+      + `</p><p class="pa-pie">${enlace(href, t('Todas las estimaciones en análisis, con otros países', 'Every estimate in analysis, with other countries'))}</p>`;
+  });
+}
+
 async function bloqueResp(caja, ctx) {
-  const MET = await cargar('resp/metodos.json').catch(() => null);
+  // las filas que la base marca «no aplica» no tienen cifras: solo salen, en gris y con su motivo, en «todas las estimaciones»
+  const MET_TODO = await cargar('resp/metodos.json').catch(() => null);
   if (!ctx.vivo()) return;
-  if (!MET) { caja.innerHTML = sinCifras(t('No se pudo leer la tabla de métodos.', 'The method table could not be read.')); return; }
-  const MEDS = medidas(MET), N = ctx.nom;
+  if (!MET_TODO) { caja.innerHTML = sinCifras(t('No se pudo leer la tabla de métodos.', 'The method table could not be read.')); return; }
+  const MET = MET_TODO.filter((m) => !noAplica(m));
+  const MEDS = medidas(MET), N = ctx.nom, LIS = armarListado(MET_TODO, COL_REGLA);
+  const nDaL = LIS.filas.filter((r) => r.estado === 'da').length;
   let gas = 'co2_fosil';
-  caja.innerHTML = `<div class="controles"><span class="pa-ctl-t">${t('Qué gases', 'Which gases')}</span>${pastillas('gas', GAS_ORD.map((g) => [g, GAS_NOM[g]]), gas)}</div><div class="pa-zona"></div>`;
+  caja.innerHTML = `<div class="controles"><span class="pa-ctl-t">${t('Qué gases', 'Which gases')}</span>${pastillas('gas', GAS_ORD.map((g) => [g, GAS_NOM[g]]), gas)}</div><div class="pa-zona"></div>`
+    + `<details class="pa-lista"><summary><span>${t('Todas las estimaciones', 'Every estimate')}</span><small>${t(`${LIS.filas.length} posibles, ${nDaL} con cifras de la base: cada criterio con sus gases, su año de partida, total o por habitante y su regla de años sin cifra`, `${LIS.filas.length} possible, ${nDaL} with dataset figures: each criterion with its gases, starting year, total or per person, and its rule for years without a figure`)}</small></summary><div class="pa-lista-cuerpo"></div></details>`;
+  listaPais(caja.querySelector('.pa-lista'), LIS, ctx);
   const zona = caja.querySelector('.pa-zona');
   let dibujo = null;
   const montar = async () => {
@@ -443,7 +497,7 @@ async function bloqueResp(caja, ctx) {
       + `<div class="par">${grafica(t('Su parte del total mundial, con cada medida', 'Its share of the world total, by measure'), `${Y} · ${t('banda gris: lo que le tocaría por su población (parte justa); la raya va de ahí a la cuota del país, marrón si la supera y azul si no llega', 'grey band: what its population would warrant (fair share); the bar runs from there to the country share, brown if above and blue if below')}`)}`
       + `${grafica(t('Lo emitido frente a lo que le tocaría', 'Emitted versus fair share'), t(`Acumulado desde ${a0}. Sombra marrón: exceso; azul: crédito (por personas-año).`, `Cumulative since ${a0}. Brown shading: excess; blue: credit (by person-years).`), `<div class="leyenda"><span><i style="border-top:2.5px solid #15181e"></i>${t('emisiones acumuladas', 'cumulative emissions')}</span>${pj1 ? `<span><i style="border-top:2.5px dashed #7d776d"></i>${t('parte justa por personas-año', 'fair share by person-years')}</span>` : ''}${pj2 ? `<span><i style="border-top:2px dotted #8a8f98"></i>${t('parte justa año a año', 'fair share year by year')}</span>` : ''}</div>`)}</div>`
       + `<div class="pa-leer">${leer}</div><p class="nota pa-nota">${nota}</p>`
-      + `<p class="pa-pie">${botonV('resp:mide', t('¿Qué mide cada medida?', 'What does each measure measure?'))}${botonV('resp:cifras', t('Todas las cifras', 'All the figures'))}${enlace(href, t('Todos los criterios en análisis', 'All criteria in analysis'))}</p>`;
+      + `<p class="pa-pie">${botonV('resp:mide', t('¿Qué mide cada medida?', 'What does each measure measure?'))}${botonV('resp:cifras', t('Todas las cifras', 'All the figures'))}${enlace(href, t('Todos los criterios en análisis', 'All criteria in analysis'))}${enlace(`analisis.html?am=responsabilidad&rvis=listado&a=${Y}&p=${ctx.iso}${qEst()}`, t('Todas las estimaciones en análisis', 'Every estimate in analysis'))}</p>`;
     const [g1, g2] = zona.querySelectorAll('.lienzo');
     dibujo = () => {
       pintar(g1, () => puntosResp(g1, filasP, ref));

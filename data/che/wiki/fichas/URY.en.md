@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T00:22:45+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T01:10:33+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in Uruguay: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -374,6 +374,70 @@ There are no PDF reading examples for this series.
 ### Gap filling
 
 This series has no gap-filled years.
+
+## Emissions: CHE compared with the Global Carbon Project
+
+This section compares the CO₂ from burning coal, oil and gas in Uruguay published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
+
+### Before 1950: CHE's energy against the GCP
+
+Years are added up within each period. The difference is CHE minus the GCP and the percentage is that difference over the GCP. The table splits the difference into three parts that add up exactly: the years in which this country has no energy in the database; the years with energy, where CHE's CO₂ does not match energy times factors; and the years with energy, where energy times factors does not match the GCP.
+
+Between 1850 and 1949, CHE adds up to 44.1 Mt and the GCP to 73.7 Mt: CHE is 40.2 % below the GCP.
+
+| Period | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Years without energy (Mt) | CHE against energy × factors (Mt) | Energy × factors against the GCP (Mt) |
+|---|---|---|---|---|---|---|---|
+| 1850-1899 | 5.59 | 18.7 | −13.1 | −70.2 | 0 | −3.90 | −9.25 |
+| 1900-1929 | 6.28 | 42.2 | −35.9 | −85.1 | 0 | −15.4 | −20.5 |
+| 1930-1949 | 32.2 | 12.8 | +19.4 | +151.5 | 0 | +0.264 | +19.2 |
+
+In the 10 years before 1950, CHE adjusts the factor to splice with the GCP of 1950; that part falls under “CHE against energy × factors”.
+
+There are 41 years with energy for this country and without fuel CO₂ in CHE (1884-1924); with the factors they would give 19.3 Mt.
+
+#### By fuel
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | Energy × factors (Mt) | CHE − GCP (Mt) | Difference (%) |
+|---|---|---|---|---|---|---|
+| 1850-1899 | Coal | 5.57 | 18.7 | 9.20 | −13.2 | −70.3 |
+| 1850-1899 | Oil | 0.018 | 0 | 0.287 | +0.018 | - |
+| 1900-1929 | Coal | 2.71 | 42.2 | 14.9 | −39.5 | −93.6 |
+| 1900-1929 | Oil | 3.56 | 0 | 6.79 | +3.56 | - |
+| 1930-1949 | Coal | 11.6 | 12.8 | 10.8 | −1.16 | −9.0 |
+| 1930-1949 | Oil | 20.6 | 0 | 21.2 | +20.6 | - |
+| 1930-1949 | Gas | 0 | 0.022 | 0 | −0.022 | −100.0 |
+
+#### Why some differences are large
+
+- 1850-1899: CHE is 70.2 % below the GCP (5.59 Mt against 18.7 Mt). Of the difference, −9.25 Mt come from the energy and the factors: in the years with energy, energy times factors gives 9.49 Mt and the GCP 18.7 Mt; for coal, with our energy the GCP implies 192.6 t/TJ, more than that of any fuel of the method (at most 94.6 t/TJ). The difference cannot be only a factor: the energy in the database is lower than the energy needed for the GCP's CO₂. Of the difference, −3.90 Mt come from the years with energy, where CHE's CO₂ is not energy times factors: there is energy for this country, but CHE gives no CO₂ for it: a long gap between anchor years or a gap estimated separately.
+- 1900-1929: CHE is 85.1 % below the GCP (6.28 Mt against 42.2 Mt). Of the difference, −20.5 Mt come from the energy and the factors: in the years with energy, energy times factors gives 21.7 Mt and the GCP 42.2 Mt; for coal, with our energy the GCP implies 267.6 t/TJ, more than that of any fuel of the method (at most 94.6 t/TJ). The difference cannot be only a factor: the energy in the database is lower than the energy needed for the GCP's CO₂. Of the difference, −15.4 Mt come from the years with energy, where CHE's CO₂ is not energy times factors: there is energy for this country, but CHE gives no CO₂ for it: a long gap between anchor years or a gap estimated separately.
+- 1930-1949: CHE is 151.5 % above the GCP (32.2 Mt against 12.8 Mt). Of the difference, +19.8 Mt come from the energy and the factors: in the years with energy, energy times factors gives 32.0 Mt and the GCP 12.2 Mt; for oil, with our energy the GCP implies 0.0 t/TJ against the method's 72.2 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference.
+
+### From 1950: a check on CHE's energy
+
+From 1950 on, CHE uses the GCP's national figures, so CHE and the GCP coincide. What is checked is whether the energy in this sheet times the method's factors reproduces the GCP. Only years with both energy for this country and a GCP figure count. The factor implied by the GCP is its CO₂ divided by our energy.
+
+| Period | Fuel | GCP, same as CHE (Mt) | Energy × factors (Mt) | Energy × factors − GCP (Mt) | Difference (%) | Factor implied by the GCP (t/TJ) | Method factor (t/TJ) | Years compared |
+|---|---|---|---|---|---|---|---|---|
+| 1950-1974 | Coal | 3.73 | 3.86 | +0.124 | +3.3 | 91.6 | 94.6 | 25 |
+| 1950-1974 | Oil | 98.3 | 105.3 | +6.96 | +7.1 | 67.4 | 72.2 | 25 |
+| 1950-1974 | Gas | 0 | 0.104 | +0.104 | - | 0.0 | 55.0 | 4 |
+| 1975-1999 | Coal | 0.308 | 0.313 | +0.005 | +1.6 | 93.2 | 94.6 | 21 |
+| 1975-1999 | Oil | 114.2 | 120.5 | +6.32 | +5.5 | 68.4 | 72.2 | 25 |
+| 1975-1999 | Gas | 0.044 | 0.044 | 0 | +0.8 | 54.5 | 55.0 | 2 |
+| 2000-2024 | Coal | 0.120 | 0.132 | +0.012 | +9.7 | 86.3 | 94.6 | 22 |
+| 2000-2024 | Oil | 154.6 | 155.9 | +1.26 | +0.8 | 71.6 | 72.2 | 25 |
+| 2000-2024 | Gas | 3.22 | 3.28 | +0.056 | +1.7 | 54.0 | 55.0 | 25 |
+
+No difference by period and fuel exceeds 10 % with more than 1.0 Mt.
+
+### Years with CO₂ and without energy
+
+Every year with fuel CO₂ in CHE has energy for this country in the database.
+
+### Sources of this section
+
+GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.
 
 ## Bibliography
 

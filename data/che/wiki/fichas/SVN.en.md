@@ -1,4 +1,4 @@
-<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T00:22:45+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
+<!-- generador: code/run_all.py (FOS-WIKI-PAIS-0112, prototipo wiki_v1); fecha: 2026-12-03T01:10:33+01:00; entradas: fossil_fuels_v2_0_fronteras_actuales_long.parquet sha256=1d445d66e09b6d32252f327212918f585e49e4639f72ab74476c0ab3596ed053; fossil_fuels_v2_0_long.parquet sha256=c965b7ca63cb8da726ef907da4d50ad61c0b8d924a34d28017ab7adff8bdc780; fossil_fuels_v2_0_fuentes_por_celda.parquet sha256=8e6a5d0dedb5ed781f1c95ee453ba824da7cdb4e8a4959c97025494a4c600344; fossil_fuels_v2_0_capas_diccionario.csv sha256=33e14302eeba70be93b358613a16f8aa7827c1ef41bfd44095beee06f229606e; fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv sha256=3dc8cfb5809a7db163b69dfa9a0893c83997eea5e8925077fb38e8b2a322140b -->
 # Fossil energy in Slovenia: how it is reconstructed
 
 This sheet is generated from the sealed series of historical fossil fuels, in PJ and within today's borders. All figures come from the data; citations come from the sources' cards and, where one is missing, «to be completed» is written.
@@ -374,6 +374,74 @@ There are no PDF reading examples for this series.
 ### Gap filling
 
 This series has no gap-filled years.
+
+## Emissions: CHE compared with the Global Carbon Project
+
+This section compares the CO₂ from burning coal, oil and gas in Slovenia published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
+
+### Before 1950: CHE's energy against the GCP
+
+Years are added up within each period. The difference is CHE minus the GCP and the percentage is that difference over the GCP. The table splits the difference into three parts that add up exactly: the years in which this country has no energy in the database; the years with energy, where CHE's CO₂ does not match energy times factors; and the years with energy, where energy times factors does not match the GCP.
+
+Between 1850 and 1949, CHE adds up to 32.8 Mt and the GCP to 31.2 Mt: CHE is 5.1 % above the GCP.
+
+| Period | CHE (Mt) | GCP (Mt) | CHE − GCP (Mt) | Difference (%) | Years without energy (Mt) | CHE against energy × factors (Mt) | Energy × factors against the GCP (Mt) |
+|---|---|---|---|---|---|---|---|
+| 1850-1899 | 0.322 | 0.401 | −0.078 | −19.5 | 0 | −49.1 | +49.1 |
+| 1900-1929 | 10.3 | 11.7 | −1.34 | −11.4 | −0.890 | −60.0 | +59.5 |
+| 1930-1949 | 22.2 | 19.2 | +3.00 | +15.7 | +3.78 | +0.083 | −0.862 |
+
+In the 10 years before 1950, CHE adjusts the factor to splice with the GCP of 1950; that part falls under “CHE against energy × factors”.
+
+There are 40 years with energy for this country and without fuel CO₂ in CHE (1851-1857, 1859-1884, 1886-1889, and 1914-1916); with the factors they would give 40.1 Mt.
+
+#### By fuel
+
+| Period | Fuel | CHE (Mt) | GCP (Mt) | Energy × factors (Mt) | CHE − GCP (Mt) | Difference (%) |
+|---|---|---|---|---|---|---|
+| 1850-1899 | Coal | 0.322 | 0.401 | 48.0 | −0.078 | −19.5 |
+| 1850-1899 | Oil | 0 | 0 | 1.42 | 0 | - |
+| 1900-1929 | Coal | 10.1 | 11.0 | 58.3 | −0.963 | −8.7 |
+| 1900-1929 | Oil | 0.252 | 0.625 | 3.61 | −0.373 | −59.6 |
+| 1900-1929 | Gas | 0.001 | 0.001 | 0 | 0 | 0.0 |
+| 1930-1949 | Coal | 21.0 | 18.2 | 4.30 | +2.82 | +15.5 |
+| 1930-1949 | Oil | 1.14 | 0.959 | 0.659 | +0.183 | +19.1 |
+| 1930-1949 | Gas | 0.014 | 0.014 | 0 | 0 | 0.0 |
+
+#### Why some differences are large
+
+- 1900-1929: CHE is 11.4 % below the GCP (10.3 Mt against 11.7 Mt). Of the difference, −60.0 Mt come from the years with energy, where CHE's CO₂ is not energy times factors: CHE splits the CO₂ of a larger territory (central and eastern Europe) among its countries using the GCP's national shares of each year, while this country's energy is the one that reaches it in today's borders. Of the difference, +59.5 Mt come from the energy and the factors: in the years with energy, energy times factors gives 61.9 Mt and the GCP 2.42 Mt; for coal, with our energy the GCP implies 3.9 t/TJ against the method's 94.6 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference. In addition, in that period 100.0 % of this country's energy reaches today's borders by splitting a larger historical territory (Austria (Cisleithania)); the GCP may use other borders for those years.
+- 1930-1949: CHE is 15.7 % above the GCP (22.2 Mt against 19.2 Mt). Of the difference, +3.78 Mt come from the years in which this country has no energy in the database (17 in the period): the energy exists for a historical territory larger than this country (Yugoslavia) and has not been split to today's country; CHE's CO₂ is split using the GCP's national shares of each year. In addition, in that period 100.0 % of this country's energy reaches today's borders by splitting a larger historical territory (Yugoslavia (1947-1991)); the GCP may use other borders for those years.
+
+### From 1950: a check on CHE's energy
+
+From 1950 on, CHE uses the GCP's national figures, so CHE and the GCP coincide. What is checked is whether the energy in this sheet times the method's factors reproduces the GCP. Only years with both energy for this country and a GCP figure count. The factor implied by the GCP is its CO₂ divided by our energy.
+
+| Period | Fuel | GCP, same as CHE (Mt) | Energy × factors (Mt) | Energy × factors − GCP (Mt) | Difference (%) | Factor implied by the GCP (t/TJ) | Method factor (t/TJ) | Years compared |
+|---|---|---|---|---|---|---|---|---|
+| 1950-1974 | Coal | 79.0 | 83.9 | +4.87 | +6.2 | 89.1 | 94.6 | 25 |
+| 1950-1974 | Oil | 46.9 | 53.7 | +6.82 | +14.5 | 63.0 | 72.2 | 25 |
+| 1950-1974 | Gas | 2.45 | 2.42 | −0.023 | −0.9 | 55.5 | 55.0 | 25 |
+| 1975-1999 | Coal | 145.5 | 142.3 | −3.19 | −2.2 | 96.7 | 94.6 | 25 |
+| 1975-1999 | Oil | 174.9 | 208.6 | +33.7 | +19.3 | 60.5 | 72.2 | 25 |
+| 1975-1999 | Gas | 28.5 | 28.8 | +0.296 | +1.0 | 54.4 | 55.0 | 25 |
+| 2000-2024 | Coal | 136.2 | 123.0 | −13.2 | −9.7 | 104.8 | 94.6 | 25 |
+| 2000-2024 | Oil | 174.0 | 178.0 | +3.99 | +2.3 | 70.6 | 72.2 | 24 |
+| 2000-2024 | Gas | 44.0 | 44.9 | +0.973 | +2.2 | 53.8 | 55.0 | 25 |
+
+- 1950-1974, oil: energy times factors gives 53.7 Mt, 14.5 % above the GCP (46.9 Mt); with our energy, the GCP implies 63.0 t/TJ against the method's 72.2 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference.
+- 1975-1999, oil: energy times factors gives 208.6 Mt, 19.3 % above the GCP (174.9 Mt); with our energy, the GCP implies 60.5 t/TJ against the method's 72.2 t/TJ. With the data in this database the energy difference cannot be separated from the factor difference.
+
+### Years with CO₂ and without energy
+
+28 years have fuel CO₂ in CHE and no apparent-consumption energy for this country in the database; they add up to 25.5 Mt of CHE CO₂, between 1919 and 1946. By reason:
+
+- The energy exists for a historical territory larger than this country (Yugoslavia) and has not been split to today's country; CHE's CO₂ is split using the GCP's national shares of each year: 27 years (1920-1946), 25.1 Mt.
+- CHE's CO₂ comes from chaining the GCP's variation backwards, because the database has no energy for this country or its unit until later years: one year (1919), 0.386 Mt.
+
+### Sources of this section
+
+GCP: Andrew, R. M.; Peters, G. P. (2026): The Global Carbon Project's fossil CO2 emissions dataset (2026v11). Zenodo. 10.5281/zenodo.23667912. Licence: CC BY 4.0, with citation of the source. CHE: Comparative Historical Emissions, v1 (unsealed candidate), fossil-fuel CO₂ by country and year. Energy: the sealed historical fossil-fuel series of this sheet.
 
 ## Bibliography
 

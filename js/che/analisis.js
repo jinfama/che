@@ -21,6 +21,7 @@
 // space … ver qué países han estado ahí o no» → espacio seguro y justo: la figura 8 de Infante-Amate, Travieso y Aguilera
 // (2024, World Dev. 184, 106754) con las series de CHE, sus umbrales fijos tal cual y qué países estuvieron dentro y cuándo.
 import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, desRLE, tip, geoMundo } from './comun.js';
+import { COL_DESCR, noAplica, armarListado, piezasFila, estadoTxt, fmtL, cuotaL, uL, HAB_L, REGLA_L, textoDe, lineaDe, fuenteDe } from './resp_listado.js';
 
 arrancar('analisis.html');
 const indice = await cargar('indice.json');
@@ -311,8 +312,10 @@ const SOS = { lim: { hist: 3.5, hoy: 0.4 } };
 const BANDA_DIN = null;
 const ES_A0 = 1870, ES_A1 = 2023;
 const ES_EMI = {
-  gei: { sid: 'co2e_total', corto: t('todos los gases con usos del suelo (CO2e), como el artículo', 'all gases with land use (CO2e), as in the paper'), eje: t('Todos los gases con usos del suelo', 'All gases with land use'), u: 't CO2e', franja: true },
-  co2: { sid: 'blq_co2_total', corto: t('CO2 total (fósil, cemento y usos del suelo)', 'total CO2 (fossil, cement and land use)'), eje: t('CO2 total', 'Total CO2'), u: 't CO2', franja: false },
+  // el límite del artículo se rotula en CO2e, pero sale con la historia de CO2: con las series de CHE, 3,8 t con CO2 y 4,9 t
+  // con CO2e (la unidad de datos, 3-dic-2026, CHE-58); por eso la franja fija va con el CO2 total y no con todos los gases
+  co2: { sid: 'blq_co2_total', corto: t('CO2 total (fósil, cemento y usos del suelo), con el que sale el límite del artículo', 'total CO2 (fossil, cement and land use), the basis of the paper\'s limit'), eje: t('CO2 total', 'Total CO2'), u: 't CO2', franja: true },
+  gei: { sid: 'co2e_total', corto: t('todos los gases con usos del suelo (CO2e)', 'all gases with land use (CO2e)'), eje: t('Todos los gases con usos del suelo', 'All gases with land use'), u: 't CO2e', franja: false },
   fosil: { sid: 'co2_fosil', corto: t('CO2 fósil', 'fossil CO2'), eje: t('CO2 fósil', 'Fossil CO2'), u: 't CO2', franja: false },
 };
 const UMB_IDH = (await cargar('codigos.json').catch(() => ({}))).umbral_bienestar || null;
@@ -369,9 +372,9 @@ const E = {
   a0: +(Q.get('a0') || (am0 === 'recesiones' ? 1820 : 1850)), a1: +(Q.get('a1') || (am0 === 'recesiones' ? 2022 : 2019)),
   remi: qs('remi', Object.keys(REC_EMI), 'co2_fosil'), rpib: qs('rpib', Object.keys(REC_PIB), 'pib_total'), rpa: qs('rpa', ['todos', 'elegidos'], 'todos'),
   act: act0, pre: qs('pre', Object.keys(PRES), Q.get('v') === 'gei' ? 'co2e_sin_suelo' : 'co2_fosil'), dpc: qb('dpc', act0 !== 'pib_total'), dvis: qs('dvis', ['cuad', 'mapa'], 'cuad'),
-  ebi: qs('ebi', Object.keys(ES_BIEN), 'idha_sr'), eem: qs('eem', Object.keys(ES_EMI), 'gei'), elim: qs('elim', BANDA_DIN ? ['hist', 'hoy', 'din'] : ['hist', 'hoy'], 'hist'), elog: qb('elog', true),
+  ebi: qs('ebi', Object.keys(ES_BIEN), 'idha_sr'), eem: qs('eem', Object.keys(ES_EMI), 'co2'), elim: qs('elim', BANDA_DIN ? ['hist', 'hoy', 'din'] : ['hist', 'hoy'], 'hist'), elog: qb('elog', true),
   kid: qs('kid', Object.keys(IDENT), 'kaya4'), vis: qs('vis', ['barras', 'cascada', 'indices'], 'barras'), per: qs('per', ['decadas', 'anios', 'tramo'], 'decadas'),
-  rvis: qs('rvis', ['mapa', 'reglas', 'todos'], 'mapa'), rmap: qs('rmap', ['circulos', 'cuota'], 'circulos'), rtod: qs('rtod', ['pct', 'cant'], 'pct'), pc: qb('pc', false),
+  rvis: qs('rvis', ['mapa', 'reglas', 'todos', 'listado'], 'mapa'), rmap: qs('rmap', ['circulos', 'cuota'], 'circulos'), rtod: qs('rtod', ['pct', 'cant'], 'pct'), pc: qb('pc', false),
   // la medida y los gases de responsabilidad se fijan al leer la tabla de métodos, más abajo (E.rmed, E.gas; E.cri sale de ellos);
   // la medida va en «rmed» (antes «med», que es también la mediana de intensidades: se pisaban)
   rmed: null, gas: null, ini: qs('ini', ['1750', '1851'], '1851'), hue: qs('hue', ['las_dos', 'huecos_estimados', 'cota_minima', 'desde_primera_cifra'], 'las_dos'),
@@ -444,7 +447,9 @@ opcBoton.addEventListener('click', () => {
 const PRE = { G7: 'USA,JPN,DEU,GBR,FRA,ITA,CAN', BRICS: 'BRA,RUS,IND,CHN,ZAF', [t('Pioneros', 'Pioneers')]: 'GBR,BEL,DEU,FRA,USA', [t('América Latina', 'Latin America')]: 'MEX,BRA,ARG,CHL,COL,PER', [t('Petroleros', 'Oil states')]: 'SAU,IRN,IRQ,KWT,VEN,NGA' };
 const SERIE_COL = ['#ee5a24', '#2d6ab0', '#15181e', '#6f8f3a', '#e3a92f', '#a0572f', '#8c7aa8', '#4b92dc'];
 const colorPais = (iso) => SERIE_COL[Math.max(0, E.p.indexOf(iso)) % SERIE_COL.length];
-const MET = await cargar('resp/metodos.json');
+// las filas que la base marca «no aplica» no son métodos con cifras: solo salen, en gris y con su motivo, en el listado
+const MET_TODO = await cargar('resp/metodos.json');
+const MET = MET_TODO.filter((m) => !noAplica(m));
 const MET_ID = new Map(MET.map((m) => [m.metodo_id, m]));
 // ───────── criterios de responsabilidad, leídos de la tabla de métodos de la base ─────────
 // Juan, 2-dic-2026: «en responsabilidad histórica mostrar múltiples métodos … y que haya opción de mostrar en cada país
@@ -453,7 +458,9 @@ const MET_ID = new Map(MET.map((m) => [m.metodo_id, m]));
 // «qué gases» (el alcance). Un criterio es una medida con unos gases; sus filas solo varían en las reglas: desde (inicio),
 // años sin cifra (huecos) y total o por habitante. Las medidas que conoce el visor llevan nombres cortos escritos aquí; una
 // familia o variante nueva entra sola, con familia_es/criterio_es si los trae o, si no, con lo común de sus label_es.
-const COL_REGLA = new Set(['metodo_id', 'label_es', 'label_en', 'texto_es', 'texto_en', 'unidad', 'inicio', 'alcance', 'por_habitante', 'huecos', 'familia', 'referencia', 'familia_es', 'familia_en', 'criterio_es', 'criterio_en']);
+const COL_REGLA = new Set(['metodo_id', 'label_es', 'label_en', 'texto_es', 'texto_en', 'unidad', 'inicio', 'alcance', 'por_habitante', 'huecos', 'familia', 'referencia', 'familia_es', 'familia_en', 'criterio_es', 'criterio_en', ...COL_DESCR]);
+// todas las estimaciones posibles (vista «todas las estimaciones»), de la tabla entera de la base
+const LISTADO = armarListado(MET_TODO, COL_REGLA);
 const esIdent = (v) => typeof v === 'string' && /^[a-z0-9_.-]{1,48}$/i.test(v);
 const GAS_NOM = { co2_fosil: t('CO2 fósil', 'fossil CO2'), co2_fosil_suelo: t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2'), gei: t('todos los gases', 'all gases') };
 const GAS_ORD = ['co2_fosil', 'co2_fosil_suelo', 'gei'];
@@ -714,7 +721,7 @@ function montarOpciones() {
       + (B.umbral == null ? `<p class="nota">${t('El artículo no da en el texto el umbral de bienestar de este índice: se ve el límite de emisiones; el umbral está pedido a la base del IDH.', 'The paper does not state the wellbeing threshold for this index: the emissions limit is shown; the threshold has been requested from the HDI dataset.')}</p>`
         : E.ebi === 'idh' && UMB_IDH ? `<p class="nota">${t(`Umbral del IDH (CHE): ${fmt(B.umbral, 3)}, con la regla del artículo: ${UMB_IDH.es}. Lo da la base del IDH; con la misma regla, el índice del artículo da ${fmt(UMB_IDH.control_idha_sr, 3)} (el artículo: 0,69).`, `HDI (CHE) threshold: ${fmt(B.umbral, 3)}, with the paper's rule: ${UMB_IDH.en}. Given by the HDI dataset; with the same rule, the paper's index gives ${fmt(UMB_IDH.control_idha_sr, 3)} (the paper: 0.69).`)}</p>` : '');
     h += paso(t('Emisiones por habitante', 'Emissions per person')) + grupo('eem', Object.entries(ES_EMI).map(([k, m]) => [k, m.corto]), E.eem)
-      + (!M.franja ? `<p class="nota">${t('El límite del artículo es para todos los gases con usos del suelo: con el CO2 solo no vale, y se ve solo el umbral de bienestar.', 'The paper\'s limit is for all gases with land use: it does not apply to CO2 alone, so only the wellbeing threshold is shown.')}</p>` : '');
+      + (!M.franja ? `<p class="nota">${t('El artículo rotula su límite en CO2e, pero sale con el CO2 (con las series de CHE: 3,8 t con CO2 y 4,9 t con todos los gases). Con esta medida no vale y se ve solo el umbral de bienestar; la franja año a año con todos los gases está en preparación.', 'The paper labels its limit in CO2e, but it is computed with CO2 (with CHE\'s series: 3.8 t with CO2 and 4.9 t with all gases). It does not apply to this measure, so only the wellbeing threshold is shown; a year-by-year band with all gases is in preparation.')}</p>` : '');
     h += paso(t('Límite de emisiones', 'Emissions limit'), 'esp:franja') + grupo('elim', Object.entries(ES_LIM).map(([k, l]) => [k, l, !M.franja || (k === 'din' && !BANDA_DIN)]), M.franja ? E.elim : '')
       + `<p class="nota">${t('El límite elegido decide qué cuenta como dentro; en la gráfica se ven los dos, como en el artículo. La franja año a año está en preparación en la base de emisiones.', 'The chosen limit decides what counts as inside; the chart shows both, as in the paper. The year-by-year band is in preparation in the emissions dataset.')} ${btnTxt('esp:franja', t('¿Cómo se fija la franja?', 'How is the band set?'))}</p>`;
     h += paso(t('Presentación', 'Display')) + casilla('elog', E.elog, t('emisiones en escala logarítmica', 'emissions on a log scale')) + casEst();
@@ -725,43 +732,48 @@ function montarOpciones() {
     h += paso(t('Periodo', 'Period')) + grupo('per', [['decadas', t('décadas', 'decades')], ['anios', t('años', 'years')], ['tramo', t('tramo entero', 'whole span')]], E.per);
   }
   if (E.am === 'responsabilidad') {
-    const mapaV = E.rvis === 'mapa', todosV = E.rvis === 'todos', c = CRIT.get(E.cri);
+    const mapaV = E.rvis === 'mapa', todosV = E.rvis === 'todos', listaV = E.rvis === 'listado', c = CRIT.get(E.cri);
     const regs = reglasResp(), vis = regs.map(idMetodo).filter((mid) => MET_ID.has(mid)), m0 = MET_ID.get(vis[0]);
     const okH = huecosDe(), okI = c ? [...new Set(c.filas.map((m) => String(m.inicio)))] : [];
     const dosH = ['huecos_estimados', 'cota_minima'].every((r) => okH.includes(r));
-    h += paso(t('Vista', 'View')) + grupo('rvis', [['mapa', t('mapa y ranking', 'map and ranking')], ['reglas', t('comparar reglas', 'compare rules')], ['todos', t('todos los criterios', 'all criteria')]], E.rvis);
-    // en este método la base da la cuota solo como rango (todos los gases): el mapa no colorea la cuota, va en círculos
-    const qd = R[vis[0]], soloRango = !!(qd && !qd.p.c && qd.p.cb), sinCuotaMapa = E.pc || soloRango;
-    if (mapaV) h += grupo('rmap', [['circulos', t('círculos: total', 'circles: total'), sinCuotaMapa], ['cuota', t('colores: cuota', 'colours: share'), sinCuotaMapa]], sinCuotaMapa ? '' : E.rmap)
-      + (E.pc ? `<p class="nota">${t('Por habitante, el mapa colorea esa cifra.', 'Per person, the map colours that figure.')}</p>` : soloRango ? `<p class="nota">${t('Con todos los gases la base da la cuota como un rango: el mapa va en círculos.', 'With all gases the dataset gives the share as a range: the map uses circles.')}</p>` : '');
-    if (todosV) h += grupo('rtod', [['pct', t('porcentajes', 'percentages'), E.pc], ['cant', t('cantidades', 'amounts')]], E.pc ? 'cant' : E.rtod) + (E.pc ? `<p class="nota">${t('Por habitante no hay cuota: se ven las cifras.', 'Per person there is no share: figures are shown.')}</p>` : '');
-    // qué se mide: una fila de fichas cortas por grupo, con su rótulo; los pedidos que aún no están, apagados al final
-    const me = MEDS.get(E.rmed), grs = [...new Set(MED_ORD.map((x) => x.g))];
-    if (PREP.length && !grs.includes('otras')) grs.push('otras');
-    const notaPrep = PREP.length ? `<p class="nota">${PREP.filter((q) => !q.luego).map((q) => q.nom).concat([]).join(', ')}${PREP.some((q) => !q.luego) ? `: ${t('en preparación en la base de emisiones', 'in preparation in the emissions dataset')}` : ''}${PREP.some((q) => q.luego) ? `${PREP.some((q) => !q.luego) ? '; ' : ''}${PREP.filter((q) => q.luego).map((q) => q.nom).join(', ')}: ${t('más adelante', 'later on')}` : ''}. ${btnTxt('resp:otros', t('¿Qué es?', 'What is it?'))}</p>` : '';
-    h += paso(t('Qué se mide', 'What is measured'), 'resp:cri') + grs.map((g, gi) => {
-      const ops = MED_ORD.filter((x) => x.g === g).map((x) => [x.k, x.corto]).concat(g === 'otras' ? PREP.map((q, j) => [`prep${j}`, q.nom, true]) : []);
-      return `<div class="an-sub${g === 'otras' ? ' r-prep' : ''}"><span>${GRUPOS_R.get(g) || GRUPO_NOM.otras}</span>${grupo(`med${gi}`, ops, E.rmed, 'rmed')}${g === 'otras' ? notaPrep : ''}</div>`;
-    }).join('')
-      + (todosV ? `<p class="nota">${t('Se ven todas las medidas a la vez con los gases elegidos; la elegida ordena los países y sale destacada.', 'All measures are shown at once with the chosen gases; the chosen one sorts the countries and is highlighted.')}</p>` : '');
-    // qué gases: en «todos los criterios» elige los gases de todas las medidas; si no, solo los que tiene la medida
-    const okG = todosV ? GAS_ORD.filter((g) => MED_ORD.some((x) => x.gases.includes(g))) : me ? me.gases : [];
-    const notaGas = me?.fam === 'extraccion' || (todosV && MED_ORD.some((x) => x.fam === 'extraccion')) ? t('Lo extraído solo existe para el CO2 de los combustibles fósiles extraídos.', 'Extraction-based only exists for the CO2 of extracted fossil fuels.') : t('Esta medida no se da por gases.', 'This measure is not split by gases.');
-    h += paso(t('Qué gases', 'Which gases'), 'resp:gas') + grupo('gas', GAS_ORD.map((g) => [g, GAS_NOM[g], !okG.includes(g)]), okG.includes(E.gas) ? E.gas : '')
-      + (!okG.length || todosV && MED_ORD.some((x) => !x.gases.length) ? `<p class="nota">${notaGas}${!okG.length ? ` ${t('Con esta medida no se eligen los gases.', 'With this measure gases are not chosen.')}` : ''}</p>` : !okG.includes(E.gas) ? `<p class="nota">${t('Esta medida no se da con esos gases; se ve con', 'This measure is not given for those gases; shown with')} ${GAS_NOM[okG[0]]}.</p>` : '');
-    h += paso(t('Desde', 'Since'), 'resp:ini') + grupo('ini', INICIOS.map((y) => [y, y, okI.length < 2 || !okI.includes(y)]), okI.length > 1 && okI.includes(E.ini) ? E.ini : '')
-      + (m0?.referencia != null ? `<p class="nota">${t(`Se mide respecto a ${+m0.referencia}.`, `Measured against ${+m0.referencia}.`)}</p>` : okI.length === 1 ? `<p class="nota">${t(`Cuenta desde ${okI[0]}.`, `Counts from ${okI[0]}.`)}</p>` : '')
-      + (todosV && okI.length > 1 ? `<p class="nota">${t('Los criterios que no tienen ese año de partida usan el suyo.', 'Criteria without that starting year use their own.')}</p>` : '');
-    h += paso(t('Años sin cifra', 'Years without a figure'), 'resp:hue') + grupo('hue', HUECOS.map(([k, l]) => [k, l, k === 'las_dos' ? !(dosH && E.rvis === 'reglas') : !okH.includes(k)]), regs.length === 2 ? 'las_dos' : regs[0] || '')
-      + (E.rvis !== 'reglas' && E.hue === 'las_dos' && dosH ? `<p class="nota">${mapaV ? t('El mapa enseña una regla; las dos, en «comparar reglas».', 'The map shows one rule; both, in «compare rules».') : t('Esta vista enseña una regla; las dos, en «comparar reglas».', 'This view shows one rule; both, in «compare rules».')}</p>` : '');
-    h += paso(t('Total o por habitante', 'Total or per person'), 'resp:hab') + casilla('pc', E.pc, t('por habitante', 'per person'))
-      + (vis.length ? `<div class="metodo activo">${vis.map((mid) => `<b>${etqMet(mid)}</b>`).join('')}${btnTxt('resp:met', t('¿Qué mide?', 'What does it measure?'))}</div>` : c ? `<p class="nota">${t('Este criterio no se da por habitante.', 'This criterion is not given per person.')}</p>` : '');
+    h += paso(t('Vista', 'View')) + grupo('rvis', [['mapa', t('mapa y ranking', 'map and ranking')], ['reglas', t('comparar reglas', 'compare rules')], ['todos', t('todos los criterios', 'all criteria')], ['listado', t('todas las estimaciones', 'every estimate')]], E.rvis);
+    // todas las estimaciones: el listado ya lleva todos los criterios, gases, años de partida y reglas; solo se eligen países
+    if (listaV) h += `<p class="nota">${t('Una fila por cada estimación posible: cada criterio de la base con sus gases, su año de partida, total o por habitante y su regla para los años sin cifra. Las que la base aún no da salen en gris. Pulsa el nombre de una estimación para leer qué mide.', 'One row per possible estimate: each dataset criterion with its gases, its starting year, total or per person, and its rule for years without a figure. Those the dataset does not give yet are greyed out. Click an estimate\'s name to read what it measures.')}</p>`;
+    if (!listaV) {
+      // en este método la base da la cuota solo como rango (todos los gases): el mapa no colorea la cuota, va en círculos
+      const qd = R[vis[0]], soloRango = !!(qd && !qd.p.c && qd.p.cb), sinCuotaMapa = E.pc || soloRango;
+      if (mapaV) h += grupo('rmap', [['circulos', t('círculos: total', 'circles: total'), sinCuotaMapa], ['cuota', t('colores: cuota', 'colours: share'), sinCuotaMapa]], sinCuotaMapa ? '' : E.rmap)
+        + (E.pc ? `<p class="nota">${t('Por habitante, el mapa colorea esa cifra.', 'Per person, the map colours that figure.')}</p>` : soloRango ? `<p class="nota">${t('Con todos los gases la base da la cuota como un rango: el mapa va en círculos.', 'With all gases the dataset gives the share as a range: the map uses circles.')}</p>` : '');
+      if (todosV) h += grupo('rtod', [['pct', t('porcentajes', 'percentages'), E.pc], ['cant', t('cantidades', 'amounts')]], E.pc ? 'cant' : E.rtod) + (E.pc ? `<p class="nota">${t('Por habitante no hay cuota: se ven las cifras.', 'Per person there is no share: figures are shown.')}</p>` : '');
+      // qué se mide: una fila de fichas cortas por grupo, con su rótulo; los pedidos que aún no están, apagados al final
+      const me = MEDS.get(E.rmed), grs = [...new Set(MED_ORD.map((x) => x.g))];
+      if (PREP.length && !grs.includes('otras')) grs.push('otras');
+      const notaPrep = PREP.length ? `<p class="nota">${PREP.filter((q) => !q.luego).map((q) => q.nom).concat([]).join(', ')}${PREP.some((q) => !q.luego) ? `: ${t('en preparación en la base de emisiones', 'in preparation in the emissions dataset')}` : ''}${PREP.some((q) => q.luego) ? `${PREP.some((q) => !q.luego) ? '; ' : ''}${PREP.filter((q) => q.luego).map((q) => q.nom).join(', ')}: ${t('más adelante', 'later on')}` : ''}. ${btnTxt('resp:otros', t('¿Qué es?', 'What is it?'))}</p>` : '';
+      h += paso(t('Qué se mide', 'What is measured'), 'resp:cri') + grs.map((g, gi) => {
+        const ops = MED_ORD.filter((x) => x.g === g).map((x) => [x.k, x.corto]).concat(g === 'otras' ? PREP.map((q, j) => [`prep${j}`, q.nom, true]) : []);
+        return `<div class="an-sub${g === 'otras' ? ' r-prep' : ''}"><span>${GRUPOS_R.get(g) || GRUPO_NOM.otras}</span>${grupo(`med${gi}`, ops, E.rmed, 'rmed')}${g === 'otras' ? notaPrep : ''}</div>`;
+      }).join('')
+        + (todosV ? `<p class="nota">${t('Se ven todas las medidas a la vez con los gases elegidos; la elegida ordena los países y sale destacada.', 'All measures are shown at once with the chosen gases; the chosen one sorts the countries and is highlighted.')}</p>` : '');
+      // qué gases: en «todos los criterios» elige los gases de todas las medidas; si no, solo los que tiene la medida
+      const okG = todosV ? GAS_ORD.filter((g) => MED_ORD.some((x) => x.gases.includes(g))) : me ? me.gases : [];
+      const notaGas = me?.fam === 'extraccion' || (todosV && MED_ORD.some((x) => x.fam === 'extraccion')) ? t('Lo extraído solo existe para el CO2 de los combustibles fósiles extraídos.', 'Extraction-based only exists for the CO2 of extracted fossil fuels.') : t('Esta medida no se da por gases.', 'This measure is not split by gases.');
+      h += paso(t('Qué gases', 'Which gases'), 'resp:gas') + grupo('gas', GAS_ORD.map((g) => [g, GAS_NOM[g], !okG.includes(g)]), okG.includes(E.gas) ? E.gas : '')
+        + (!okG.length || todosV && MED_ORD.some((x) => !x.gases.length) ? `<p class="nota">${notaGas}${!okG.length ? ` ${t('Con esta medida no se eligen los gases.', 'With this measure gases are not chosen.')}` : ''}</p>` : !okG.includes(E.gas) ? `<p class="nota">${t('Esta medida no se da con esos gases; se ve con', 'This measure is not given for those gases; shown with')} ${GAS_NOM[okG[0]]}.</p>` : '');
+      h += paso(t('Desde', 'Since'), 'resp:ini') + grupo('ini', INICIOS.map((y) => [y, y, okI.length < 2 || !okI.includes(y)]), okI.length > 1 && okI.includes(E.ini) ? E.ini : '')
+        + (m0?.referencia != null ? `<p class="nota">${t(`Se mide respecto a ${+m0.referencia}.`, `Measured against ${+m0.referencia}.`)}</p>` : okI.length === 1 ? `<p class="nota">${t(`Cuenta desde ${okI[0]}.`, `Counts from ${okI[0]}.`)}</p>` : '')
+        + (todosV && okI.length > 1 ? `<p class="nota">${t('Los criterios que no tienen ese año de partida usan el suyo.', 'Criteria without that starting year use their own.')}</p>` : '');
+      h += paso(t('Años sin cifra', 'Years without a figure'), 'resp:hue') + grupo('hue', HUECOS.map(([k, l]) => [k, l, k === 'las_dos' ? !(dosH && E.rvis === 'reglas') : !okH.includes(k)]), regs.length === 2 ? 'las_dos' : regs[0] || '')
+        + (E.rvis !== 'reglas' && E.hue === 'las_dos' && dosH ? `<p class="nota">${mapaV ? t('El mapa enseña una regla; las dos, en «comparar reglas».', 'The map shows one rule; both, in «compare rules».') : t('Esta vista enseña una regla; las dos, en «comparar reglas».', 'This view shows one rule; both, in «compare rules».')}</p>` : '');
+      h += paso(t('Total o por habitante', 'Total or per person'), 'resp:hab') + casilla('pc', E.pc, t('por habitante', 'per person'))
+        + (vis.length ? `<div class="metodo activo">${vis.map((mid) => `<b>${etqMet(mid)}</b>`).join('')}${btnTxt('resp:met', t('¿Qué mide?', 'What does it measure?'))}</div>` : c ? `<p class="nota">${t('Este criterio no se da por habitante.', 'This criterion is not given per person.')}</p>` : '');
+    }
   }
   h += paso(t('Países', 'Countries'))
     + `<div class="an-buscar"><input id="pb" type="search" placeholder="${t('añadir país…', 'add country…')}" autocomplete="off" aria-label="${t('añadir país', 'add country')}"></div><div class="an-sug" id="ps"></div>`
     + `<div class="chips">${E.p.map((i) => `<span class="chip"><i style="background:${colorPais(i)}"></i>${nombre(porIso.get(i))}<button data-q="${i}" aria-label="${t('quitar', 'remove')} ${nombre(porIso.get(i))}">×</button></span>`).join('')}</div>`
     + `<div class="preajustes">${Object.keys(PRE).map((k) => `<button type="button" data-p="${k}">${k}</button>`).join('')}<button type="button" data-p="_">${t('vaciar', 'clear')}</button></div>`
-    + (E.am === 'responsabilidad' && E.rvis === 'todos' ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
+    + (E.am === 'responsabilidad' && E.rvis === 'listado' ? `<p class="nota">${t('Cada país elegido es una columna del listado. Pulsa su nombre en la cabecera para ordenar las estimaciones por su puesto; otra vez, por su cuota; otra más, vuelve el orden por familias.', 'Each chosen country is a column of the list. Click its name in the header to sort the estimates by its rank; again, by its share; once more, back to the order by family.')}</p>`
+      : E.am === 'responsabilidad' && E.rvis === 'todos' ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
       ? t('Toca un país para abrir su ficha con todos los criterios. Sin países elegidos, salen los diez primeros con el criterio elegido.', 'Tap a country to open its card with every criterion. With no countries chosen, the top ten by the chosen criterion are shown.')
       : t('Pasa el ratón por un país para ver su ficha con todos los criterios; púlsalo para abrirla. Sin países elegidos, salen los diez primeros con el criterio elegido.', 'Hover over a country to see its card with every criterion; click to open it. With no countries chosen, the top ten by the chosen criterion are shown.')}</p>`
       : ['desacople', 'responsabilidad', 'relaciones', 'espacio'].includes(E.am) ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
@@ -1767,7 +1779,7 @@ function infoEspacio() {
     + sec(t('Lo seguro: el límite de emisiones', 'Safe: the emissions limit'), `<p>${t('A cada persona le toca la misma parte del presupuesto de carbono para no pasar de 1,5 °C con un 50 % de probabilidad: lo emitido desde 1850 más el presupuesto que queda según el Global Carbon Budget 2023, repartido entre toda la población de 1850 a 2050 (con las proyecciones de Naciones Unidas para los años que faltan). Salen unas <b>3,5 t CO2e por habitante y año</b>. Con el mismo cálculo, lo que queda de hoy a 2050 son <b>0,4 t</b>.', 'Each person gets “the per capita emissions that they would be entitled to between 1850 and 2050 to maintain global mean temperatures below 1.5 °C above pre-industrial levels”: emissions since 1850 plus the remaining budget in the Global Carbon Budget 2023 (50 % probability), divided among the whole population of 1850–2050 (UN projections for the years to come). The result is about <b>3.5 t CO2e per person per year</b>; with the same procedure, what remains from today to 2050 is <b>0.4 t</b>.')}</p>`
       + `<p>${t('El artículo cuenta todos los gases de efecto invernadero, también los de usos del suelo, y no encuentra ningún país ni región dentro en ningún momento (p. 11).', 'The paper counts all greenhouse gases, land use included, and finds no country or region inside at any time (p. 11).')}</p>`)
     + sec(t('Lo que hace este análisis', 'What this analysis does'), `<p>${t('Toma esos umbrales tal cual, sin recalcularlos, y los compara con las series de CHE: para cada país y año, el IDH y las emisiones de la base divididas por la población de ese año. Dentro de la franja quiere decir bienestar por encima del umbral y emisiones por habitante iguales o menores que el límite elegido, el mismo año. Las series de CHE no son las del artículo, así que el resultado puede no coincidir.', 'It takes those thresholds as they are, without recomputing them, and compares them with CHE series: for each country and year, the HDI and the dataset\'s emissions divided by that year\'s population. Inside the band means wellbeing above the threshold and per-person emissions equal to or below the chosen limit, in the same year. CHE series are not the paper\'s, so the result may differ.')}</p>`
-      + `<p>${t('El límite solo vale para todos los gases con usos del suelo, la medida del artículo: con el CO2 solo se ve el umbral de bienestar. Para el IDH (CHE), el artículo no da en el texto el umbral de bienestar; con su misma regla (la media de los países occidentales desde 2000), la base del IDH lo calcula para este índice.', 'The limit only applies to all gases with land use, the paper\'s measure: with CO2 alone only the wellbeing threshold is shown. For the HDI (CHE), the paper does not state the wellbeing threshold; with its same rule (the mean of Western countries since 2000), the HDI dataset computes it for this index.')}</p>`
+      + `<p>${t('El artículo rotula el límite en CO2e, pero con las series de CHE sale con la historia de CO2 (3,8 t por habitante con CO2; con todos los gases serían 4,9 t), y el presupuesto restante que usa es solo de CO2. Por eso la franja fija se dibuja con el CO2 total. Para el IDH (CHE), el artículo no da en el texto el umbral de bienestar; con su misma regla (la media de los países occidentales desde 2000), la base del IDH lo calcula para este índice.', 'The paper labels the limit in CO2e, but with CHE\'s series it comes from the CO2 history (3.8 t per person with CO2; with all gases it would be 4.9 t), and the remaining budget it uses is CO2-only. So the fixed band is drawn with total CO2. For the HDI (CHE), the paper does not state the wellbeing threshold; with its same rule (the mean of Western countries since 2000), the HDI dataset computes it for this index.')}</p>`
       + `<p>${t('Prados de la Escosura publica su índice en años sueltos (1870, 1880… 2020); los años de entre medias son estimaciones de la base del IDH y salen señalados con «señalar lo estimado».', 'Prados de la Escosura publishes his index for benchmark years (1870, 1880… 2020); the years in between are estimates by the HDI dataset and are flagged with «mark estimated figures».')}</p>`)
     + sec(t('La franja año a año', 'The band year by year'), `<p>${t('Los dos límites del artículo son dos momentos del mismo cálculo: en 1850 tocaban 3,5 t a cada persona y año; hoy, después de lo emitido, quedan 0,4 t. Año a año, el límite sería lo que queda del presupuesto ese año repartido entre todos los que viven de ese año a 2050. Pide las emisiones mundiales de cada año, el presupuesto que queda y la población prevista hasta 2050: está en preparación en la base de emisiones. Cuando llegue, se podrá elegir en «Límite de emisiones».', 'The paper\'s two limits are two moments of the same calculation: in 1850 each person was entitled to 3.5 t a year; today, after what has been emitted, 0.4 t remain. Year by year, the limit would be what remains of the budget that year, shared among everyone living from that year to 2050. It needs world emissions for each year, the remaining budget and projected population to 2050: it is in preparation in the emissions dataset. When it arrives, it can be chosen under «Emissions limit».')}</p>`));
 }
@@ -1816,7 +1828,7 @@ async function espacio() {
   }
   const sel = E.p.filter((i) => D.porPais.has(i)).map((i) => [i, D.porPais.get(i)]);
   const p3 = sel.length && D.zs.length ? `<p>${sel.map(([i, q]) => { const d = q.fil[E.a - ES_A0]; return `<b>${nombre(porIso.get(i))}</b>: ${D.zs[0] === 'dentro' ? (q.nD ? t(`${q.nD} años dentro (${q.a}${q.b > q.a ? `–${q.b}` : ''})`, `${q.nD} years inside (${q.a}${q.b > q.a ? `–${q.b}` : ''})`) : t('nunca dentro', 'never inside')) + '; ' : ''}${d ? `${t('en', 'in')} ${E.a}, ${minusc(ZONAS[d.z].es)}` : t(`sin las dos cifras en ${E.a}`, `without both figures in ${E.a}`)}`; }).join(' · ')}.</p>` : '';
-  const p4 = E.ebi === 'idha_sr' && E.eem === 'gei' ? `<p>${t('El artículo, con sus propias series de emisiones y de población y solo en los años de referencia de Prados, no encuentra ningún país ni región dentro de la franja en ningún momento (p. 11).', 'The paper, with its own emissions and population series and only for Prados\' benchmark years, finds no country or region inside the band at any time (p. 11).')}</p>` : '';
+  const p4 = E.ebi === 'idha_sr' && E.eem === 'co2' ? `<p>${t('El artículo, con sus propias series de emisiones y de población y solo en los años de referencia de Prados, no encuentra ningún país ni región dentro de la franja en ningún momento (p. 11).', 'The paper, with its own emissions and population series and only for Prados\' benchmark years, finds no country or region inside the band at any time (p. 11).')}</p>` : '';
   leer(`<p>${p1}</p>${p2 ? `<p>${p2}</p>` : ''}${p3}${p4}`,
     hueco() + t('Por habitante: las emisiones de la base ÷ la población de la base del mismo año. Los umbrales son los del artículo, fijos y sin recalcular (IDH aumentado sin renta mayor de 0,69; 3,5 o 0,4 t CO2e por habitante y año); el artículo los saca de sus propias series de emisiones y de población, que no son las de CHE. Dentro de la franja: bienestar por encima del umbral y emisiones por habitante iguales o menores que el límite elegido, el mismo año. ', 'Per person: the dataset\'s emissions ÷ the dataset\'s population of the same year. The thresholds are the paper\'s, fixed and not recomputed (augmented HDI without income above 0.69; 3.5 or 0.4 t CO2e per person per year); the paper derives them from its own emissions and population series, which are not CHE\'s. Inside the band: wellbeing above the threshold and per-person emissions equal to or below the chosen limit, in the same year. ')
     + (E.elog ? t('El flujo neto de los usos del suelo puede ser negativo: la escala logarítmica es simétrica para que quepan esos países. ', 'The net land-use flux can be negative: the log scale is symmetric so that those countries fit. ') : '')
@@ -2053,6 +2065,7 @@ function preguntaResp(c) {
 }
 async function responsabilidad() {
   if (E.rvis === 'todos') return respTodos();
+  if (E.rvis === 'listado') return respListado();
   const c = CRIT.get(E.cri), mapaV = E.rvis === 'mapa';
   const ids = reglasResp().map(idMetodo).filter(Boolean);
   await Promise.all(ids.map(resp));
@@ -2386,6 +2399,156 @@ function fichaPais(p, crits) {
     + `<p class="nota">${notaCuota([...todas, ...extra])}${PREP.length ? ` ${t('Aún sin cifras', 'No figures yet')}: ${PREP.map((q) => q.nom).join(', ')}.` : ''}</p>`
     + `<p><button type="button" class="boton" id="r-seguir">${sel ? t('Dejar de seguir este país', 'Stop following this country') : t('Seguir este país en todos los análisis', 'Follow this country in every analysis')}</button></p>`);
   dlg.querySelector('#r-seguir')?.addEventListener('click', () => { dlg.close(); E.p = sel ? E.p.filter((i) => i !== p.iso3) : [...E.p, p.iso3]; montarOpciones(); dibujar(); });
+}
+
+// ───────── 5c responsabilidad: todas las estimaciones (listado) ─────────
+// Juan, CHE-36 B (3-dic-2026): «una estimación de la responsabilidad histórica de cada país con múltiples criterios … que
+// aparezcan como un listado de todas las estimaciones posibles». Una fila por estimación posible (js/che/resp_listado.js
+// la saca de la tabla de métodos de la base), agrupadas por familia con la línea de la base; por país elegido, la cifra tal
+// cual, la cuota que da la base y el puesto (el visor ordena las cifras de la base entre los países con cifra ese año). Se
+// ordena por cualquier país: por su puesto y, al volver a pulsar, por su cuota. Lo que la base no da, en gris. La cuota que
+// la base no da no se calcula aquí.
+let ordenL = null, ordenNuevo = false;   // orden elegido en la cabecera ({ iso, k: 'puesto' | 'cuota' }); sin él, por familias
+const escA = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+async function respListado() {
+  const yo = turno, L = LISTADO;
+  const paises = E.p.map((i) => porIso.get(i)).filter(Boolean);
+  titulo(`${t('Todas las estimaciones', 'Every estimate')} <b>${E.a}</b> <span class="formula-t">${t(`${L.filas.length} posibles`, `${L.filas.length} possible`)}</span>`);
+  if (!paises.length) { CSV = []; vacio(t('Elige uno o más países', 'Choose one or more countries'), t('Cada país elegido es una columna del listado.', 'Each chosen country is a column of the list.')); GRAF.style.height = 'auto'; return; }
+  const conCifra = L.filas.filter((r) => r.estado === 'da');
+  await Promise.all(conCifra.map((r) => resp(r.mid)));
+  if (yo !== turno) return;
+  const CF = new Map();
+  conCifra.forEach((r) => {
+    if (!R[r.mid] || CF.has(r.mid)) return;
+    const cf = cifrasResp(r.mid, E.a);
+    if (cf.propia) cf.filas.forEach((d) => { d.cuota = null; });
+    CF.set(r.mid, cf);
+  });
+  // un método de la tabla cuyo fichero no llega cuenta como «la base aún no lo da»
+  const est = (r) => (r.estado === 'da' ? (CF.has(r.mid) ? 'da' : 'falta') : r.estado);
+  const dDe = (r, iso) => (est(r) === 'da' ? CF.get(r.mid).dat.get(iso) || null : null);
+  if (ordenL && !E.p.includes(ordenL.iso)) ordenL = null;
+  let filas = L.filas;
+  if (ordenL) {
+    // por puesto (el 1.º arriba) o por cuota (la mayor arriba); sin cifra de ese país y en gris, al final
+    const { iso, k } = ordenL;
+    const clave = (r) => {
+      const d = dDe(r, iso); if (!d) return [est(r) === 'da' ? 2 : 3, 0];
+      if (k === 'cuota') { const q = d.cuota ?? (d.cb != null && d.ca != null ? (d.cb + d.ca) / 2 : null); return q == null ? [1, d.rank] : [0, -q]; }
+      return [0, d.rank];
+    };
+    filas = L.filas.map((r, i) => [r, clave(r), i]).sort((a, b) => a[1][0] - b[1][0] || a[1][1] - b[1][1] || a[2] - b[2]).map(([r]) => r);
+  }
+  const nCol = 2 + paises.length, plano = !!ordenL;
+  // la estimación: nombre y gases en la primera línea; desde, total o por habitante y regla, en la segunda. Cuántos países
+  // tienen cifra, junto a la unidad (es el mismo para todos los países de la fila)
+  const nCon = (r) => (est(r) === 'da' ? t(`${CF.get(r.mid).n} con cifra`, `${CF.get(r.mid).n} with a figure`) : '');
+  const descr = (r) => {
+    const [gas, ...resto] = piezasFila(r), u = uL(r.u, r.m);
+    return `<th scope="row" class="l-est">${plano ? `<span class="l-famtag">${r.famNom}</span>` : ''}<span class="l-nom" role="button" tabindex="0" data-k="${escA(r.k)}" title="${escA(r.m && r.estado === 'da' ? lineaDe(r.m) : '')}"><b>${r.nom}</b> · ${gas}</span>`
+      + `<span class="l-tok">${resto.join(' · ')}${u ? `<span class="l-u-in"> · ${u}</span>` : ''}</span></th>`;
+  };
+  const celda = (r, p) => {
+    const d = dDe(r, p.iso3); if (!d) return '<td class="l-sin">—</td>';
+    const q = cuotaL(d);
+    return `<td data-iso="${p.iso3}" data-k="${escA(r.k)}"${d.v < 0 ? ' class="l-neg"' : ''}><span class="l-v">${fmtL(d.v)}</span><span class="l-c">${q ? `${q} · ` : ''}${puesto(d.rank)}</span></td>`;
+  };
+  const fila = (r) => {
+    const e = est(r);
+    return e === 'da' ? `<tr class="l-fila">${descr(r)}<td class="l-u">${uL(r.u, r.m)}<small>${nCon(r)}</small></td>${paises.map((p) => celda(r, p)).join('')}</tr>`
+      : `<tr class="l-fila l-gris">${descr(r)}<td class="l-u">${uL(r.u, r.m)}</td><td colspan="${paises.length}" class="l-falta">${estadoTxt(r, e)}</td></tr>`;
+  };
+  const cuenta = (fs) => {
+    const n = fs.length, nDa = fs.filter((r) => est(r) === 'da').length, nNo = fs.filter((r) => est(r) === 'no_aplica').length, nF = n - nDa - nNo;
+    return t(`${n} estimaciones · ${nDa} con cifras de la base${nF ? ` · ${nF} aún no` : ''}${nNo ? ` · ${nNo} no aplican` : ''}`, `${n} estimates · ${nDa} with dataset figures${nF ? ` · ${nF} not yet` : ''}${nNo ? ` · ${nNo} not applicable` : ''}`);
+  };
+  const cabF = (F) => `<tr class="l-fam"><th colspan="${nCol}" scope="colgroup"><div class="l-fam-in"><b>${F.nom}</b><span class="l-cuenta">${cuenta(F.filas)}</span>${F.linea ? `<span class="l-linea">${F.linea}</span>` : ''}</div></th></tr>`;
+  const cabS = (s) => `<tr class="l-sub"><th colspan="${nCol}"><div class="l-fam-in"><span class="l-linea">${s}</span></div></th></tr>`;
+  let cuerpo = '';
+  if (plano) cuerpo = filas.map(fila).join('');
+  else L.familias.forEach((F) => {
+    cuerpo += cabF(F);
+    let s = -1;
+    F.filas.forEach((r) => { if (F.subs.length && r.sub !== s) { s = r.sub; cuerpo += cabS(F.subs[s]); } cuerpo += fila(r); });
+  });
+  const thP = (p) => {
+    const o = ordenL?.iso === p.iso3 ? ordenL.k : null;
+    const ind = o === 'puesto' ? t('▲ puesto', '▲ rank') : o === 'cuota' ? t('▼ cuota', '▼ share') : t('cifra · cuota · puesto', 'figure · share · rank');
+    return `<th scope="col" class="l-th-p${o ? ' l-ord' : ''}"${o ? ` aria-sort="${o === 'puesto' ? 'ascending' : 'descending'}"` : ''}><button type="button" data-ord="${p.iso3}" title="${t('Ordenar por este país: por su puesto y, otra vez, por su cuota', 'Sort by this country: by its rank and, again, by its share')}"><span>${nombre(p)}</span><small>${ind}</small></button></th>`;
+  };
+  const thead = `<thead><tr><th scope="col" class="l-th-est">${t('Estimación', 'Estimate')}<small>${t('criterio · gases; desde · total o por habitante · años sin cifra', 'criterion · gases; from · total or per person · years without a figure')}</small></th><th scope="col" class="l-th-u">${t('Unidad', 'Unit')}<small>${t('países con cifra', 'countries with a figure')}</small></th>${paises.map(thP).join('')}</tr></thead>`;
+  const ley = `<div class="leyenda l-ley"><span>${t('En cada país, la cifra en la unidad de la fila y, debajo, la cuota del total mundial que da la base y el puesto entre los países con cifra.', 'For each country, the figure in the row\'s unit and, below, the share of the world total given by the dataset and the rank among countries with a figure.')}</span>${ordenL ? `<button type="button" class="an-info-txt" data-ord="_">${t('Volver al orden por familias', 'Back to the order by family')}</button>` : ''}</div>`;
+  // al cambiar de año se queda donde estaba; al ordenar, vuelve arriba
+  const viejo = G.querySelector('.l-caja'), sc = viejo && !ordenNuevo ? [viejo.scrollTop, viejo.scrollLeft] : [0, 0];
+  ordenNuevo = false;
+  const plot = armar('', ley);
+  plot.innerHTML = `<div class="l-caja"><table class="l-tabla${plano ? ' l-plano' : ''}">${thead}<tbody>${cuerpo}</tbody></table></div>`;
+  const caja = plot.querySelector('.l-caja'), tab = caja.querySelector('table');
+  // la caja se ciñe a la tabla si es más corta que el sitio (sin hueco en blanco); si es más larga, se desplaza por dentro
+  if (ESTRECHA.matches) plot.style.height = 'auto';
+  else {
+    const hT = tab.offsetHeight + (caja.scrollWidth > caja.clientWidth ? 18 : 2);
+    if (hT < plot.clientHeight) { plot.style.flex = 'none'; plot.style.height = `${hT}px`; GRAF.style.height = 'auto'; }
+  }
+  caja.scrollTop = sc[0]; caja.scrollLeft = sc[1];
+  const porK = new Map(L.filas.map((r) => [r.k, r]));
+  G.querySelectorAll('[data-ord]').forEach((b) => b.addEventListener('click', () => {
+    const iso = b.dataset.ord;
+    ordenL = iso === '_' ? null : ordenL?.iso !== iso ? { iso, k: 'puesto' } : ordenL.k === 'puesto' ? { iso, k: 'cuota' } : null;
+    ordenNuevo = true; tip(null); dibujar(true);
+  }));
+  caja.addEventListener('click', (e) => { const b = e.target.closest('.l-nom'); if (b) ventanaFila(porK.get(b.dataset.k), paises, CF, est); });
+  caja.addEventListener('keydown', (e) => { const b = e.target.closest('.l-nom'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ventanaFila(porK.get(b.dataset.k), paises, CF, est); } });
+  caja.addEventListener('mousemove', (e) => {
+    const td = e.target.closest('td[data-iso]'); if (!td) { tip(null); return; }
+    const r = porK.get(td.dataset.k), p = porIso.get(td.dataset.iso), d = r && dDe(r, p.iso3); if (!d) { tip(null); return; }
+    tip(`<b>${nombre(p)}</b> · ${E.a}<br>${etqMet(r.mid)}<br><span class="t-num">${fmtL(d.v)}</span> ${uL(r.u, r.m)}${d.vb != null && d.va != null ? ` <span class="t-gris">(${fmtL(d.vb)}–${fmtL(d.va)})</span>` : ''}${d.cuota != null || d.cb != null ? `<br>${t('cuota', 'share')}: <span class="t-num">${cuotaTxt(d, r, 2)}</span>` : ''}<br>${t('puesto', 'rank')} ${d.rank} ${t('de', 'of')} ${CF.get(r.mid).n}`, e);
+  });
+  caja.addEventListener('mouseleave', () => tip(null));
+  // CSV: una fila por estimación y país, con lo que no da la base dicho en «estado»
+  CSV = paises.flatMap((p) => L.filas.map((r) => {
+    const e = est(r), d = dDe(r, p.iso3), cf = e === 'da' ? CF.get(r.mid) : null;
+    return { familia: r.famNom, estimacion: r.nom, gases: r.gasNom, desde: +r.ini || r.ini, respecto_a: r.ref ?? '', total_o_por_habitante: HAB_L[r.hab], anios_sin_cifra: r.hue ? REGLA_L[r.hue] || r.hue : '', metodo: r.mid || (e === 'no_aplica' ? r.k : ''),
+      estado: e === 'da' ? t('da la base', 'given by the dataset') : estadoTxt(r, e), unidad: uL(r.u, r.m), pais: p.es, iso3: p.iso3, anio: E.a,
+      valor: d?.v ?? null, valor_bajo: d?.vb ?? null, valor_alto: d?.va ?? null, cuota_pct: d?.cuota ?? null, cuota_baja_pct: d?.cb ?? null, cuota_alta_pct: d?.ca ?? null, puesto: d?.rank ?? null, paises_con_cifra: cf ? cf.n : null };
+  }));
+  // lectura: entre qué puestos se mueve cada país según la estimación (los tres primeros elegidos); sin la parte justa en sí,
+  // que es lo que le tocaría y no lo que ha emitido
+  const vivas = L.filas.filter((r) => est(r) === 'da');
+  const nNo = L.filas.filter((r) => est(r) === 'no_aplica').length, nFalta = L.filas.length - vivas.length - nNo;
+  const lect = paises.slice(0, 3).map((p) => {
+    const ds = vivas.filter((r) => !MEDS.get(r.mk)?.tabla).map((r) => [r, dDe(r, p.iso3)]).filter(([, d]) => d);
+    if (!ds.length) return t(`${nombre(p)} no tiene cifra en ${E.a} con ninguna estimación.`, `${nombre(p)} has no figure in ${E.a} with any estimate.`);
+    const lo = d3.least(ds, ([, d]) => d.rank), hi = d3.greatest(ds, ([, d]) => d.rank);
+    return lo[1].rank === hi[1].rank ? t(`${nombre(p)}: puesto ${lo[1].rank} con todas las estimaciones que tiene.`, `${nombre(p)}: rank ${lo[1].rank} with every estimate it has.`)
+      : t(`${nombre(p)} va del puesto ${lo[1].rank} (${etqMet(lo[0].mid)}) al ${hi[1].rank} (${etqMet(hi[0].mid)}), según la estimación.`, `${nombre(p)} ranges from rank ${lo[1].rank} (${etqMet(lo[0].mid)}) to ${hi[1].rank} (${etqMet(hi[0].mid)}), depending on the estimate.`);
+  });
+  const hayCred = vivas.some((r) => r.credito), hayRango = vivas.some((r) => CF.get(r.mid).rango);
+  leer(`<p>${lect.join(' ')}</p>`
+    + `<p>${t(`De las ${L.filas.length} estimaciones posibles, la base da ${vivas.length}`, `Of the ${L.filas.length} possible estimates, the dataset gives ${vivas.length}`)}${nFalta ? t(`; ${nFalta} aún no`, `; ${nFalta} not yet`) : ''}${nNo ? t(`; ${nNo} no aplican`, `; ${nNo} are not applicable`) : ''}. ${t('Pulsa el nombre de una estimación para leer qué mide.', 'Click an estimate\'s name to read what it measures.')}</p>`,
+    t('Cifras leídas tal cual de la tabla de métodos de la base (versión provisional). Fronteras de hoy. ', 'Figures read as published in the dataset method table (provisional version). Present-day borders. ')
+    + t('Cuota: la del total mundial que da la base; por habitante no hay cuota. ', 'Share: of the world total, as given by the dataset; per person there is no share. ')
+    + (hayCred ? t('En el exceso, la base da la cuota sobre la suma de los excesos del mismo signo; en un crédito (exceso negativo) la da en positivo, como parte del total de créditos, y aquí lleva el signo del valor. ', 'For the excess, the dataset gives the share of the sum of excesses of the same sign; for a credit (negative excess) it gives it as a positive share of all credits, and here it takes the sign of the value. ') : '')
+    + (hayRango ? t('En todos los gases el total mundial es un rango (por el metano): la cifra y la cuota con su rango salen al pasar el ratón y en el CSV. ', 'For all gases the world total is a range (because of methane): the figure and the share with their range are shown on hover and in the CSV. ') : '')
+    + t('Puesto: lo único que calcula el visor; ordena de mayor a menor las cifras de la base entre los países con cifra ese año (cuántos son, junto a la unidad). No es una cifra de la base. ', 'Rank: the only thing the viewer computes; it sorts the dataset figures from highest to lowest among countries with a figure that year (how many, next to the unit). It is not a dataset figure. ')
+    + t('Cada fila va en su unidad: las cifras no se suman ni se comparan entre filas. ', 'Each row is in its own unit: figures are not added or compared across rows. ')
+    + t('En gris, lo que la base aún no da o lo que marca como no aplicable, con su motivo: el visor no lo calcula. Las estimaciones posibles son cada criterio de la base con los gases y los años de partida que usan al menos dos familias, total o por habitante, y sus reglas para los años sin cifra. ', 'Greyed out: what the dataset does not give yet, or marks as not applicable, with its reason; the viewer does not compute it. The possible estimates are each dataset criterion with the gases and starting years used by at least two families, total or per person, and its rules for years without a figure. ')
+    + t('Qué regla usar para los años sin cifra está por decidir.', 'Which rule to use for years without a figure is still to be decided.'));
+}
+// una estimación, al pulsar su nombre: sus cifras en los países elegidos y el texto de la base
+function ventanaFila(r, paises, CF, est) {
+  if (!r) return;
+  const e = est(r), m = r.m, txt = e === 'no_aplica' ? '' : textoDe(m), fu = fuenteDe(m), cf = e === 'da' ? CF.get(r.mid) : null;
+  const filasP = cf ? paises.map((p) => {
+    const d = cf.dat.get(p.iso3);
+    return `<tr><td>${nombre(p)}</td><td class="n">${d ? `${fmtL(d.v)} <small>${uL(r.u, m)}</small>${d.vb != null && d.va != null ? `<br><small>${fmtL(d.vb)}–${fmtL(d.va)}</small>` : ''}` : '—'}</td><td class="n">${d ? cuotaTxt(d, r, 2) : '—'}</td><td class="n">${d ? `${d.rank} ${t('de', 'of')} ${cf.n}` : '—'}</td></tr>`;
+  }).join('') : '';
+  ventana(`${r.famNom} · ${r.nom}`, `<p class="v-lema"><b>${cf ? etqMet(r.mid) : piezasFila(r).join(' · ')}</b></p>`
+    + (cf ? `<p>${piezasFila(r).join(' · ')} · ${E.a}</p><table class="che tabla-an v-tabla r-ficha"><thead><tr><th>${t('País', 'Country')}</th><th>${t('Cifra', 'Figure')}</th><th>${t('Cuota', 'Share')}</th><th>${t('Puesto', 'Rank')}</th></tr></thead><tbody>${filasP}</tbody></table>`
+      : `<p>${mayus(estadoTxt(r, e))}.</p>${r.F?.linea ? `<p class="nota">${r.F.nom}: ${r.F.linea}</p>` : ''}`)
+    + (txt ? `<section class="v-sec"><h3>${t('Qué mide (texto de la base)', 'What it measures (dataset text)')}</h3><p>${txt}</p></section>` : '')
+    + (fu ? `<p class="nota">${t('Fuente', 'Source')}: ${fu}</p>` : ''));
 }
 
 // ───────── montar ─────────

@@ -1,6 +1,7 @@
 // CHE · piezas comunes de todas las páginas: barra, pie, aviso de provisional, idioma, carga de datos, procedencia,
 // tooltip y formato de cifras. Sin dependencias salvo d3 (global, por CDN).
-import { vigilarGraficas } from './descarga_imagen.js';   // botón «↓ Imagen» en cada gráfica (PNG con el logo)
+import { vigilarGraficas } from './descarga_imagen.js';
+import { logoSVG } from './logo.js';   // el cuadrado cielo/infierno (CHE-57 B)   // botón «↓ Imagen» en cada gráfica (PNG con el logo)
 
 export const DATA = 'data/che/';
 const cache = new Map();
@@ -34,12 +35,18 @@ const PAGINAS = [
   ['acerca.html', 'acerca de', 'about'],
 ];
 export function montarCabecera(actual) {
+  // el cuadrado cielo/infierno también de icono de la pestaña (los colores de reserva: el icono no lee las variables css)
+  try {
+    const ico = document.querySelector('link[rel="icon"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }));
+    ico.type = 'image/svg+xml';
+    ico.href = 'data:image/svg+xml,' + encodeURIComponent(logoSVG('a', { etiqueta: 'CHE' }).replace(/var\(--[a-z-]+, ([^)]+)\)/g, '$1'));
+  } catch (e) { /* sin icono */ }
   const nav = document.createElement('header');
   nav.className = 'che-nav';
   nav.innerHTML = `
-    <a class="che-marca" href="index.html" aria-label="CHE data, portada">
-      <span class="m-che">CHE</span><span class="m-data">data</span>
-      <span class="m-lema"><span>comparative <b style="font-weight:800">historical</b> emissions</span></span>
+    <a class="che-marca" href="index.html" aria-label="CHE · Comparative Historical Emissions, portada">
+      <span class="m-logo">${logoSVG('a', { etiqueta: 'CHE' })}</span>
+      <span class="m-nombre">comparative <b>historical</b> emissions</span>
     </a>
     <nav id="che-secciones">
       ${PAGINAS.map(([h, es, en]) => `<a href="${h}" ${h === actual ? 'aria-current="page"' : ''} data-en="${en}">${es}</a>`).join('')}
