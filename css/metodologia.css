@@ -357,3 +357,24 @@ svg.rango { display: block; }
 /* resumen corto (titular y una frase de cifras) de la ficha del mundo que va debajo */
 .caja-hallazgo { border-left: 4px solid var(--azul); background: #eef4fb; padding: 8px 14px; margin: 14px 0; max-width: 118ch; }
 .caja-hallazgo p { margin: 4px 0; max-width: none; }
+
+/* El CO2 de CHE frente al Global Carbon Project: cuatro paneles (2 × 2; uno debajo de otro en el teléfono) */
+.gcp-paneles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; margin-top: 6px; }
+/* CHE frente al Energy History Project (o Visualizing Energy), año a año: los mismos cuatro paneles */
+.ehp-lin .leyenda span { white-space: normal; max-width: 100%; }
+.ehp-lin .leyenda span > svg { flex: none; display: inline-block; width: auto; height: auto; }
+.ehp-lin .nota-licencia { font-style: italic; }
+@media (max-width: 700px) { .gcp-paneles { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+.gcp-panel { min-width: 0; }
+.gcp-fig .leyenda span { white-space: normal; max-width: 100%; }
+.gcp-fig .leyenda span > svg, .gcp-fig .leyenda span > i { flex: none; }
+.gcp-fig .leyenda span > svg { display: inline-block; width: auto; height: auto; }   /* no el 100 % de .grafica svg */
+.gcp-fig .leyenda .ley-t { font-weight: inherit; min-width: 0; }
+.gcp-panel-t { font: 700 15px/1.2 var(--slab); margin: 6px 0 0; }
+svg .gcp-dif-eje { font: 400 10px var(--mono); fill: #6b7079; }
+svg .gcp-dif-t { font-size: 10.5px; fill: #5b6068; }
+svg .gcp-toma { font-size: 10px; fill: #7a7468; }
+svg .gcp-salto { font-size: 10px; font-weight: 600; }
+svg .gcp-origen { font-size: 10px; fill: #5b6068; }
+.gcp-lectura p { margin: 6px 0 0; max-width: 110ch; }
+.gcp-lectura p.nota { font-size: 12.5px; color: var(--gris); }

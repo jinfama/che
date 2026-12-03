@@ -1,5 +1,5 @@
 // CHE · página de países: selector (globo + buscador + lista) y ficha por país.
-import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, filas, tip } from './comun.js';
+import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, filas, tip, desRLE } from './comun.js';
 import { globo } from './globo.js';
 import { lineas, apiladas, tiras, prepararCodigos, leyendaProcedencia } from './graficas.js';
 import { montarAnalisis } from './pais_analisis.js';
@@ -83,6 +83,96 @@ function suma(fs, filtro = () => true) { return fs.reduce((a, f) => a + (f.v != 
 function rango(fs) { const c = fs.filter((f) => f.v != null); return c.length ? [c[0].y, c[c.length - 1].y] : null; }
 function ultimo(fs, soloObs) { for (let i = fs.length - 1; i >= 0; i--) if (fs[i].v != null && (!soloObs || fs[i].e === 'obs')) return fs[i]; return null; }
 
+// ───────── el mundo como línea gris de referencia (Juan, 3-dic-2026: «en la ficha de país también comparación con el mundo,
+// en línea gris, donde se pueda») ─────────
+// Solo se copia lo que publica la base de emisiones (data/che/agregados/<variable>.json, fila «mundo|World»: media por
+// habitante de los países con cifra y total de esos países). Cuentas del visor, dichas en la nota de cada gráfica: la
+// cifra del país entre su población (población v0.2.0) y, en «parte del mundo», el cociente cifra del país ÷ total mundial
+// del mismo año. Donde no hay cifra mundial en la misma unidad (PIB por habitante, IDH, esperanza de vida, escolarización,
+// población) no se dibuja nada ni se calcula nada.
+const MUNDO = 'mundo|World';
+const GRIS = '#8a8f98', GRIS_CLARO = '#c3c0b8';
+// media mundial de la base del IDH (IDH, AHDI, PNUD, esperanza de vida y escolaridad), copiada tal cual (mundo_idh.json)
+const MUNDO_IDH = await cargar('mundo_idh.json').catch(() => null);
+const refIdh = (k) => { const m = MUNDO_IDH?.[k]; return m ? [{ label: t('mundo (media de la base del IDH)', 'world (HDI dataset mean)'), filas: m.v.map((v, i) => ({ y: m.y0 + i, p: v })), color: GRIS, dash: '' }] : []; };
+const umbralCobertura = async () => (await cargar('agregados/meta.json').catch(() => null))?.umbral_cobertura ?? 80;   // % de la población mundial
+// serie de un país en un panel de la base (panel/<id>.json): [{y, v, fl}], con la bandera de la base
+async function panelPais(sid, iso) {
+  const p = await cargar(`panel/${sid}.json`).catch(() => null);
+  const k = p ? p.iso.indexOf(iso) : -1;
+  if (k < 0) return null;
+  const fl = desRLE(p.f[k], p.v[k].length);
+  return p.v[k].map((v, i) => ({ y: p.y0 + i, v, fl: fl[i] }));
+}
+// las dos líneas grises del mundo: continua donde los países con cifra suman el umbral de población; punteada y clara donde no
+function refsMundo(A, umbral) {
+  const j = A.agr.indexOf(MUNDO);
+  if (j < 0) return null;
+  const f = A.ph[j].map((p, i) => ({ y: A.y0 + i, p, ok: p != null && A.cob[j][i] != null && A.cob[j][i] >= umbral }));
+  const con = (i) => f[i]?.p != null;
+  const solida = f.map((d) => ({ y: d.y, p: d.ok ? d.p : null }));
+  // la punteada llega hasta el primer año de la continua, para que no quede hueco entre las dos
+  const punteada = f.map((d, i) => ({ y: d.y, p: d.p != null && (!d.ok || (con(i - 1) && !f[i - 1].ok)) ? d.p : null }));
+  const hayOk = f.some((d) => d.ok), hayPocos = f.some((d) => d.p != null && !d.ok);
+  const refs = [];
+  if (hayOk) refs.push({ label: t('mundo (media de los países con cifra)', 'world (mean of the countries with a figure)'), filas: solida, color: GRIS, dash: '' });
+  if (hayPocos) refs.push({ label: t('mundo (media de los países con cifra; menos del 80 % de la población)', 'world (mean of the countries with a figure; under 80 % of the population)'), filas: punteada, color: GRIS_CLARO, dash: '1.5 3' });
+  return { refs, desde: f.find((d) => d.ok)?.y ?? null, hayPocos, hayOk };
+}
+
+// Dos gráficas de la ficha con el mundo: «por habitante» (país y mundo en línea gris) y «parte del mundo» (país ÷ total mundial).
+// opciones: [{k: variable de agregados, corto, uTot, uHab, filas: async () => [{y, v, e, s, m, n}] (totales del país), nota}]
+function graficasMundo(padre, ctx, { tituloHab, tituloParte, opciones, cuerpoParte }) {
+  const { S, F, core, graf } = ctx;
+  const pobY = new Map((S.pob || []).filter((f) => f.v > 0).map((f) => [f.y, f.v]));
+  const unaOp = opciones.length === 1;
+  const pastillas = unaOp ? '' : `<div class="controles"><div class="pastillas">${opciones.map((o, i) => `<button type="button" data-k="${o.k}" aria-pressed="${i === 0}">${o.corto}</button>`).join('')}</div></div>`;
+  const cH = graf(padre, tituloHab, '&nbsp;', pastillas);
+  const cP = graf(padre, tituloParte, '&nbsp;', '');
+  const subH = cH.parentElement.querySelector('.g-sub'), subP = cP.parentElement.querySelector('.g-sub');
+  const nombrePais = nombre(core);
+  let turno = 0;
+  const dibuja = async (k) => {
+    const mio = ++turno;
+    const op = opciones.find((o) => o.k === k) || opciones[0];
+    const [A, tot, umbral] = await Promise.all([cargar(`agregados/${op.k}.json`).catch(() => null), op.filas(), umbralCobertura()]);
+    if (mio !== turno) return;
+    const uHabTxt = t(op.uHab, op.uHab.replace(' por habitante', ' per person'));
+    const filasHab = (tot || []).map((f) => { const p = pobY.get(f.y); return { y: f.y, v: f.v != null && p ? f.v * 1e6 / p : null, e: f.e, s: f.s, m: f.m, n: f.n }; });
+    // unidades: la del mundo (u_tot y u_hab de la base) debe ser la del país; si no, no se dibuja el mundo
+    const unidadOk = !!A && A.u_tot === op.uTot && A.u_hab === op.uHab;
+    const R = A && unidadOk ? refsMundo(A, umbral) : null;
+    const mundoTxt = R ? (R.hayOk
+      ? t(`Línea gris: el mundo, media de los países con cifra (su total entre su población, tal como lo da la base de emisiones). Continua desde ${R.desde}, cuando esos países suman al menos el ${umbral} % de la población mundial${R.hayPocos ? '; antes, punteada y clara, porque son pocos y no representan al mundo' : ''}.`,
+        `Grey line: the world, mean of the countries with a figure (their total divided by their population, as given by the emissions dataset). Solid from ${R.desde}, when those countries add up to at least ${umbral} % of the world population${R.hayPocos ? '; before that, dotted and lighter, because they are few and do not represent the world' : ''}.`)
+      : t(`Línea gris punteada y clara: el mundo, media de los países con cifra; en ningún año suman el ${umbral} % de la población mundial.`, `Dotted light grey line: the world, mean of the countries with a figure; in no year do they reach ${umbral} % of the world population.`))
+      : (A && !unidadOk ? t('Sin línea del mundo: la unidad de la base de emisiones no coincide con la del país.', 'No world line: the unit in the emissions dataset does not match the country\'s.') : t('Sin línea del mundo: la base de emisiones no la da para esta cifra.', 'No world line: the emissions dataset does not give it for this figure.'));
+    subH.innerHTML = `${t(`${nombrePais}: su total entre su población (población v0.2.0).`, `${nombrePais}: its total divided by its population (population v0.2.0).`)} ${mundoTxt}${op.nota ? ' ' + op.nota : ''}`;
+    lineas(cH, {
+      series: [{ id: op.k, label: nombrePais, color: '#15181e', filas: filasHab }],
+      referencia: R ? R.refs : [], unidad: uHabTxt, ficha: F, alto: 260,
+    });
+    // parte del mundo: cifra del país ÷ total de los países con cifra (solo con el umbral de población)
+    const j = A && unidadOk ? A.agr.indexOf(MUNDO) : -1;
+    const met = t('cociente: cifra del país ÷ total de los países con cifra que da la base de emisiones', 'ratio: country figure ÷ total of the countries with a figure given by the emissions dataset');
+    const filasP = (tot || []).map((f) => {
+      const i = f.y - (A ? A.y0 : 0), W = j >= 0 ? A.tot[j][i] : null, c = j >= 0 ? A.cob[j][i] : null;
+      const ok = f.v != null && W > 0 && c != null && c >= umbral;
+      return { y: f.y, v: ok ? 100 * f.v / W : null, e: 'der', m: met, n: -1 };
+    });
+    subP.innerHTML = j >= 0
+      ? `${cuerpoParte(op)} ${t(`Es un cociente que declaramos aquí: el visor no estima el total mundial, lo copia. Solo se dibuja donde los países con cifra suman al menos el ${umbral} % de la población mundial${R?.desde ? ` (desde ${R.desde})` : ''}.`, `This is a ratio declared here: the viewer does not estimate the world total, it copies it. Drawn only where the countries with a figure add up to at least ${umbral} % of the world population${R?.desde ? ` (from ${R.desde})` : ''}.`)}`
+      : t('Sin parte del mundo: la base de emisiones no da el total mundial en esta unidad.', 'No share of the world: the emissions dataset gives no world total in this unit.');
+    lineas(cP, { series: [{ id: `${op.k}_parte`, label: t('parte del mundo', 'share of the world'), color: '#2d6ab0', filas: filasP }], unidad: t('% del mundo', '% of the world'), ficha: F, alto: 260 });
+  };
+  cH.parentElement.querySelector('.pastillas')?.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    cH.parentElement.querySelectorAll('.pastillas button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    dibuja(b.dataset.k);
+  });
+  dibuja(opciones[0].k);
+}
+
 async function pintarFicha(iso) {
   const caja = document.getElementById('ficha');
   caja.querySelectorAll(':scope > :not(.caja-aviso)').forEach((n) => n.remove());
@@ -153,6 +243,7 @@ async function pintarFicha(iso) {
     padre.append(g);
     return g.querySelector('.lienzo');
   };
+  const ctxM = { S, F, core, graf };
 
   // ── 01 emisiones ──
   const tieneEmi = Object.values(core.series).some((s) => s.b === 'emi');
@@ -213,6 +304,19 @@ async function pintarFicha(iso) {
         etiquetaP: 'PRIMAP-hist', unidad: 'Mt CH4', ficha: F, alto: 260,
       });
     }
+    // por habitante frente al mundo (línea gris) y parte del mundo; el CO2 fósil sale de la ficha, los otros dos totales de los paneles de la base
+    const deBase = (sid, estado) => async () => (await panelPais(sid, iso))?.map((d) => ({ y: d.y, v: d.v, e: estado(d.fl), n: -1 })) || [];
+    const parH = document.createElement('div'); parH.className = 'par'; parH.style.marginTop = '18px'; s1.append(parH);
+    graficasMundo(parH, ctxM, {
+      tituloHab: t('Por habitante, frente al mundo', 'Per person, against the world'),
+      tituloParte: t('Parte del total mundial', 'Share of the world total'),
+      opciones: [
+        { k: 'co2_fosil', corto: t('CO2 fósil', 'fossil CO2'), uTot: 'Mt CO2', uHab: 't CO2 por habitante', filas: async () => S.co2_fosil || [] },
+        { k: 'co2_fosil_suelo', corto: t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2'), uTot: 'Mt CO2', uHab: 't CO2 por habitante', filas: deBase('blq_co2_total', (f) => (f === 0 ? 'pub' : f === 1 || f === 2 ? 'est' : 'pub_est')) },
+        { k: 'gei_co2e', corto: t('todos los gases (CO2e)', 'all gases (CO2e)'), uTot: 'Mt CO2e', uHab: 't CO2e por habitante', filas: deBase('co2e_total', (f) => (f === 0 ? 'pub' : 'pub_est')) },
+      ],
+      cuerpoParte: (op) => t(`Cuánto pesa ${nombre(core)} en el total mundial de ${op.corto}: su cifra entre la suma de los países con cifra ese año.`, `How much ${nombre(core)} weighs in the world total of ${op.corto}: its figure divided by the sum of the countries with a figure that year.`),
+    });
     const par2 = document.createElement('div'); par2.className = 'par'; par2.style.marginTop = '18px'; s1.append(par2);
     if (S.co2_suelo) {
       const c = graf(par2, t('CO2 de usos del suelo', 'Land-use CO2'),
@@ -243,6 +347,21 @@ async function pintarFicha(iso) {
     lineas(c, { series, unidad: 'PJ', ficha: F, alto: 210 });
   });
   if (!hayEne) cuatro.innerHTML = `<div class="vacio">${t('Sin cifras de energía fósil para este territorio en la v2.1.0.', 'No fossil energy figures for this territory in v2.1.0.')}</div>`;
+  if (hayEne) {
+    // energía fósil por habitante frente al mundo: el total fósil lo publica la base (panel ene_total_cons); el visor no suma combustibles.
+    // Los años con total parcial (falta algún combustible: cota mínima) quedan fuera, igual que de las medianas y las tasas del visor.
+    const parE = document.createElement('div'); parE.className = 'par'; parE.style.marginTop = '18px'; s2.append(parE);
+    graficasMundo(parE, ctxM, {
+      tituloHab: t('Energía fósil por habitante, frente al mundo', 'Fossil energy per person, against the world'),
+      tituloParte: t('Parte del consumo mundial de energía fósil', 'Share of world fossil energy consumption'),
+      opciones: [{
+        k: 'energia_fosil', corto: t('energía fósil', 'fossil energy'), uTot: 'PJ', uHab: 'GJ por habitante',
+        filas: async () => (await panelPais('ene_total_cons', iso))?.map((d) => ({ y: d.y, v: d.fl === 1 ? null : d.v, e: d.fl === 0 ? 'der' : 'pub_est', n: -1 })) || [],
+        nota: t('Consumo aparente (producción + importaciones − exportaciones). Sin los años en que a la base le falta algún combustible: ahí el total es solo una cota mínima.', 'Apparent consumption (production + imports − exports). Without the years in which the dataset lacks some fuel: there the total is only a lower bound.'),
+      }],
+      cuerpoParte: () => t(`Cuánto pesa ${nombre(core)} en el consumo mundial de energía fósil: su cifra entre la suma de los países con cifra ese año (el total mundial incluye países con alguna cota mínima, así que la parte es una cota máxima).`, `How much ${nombre(core)} weighs in world fossil energy consumption: its figure divided by the sum of the countries with a figure that year (the world total includes countries with a lower bound, so the share is an upper bound).`),
+    });
+  }
 
   // ── 03 PIB y población ──
   const s3 = sec('f-pib', '03', t('PIB y población', 'GDP and population'),
@@ -251,7 +370,7 @@ async function pintarFicha(iso) {
   s3.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'der', 'est']));
   const par3 = document.createElement('div'); par3.className = 'par'; s3.append(par3);
   if (S.pib_pc) lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011'), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], unidad: 'int$', ficha: F, alto: 240 });
-  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base sellada population v0.2.0', 'Sealed population v0.2.0')), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
+  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base sellada population v0.2.0', 'Sealed population v0.2.0'), `<p class="nota">${t('Sin línea del mundo: la comparación será por densidad (habitantes por km²), no por total, y la densidad llegará cuando la base de población dé la superficie.', 'No world line: the comparison will be by density (people per km²), not by total, and density will arrive when the population dataset provides the area.')}</p>`), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
 
   // ── 04 IDH ──
   const s4 = sec('f-idh', '04', t('índice de desarrollo humano', 'human development index'),
@@ -259,11 +378,12 @@ async function pintarFicha(iso) {
       'HDI (CHE): UNDP formula applied to Prados de la Escosura\'s historical components, gaps filled and flagged. Alongside, Prados\' augmented HDI and, for reference, UNDP\'s HDI since 1990.'));
   const par4 = document.createElement('div'); par4.className = 'par'; s4.append(par4);
   const sIdh = [['idh', '#ee5a24'], ['idha', '#2d6ab0'], ['idh_pnud', '#8a8f98']].filter(([k]) => S[k]).map(([k, c]) => ({ id: k, label: lab(k), color: c, filas: S[k] }));
-  if (sIdh.length) lineas(graf(par4, t('IDH', 'HDI'), t('Índice 0-1', 'Index 0-1')), { series: sIdh, unidad: '', ficha: F, alto: 250 });
+  if (sIdh.length) lineas(graf(par4, t('IDH', 'HDI'), t('Índice 0-1', 'Index 0-1')), { series: sIdh, referencia: refIdh('idh'), unidad: '', ficha: F, alto: 250 });
+  if (MUNDO_IDH) par4.insertAdjacentHTML('beforeend', `<p class="nota">${t('En gris, el IDH (CHE) del mundo y, abajo, su esperanza de vida y escolarización: medias que da la base del IDH con su regla de agregados (componentes ponderados por población y después la fórmula). Entre los años de referencia de Prados va interpolada, como la del país.', 'In grey, the world HDI (CHE) and, below, its life expectancy and schooling: means given by the HDI dataset with its aggregation rule (population-weighted components, then the formula). Between Prados\'s benchmark years it is interpolated, like the country\'s.')}</p>`);
   const sComp = [['vida', '#15181e'], ['escuela', '#6f8f3a']].filter(([k]) => S[k]);
   if (sComp.length) {
     const g = document.createElement('div'); g.style.display = 'grid'; g.style.gap = '14px'; par4.append(g);
-    sComp.forEach(([k, c]) => lineas(graf(g, lab(k), core.series[k].u), { series: [{ id: k, label: lab(k), color: c, filas: S[k] }], unidad: core.series[k].u, ficha: F, alto: 105 }));
+    sComp.forEach(([k, c]) => lineas(graf(g, lab(k), core.series[k].u), { series: [{ id: k, label: lab(k), color: c, filas: S[k] }], referencia: refIdh(k), unidad: core.series[k].u, ficha: F, alto: 105 }));
   }
 
   // ── 05 análisis (js/che/pais_analisis.js): la sección y sus seis bloques se montan ya; los datos se piden solo cuando

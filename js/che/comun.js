@@ -39,13 +39,13 @@ export function montarCabecera(actual) {
   try {
     const ico = document.querySelector('link[rel="icon"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }));
     ico.type = 'image/svg+xml';
-    ico.href = 'data:image/svg+xml,' + encodeURIComponent(logoSVG('a', { etiqueta: 'CHE' }).replace(/var\(--[a-z-]+, ([^)]+)\)/g, '$1'));
+    ico.href = 'data:image/svg+xml,' + encodeURIComponent(logoSVG('c', { etiqueta: 'CHE' }).replace(/var\(--[a-z-]+, ([^)]+)\)/g, '$1'));
   } catch (e) { /* sin icono */ }
   const nav = document.createElement('header');
   nav.className = 'che-nav';
   nav.innerHTML = `
     <a class="che-marca" href="index.html" aria-label="CHE · Comparative Historical Emissions, portada">
-      <span class="m-logo">${logoSVG('a', { etiqueta: 'CHE' })}</span>
+      <span class="m-logo">${logoSVG('c', { etiqueta: 'CHE' })}</span>
       <span class="m-nombre">comparative <b>historical</b> emissions</span>
     </a>
     <nav id="che-secciones">

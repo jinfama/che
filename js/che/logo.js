@@ -3,19 +3,29 @@
 // cartel de la portada (index.html), para reconocer CHE al verlo en el costado de una gráfica.
 //   a       «CHE» en slab blanco y grueso sobre el naranja (Emiliano: «incluso sin que diga che data, más limpio»).
 //   a-data  «CHE data» en la misma banda.
+//   c       «CHE» grueso en el azul (58 % del lado), línea blanca fina y «data» fino en el naranja: el de la cabecera y
+//           de las imágenes descargadas.
 //   b       «Comparative / Historical / Emissions» en el azul, con las iniciales C, H, E en negrita para que se vea la
 //           sigla, y la banda naranja debajo (foto img/ref/logo_che_emiliano.jpg).
 // Una sola geometría (unidades 0-100 del lado) para los dos dibujos: SVG (páginas, vista previa) y lienzo (descargas).
 // Colores y letra salen de las variables de css/che.css (--azul, --naranja, --blanco, --slab); fuera del navegador, de
 // sus valores de hoy. Sin dependencias.
 
-const RESERVA = { azul: '#4b92dc', naranja: '#ee5a24', blanco: '#ffffff', slab: 'Rokkitt, Rockwell, "Roboto Slab", Georgia, serif' };
+const RESERVA = { azul: '#4b92dc', naranja: '#ee5a24', blanco: '#ffffff', slab: "Rokkitt, Rockwell, 'Roboto Slab', Georgia, serif" };   // comillas simples: va dentro de un atributo style="…" del SVG
 
 // corte: dónde acaba el azul; linea: grosor de la franja blanca; lineas: texto en blanco (x, y de la línea base, tamaño,
 // alineación y tramos [texto, peso]). Medidas tomadas con Rokkitt: «CHE» 900 mide 2,02 em; «Comparative» 5,32 em.
 export const VARIANTES = {
   a: { corte: 40, linea: 4, lineas: [{ x: 50, y: 85, tam: 41, ancla: 'middle', tramos: [['CHE', 900]] }] },
   'a-data': { corte: 40, linea: 4, lineas: [{ x: 50, y: 79, tam: 21.5, ancla: 'middle', tramos: [['CHE', 900], [' data', 300]] }] },
+  // c (Juan, 3-dic-2026: «CHE arriba y data abajo»): «CHE» en slab blanco y grueso en el azul, que sube al 58 % del lado,
+  // una línea blanca fina y «data» en slab fino blanco en el naranja.
+  c: {
+    corte: 58, linea: 3, lineas: [
+      { x: 50, y: 45, tam: 41, ancla: 'middle', tramos: [['CHE', 900]] },
+      { x: 50, y: 88, tam: 27, ancla: 'middle', tramos: [['data', 300]] },
+    ],
+  },
   b: {
     corte: 66, linea: 4, lineas: [
       { x: 6, y: 19, tam: 16.5, tramos: [['C', 900], ['omparative', 400]] },

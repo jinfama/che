@@ -8,10 +8,11 @@
 import { arrancar, cargar, t, fmt, nombre, desRLE, tip, geoMundo } from './comun.js';
 
 arrancar('index.html');
-const [co2, suelo, pob, idh, pib, pibT, indice, geo, mundo, eC, eP, eG] = await Promise.all([
+const [co2, suelo, pob, idh, pib, pibT, indice, geo, mundo, eC, eP, eG, agrCO2] = await Promise.all([
   cargar('panel/co2_fosil.json'), cargar('panel/co2_suelo.json'), cargar('panel/pob.json'), cargar('panel/idh.json'), cargar('panel/pib_pc.json'),
   cargar('panel/pib_total.json'), cargar('indice.json'), geoMundo(), cargar('mundo.json'),
   cargar('panel/ene_carbon_cons.json'), cargar('panel/ene_petroleo_cons.json'), cargar('panel/ene_gas_cons.json'),
+  cargar('agregados/co2_fosil.json').catch(() => null),   // el mundo por habitante es el agregado de la base, no una cuenta del visor
 ]);
 const meta = new Map(indice.map((p) => [p.iso3, p]));
 const Y0 = 1870, Y1 = 2023, FR = 7;   // FR: grosor de la franja blanca entre los dos mundos (el «paralelo 38»)
@@ -199,7 +200,13 @@ const usoSuelo = (iso, y = anio) => porHab(vSUE(iso, y)[0], iso, y);
 function lineaProgreso() { return d3.range(Y0, Y1 + 1).map((y) => { const v = indice.map((p) => (modoProg === 'idh' ? vIDH(p.iso3, y)[0] : vPIB(p.iso3, y)[0])).filter((x) => x != null); return [y, v.length ? d3.median(v) : null]; }); }
 let LP = lineaProgreso();
 const wf = mundo['CO2|fossil_total'];
-const LE = d3.range(Y0, Y1 + 1).map((y) => [y, wf ? wf.v[y - wf.y0] ?? null : null]);
+// Total: el CO2 fósil del mundo del proyecto (Mt). Por habitante: el agregado «mundo|World» de la base (t/hab), solo en los años
+// en que cubre al menos el 80 % de la población (cob va en %); antes, la línea no se dibuja. Se recalcula al cambiar el modo.
+const COB_MIN = 80, kMundo = agrCO2 ? agrCO2.agr.indexOf('mundo|World') : -1;
+const mundoPH = (y) => { if (kMundo < 0) return null; const j = y - agrCO2.y0, v = agrCO2.ph[kMundo][j], c = agrCO2.cob[kMundo][j]; return v != null && c != null && c >= COB_MIN ? v : null; };
+const lineaEmision = () => d3.range(Y0, Y1 + 1).map((y) => [y, modoEmi === 'total' ? (wf ? wf.v[y - wf.y0] ?? null : null) : mundoPH(y)]);
+let LE = lineaEmision();
+const anioMundoPH = d3.range(Y0, Y1 + 1).find((y) => mundoPH(y) != null) ?? null;   // primer año con cobertura ≥ 80 %
 // Escala del humo: el año de más CO2 fósil de la serie (suma de los países del mapa, en cada modo) llena la pantalla
 // con BOCANADAS bocanadas a la vez; cada país tiene en pantalla bocanadas en proporción a su CO2.
 const isoMapa = [...featDe.keys()];
@@ -371,8 +378,12 @@ function pintar() {
   ctx.fillText(t('paralelo 38', '38th parallel'), W - 10, HOR + 5.5);
   ctx.font = '800 15px Rokkitt, serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
   const xr = W >= 1100 ? W * 0.25 : W * 0.04, tapa = sel && W >= 1100 && xr < 22 + Math.min(420, W * 0.36) + 8;   // la historia abierta tapa el título de su mitad
-  if (!(tapa && selMitad === 'arriba')) ctx.fillText(modoProg === 'idh' ? t('desarrollo humano', 'human development') : t('PIB por habitante', 'GDP per capita'), xr, HOR - 14);
-  if (!(tapa && selMitad === 'abajo')) ctx.fillText(modoEmi === 'pc' ? t('CO2 por habitante', 'CO2 per person') : t('CO2 total', 'total CO2'), xr, HOR + 28);
+  if (W >= 760 && !(tapa && selMitad === 'arriba')) ctx.fillText(modoProg === 'idh' ? t('desarrollo humano', 'human development') : t('PIB por habitante', 'GDP per capita'), xr, HOR - 14);
+  if (W >= 760 && !(tapa && selMitad === 'abajo')) ctx.fillText(modoEmi === 'pc' ? t('CO2 por habitante', 'CO2 per person') : t('CO2 total', 'total CO2'), xr, HOR + 28);
+  if (modoEmi === 'pc' && anioMundoPH && W >= 760 && !(tapa && selMitad === 'abajo')) {   // de dónde sale la línea de fondo
+    ctx.font = '400 10.5px "IBM Plex Sans", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.8)';
+    ctx.fillText(t(`línea: media mundial de la base, desde ${anioMundoPH} (cobertura ≥ 80 % de la población)`, `line: world average of the dataset, from ${anioMundoPH} (≥ 80 % population coverage)`), xr, HOR + 44);
+  }
   document.body.classList.toggle('con-historia', !!sel);
   const hm = sel ? selMitad : '';
   if (document.body.dataset.historia !== hm) document.body.dataset.historia = hm;
@@ -490,9 +501,11 @@ function historia() {
 }
 function contador() {
   const conP = indice.map((p) => (modoProg === 'idh' ? vIDH(p.iso3, anio)[0] : vPIB(p.iso3, anio)[0])).filter((v) => v != null);
-  const w = wf ? wf.v[anio - wf.y0] : null;
+  const w = wf ? wf.v[anio - wf.y0] : null, ph = mundoPH(anio);
+  const mundoTxt = modoEmi === 'total' ? `<b style="margin-top:6px">${w != null ? fmt(w / 1000, 2) + ' Gt' : '—'}</b>${t('CO2 fósil del mundo', 'world fossil CO2')}`
+    : `<b style="margin-top:6px">${ph != null ? fmt(ph, 2) + ' t' : '—'}</b>${t('CO2 fósil por habitante, mundo', 'world fossil CO2 per person')}`;
   document.getElementById('anio').textContent = anio;
-  document.getElementById('contador').innerHTML = `<b>${conP.length ? fmt(d3.median(conP), modoProg === 'idh' ? 2 : 0) : '—'}</b>${modoProg === 'idh' ? t('IDH mediano de los países', 'median HDI of countries') : t('PIB por habitante mediano', 'median GDP per capita')}<br><b style="margin-top:6px">${w != null ? fmt(w / 1000, 2) + ' Gt' : '—'}</b>${t('CO2 fósil del mundo', 'world fossil CO2')}`;
+  document.getElementById('contador').innerHTML = `<b>${conP.length ? fmt(d3.median(conP), modoProg === 'idh' ? 2 : 0) : '—'}</b>${modoProg === 'idh' ? t('IDH mediano de los países', 'median HDI of countries') : t('PIB por habitante mediano', 'median GDP per capita')}<br>${mundoTxt}`;
 }
 // leyendas junto a la franja, en espejo: la de la luz encima (con su escala pegada a la franja) y la del humo debajo
 function leyendas() {
@@ -500,9 +513,10 @@ function leyendas() {
   const esIdh = modoProg === 'idh', corta = W < 760;   // en el teléfono, rótulos cortos que caben junto al título de la mitad
   const luz = corta ? (esIdh ? t('luz: IDH · tamaño: PIB', 'light: HDI · size: GDP') : t('luz: PIB por hab. · tamaño: PIB', 'light: GDP p.c. · size: GDP'))
     : esIdh ? t('luz: desarrollo humano · tamaño: PIB', 'light: human development · size: GDP') : t('luz: PIB por habitante · tamaño: PIB', 'light: GDP per capita · size: GDP');
-  document.getElementById('ley-arriba').innerHTML = `<div>${luz}</div>
+  document.getElementById('ley-arriba-txt').innerHTML = `<div>${luz}</div>
     <div class="escala"><span>${esIdh ? fmt(LUZ.idh[0], 2) : fmt(LUZ.pib[0], 0)}</span><i class="grad"></i><span>${esIdh ? fmt(LUZ.idh[1], 2) : fmt(LUZ.pib[1], 0) + ' int$'}</span></div>`;
-  document.getElementById('ley-abajo').innerHTML = `<span><img src="${ICO.humo}" alt="">${t('humo: CO2 fósil', 'smoke: fossil CO2')}</span><span><img src="${ICO.quema}" alt="">${corta ? t('llamas: usos del suelo', 'flames: land use') : t('bosque en llamas: usos del suelo', 'burning forest: land use')}</span>`;
+  document.getElementById('altura').title = t('Línea de fondo: media mundial por habitante de los agregados de la base (cobertura de población ≥ 80 %)', 'Background line: world per-person average from the dataset aggregates (population coverage ≥ 80 %)');
+  document.getElementById('ley-abajo-txt').innerHTML = `<span><img src="${ICO.humo}" alt="">${t('humo: CO2 fósil', 'smoke: fossil CO2')}</span><span><img src="${ICO.quema}" alt="">${corta ? t('llamas: usos del suelo', 'flames: land use') : t('bosque en llamas: usos del suelo', 'burning forest: land use')}</span>`;
 }
 // ───────── interacción ─────────
 function bajo(ev) {
@@ -567,7 +581,7 @@ function arrancarAnim() { if (anio >= Y1) anio = Y0; corriendo = true; play.text
 function parar() { corriendo = false; play.textContent = '▶'; }
 play.addEventListener('click', () => (corriendo ? parar() : arrancarAnim()));
 regla.addEventListener('input', () => { parar(); anio = +regla.value; contador(); });
-[['altura', (k) => { modoEmi = k === 'total' ? 'total' : 'pc'; }], ['color', (k) => { modoProg = k; LP = lineaProgreso(); pintarBase(); }]].forEach(([id, fn]) => {
+[['altura', (k) => { modoEmi = k === 'total' ? 'total' : 'pc'; LE = lineaEmision(); pintarBase(); }], ['color', (k) => { modoProg = k; LP = lineaProgreso(); pintarBase(); }]].forEach(([id, fn]) => {
   const g = document.getElementById(id);
   g.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; fn(b.dataset.k); g.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); leyendas(); contador(); });
 });
@@ -577,4 +591,4 @@ document.fonts?.ready.then(() => { if (W < 760) medir(); });   // el alto del t�
 requestAnimationFrame((ts) => { tAnt = ts; bucle(ts); });
 setTimeout(arrancarAnim, 600);
 // para las pruebas: posición en pantalla del centro de un país, arriba o en el espejo
-window.__che = { listo: true, centro: (iso, abajo) => { const c = cen.get(iso), r = canvas.getBoundingClientRect(); return c ? [r.left + c[0], r.top + (abajo ? espejo(c[1]) : c[1])] : null; } };
+window.__che = { listo: true, estado: () => ({ modoEmi, LE, pico: { ...PICO }, ph: mundoPH(anio), anioMundoPH, humo: humo.length }), emision: (iso) => emision(iso)[0],centro: (iso, abajo) => { const c = cen.get(iso), r = canvas.getBoundingClientRect(); return c ? [r.left + c[0], r.top + (abajo ? espejo(c[1]) : c[1])] : null; } };

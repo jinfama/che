@@ -6,7 +6,7 @@
 // La imagen, al doble de resolución: antetítulo, título y subtítulo de la página; la gráfica tal como se ve (cada SVG
 // clonado con sus estilos calculados y la letra de la web incrustada; leyendas, notas y tablas HTML dibujadas desde el
 // DOM con la letra ya cargada); la línea de fuente con la nota de la gráfica; el aviso de provisional mientras la
-// construcción sea local, y el logo «cielo / infierno» (js/che/logo.js, variante a) en la esquina. Sin bibliotecas.
+// construcción sea local, y el logo «cielo / infierno» (js/che/logo.js, variante c) en la esquina. Sin bibliotecas.
 import { t, cargar, sinTildes } from './comun.js';
 import { dibujarLogo, prepararLogo } from './logo.js';
 
@@ -47,6 +47,9 @@ function tieneGrafica(g) {
 
 function equipar(g) {
   if (g.parentElement?.closest('.grafica')) return;          // solo la caja de fuera
+  // una gráfica con cifras que solo se pueden enseñar en pantalla (Energy History Project: «solo gráfica, citando») lo dice
+  // con data-sin-descarga y no lleva botón
+  if (g.matches('[data-sin-descarga]')) { g.querySelector(':scope > .che-img')?.remove(); return; }
   let b = g.querySelector(':scope > .che-img');
   const si = tieneGrafica(g);
   if (!b) {
@@ -63,7 +66,7 @@ function equipar(g) {
 }
 
 async function descargar(g, b) {
-  if (b.disabled) return;
+  if (b.disabled || g.matches('[data-sin-descarga]')) return;
   const txt = b.textContent;
   b.disabled = true;
   b.textContent = t('preparando…', 'preparing…');
@@ -160,7 +163,8 @@ function cabecera(g) {
     const parte = anterior(g, 'h3.parte-tit', pais);              // metodología: la parte y el bloque
     if (parte) {
       partes.push(limpio(parte));
-      const bloque = anterior(g, 'h3:not(.parte-tit)', parte);
+      // el bloque es la serie elegida arriba (carbón · producción); una gráfica que no depende de ella lo dice con data-sin-serie
+      const bloque = g.matches('[data-sin-serie]') ? null : anterior(g, 'h3:not(.parte-tit)', parte);
       if (bloque) partes.push(limpio(bloque));
     }
     ante = partes.filter(Boolean).join(' · ');
@@ -632,7 +636,7 @@ async function componer(g) {
   });
   [`600 12px ${TXT}`, `400 12px ${TXT}`, `400 11.5px ${TXT}`, `600 11px ${MONO}`, `700 10px ${MONO}`].forEach((f) => fuentes.add(f));
   await Promise.all([...fuentes].map((f) => document.fonts.load(f, 'Aa0').catch(() => null)));
-  await prepararLogo('a');
+  await prepararLogo('c');
 
   // 3. medidas: cabecera (con el logo a la derecha), cuerpo y pie
   const ancho = Math.max(ANCHO_MIN, Math.ceil(cuerpo.w) + 2 * MARGEN);
@@ -678,7 +682,7 @@ async function componer(g) {
   escribir(ctx, tit, MARGEN, y + 20, ALTO_T);
   y += tit.length * ALTO_T;
   if (sub.length) escribir(ctx, sub, MARGEN, y + 6 + 14, ALTO_S);
-  dibujarLogo(ctx, ancho - MARGEN - LOGO, MARGEN, LOGO, 'a');
+  dibujarLogo(ctx, ancho - MARGEN - LOGO, MARGEN, LOGO, 'c');
   // cuerpo
   ctx.save();
   ctx.translate(MARGEN + (ancho - 2 * MARGEN - cuerpo.w) / 2 - cuerpo.x, yCuerpo - cuerpo.y);
