@@ -305,6 +305,9 @@ function fabricasDelAnio(fo) {
 }
 
 // ───────── dibujo ─────────
+// la mitad de abajo es el reflejo del cielo: sus rótulos se leen en espejo (Emiliano, 3-dic), volteados en vertical como el
+// mapa y sobre su propia línea media (y, la línea base; fs, el cuerpo de la letra), así que no se mueven de sitio
+function enEspejo(y, fs, dibujar) { const m = y - 0.36 * fs; ctx.save(); ctx.translate(0, 2 * m); ctx.scale(1, -1); dibujar(); ctx.restore(); }
 function pintar() {
   const fo = foco || (sel ? selMitad : null), hay = !!(encima || sel);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
@@ -370,7 +373,7 @@ function pintar() {
     // y los tres que más queman (CO2 de usos del suelo, en el modo elegido), si no tienen ya nombre
     [...cen.entries()].filter(([iso, c]) => c && usoSuelo(iso) > 0 && !nombres.some((n) => n[0] === iso)).sort((a, b) => usoSuelo(b[0]) - usoSuelo(a[0])).slice(0, W < 760 ? 1 : 3)
       .forEach(([iso, c]) => nombres.push([iso, c[0], espejo(c[1]) - 6, '#ffe2a6']));
-    nombres.forEach(([iso, x, y, col]) => { const tx = nombre(meta.get(iso)); ctx.strokeStyle = 'rgba(21,24,30,.85)'; ctx.strokeText(tx, x, y); ctx.fillStyle = col; ctx.fillText(tx, x, y); });
+    nombres.forEach(([iso, x, y, col]) => { const tx = nombre(meta.get(iso)); enEspejo(y, 11, () => { ctx.strokeStyle = 'rgba(21,24,30,.85)'; ctx.strokeText(tx, x, y); ctx.fillStyle = col; ctx.fillText(tx, x, y); }); });
   }
   anillo(true);
   ctx.restore();
@@ -379,10 +382,10 @@ function pintar() {
   ctx.font = '800 15px Rokkitt, serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left';
   const xr = W >= 1100 ? W * 0.25 : W * 0.04, tapa = sel && W >= 1100 && xr < 22 + Math.min(420, W * 0.36) + 8;   // la historia abierta tapa el título de su mitad
   if (W >= 760 && !(tapa && selMitad === 'arriba')) ctx.fillText(modoProg === 'idh' ? t('desarrollo humano', 'human development') : t('PIB por habitante', 'GDP per capita'), xr, HOR - 14);
-  if (W >= 760 && !(tapa && selMitad === 'abajo')) ctx.fillText(modoEmi === 'pc' ? t('CO2 por habitante', 'CO2 per person') : t('CO2 total', 'total CO2'), xr, HOR + 28);
+  if (W >= 760 && !(tapa && selMitad === 'abajo')) enEspejo(HOR + 28, 15, () => ctx.fillText(modoEmi === 'pc' ? t('CO2 por habitante', 'CO2 per person') : t('CO2 total', 'total CO2'), xr, HOR + 28));
   if (modoEmi === 'pc' && anioMundoPH && W >= 760 && !(tapa && selMitad === 'abajo')) {   // de dónde sale la línea de fondo
     ctx.font = '400 10.5px "IBM Plex Sans", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.8)';
-    ctx.fillText(t(`línea: media mundial de la base, desde ${anioMundoPH} (cobertura ≥ 80 % de la población)`, `line: world average of the dataset, from ${anioMundoPH} (≥ 80 % population coverage)`), xr, HOR + 44);
+    enEspejo(HOR + 44, 10.5, () => ctx.fillText(t(`línea: media mundial de la base, desde ${anioMundoPH} (cobertura ≥ 80 % de la población)`, `line: world average of the dataset, from ${anioMundoPH} (≥ 80 % population coverage)`), xr, HOR + 44));
   }
   document.body.classList.toggle('con-historia', !!sel);
   const hm = sel ? selMitad : '';
@@ -507,7 +510,8 @@ function contador() {
   document.getElementById('anio').textContent = anio;
   document.getElementById('contador').innerHTML = `<b>${conP.length ? fmt(d3.median(conP), modoProg === 'idh' ? 2 : 0) : '—'}</b>${modoProg === 'idh' ? t('IDH mediano de los países', 'median HDI of countries') : t('PIB por habitante mediano', 'median GDP per capita')}<br>${mundoTxt}`;
 }
-// leyendas junto a la franja, en espejo: la de la luz encima (con su escala pegada a la franja) y la del humo debajo
+// leyendas junto a la franja, en espejo: la de la luz encima y la del humo debajo, cada una con su selector debajo. Los
+// textos de la mitad de abajo van volteados (.espejo, css/portada.css); su versión legible, en aria-label y #abajo-lector
 function leyendas() {
   document.getElementById('lema').innerHTML = '';
   const esIdh = modoProg === 'idh', corta = W < 760;   // en el teléfono, rótulos cortos que caben junto al título de la mitad
@@ -516,7 +520,10 @@ function leyendas() {
   document.getElementById('ley-arriba-txt').innerHTML = `<div>${luz}</div>
     <div class="escala"><span>${esIdh ? fmt(LUZ.idh[0], 2) : fmt(LUZ.pib[0], 0)}</span><i class="grad"></i><span>${esIdh ? fmt(LUZ.idh[1], 2) : fmt(LUZ.pib[1], 0) + ' int$'}</span></div>`;
   document.getElementById('altura').title = t('Línea de fondo: media mundial por habitante de los agregados de la base (cobertura de población ≥ 80 %)', 'Background line: world per-person average from the dataset aggregates (population coverage ≥ 80 %)');
-  document.getElementById('ley-abajo-txt').innerHTML = `<span><img src="${ICO.humo}" alt="">${t('humo: CO2 fósil', 'smoke: fossil CO2')}</span><span><img src="${ICO.quema}" alt="">${corta ? t('llamas: usos del suelo', 'flames: land use') : t('bosque en llamas: usos del suelo', 'burning forest: land use')}</span>`;
+  document.getElementById('ley-abajo-txt').innerHTML = `<span><img src="${ICO.humo}" alt=""><span class="espejo">${t('humo: CO2 fósil', 'smoke: fossil CO2')}</span></span><span><img src="${ICO.quema}" alt=""><span class="espejo">${corta ? t('llamas: usos del suelo', 'flames: land use') : t('bosque en llamas: usos del suelo', 'burning forest: land use')}</span></span>`;
+  document.querySelectorAll('#altura button').forEach((b) => b.setAttribute('aria-label', b.dataset.k === 'pc' ? t('CO2 por habitante', 'CO2 per person') : t('CO2 total', 'total CO2')));
+  document.getElementById('abajo-lector').textContent = modoEmi !== 'pc' ? t('CO2 total.', 'Total CO2.') : t('CO2 por habitante.', 'CO2 per person.')
+    + (anioMundoPH ? ' ' + t(`Línea: media mundial de la base, desde ${anioMundoPH} (cobertura ≥ 80 % de la población).`, `Line: world average of the dataset, from ${anioMundoPH} (≥ 80 % population coverage).`) : '');
 }
 // ───────── interacción ─────────
 function bajo(ev) {

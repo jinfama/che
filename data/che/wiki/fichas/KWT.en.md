@@ -446,6 +446,28 @@ In 13 series (territory, fuel, flow and period) one source repeats another's fig
 
 This section compares the CO₂ from burning coal, oil and gas in Kuwait published by CHE (Comparative Historical Emissions, unsealed candidate version) with the figures of the Global Carbon Project (GCP, edition 2026v11). Before 1950, CHE's CO₂ comes from the energy in this sheet (apparent consumption, in today's borders) multiplied by emission factors; from 1950 on, CHE uses the GCP's national figures, so the comparison there is a check on our energy and on the factors. The method's factors are: coal 94.6 t/TJ times 1, oil 73.3 t/TJ times 0.985 and gas 56.1 t/TJ times 0.98 (the IPCC 2006 default emission factor times the method's definition factor), that is 94.6, 72.2 and 55.0 t/TJ. Cement, flaring and other processes are not compared, because in both series they are the GCP's. Figures are in million tonnes of CO₂ (Mt) and come from code reading the pinned files.
 
+### Relevant differences with the GCP
+
+We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, edition 2026v11; Andrew and Peters 2026), which comes from CDIAC: it starts from CDIAC‑FF (Gilfillan and Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew and Peters 2026, 5), whose national series before 1950 is that of Andres et al. 1999. From 1950 on it is a very reliable series and CHE takes its figure: CHE's CO₂ from coal, oil, gas and cement is the GCP figure as it stands, with three exceptions: flaring in the years before the first one the GCP gives it (149 countries, 1,184 Mt), the «other fossil» term from 1970 on, which CHE estimates with CEDS where the GCP does not give it (202 countries, 5,198 Mt), and one manual correction (gas of Argentina in 1950). Before 1950 the GCP historical series are limited: they come from Etemad and Luciani production and Mitchell trade, without bunkers or stock changes («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) and without trade where Mitchell does not give it. That is why CHE builds its own with the same method, energy times emission factors, from its own energy dataset, and going back from 1949 to 1940 it moves its factor towards the one the GCP implies, so that the series joins without a jump in 1950. Kuwait: before 1950 CHE adds up to 0.594 Mt of CO₂ from coal, oil and gas and the GCP to 10.6 Mt, so CHE is 94.4 % below. From 1950 on both series are the same figure. Outside this comparison, CHE estimates this country's flaring in 1950-1963 (126.1 Mt), before the first year the GCP gives it. CHE also estimates the «other fossil» term for 1970-2024 with CEDS (43.0 Mt).
+
+**Type of country: large changes from another cause.** Before 1950, the differences by fuel and period, added without sign, are 10.0 Mt, 94.4 % of the GCP in those years. They come mainly from the factors, the production figure or the territory (98.2 % of them), not from trade. Besides what the GCP uses (Etemad and Luciani, Mitchell), CHE's energy before 1950 uses BGS, World Mineral Statistics.
+
+#### What matters before 1950
+
+- Oil, 1930-1949: CHE 0.594 Mt and GCP 10.6 Mt (CHE − GCP: −10.0 Mt, −94.4 %). Where the GCP comes from: CDIAC, but it matches neither our production nor our consumption: most likely another territory or another production figure. What CHE does: it starts from its apparent consumption and subtracts exports from BGS, World Mineral Statistics. By parts: factors, production and territory −9.83 Mt. Jumps in the GCP series in that span: 1947 (+174.9 %, follows the country's production, which the GCP counts as consumption without subtracting trade), 1948 (−95.0 %, that year Mitchell starts or stops giving the country's trade (coincidence in time, not proof)), and 1949 (+215.2 %, change of GCP source at the switch to United Nations statistics). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+
+#### Join at 1950
+
+- Join at 1950, oil: the GCP goes from 0.337 Mt in 1948 to 1.06 Mt in 1949 (+215.2 %); our consumption changes by +1,021.6 % in the same years. It jumps with no clear cause in the dataset. The step from 1948 to 1949 is in every edition that has those years. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.
+
+#### From 1950 on
+
+- From 1950 on, oil: our energy times the IPCC factor gives a median of 0.88 times the GCP (0.84 in 1950-1969 and 0.86 in 2010-2024); the cumulative difference, without sign, is 196.6 Mt, 11.4 % of the GCP. CHE takes the GCP, so this does not change our emissions: it says why our energy does not give the same. Jumps: 1950 (−74.0 %, our energy changes source), 1951 (−34.0 %, the GCP itself jumps), 1967 (−27.0 %, the GCP itself jumps), 2019 (−20.0 %, the GCP itself jumps), 2022 (+39.0 %, the GCP itself jumps), and 2024 (−55.0 %, the GCP changes origin).
+
+#### CDIAC and GCP editions reviewed
+
+18 editions were reviewed, year by year before 1950: 9 from CDIAC (CDIAC NDP‑030, 1751-2008, CDIAC NDP‑030, 1751-2009, CDIAC NDP‑030, 1751-2010, CDIAC NDP‑030, 1751-2011, CDIAC NDP‑030, 1751-2013, CDIAC NDP‑030, 1751-2014, CDIAC‑FF 1751-2017, CDIAC‑FF 1750-2022 (first version), and CDIAC‑FF 1750-2022) and 9 from the GCP (GCP 2021v34, GCP 2022v27, GCP 2023v28, GCP 2023v36, GCP 2023v43, GCP 2024v17, GCP 2024v18, GCP 2025v15, and GCP 2026v11). Also the annual national files of the Global Carbon Budget from 2019 to 2025, which give only the total: those from 2019 to 2021 start in 1959 and those from 2022 to 2025 give before 1950 the same total as the GCP by-fuel file of the same year in 619 of 649 countries matched by name. The CDIAC national editions earlier than 1751-2008 could not be obtained, nor the CDIAC‑FF ones between 1751-2017 and 1750-2022 (the producer's page now offers only the latest), nor GCP files by fuel earlier than 2021v34 (until 2020 the GCP took its national figures from CDIAC; its national files for 2019 to 2021 start in 1959). What changes most between editions before 1950: in the CDIAC edition of 2013 (CDIAC NDP‑030, 1751-2010) the oil of 20 countries changes (4,698 Mt without sign). 9 exporters rise (such as United States, Iran, and Mexico), going from subtracting exports to counting production, and 11 importers fall (such as United Kingdom, Australia, and Germany), losing imports: everything points to that edition leaving out part of the oil trade. In the United Kingdom the loss is the imports of products from 1920, an error its documentation explains («Investigation of the original data source for oil trade (Mitchell, 1993) used by Andres et al. (1999) reveals a transcription error.», Andrew and Peters 2026, 11) and which the GCP corrects in GCP 2024v17 and CDIAC in CDIAC‑FF 1750-2022; the CDIAC files do not explain the rest of the change.
+
 ### Up to 1960: how each series is built, jumps and editions
 
 This part focuses on 1960 and earlier, as the CHE data paper does: how the GCP builds its series, how CHE builds its own, where the GCP series jumps and whether the GCP editions change anything of their own with respect to CDIAC.
@@ -476,16 +498,16 @@ Jump in the GCP series: its figure changes from the previous year by a ratio of 
 
 | Year | Fuel | Change (Mt) | Change (%) | Coincides with | Origin of the GCP figure |
 |---|---|---|---|---|---|
-| 1947 | Total of coal, oil and gas | +4.29 | +174.9 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
-| 1947 | Oil | +4.29 | +174.9 | Another sharp change, with no cause identified here | CDIAC: the data cannot tell whether trade is included |
+| 1947 | Total of coal, oil and gas | +4.29 | +174.9 | Follows the country's production, which the GCP counts as consumption without subtracting trade | CDIAC: the data cannot tell whether trade is included |
+| 1947 | Oil | +4.29 | +174.9 | Follows the country's production, which the GCP counts as consumption without subtracting trade | CDIAC: the data cannot tell whether trade is included |
 | 1948 | Total of coal, oil and gas | −6.41 | −95.0 | That year Mitchell starts or stops giving the country's trade (coincidence in time, not proof) | CDIAC: the data cannot tell whether trade is included |
 | 1948 | Oil | −6.41 | −95.0 | That year Mitchell starts or stops giving the country's trade (coincidence in time, not proof) | CDIAC: the data cannot tell whether trade is included |
 | 1954 | Oil | +1.31 | — | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
-| 1958 | Total of coal, oil and gas | +1.39 | +68.0 | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
-| 1958 | Oil | +1.39 | +68.0 | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
-| 1960 | Total of coal, oil and gas | +3.85 | +108.8 | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
+| 1958 | Total of coal, oil and gas | +1.39 | +68.0 | Follows the country's energy consumption in our dataset: a real change in use | CDIAC with United Nations energy statistics |
+| 1958 | Oil | +1.39 | +68.0 | Follows the country's energy consumption in our dataset: a real change in use | CDIAC with United Nations energy statistics |
+| 1960 | Total of coal, oil and gas | +3.85 | +108.8 | Follows the country's energy consumption in our dataset: a real change in use | CDIAC with United Nations energy statistics |
 | 1960 | Gas | +1.81 | — | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
-| 1960 | Oil | +2.04 | +57.8 | Another sharp change, with no cause identified here | CDIAC with United Nations energy statistics |
+| 1960 | Oil | +2.04 | +57.8 | Follows the country's energy consumption in our dataset: a real change in use | CDIAC with United Nations energy statistics |
 
 There are 11 smaller jumps; all are in the table of annual GCP lines.
 

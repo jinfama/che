@@ -18,6 +18,50 @@ export function cargar(ruta) {
 // ───────── idioma ─────────
 export const IDIOMA = { v: localStorage.getItem('che-idioma') || 'es' };
 export const t = (es, en) => (IDIOMA.v === 'en' && en ? en : es);
+
+// ───────── CO₂ con el 2 en subíndice en todo lo que se lee (Emiliano, 3-dic-2026; CHE-64) ─────────
+// Se cambia solo lo que se pinta: nodos de texto de la página (HTML y SVG), el título y las ayudas «title», y el texto que se
+// dibuja en lienzos (portada, imágenes descargadas, logo). Claves de datos, URL y CSV no se tocan.
+const RE_CO2 = /CO2(?![0-9])/g;
+export const co2 = (s) => (typeof s === 'string' && s.includes('CO2') ? s.replace(RE_CO2, 'CO₂') : s);
+(() => {
+  const NO = 'script,style,textarea,code,pre';
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  // en HTML, «CO» + <sub class="co2">2</sub> (el carácter ₂ sale casi a tamaño normal en la letra de los títulos); en SVG,
+  // desplegables y títulos, el carácter ₂, que ahí no admite marcas
+  const texto = (x) => {
+    const pa = x.parentElement;
+    if (!pa || !x.nodeValue.includes('CO2') || pa.closest(NO)) return;
+    if (pa.namespaceURI === SVGNS || pa.closest('option,select,title')) { x.nodeValue = co2(x.nodeValue); return; }
+    const frag = document.createDocumentFragment();
+    x.nodeValue.split(RE_CO2).forEach((p, i) => {
+      if (i) { const s = document.createElement('sub'); s.className = 'co2'; s.textContent = '2'; frag.append('CO', s); }
+      if (p) frag.append(p);
+    });
+    x.replaceWith(frag);
+  };
+  const nodo = (n) => {
+    if (n.nodeType === 3) { texto(n); return; }
+    if (n.nodeType !== 1 || n.closest?.(NO)) return;
+    if (n.title?.includes?.('CO2')) n.title = co2(n.title);
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), lista = [];
+    for (let x = w.nextNode(); x; x = w.nextNode()) if (x.nodeValue.includes('CO2')) lista.push(x);
+    lista.forEach(texto);
+    n.querySelectorAll?.('[title*="CO2"]').forEach((el) => { el.title = co2(el.title); });
+  };
+  const arrancarCO2 = () => {
+    nodo(document.body); document.title = co2(document.title);
+    new MutationObserver((ms) => ms.forEach((m) => {
+      if (m.type === 'characterData') nodo(m.target);
+      else if (m.type === 'attributes') { if (m.target.title?.includes?.('CO2')) m.target.title = co2(m.target.title); }
+      else m.addedNodes.forEach(nodo);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title'] });
+  };
+  if (document.body) arrancarCO2(); else document.addEventListener('DOMContentLoaded', arrancarCO2);
+  // lienzos: lo que se escribe y se mide con el mismo texto, para que el ancho cuadre
+  const P = CanvasRenderingContext2D.prototype;
+  for (const f of ['fillText', 'strokeText', 'measureText']) { const o = P[f]; P[f] = function (s, ...r) { return o.call(this, co2(s), ...r); }; }
+})();
 function aplicarIdioma(raiz = document) {
   raiz.querySelectorAll('[data-en]').forEach((el) => {
     if (!el.dataset.es) el.dataset.es = el.innerHTML;

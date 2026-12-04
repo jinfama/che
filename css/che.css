@@ -365,3 +365,6 @@ table.che td.n { text-align: right; font-family: var(--mono); white-space: nowra
 .che-marca:hover .m-nombre { color: var(--naranja-hondo, var(--naranja)); }
 @media (max-width: 1180px) { .che-marca .m-nombre { font-size: 16px; padding: 0 12px 0 10px; } }
 @media (max-width: 1020px) { .che-marca .m-nombre { display: none; } }
+
+/* CO₂: el 2 en subíndice (CHE-64); lo pone comun.js en el texto de la página */
+sub.co2 { font-size: .66em; vertical-align: baseline; position: relative; top: .3em; line-height: 0; margin-left: .02em; }

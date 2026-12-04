@@ -1,0 +1,185 @@
+{
+ "schema": "fossil_fuels_historical/wiki_pais@1/diferencias",
+ "iso3": "CAN",
+ "cabecera_es": "Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. Canadá: antes de 1950 CHE suma 4.191 Mt de CO₂ de carbón, petróleo y gas y el GCP 4.338 Mt, así que CHE queda un 3,4 % por debajo. Desde 1950 las dos series son la misma cifra.",
+ "cabecera_en": "We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, edition 2026v11; Andrew and Peters 2026), which comes from CDIAC: it starts from CDIAC‑FF (Gilfillan and Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew and Peters 2026, 5), whose national series before 1950 is that of Andres et al. 1999. From 1950 on it is a very reliable series and CHE takes its figure: CHE's CO₂ from coal, oil, gas and cement is the GCP figure as it stands, with three exceptions: flaring in the years before the first one the GCP gives it (149 countries, 1,184 Mt), the «other fossil» term from 1970 on, which CHE estimates with CEDS where the GCP does not give it (202 countries, 5,198 Mt), and one manual correction (gas of Argentina in 1950). Before 1950 the GCP historical series are limited: they come from Etemad and Luciani production and Mitchell trade, without bunkers or stock changes («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) and without trade where Mitchell does not give it. That is why CHE builds its own with the same method, energy times emission factors, from its own energy dataset, and going back from 1949 to 1940 it moves its factor towards the one the GCP implies, so that the series joins without a jump in 1950. Canada: before 1950 CHE adds up to 4,191 Mt of CO₂ from coal, oil and gas and the GCP to 4,338 Mt, so CHE is 3.4 % below. From 1950 on both series are the same figure.",
+ "cabecera_pais_es": "Canadá: antes de 1950 CHE suma 4.191 Mt de CO₂ de carbón, petróleo y gas y el GCP 4.338 Mt, así que CHE queda un 3,4 % por debajo. Desde 1950 las dos series son la misma cifra.",
+ "cabecera_pais_en": "Canada: before 1950 CHE adds up to 4,191 Mt of CO₂ from coal, oil and gas and the GCP to 4,338 Mt, so CHE is 3.4 % below. From 1950 on both series are the same figure.",
+ "gcp": {
+  "tipo": "igual",
+  "tipo_es": "Por lo general, igual",
+  "tipo_en": "Generally the same",
+  "tipo_porque_es": "Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 275,0 Mt, un 6,3 % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (78,4 % de ellas), no del comercio.",
+  "tipo_porque_en": "Before 1950, the differences by fuel and period, added without sign, are 275.0 Mt, 6.3 % of the GCP in those years. They come mainly from the factors, the production figure or the territory (78.4 % of them), not from trade.",
+  "antes_1950": {
+   "che_mt": 4191.043422385879,
+   "gcp_mt": 4337.699692,
+   "diferencias_sin_signo_mt": 274.9912985908353,
+   "desviacion_pct": 6.33956516395085,
+   "partes_sin_signo_mt": {
+    "tr": 1.716679806099609,
+    "bs": 40.694253469514635,
+    "ot": 305.16628659568454,
+    "resto": 41.69619517910832
+   }
+  },
+  "partidas": [],
+  "partidas_menores": 0,
+  "empalme_1950": [
+   {
+    "combustible": "oil",
+    "anio_0": 1949,
+    "anio_1": 1950,
+    "gcp_antes_mt": 39.288079,
+    "gcp_despues_mt": 49.698496,
+    "salta": false,
+    "exportacion_sobre_produccion": 0.0375187428209575,
+    "texto_es": "Empalme en 1950, petróleo: el GCP pasa de 39,3 Mt en 1949 a 49,7 Mt en 1950 (+26,5 %); nuestro consumo cambia un +37,2 % esos mismos años. Empalma bien porque el GCP ya contaba el comercio antes de 1950. Por ediciones, el cambio de 1949 a 1950 es: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1751-2017 +33,5 %, de CDIAC‑FF 1750-2022 (primera versión) a CDIAC‑FF 1750-2022 +26,5 %, de GCP 2021v34 a GCP 2025v15 +33,5 % y GCP 2026v11 +26,5 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.",
+    "texto_en": "Join at 1950, oil: the GCP goes from 39.3 Mt in 1949 to 49.7 Mt in 1950 (+26.5 %); our consumption changes by +37.2 % in the same years. It joins well because the GCP already counted trade before 1950. By edition, the change from 1949 to 1950 is: from CDIAC NDP‑030, 1751-2008 to CDIAC‑FF 1751-2017 +33.5 %, from CDIAC‑FF 1750-2022 (first version) to CDIAC‑FF 1750-2022 +26.5 %, from GCP 2021v34 to GCP 2025v15 +33.5 %, and GCP 2026v11 +26.5 %. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies."
+   }
+  ],
+  "desde_1950": [
+   {
+    "combustible": "oil",
+    "razon_mediana": 1.0213,
+    "razon_1950_1969": 0.9102,
+    "razon_2010_2024": 1.2265,
+    "diferencia_sin_signo_mt": 1336.75,
+    "origen_gcp_desde_1995": "inventario_UNFCCC",
+    "texto_es": "Desde 1950, petróleo: nuestra energía por el factor del IPCC da de mediana 1,02 veces el GCP (0,91 en 1950-1969 y 1,23 en 2010-2024); la diferencia acumulada, sin signo, es de 1.337 Mt, un 8,9 % del GCP. CHE toma el GCP, así que esto no cambia nuestras emisiones: dice por qué nuestra energía no da lo mismo. Desde 1990 el GCP usa el inventario nacional que el país entrega a la Convención Marco de las Naciones Unidas sobre el Cambio Climático, como los demás países del Anexo I («Countries listed in Annex 1 of the UNFCCC are required to report detailed national greenhouse gas inventories (NGHGIs) annually to the UNFCCC», Andrew y Peters 2026, 6). Saltos: 2013 (+11,0 %, nuestra energía salta con la misma fuente), 2014 (−10,0 %, nuestra energía salta con la misma fuente), 2015 (−12,0 %, nuestra energía salta con la misma fuente), 2016 (+16,0 %, nuestra energía salta con la misma fuente) y 2024 (+33,0 %, nuestra energía cambia de fuente).",
+    "texto_en": "From 1950 on, oil: our energy times the IPCC factor gives a median of 1.02 times the GCP (0.91 in 1950-1969 and 1.23 in 2010-2024); the cumulative difference, without sign, is 1,337 Mt, 8.9 % of the GCP. CHE takes the GCP, so this does not change our emissions: it says why our energy does not give the same. From 1990 on the GCP uses the national inventory the country submits to the United Nations Framework Convention on Climate Change, like the other Annex I countries («Countries listed in Annex 1 of the UNFCCC are required to report detailed national greenhouse gas inventories (NGHGIs) annually to the UNFCCC», Andrew and Peters 2026, 6). Jumps: 2013 (+11.0 %, our energy jumps with the same source), 2014 (−10.0 %, our energy jumps with the same source), 2015 (−12.0 %, our energy jumps with the same source), 2016 (+16.0 %, our energy jumps with the same source), and 2024 (+33.0 %, our energy changes source)."
+   },
+   {
+    "combustible": "gas",
+    "razon_mediana": 0.9743,
+    "razon_1950_1969": 0.9743,
+    "razon_2010_2024": 0.8529,
+    "diferencia_sin_signo_mt": 479.93,
+    "origen_gcp_desde_1995": "inventario_UNFCCC",
+    "texto_es": "Desde 1950, gas: nuestra energía por el factor del IPCC da de mediana 0,97 veces el GCP (0,97 en 1950-1969 y 0,85 en 2010-2024); la diferencia acumulada, sin signo, es de 479,9 Mt, un 5,4 % del GCP. CHE toma el GCP, así que esto no cambia nuestras emisiones: dice por qué nuestra energía no da lo mismo. Desde 1990 el GCP usa el inventario nacional que el país entrega a la Convención Marco de las Naciones Unidas sobre el Cambio Climático, como los demás países del Anexo I («Countries listed in Annex 1 of the UNFCCC are required to report detailed national greenhouse gas inventories (NGHGIs) annually to the UNFCCC», Andrew y Peters 2026, 6). Saltos: 1950 (+16,0 %, nuestra energía cambia de fuente) y 2016 (−19,0 %, nuestra energía salta con la misma fuente).",
+    "texto_en": "From 1950 on, gas: our energy times the IPCC factor gives a median of 0.97 times the GCP (0.97 in 1950-1969 and 0.85 in 2010-2024); the cumulative difference, without sign, is 479.9 Mt, 5.4 % of the GCP. CHE takes the GCP, so this does not change our emissions: it says why our energy does not give the same. From 1990 on the GCP uses the national inventory the country submits to the United Nations Framework Convention on Climate Change, like the other Annex I countries («Countries listed in Annex 1 of the UNFCCC are required to report detailed national greenhouse gas inventories (NGHGIs) annually to the UNFCCC», Andrew and Peters 2026, 6). Jumps: 1950 (+16.0 %, our energy changes source) and 2016 (−19.0 %, our energy jumps with the same source)."
+   },
+   {
+    "combustible": "coal",
+    "razon_mediana": 0.9733,
+    "razon_1950_1969": 0.9581,
+    "razon_2010_2024": 1.0794,
+    "diferencia_sin_signo_mt": 269.34,
+    "origen_gcp_desde_1995": "inventario_UNFCCC",
+    "texto_es": "Desde 1950, carbón: nuestra energía por el factor del IPCC da de mediana 0,97 veces el GCP (0,96 en 1950-1969 y 1,08 en 2010-2024); la diferencia acumulada, sin signo, es de 269,3 Mt, un 4,4 % del GCP. CHE toma el GCP, así que esto no cambia nuestras emisiones: dice por qué nuestra energía no da lo mismo. Desde 1990 el GCP usa el inventario nacional que el país entrega a la Convención Marco de las Naciones Unidas sobre el Cambio Climático, como los demás países del Anexo I («Countries listed in Annex 1 of the UNFCCC are required to report detailed national greenhouse gas inventories (NGHGIs) annually to the UNFCCC», Andrew y Peters 2026, 6); en 1990 su serie da un escalón de +8,1 % frente a nuestra energía. Saltos: 2019 (+11,0 %, nuestra energía salta con la misma fuente), 2021 (−18,0 %, nuestra energía salta con la misma fuente) y 2022 (+22,0 %, nuestra energía salta con la misma fuente).",
+    "texto_en": "From 1950 on, coal: our energy times the IPCC factor gives a median of 0.97 times the GCP (0.96 in 1950-1969 and 1.08 in 2010-2024); the cumulative difference, without sign, is 269.3 Mt, 4.4 % of the GCP. CHE takes the GCP, so this does not change our emissions: it says why our energy does not give the same. From 1990 on the GCP uses the national inventory the country submits to the United Nations Framework Convention on Climate Change, like the other Annex I countries («Countries listed in Annex 1 of the UNFCCC are required to report detailed national greenhouse gas inventories (NGHGIs) annually to the UNFCCC», Andrew and Peters 2026, 6); in 1990 its series shows a step of +8.1 % against our energy. Jumps: 2019 (+11.0 %, our energy jumps with the same source), 2021 (−18.0 %, our energy jumps with the same source), and 2022 (+22.0 %, our energy jumps with the same source)."
+   }
+  ],
+  "empalme_che_1950": [
+   {
+    "combustible": "oil",
+    "che_1949_mt": 36.2227,
+    "che_1950_mt": 49.6985,
+    "salto_pct": 37.2025,
+    "veces_lo_normal": 3.26136,
+    "causa": "energia_cambia_de_fuente_en_1950",
+    "declarado": "no",
+    "texto_es": "Empalme de CHE en 1950, petróleo: nuestra serie pasa de 36,2 Mt en 1949 a 49,7 Mt en 1950 (+37,2 %), 3,3 veces el cambio normal de esos años. Causa: nuestra energía cambia de fuente en 1950 (hasta 1949, Mitchell, International Historical Statistics; desde 1950, ONU, Estadísticas de energía (desde 1950)) y cambia un +37,2 %. No está declarado; entra en la revisión de saltos por cambio de fuente prevista para la v2.2 de la energía.",
+    "texto_en": "CHE's join at 1950, oil: our series goes from 36.2 Mt in 1949 to 49.7 Mt in 1950 (+37.2 %), 3.3 times the normal change of those years. Cause: our energy changes source in 1950 (up to 1949, Mitchell, International Historical Statistics; from 1950, UN Energy Statistics (from 1950)) and changes by +37.2 %. It is not declared; it falls under the review of jumps from source changes planned for v2.2 of the energy series."
+   }
+  ],
+  "excepciones_desde_1950": {}
+ },
+ "ehp": {
+  "serie": "ehp",
+  "titulo_es": "Diferencias relevantes con el Energy History Project",
+  "titulo_en": "Relevant differences with the Energy History Project",
+  "intro_es": "Razón entre nuestro consumo aparente y el del proyecto (Richard W. Unger, John Thistle, Energy Consumption in Canada in the 19th and 20th Centuries. A Statistical Outline, (Naples: CNR, 2013)), por periodo; las cifras del proyecto no se publican aquí, solo se enseñan en gráfica.",
+  "intro_en": "Ratio between our apparent consumption and the project's (Richard W. Unger, John Thistle, Energy Consumption in Canada in the 19th and 20th Centuries. A Statistical Outline, (Naples: CNR, 2013)), by period; the project's figures are not published here, they are only shown in a chart.",
+  "partidas": [
+   {
+    "combustible": "coal",
+    "desde": 1850,
+    "hasta": 1899,
+    "razon_mediana": 0.91,
+    "razon_min": 0.38,
+    "razon_max": 1.15,
+    "clase_ehp": "moderada",
+    "texto_es": "Carbón, 1850-1899: razón mediana 0,91 (de 0,38 a 1,15; 40 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. La razón pasa de 0,57 antes de 1877 a 0,92 después, el año en que nuestra serie de exportación cambia de Statistical Abstract del Reino Unido, colonias a Mitchell, International Historical Statistics. Medido con los datos del proyecto y las obras de sus autores: el proyecto valora el carbón a la tonelada equivalente de carbón (unos 29,3 GJ por tonelada); nosotros, con el factor neto de la ONU de mediados de siglo de cada país, aplicado hacia atrás también al carbón importado, más bajo en los importadores. Con las mismas toneladas, la diferencia es de factor, no de datos. En Canadá nuestras toneladas son las de Historical Statistics of Canada, y el proyecto es su consumo aparente por ese factor en todos los años; tenemos razón nosotros, porque ese valor es alto para el carbón subbituminoso y el lignito del oeste. Nuestra serie en ese periodo sale de Mitchell, International Historical Statistics (lectura anterior), Mitchell, International Historical Statistics y Mohr y colaboradores, proyección de combustibles fósiles.",
+    "texto_en": "Coal, 1850-1899: median ratio 0.91 (from 0.38 to 1.15; 40 years), differs by less than 15 %. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The ratio moves from 0.57 before 1877 to 0.92 after, the year our exports series changes from UK Statistical Abstract, colonies to Mitchell, International Historical Statistics. Measured with the project's data and its authors' works: the project values coal at the tonne of coal equivalent (about 29.3 GJ per tonne); we use each country's mid-century UN net factor, applied backwards also to imported coal, which is lower in importing countries. With the same tonnes, the difference is one of factor, not of data. In Canada our tonnes are those of Historical Statistics of Canada, and the project is their apparent consumption times that factor in every year; we are right, because that value is high for western subbituminous coal and lignite. Our series in that period comes from Mitchell, International Historical Statistics (earlier reading), Mitchell, International Historical Statistics, and Mohr and colleagues, projection of fossil fuels."
+   },
+   {
+    "combustible": "coal",
+    "desde": 1900,
+    "hasta": 1949,
+    "razon_mediana": 0.92,
+    "razon_min": 0.86,
+    "razon_max": 1.01,
+    "clase_ehp": "moderada",
+    "texto_es": "Carbón, 1900-1949: razón mediana 0,92 (de 0,86 a 1,01; 50 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. La razón es estable (la mitad de los años entre 0,90 y 0,93): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el proyecto valora el carbón a la tonelada equivalente de carbón (unos 29,3 GJ por tonelada); nosotros, con el factor neto de la ONU de mediados de siglo de cada país, aplicado hacia atrás también al carbón importado, más bajo en los importadores. Con las mismas toneladas, la diferencia es de factor, no de datos. En Canadá nuestras toneladas son las de Historical Statistics of Canada, y el proyecto es su consumo aparente por ese factor en todos los años; tenemos razón nosotros, porque ese valor es alto para el carbón subbituminoso y el lignito del oeste. Nuestra serie en ese periodo sale de BGS, World Mineral Statistics, Mitchell, International Historical Statistics y Mitchell, International Historical Statistics (lectura anterior).",
+    "texto_en": "Coal, 1900-1949: median ratio 0.92 (from 0.86 to 1.01; 50 years), differs by less than 15 %. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The ratio is stable (half of the years between 0.90 and 0.93): it points to another conversion to energy (calorific value) or another definition of consumption rather than to other quantities. Measured with the project's data and its authors' works: the project values coal at the tonne of coal equivalent (about 29.3 GJ per tonne); we use each country's mid-century UN net factor, applied backwards also to imported coal, which is lower in importing countries. With the same tonnes, the difference is one of factor, not of data. In Canada our tonnes are those of Historical Statistics of Canada, and the project is their apparent consumption times that factor in every year; we are right, because that value is high for western subbituminous coal and lignite. Our series in that period comes from BGS, World Mineral Statistics, Mitchell, International Historical Statistics, and Mitchell, International Historical Statistics (earlier reading)."
+   },
+   {
+    "combustible": "coal",
+    "desde": 1950,
+    "hasta": 2008,
+    "razon_mediana": 0.84,
+    "razon_min": 0.61,
+    "razon_max": 1.2,
+    "clase_ehp": "no",
+    "texto_es": "Carbón, 1950-2008: razón mediana 0,84 (de 0,61 a 1,20; 59 años), no cuadra. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. La razón varía mucho de un año a otro (la mitad de los años entre 0,78 y 0,89): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: el proyecto valora el carbón a la tonelada equivalente de carbón (unos 29,3 GJ por tonelada); nosotros, con el factor neto de la ONU de mediados de siglo de cada país, aplicado hacia atrás también al carbón importado, más bajo en los importadores. Con las mismas toneladas, la diferencia es de factor, no de datos. En Canadá nuestras toneladas son las de Historical Statistics of Canada, y el proyecto es su consumo aparente por ese factor en todos los años; tenemos razón nosotros, porque ese valor es alto para el carbón subbituminoso y el lignito del oeste. Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950).",
+    "texto_en": "Coal, 1950-2008: median ratio 0.84 (from 0.61 to 1.20; 59 years), does not match. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The ratio varies a lot from year to year (half of the years between 0.78 and 0.89): the quantities differ. Measured with the project's data and its authors' works: the project values coal at the tonne of coal equivalent (about 29.3 GJ per tonne); we use each country's mid-century UN net factor, applied backwards also to imported coal, which is lower in importing countries. With the same tonnes, the difference is one of factor, not of data. In Canada our tonnes are those of Historical Statistics of Canada, and the project is their apparent consumption times that factor in every year; we are right, because that value is high for western subbituminous coal and lignite. Our series in that period comes from UN Energy Statistics (from 1950)."
+   },
+   {
+    "combustible": "gas",
+    "desde": 1911,
+    "hasta": 1949,
+    "razon_mediana": 0.9,
+    "razon_min": 0.9,
+    "razon_max": 1.0,
+    "clase_ehp": "moderada",
+    "texto_es": "Gas, 1911-1949: razón mediana 0,90 (de 0,90 a 1,00; 39 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. El combustible pesa poco en nuestro consumo fósil de esos años (2,8 %): una diferencia pequeña da razones lejos de uno. La razón es estable (la mitad de los años entre 0,90 y 0,90): apunta a otra conversión a energía (poder calorífico) o a otra definición del consumo, más que a otras cantidades. Medido con los datos del proyecto y las obras de sus autores: el proyecto da el gas en valor bruto y nosotros en neto (un décimo menos); en el último año antes de mediados de siglo copiamos la cifra bruta sin convertir, un error pequeño nuestro que se arregla en la próxima versión. Nuestra serie en ese periodo sale de BGS, World Mineral Statistics y Mitchell, International Historical Statistics.",
+    "texto_en": "Gas, 1911-1949: median ratio 0.90 (from 0.90 to 1.00; 39 years), differs by less than 15 %. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The fuel weighs little in our fossil consumption in those years (2.8 %): a small difference gives ratios far from one. The ratio is stable (half of the years between 0.90 and 0.90): it points to another conversion to energy (calorific value) or another definition of consumption rather than to other quantities. Measured with the project's data and its authors' works: the project gives gas at its gross value and we give it net (one tenth less); in the last year before mid-century we copied the gross figure without converting it, a small error of ours fixed in the next version. Our series in that period comes from BGS, World Mineral Statistics and Mitchell, International Historical Statistics."
+   },
+   {
+    "combustible": "gas",
+    "desde": 1950,
+    "hasta": 2008,
+    "razon_mediana": 0.92,
+    "razon_min": 0.72,
+    "razon_max": 1.19,
+    "clase_ehp": "moderada",
+    "texto_es": "Gas, 1950-2008: razón mediana 0,92 (de 0,72 a 1,19; 59 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. La razón varía mucho de un año a otro (la mitad de los años entre 0,85 y 0,98): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: el proyecto da el gas en valor bruto y nosotros en neto (un décimo menos); en el último año antes de mediados de siglo copiamos la cifra bruta sin convertir, un error pequeño nuestro que se arregla en la próxima versión. Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950).",
+    "texto_en": "Gas, 1950-2008: median ratio 0.92 (from 0.72 to 1.19; 59 years), differs by less than 15 %. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The ratio varies a lot from year to year (half of the years between 0.85 and 0.98): the quantities differ. Measured with the project's data and its authors' works: the project gives gas at its gross value and we give it net (one tenth less); in the last year before mid-century we copied the gross figure without converting it, a small error of ours fixed in the next version. Our series in that period comes from UN Energy Statistics (from 1950)."
+   },
+   {
+    "combustible": "oil",
+    "desde": 1880,
+    "hasta": 1899,
+    "razon_mediana": 1.19,
+    "razon_min": 0.5,
+    "razon_max": 1.39,
+    "clase_ehp": "no",
+    "texto_es": "Petróleo, 1880-1899: razón mediana 1,19 (de 0,50 a 1,39; 20 años), no cuadra. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. El combustible pesa poco en nuestro consumo fósil de esos años (3,5 %): una diferencia pequeña da razones lejos de uno. La razón varía mucho de un año a otro (la mitad de los años entre 0,90 y 1,28): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: el proyecto cuenta solo el consumo aparente de crudo y deja fuera los derivados importados, que nosotros sí contamos: por eso quedamos por encima. Nuestra serie en ese periodo sale de USGS, Mineral Resources of the United States, Mitchell, International Historical Statistics y Statistical Abstract del Reino Unido, colonias.",
+    "texto_en": "Oil, 1880-1899: median ratio 1.19 (from 0.50 to 1.39; 20 years), does not match. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The fuel weighs little in our fossil consumption in those years (3.5 %): a small difference gives ratios far from one. The ratio varies a lot from year to year (half of the years between 0.90 and 1.28): the quantities differ. Measured with the project's data and its authors' works: the project counts only the apparent consumption of crude oil and leaves out imported products, which we do count: that is why we are above. Our series in that period comes from USGS, Mineral Resources of the United States, Mitchell, International Historical Statistics, and UK Statistical Abstract, colonies."
+   },
+   {
+    "combustible": "oil",
+    "desde": 1900,
+    "hasta": 1949,
+    "razon_mediana": 1.14,
+    "razon_min": 0.87,
+    "razon_max": 2.31,
+    "clase_ehp": "moderada",
+    "texto_es": "Petróleo, 1900-1949: razón mediana 1,14 (de 0,87 a 2,31; 50 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. La razón varía mucho de un año a otro (la mitad de los años entre 1,07 y 1,24): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: el proyecto cuenta solo el consumo aparente de crudo y deja fuera los derivados importados, que nosotros sí contamos: por eso quedamos por encima. Nuestra serie en ese periodo sale de BGS, World Mineral Statistics, Mitchell, International Historical Statistics y USBM, Minerals Yearbook.",
+    "texto_en": "Oil, 1900-1949: median ratio 1.14 (from 0.87 to 2.31; 50 years), differs by less than 15 %. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The ratio varies a lot from year to year (half of the years between 1.07 and 1.24): the quantities differ. Measured with the project's data and its authors' works: the project counts only the apparent consumption of crude oil and leaves out imported products, which we do count: that is why we are above. Our series in that period comes from BGS, World Mineral Statistics, Mitchell, International Historical Statistics, and USBM, Minerals Yearbook."
+   },
+   {
+    "combustible": "oil",
+    "desde": 1950,
+    "hasta": 2008,
+    "razon_mediana": 0.93,
+    "razon_min": 0.82,
+    "razon_max": 1.25,
+    "clase_ehp": "moderada",
+    "texto_es": "Petróleo, 1950-2008: razón mediana 0,93 (de 0,82 a 1,25; 59 años), difiere menos del 15 %. El proyecto es fuente de nuestro consumo publicado en 164 cifras: ahí la diferencia es solo de conversión. La razón varía mucho de un año a otro (la mitad de los años entre 0,89 y 1,12): las cantidades difieren. Medido con los datos del proyecto y las obras de sus autores: el proyecto cuenta solo el consumo aparente de crudo y deja fuera los derivados importados, que nosotros sí contamos: por eso quedamos por encima. Medido con los datos del proyecto y las obras de sus autores: desde mediados de siglo el proyecto excluye los usos no energéticos del petróleo y del gas, y desde los años sesenta empalma con la Agencia Internacional de la Energía; nuestro consumo aparente los incluye: es una diferencia de definición. Nuestra serie en ese periodo sale de ONU, Estadísticas de energía (desde 1950).",
+    "texto_en": "Oil, 1950-2008: median ratio 0.93 (from 0.82 to 1.25; 59 years), differs by less than 15 %. The project is a source of our published consumption in 164 figures: there the difference is only one of conversion. The ratio varies a lot from year to year (half of the years between 0.89 and 1.12): the quantities differ. Measured with the project's data and its authors' works: the project counts only the apparent consumption of crude oil and leaves out imported products, which we do count: that is why we are above. Measured with the project's data and its authors' works: from mid-century the project excludes non-energy uses of oil and gas, and from the sixties it joins the International Energy Agency; our apparent consumption includes them: it is a difference of definition. Our series in that period comes from UN Energy Statistics (from 1950)."
+   }
+  ]
+ }
+}

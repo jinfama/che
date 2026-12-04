@@ -23,15 +23,18 @@
     </div>
     <div class="marcador"><div class="anio-cartel" id="anio">1870</div><div class="contador" id="contador"></div><span class="sello-provisional sello-movil">provisional</span></div>
     <div class="che-sello">CHE <span>data</span></div>
-    <!-- cada selector junto a su leyenda (Juan, 3-dic): IDH/PIB con la de la luz; CO2 por habitante/total con la del humo -->
+    <!-- cada selector debajo de su leyenda, en el tono de su mitad (Juan, 3-dic): IDH/PIB bajo la de la luz, en azules;
+         CO2 por habitante/total bajo la del humo, en rojos. Los textos de la mitad de abajo se leen en espejo (Emiliano,
+         3-dic); su versión legible queda en el DOM, en aria-label y en #abajo-lector. -->
     <div class="ley ley-arriba" id="ley-arriba">
-      <div class="pastillas" id="color"><button type="button" data-k="idh" aria-pressed="true" data-en="HDI">IDH</button><button type="button" data-k="pib" aria-pressed="false" data-en="GDP">PIB</button></div>
       <div class="ley-txt" id="ley-arriba-txt"></div>
+      <div class="pastillas" id="color"><button type="button" data-k="idh" aria-pressed="true" data-en="HDI">IDH</button><button type="button" data-k="pib" aria-pressed="false" data-en="GDP">PIB</button></div>
     </div>
     <div class="ley ley-abajo" id="ley-abajo">
-      <div class="pastillas" id="altura" title="Línea de fondo: media mundial por habitante de los agregados de la base (cobertura de población ≥ 80 %)"><button type="button" data-k="pc" aria-pressed="true"><span class="b-largo" data-en="CO2 per person">CO2 por habitante</span><span class="b-corto" data-en="per person">por hab.</span></button><button type="button" data-k="total" aria-pressed="false"><span class="b-largo" data-en="total CO2">CO2 total</span><span class="b-corto" data-en="total">total</span></button></div>
       <div class="ley-txt" id="ley-abajo-txt"></div>
+      <div class="pastillas" id="altura" title="Línea de fondo: media mundial por habitante de los agregados de la base (cobertura de población ≥ 80 %)"><button type="button" data-k="pc" aria-pressed="true"><span class="b-largo" data-en="CO2 per person">CO2 por habitante</span><span class="b-corto" data-en="per person">por hab.</span></button><button type="button" data-k="total" aria-pressed="false"><span class="b-largo" data-en="total CO2">CO2 total</span><span class="b-corto" data-en="total">total</span></button></div>
     </div>
+    <p class="sr" id="abajo-lector"></p>
     <div class="mandos">
       <button class="boton" id="play" type="button" aria-label="Reproducir">▶</button>
       <input type="range" id="regla" min="1870" max="2023" value="1870" step="1" aria-label="Año">

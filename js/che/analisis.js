@@ -22,6 +22,8 @@
 // (2024, World Dev. 184, 106754) con las series de CHE, sus umbrales fijos tal cual y qué países estuvieron dentro y cuándo.
 import { arrancar, cargar, avisoProvisional, t, fmt, nombre, sinTildes, desRLE, tip, geoMundo } from './comun.js';
 import { COL_DESCR, noAplica, armarListado, piezasFila, estadoTxt, fmtL, cuotaL, uL, HAB_L, REGLA_L, textoDe, lineaDe, fuenteDe } from './resp_listado.js';
+// Juan, 3-dic-2026: «en análisis no está lo de What if? … y ahí poner la cita de The history of a +3 °C» → escenarios (CHE-20)
+import { RCB_DESDE, METAS, PROBS, RCB, presupuesto, TCRE, T2024, GEC, AR6, AR6_ANIO, CITA_GEC, CITA_FORSTER, CITA_IPCC, CITA_IPCC3, proyectar, acumuladoGt, anioAgota, calentamiento, resolver, resolverNivel, tasaMedia, mejorTramo, poblacionRel, SOLVER } from './escenarios.js';
 
 arrancar('analisis.html');
 const indice = await cargar('indice.json');
@@ -362,7 +364,7 @@ const citaWD = (antes, despues = '', mas = '') => `<p class="cita-fig">${antes} 
 
 // ───────── estado (URL) ─────────
 // «extraer o quemar» se quitó (Juan, 2-dic-2026): ?am=extraer abre «relaciones»
-const MODOS_K = ['relaciones', 'intensidades', 'desacople', 'espacio', 'recesiones', 'factores', 'responsabilidad'];
+const MODOS_K = ['relaciones', 'intensidades', 'desacople', 'espacio', 'recesiones', 'factores', 'escenarios', 'responsabilidad'];
 const Q = new URLSearchParams(location.search);
 const qb = (k, def) => (Q.has(k) ? Q.get(k) !== '0' : def);
 const qs = (k, ok, def) => (ok.includes(Q.get(k)) ? Q.get(k) : def);
@@ -393,15 +395,23 @@ const E = {
   // la medida va en «rmed» (antes «med», que es también la mediana de intensidades: se pisaban)
   rmed: null, gas: null, ini: qs('ini', ['1750', '1851'], '1851'), hue: qs('hue', ['las_dos', 'huecos_estimados', 'cota_minima', 'desde_primera_cifra'], 'las_dos'),
   p: (Q.get('p') ?? 'GBR,USA,DEU,CHN,IND,ESP').split(',').filter((i) => porIso.has(i)),
+  // escenarios: ámbito (mundo o un país elegido), emisiones, palancas en % al año (sin tocar: las de la última década),
+  // población, horizonte, probabilidad de los presupuestos y meta del cálculo inverso
+  eamb: Q.get('eamb') || 'WLD', emet: qs('emet', ['co2', 'co2_fosil', 'gei'], 'co2'),
+  eg: Q.has('eg') && Number.isFinite(+Q.get('eg')) ? +Q.get('eg') : null, er: Q.has('er') && Number.isFinite(+Q.get('er')) ? +Q.get('er') : null,
+  // población: senda de la base (ONU o fija) y su palanca (cambio anual sobre ella, en %); horizonte: cualquier año 2030–2100
+  epo: qs('epo', ['onu', 'fija'], 'onu'), ep: Q.has('ep') && Number.isFinite(+Q.get('ep')) ? Math.max(-1.5, Math.min(1.5, +Q.get('ep'))) : 0,
+  ehz: (() => { const h = Math.round(+Q.get('ehz')); return h >= 2030 && h <= 2100 ? h : 2050; })(), epr: qs('epr', PROBS, '50'), eob: qs('eob', [...METAS, ...Object.keys(AR6)], '2.0'),
 };
 E.a0 = Math.max(1750, Math.min(2019, E.a0)); E.a1 = Math.max(E.a0 + 5, Math.min(2024, E.a1));
 const CLAVES = {
   relaciones: ['x', 'y', 'lx', 'ly', 'a'], intensidades: ['num', 'den', 'lt', 'fac', 'med', 'a0', 'a1'], desacople: ['act', 'pre', 'dpc', 'dvis', 'a0', 'a1'], espacio: ['ebi', 'eem', 'elim', 'elog', 'a'], recesiones: ['remi', 'rpib', 'rpa', 'a0', 'a1'],
-  factores: ['kid', 'vis', 'per', 'a0', 'a1'], responsabilidad: ['rvis', 'rmap', 'rtod', 'rmed', 'gas', 'ini', 'hue', 'pc', 'a'],
+  factores: ['kid', 'vis', 'per', 'a0', 'a1'], escenarios: ['eamb', 'emet', 'eg', 'er', 'epo', 'ep', 'ehz', 'epr', 'eob'],
+  responsabilidad: ['rvis', 'rmap', 'rtod', 'rmed', 'gas', 'ini', 'hue', 'pc', 'a'],
 };
 function guardar() {
   const q = new URLSearchParams({ am: E.am });
-  CLAVES[E.am].forEach((k) => q.set(k, typeof E[k] === 'boolean' ? (E[k] ? 1 : 0) : E[k]));
+  CLAVES[E.am].forEach((k) => { if (E[k] != null) q.set(k, typeof E[k] === 'boolean' ? (E[k] ? 1 : 0) : E[k]); });
   if (E.est) q.set('est', 1);
   q.set('p', E.p.join(','));
   history.replaceState(null, '', `?${q}`);
@@ -415,6 +425,7 @@ const ICON = {
   espacio: '<svg viewBox="0 0 60 30"><rect x="3" y="3" width="21" height="11" fill="none" stroke="#15181e" stroke-width="2"/><g class="rel" fill="#15181e"><circle cx="31" cy="24" r="3"/><circle cx="43" cy="15" r="3.5"/><circle cx="53" cy="7" r="4"/></g></svg>',
   recesiones: '<svg viewBox="0 0 60 30"><line x1="2" y1="5" x2="58" y2="5" stroke="#15181e" stroke-width="1.4"/><g stroke="#15181e" stroke-width="5"><line x1="9" y1="5" x2="9" y2="10"/><line x1="19" y1="5" x2="19" y2="25"/><line x1="29" y1="5" x2="29" y2="9"/><line x1="39" y1="5" x2="39" y2="13"/><line x1="49" y1="5" x2="49" y2="28"/></g></svg>',
   factores: '<svg viewBox="0 0 60 30"><g stroke="#15181e" stroke-width="2" fill="none"><rect x="6" y="8" width="12" height="12"/><rect x="24" y="3" width="12" height="17"/><rect x="42" y="16" width="12" height="10"/></g></svg>',
+  escenarios: '<svg viewBox="0 0 60 30"><polyline points="2,27 12,24 22,18 31,13" fill="none" stroke="#15181e" stroke-width="2.4"/><g fill="none" stroke="#15181e" stroke-width="1.6" stroke-dasharray="3 2.4"><polyline points="31,13 58,3"/><polyline points="31,13 58,13"/><polyline points="31,13 58,26"/></g></svg>',
   responsabilidad: '<svg viewBox="0 0 60 30"><g stroke="#15181e" stroke-width="6"><line x1="2" y1="6" x2="56" y2="6"/><line x1="2" y1="16" x2="38" y2="16"/><line x1="2" y1="26" x2="20" y2="26"/></g></svg>',
 };
 // Juan, 2-dic-2026: «falta lo de las crisis, no?» → recesiones lleva las crisis en el nombre
@@ -425,6 +436,7 @@ const MODOS = [
   ['espacio', t('Espacio seguro y justo', 'Safe and just space'), t('IDH y emisiones por habitante: quién estuvo dentro de la franja y cuándo', 'HDI and emissions per person: who was inside the band, and when')],
   ['recesiones', t('Recesiones y crisis', 'Recessions and crises'), t('cuánto cayeron las emisiones en recesión y en las grandes crisis', 'how much emissions fell in recessions and in the great crises')],
   ['factores', t('Factores (Kaya)', 'Drivers (Kaya)'), t('qué movió las emisiones o la energía', 'what drove emissions or energy')],
+  ['escenarios', t('Escenarios (¿y si…?)', 'Scenarios (what if?)'), t('crecimiento, tecnología y población hasta 2050 o 2100, frente a los presupuestos de carbono', 'growth, technology and population to 2050 or 2100, against carbon budgets')],
   ['responsabilidad', t('Responsabilidad histórica', 'Historical responsibility'), t('criterio a elegir; mapa, ranking y todos los criterios', 'chosen criterion; map, ranking and all criteria')],
 ];
 const modos = document.getElementById('modos');
@@ -693,6 +705,11 @@ const INFO = {
     + `<p>${t('E es la energía fósil consumida (carbón, petróleo y gas, consumo aparente). Si en un extremo del periodo algún combustible aún no tiene cifra en la base, la energía es solo una cota mínima y repartiría mal el cambio entre E/PIB y CO2/E: ese periodo no se descompone, y debajo de la gráfica se dice desde qué año tiene cada país los tres combustibles (España, 1913; India, 1957). Con varios países, una faceta por país.', 'E is fossil energy consumed (coal, oil and gas, apparent consumption). If at either end of the period some fuel has no figure yet in the dataset, energy is only a lower bound and would misallocate the change between E/GDP and CO2/E: that period is not decomposed, and the note below the chart says from which year each country has all three fuels (Spain, 1913; India, 1957). Several countries: one facet each.')}</p>`),
 };
 INFO['esp:franja'] = () => infoEspacio();
+INFO['esc:cuenta'] = () => infoEscMet();
+INFO['esc:met'] = () => infoEscMet();
+INFO['esc:pres'] = () => infoEscPres();
+INFO['esc:pob'] = () => infoEscPob();
+INFO['esc:nov'] = () => novedadesEsc();
 // los «?» de responsabilidad abren la misma ventana, cada uno en su parte del texto
 const FOCO_RESP = { cri: 'mide', gas: 'mide', ini: 'ini', hue: 'hue', hab: 'hab', met: null, otros: 'otros' };
 for (const [k, f] of Object.entries(FOCO_RESP)) INFO[`resp:${k}`] = () => infoResp(f);
@@ -748,6 +765,7 @@ function montarOpciones() {
     h += paso(t('Visualización', 'Chart')) + grupo('vis', [['barras', t('barras apiladas', 'stacked bars')], ['cascada', t('cascada', 'waterfall')], ['indices', t('índices', 'indices')]], E.vis) + casEst();
     h += paso(t('Periodo', 'Period')) + grupo('per', [['decadas', t('décadas', 'decades')], ['anios', t('años', 'years')], ['tramo', t('tramo entero', 'whole span')]], E.per);
   }
+  if (E.am === 'escenarios') h += opcEsc(paso);
   if (E.am === 'responsabilidad') {
     const mapaV = E.rvis === 'mapa', todosV = E.rvis === 'todos', listaV = E.rvis === 'listado', c = CRIT.get(E.cri);
     const regs = reglasResp(), vis = regs.map(idMetodo).filter((mid) => MET_ID.has(mid)), m0 = MET_ID.get(vis[0]);
@@ -789,7 +807,8 @@ function montarOpciones() {
     + `<div class="an-buscar"><input id="pb" type="search" placeholder="${t('añadir país…', 'add country…')}" autocomplete="off" aria-label="${t('añadir país', 'add country')}"></div><div class="an-sug" id="ps"></div>`
     + `<div class="chips">${E.p.map((i) => `<span class="chip"><i style="background:${colorPais(i)}"></i>${nombre(porIso.get(i))}<button data-q="${i}" aria-label="${t('quitar', 'remove')} ${nombre(porIso.get(i))}">×</button></span>`).join('')}</div>`
     + `<div class="preajustes">${Object.keys(PRE).map((k) => `<button type="button" data-p="${k}">${k}</button>`).join('')}<button type="button" data-p="_">${t('vaciar', 'clear')}</button></div>`
-    + (E.am === 'responsabilidad' && E.rvis === 'listado' ? `<p class="nota">${t('Cada país elegido es una columna del listado. Pulsa su nombre en la cabecera para ordenar las estimaciones por su puesto; otra vez, por su cuota; otra más, vuelve el orden por familias.', 'Each chosen country is a column of the list. Click its name in the header to sort the estimates by its rank; again, by its share; once more, back to the order by family.')}</p>`
+    + (E.am === 'escenarios' ? `<p class="nota">${t('Cada país elegido sale en «Ámbito» para ver su escenario.', 'Each chosen country appears under «Scope» to see its scenario.')}</p>`
+      : E.am === 'responsabilidad' && E.rvis === 'listado' ? `<p class="nota">${t('Cada país elegido es una columna del listado. Pulsa su nombre en la cabecera para ordenar las estimaciones por su puesto; otra vez, por su cuota; otra más, vuelve el orden por familias.', 'Each chosen country is a column of the list. Click its name in the header to sort the estimates by its rank; again, by its share; once more, back to the order by family.')}</p>`
       : E.am === 'responsabilidad' && E.rvis === 'todos' ? `<p class="nota">${window.matchMedia('(pointer: coarse)').matches
       ? t('Toca un país para abrir su ficha con todos los criterios. Sin países elegidos, salen los diez primeros con el criterio elegido.', 'Tap a country to open its card with every criterion. With no countries chosen, the top ten by the chosen criterion are shown.')
       : t('Pasa el ratón por un país para ver su ficha con todos los criterios; púlsalo para abrirla. Sin países elegidos, salen los diez primeros con el criterio elegido.', 'Hover over a country to see its card with every criterion; click to open it. With no countries chosen, the top ten by the chosen criterion are shown.')}</p>`
@@ -801,12 +820,16 @@ function montarOpciones() {
   opc.querySelectorAll('.pastillas button, #kid button').forEach((b) => b.addEventListener('click', () => {
     const g = b.parentElement.dataset.g || b.parentElement.id; E[g] = b.dataset.k;
     if (g === 'act') E.dpc = E.act !== 'pib_total';
+    // escenarios: los atajos de la población y del horizonte ponen su palanca en un número
+    if (g === 'ep' || g === 'ehz') E[g] = +E[g];
     if (g === 'num' && esEne(E.num) && esEne(E.den)) E.den = 'pob';
     // por energía, el CO2 de los combustibles (sin antorchas ni cemento) es el numerador por defecto cuando existe
     if (g === 'den' && E.den === 'ene_total_cons' && CO2_COMB && E.num === 'co2_fosil') E.num = CO2_COMB;
     montarOpciones(); montarMandos(); dibujar();
   }));
   opc.querySelectorAll('.atajos button').forEach((b) => b.addEventListener('click', () => { const [a, d] = ATAJOS[+b.dataset.i]; E.num = a; E.den = d; montarOpciones(); dibujar(); }));
+  // escenarios: una tasa de referencia pone la palanca en su valor (en % al año, con dos decimales)
+  opc.querySelectorAll('.sc-pre button').forEach((b) => b.addEventListener('click', () => { E[b.parentElement.dataset.g] = +b.dataset.v; montarOpciones(); montarMandos(); dibujar(); }));
   opc.querySelectorAll('[data-info]').forEach((b) => b.addEventListener('click', () => abrirInfo(b.dataset.info)));
   opc.querySelector('#spre')?.addEventListener('change', (e) => { E.pre = e.target.value; dibujar(); });
   ['lt', 'fac', 'med', 'dpc', 'est', 'elog'].forEach((k) => opc.querySelector(`#${k}`)?.addEventListener('change', (e) => { E[k] = e.target.checked; dibujar(); }));
@@ -837,6 +860,27 @@ window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - _anch
 const UN_ANIO = ['relaciones', 'responsabilidad', 'espacio'];
 function montarMandos() {
   parar();
+  // escenarios (Juan, 3-dic-2026: «que se pueda mover como con palanca las variables»): las cuatro palancas, a la vista
+  // encima de la gráfica, y la gráfica responde al arrastrar. La barra de mandos sube encima de la gráfica en este análisis
+  // y vuelve debajo en los demás; los botones de la columna de opciones quedan como atajos.
+  if (E.am === 'escenarios') {
+    if (GRAF.previousElementSibling !== mandos) GRAF.before(mandos);
+    mandos.classList.add('sc-arriba');
+    const v = palancasEsc(), cur = { eg: +(v.g * 100).toFixed(2), er: +(v.r * 100).toFixed(2), ep: E.ep || 0, ehz: +E.ehz };
+    mandos.innerHTML = `<div class="sc-palancas">${PALANCAS_ESC.map(([k, l, mn, mx, st]) => `<label class="sc-pal"><span class="sc-pal-t">${l}</span><output id="${k}v">${valPalEsc(k, cur[k])}</output>`
+      + `<input type="range" id="${k}" min="${mn}" max="${mx}" step="${st}" value="${cur[k]}"><small id="${k}a">${ayudaPalEsc(k, cur[k])}</small></label>`).join('')}</div>`;
+    mandos.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => {
+      E[r.id] = +r.value;
+      mandos.querySelector(`#${r.id}v`).textContent = valPalEsc(r.id, E[r.id]);
+      mandos.querySelector(`#${r.id}a`).textContent = ayudaPalEsc(r.id, E[r.id]);
+      opc.querySelectorAll(`.sc-pre[data-g="${r.id}"] button`).forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.v - E[r.id]) < 0.005)));
+      opc.querySelectorAll(`.pastillas[data-g="${r.id}"] button`).forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.k === E[r.id])));
+      dibujar(true);
+    }));
+    return;
+  }
+  if (GRAF.nextElementSibling !== mandos) GRAF.after(mandos);
+  mandos.classList.remove('sc-arriba');
   if (UN_ANIO.includes(E.am)) {
     // espacio seguro y justo: desde el primer año del IDH (1870)
     const min = E.am === 'responsabilidad' ? 1851 : E.am === 'espacio' ? ES_A0 : 1800;
@@ -880,13 +924,14 @@ function ajustarAlto() {
   // alto en responsabilidad (mapa y ranking uno encima del otro) y en recesiones (barras y reparto, también apilados)
   if (ESTRECHA.matches) {
     const variasFacetas = E.p.length > 2 && (E.am === 'factores' || (E.am === 'intensidades' && E.fac));
-    const k = E.am === 'responsabilidad' && E.rvis === 'mapa' ? 0.8 : variasFacetas ? 0.72 : E.am === 'recesiones' ? 0.64 : 0.5;
+    const k = E.am === 'responsabilidad' && E.rvis === 'mapa' ? 0.8 : variasFacetas ? 0.72 : E.am === 'recesiones' || E.am === 'escenarios' ? 0.64 : 0.5;
     GRAF.style.height = 'auto';
     GRAF.style.setProperty('--alto-plot', `${Math.round(Math.max(300, Math.min(620, _alto * k)))}px`);
     return;
   }
   const top = GRAF.getBoundingClientRect().top + window.scrollY;
-  const mh = mandos.offsetHeight ? mandos.offsetHeight + 10 : 0;
+  // los mandos cuentan si van debajo de la gráfica (en escenarios van encima y ya están en «top»)
+  const mh = mandos.offsetHeight && GRAF.nextElementSibling === mandos ? mandos.offsetHeight + 10 : 0;
   GRAF.style.height = `${Math.max(340, Math.floor(window.innerHeight - top - mh - 10))}px`;
 }
 function titulo(html) { document.getElementById('pregunta').innerHTML = html; ajustarAlto(); }
@@ -2089,6 +2134,435 @@ async function factores() {
     + t('Índices: cada factor y el total con base 100 en el primer año del tramo con todas las cifras.', 'Indices: each factor and the total with base 100 in the first year of the span with every figure.'));
 }
 
+// ───────── 4b escenarios: el antiguo «What if?» de Growth & Earth (CHE-20) ─────────
+// La aritmética y las constantes publicadas están en js/che/escenarios.js; aquí, los datos del proyecto y el dibujo. Lo que
+// mueve el lector (crecimiento, intensidad, población) es una cuenta declarada de la web y nunca una proyección del proyecto:
+// se dice en la gráfica, en la lectura y en «Para leerlo bien». La población proyectada se copia de la base de población
+// (data/che/escenarios.json); el historial sale de los agregados mundiales y de los paneles de países de data/che.
+// Juan, nota de CHE-27 A (2-dic-2026): «igual para el what if que aquí se cita abajo lo de global enviormentla change» → la
+// cita del artículo de GEC debajo de la gráfica, con su ventana de novedades como en recesiones.
+const ESC_MET = {
+  co2: { nom: t('CO2 fósil y de usos del suelo', 'fossil and land-use CO2'), corto: t('CO2 total', 'total CO2'), agr: 'co2_fosil_suelo', panel: 'blq_co2_total', u: 'CO2', co2: true },
+  co2_fosil: { nom: t('CO2 fósil', 'fossil CO2'), corto: t('CO2 fósil', 'fossil CO2'), agr: 'co2_fosil', panel: 'co2_fosil', u: 'CO2', co2: true },
+  gei: { nom: t('todos los gases (CO2e)', 'all gases (CO2e)'), corto: t('todos los gases', 'all gases'), agr: 'gei_co2e', panel: 'co2e_total', u: 'CO2e', co2: false },
+};
+const ESC_X0 = 1950, ESC_N = 10, ESC_LARGO = 1950, ESC_TRAMO = 30;
+const ESC_COL = { hist: '#15181e', proy: '#ee5a24', meta: '#2d6ab0', zona: '#fbeee6' };
+const pctE = (x) => (x == null || !Number.isFinite(x) ? '—' : pct(x * 100));
+const gradosTxt = (mt) => `${t(mt.replace('.', ','), mt)} °C`;
+let ESC = null;
+async function datosEsc() {
+  if (!ESC) {
+    const [pob] = await Promise.all([cargar('escenarios.json').catch(() => null), ...Object.values(ESC_MET).map((m) => agrEsp(m.agr)),
+      cargarPaneles(['pib_total', 'pob', 'pib_pc', ...Object.values(ESC_MET).map((m) => m.panel)])]);
+    ESC = { pob, idx: new Map((pob?.iso || []).map((i, k) => [i, k])), pib: new Map(), proy: new Map() };
+  }
+  return ESC;
+}
+// población: la de escenarios.json (base de población, 2020-2100, con la proyección media de la ONU) y, antes, la del panel
+function pobEsc(iso, y) {
+  const q = ESC?.pob;
+  if (q && y >= q.y0 && y <= q.y1) { const fila = iso === 'WLD' ? q.mundo.v : q.v[ESC.idx.get(iso)]; return fila ? fila[y - q.y0] : null; }
+  return iso === 'WLD' ? null : val('pob', iso, y)[0];
+}
+// ¿esa población es ya la proyección de la ONU? (la marca de la base, tal cual)
+function esProy(iso, y) {
+  const q = ESC?.pob; if (!q || y < q.y0 || y > q.y1) return false;
+  if (!ESC.proy.has(iso)) { const r = iso === 'WLD' ? q.mundo.proy : q.proy[ESC.idx.get(iso)]; ESC.proy.set(iso, r ? desRLE(r, q.y1 - q.y0 + 1) : []); }
+  return ESC.proy.get(iso)[y - q.y0] === 1;
+}
+// PIB y población del mundo: suma de los países con las dos cifras ese año (para la intensidad y el PIB por habitante)
+function pibMundo(y) {
+  if (!ESC.pib.has(y)) {
+    let g = 0, p = 0, n = 0;
+    for (const iso of P.pib_total?.p.iso || []) { const a = val('pib_total', iso, y)[0], b = val('pob', iso, y)[0]; if (a > 0 && b > 0) { g += a; p += b; n++; } }
+    ESC.pib.set(y, n ? { g, p, n } : null);
+  }
+  return ESC.pib.get(y);
+}
+function normEsc() {
+  if (E.eamb !== 'WLD' && !E.p.includes(E.eamb)) E.eamb = 'WLD';
+  const ok = ESC_MET[E.emet].co2 ? METAS : Object.keys(AR6);
+  if (!ok.includes(E.eob)) E.eob = ESC_MET[E.emet].co2 ? '2.0' : 'c3';
+}
+// el ámbito: el mundo (CO2: total mundial de la base, con sus estimaciones de hueco y los búnkeres; todos los gases: ese
+// total es un rango por el metano, así que va la suma de los países con cifra, solo donde cubren el 99 % de la población)
+// o un país (su serie del panel)
+function ambitoEsc() {
+  if (!ESC) return null;
+  normEsc();
+  const M = ESC_MET[E.emet], iso = E.eamb;
+  if (iso === 'WLD') {
+    const A = AGR_ESP[M.agr]; if (!A) return null;
+    const k = A.agr.indexOf('mundo|World'), vals = M.co2 ? A.mundo_base?.v : A.tot[k], cob = A.cob[k];
+    if (!vals) return null;
+    const Ef = (y) => { const j = y - A.y0, v = vals[j]; return v == null || (!M.co2 && !(cob[j] >= 99)) ? null : v; };
+    return { iso, M, nom: t('el mundo', 'the world'), de: t('del mundo', 'the world\'s'), E: Ef, pib: (y) => pibMundo(y)?.g ?? null, pibpc: (y) => { const q = pibMundo(y); return q ? q.g / q.p : null; },
+      pob: (y) => pobEsc('WLD', y), y0: A.y0, y1: A.y1, div: 1000, u: `Gt ${M.u}` };
+  }
+  const q = P[M.panel]; if (!q) return null;
+  return { iso, M, nom: nombre(porIso.get(iso)), de: t(`de ${nombre(porIso.get(iso))}`, `${nombre(porIso.get(iso))}'s`), E: (y) => val(M.panel, iso, y)[0], pib: (y) => val('pib_total', iso, y)[0], pibpc: (y) => val('pib_pc', iso, y)[0],
+    pob: (y) => pobEsc(iso, y), y0: q.p.y0, y1: q.p.y1, div: 1, u: `Mt ${M.u}` };
+}
+// año de partida: el último con cifra de emisiones y de población (desde 2000)
+function partidaEsc(A) {
+  for (let y = Math.min(A.y1, 2024); y >= 2000; y--) { const e = A.E(y); if (e != null && A.pob(y) > 0) return { yb: y, Eb: e }; }
+  return null;
+}
+const intensidadEsc = (A) => (y) => { const e = A.E(y), g = A.pib(y); return e > 0 && g > 0 ? e / g : null; };
+// tasas de referencia: medias anuales compuestas de las series del proyecto (cuenta de la web) y la del artículo (publicada)
+function refsEsc(A, yb) {
+  const I = intensidadEsc(A), pc = A.pibpc, a = yb - ESC_N;
+  let desde = Math.max(1850, A.y0); while (desde < yb && I(desde) == null) desde++;
+  const mejor = mejorTramo(I, desde, yb, ESC_TRAMO);
+  return {
+    desde, mejor, dec: [tasaMedia(pc(a), pc(yb), ESC_N), tasaMedia(I(a), I(yb), ESC_N)],
+    g: [['dec', tasaMedia(pc(a), pc(yb), ESC_N), t(`como en ${a}–${yb}`, `as in ${a}–${yb}`)],
+      ['lar', tasaMedia(pc(ESC_LARGO), pc(yb), yb - ESC_LARGO), t(`como en ${ESC_LARGO}–${yb}`, `as in ${ESC_LARGO}–${yb}`)],
+      ['cero', 0, t('sin crecimiento', 'no growth')]],
+    r: [['dec', tasaMedia(I(a), I(yb), ESC_N), t(`como en ${a}–${yb}`, `as in ${a}–${yb}`)],
+      ['mejor', mejor?.r ?? null, mejor ? t(`su mejor tramo de 30 años (${mejor.a}–${mejor.b})`, `its best 30-year span (${mejor.a}–${mejor.b})`) : ''],
+      ['gec', GEC.requerida / 100, t('la que pide el artículo para 2 °C con el PIB de la OCDE', 'the one the paper requires for 2 °C with OECD GDP')],
+      ['cero', 0, t('sin mejora', 'no improvement')]],
+  };
+}
+// las palancas: las que eligió el lector o, sin tocar, las de la última década del ámbito; la población, un cambio anual
+// sobre la senda de la base (0 por defecto: la proyección de la ONU tal cual)
+function palancasEsc() {
+  const A = ambitoEsc(), pa = A && partidaEsc(A), R = pa ? refsEsc(A, pa.yb) : null;
+  return { g: E.eg != null ? E.eg / 100 : R?.g[0][1] ?? 0, r: E.er != null ? E.er / 100 : R?.r[0][1] ?? 0, d: (E.ep || 0) / 100, A, pa, R };
+}
+// las cuatro palancas de encima de la gráfica: clave, rótulo, mínimo, máximo y paso (en % al año; el horizonte, en años)
+const PALANCAS_ESC = [
+  ['eg', t('Crecimiento', 'Growth'), -3, 5, 0.05],
+  ['er', t('Tecnología', 'Technology'), -15, 3, 0.05],
+  ['ep', t('Población', 'Population'), -1.5, 1.5, 0.05],
+  ['ehz', t('Hasta', 'Up to'), 2030, 2100, 1],
+];
+const valPalEsc = (k, v) => (k === 'ehz' ? String(v) : `${pctE(v / 100)} ${t('al año', 'a year')}`);
+function ayudaPalEsc(k, v) {
+  if (k === 'eg') return t('PIB por habitante, cada año', 'GDP per person, every year');
+  if (k === 'er') return t('intensidad de carbono del PIB; negativo, mejora', 'carbon intensity of GDP; negative, improvement');
+  if (k === 'ep') {
+    if (E.epo === 'fija') return +v ? t('cambio anual desde la población de partida', 'annual change from the starting population') : t('0: población fija en la de partida', '0: population fixed at the starting level');
+    return +v ? t('sobre la proyección media de la ONU', 'on top of the UN medium projection') : t('0: la proyección media de la ONU, tal cual', '0: the UN medium projection, as is');
+  }
+  return t(`lo emitido se suma desde ${RCB_DESDE}`, `emissions are summed from ${RCB_DESDE}`);
+}
+const nomCat = (k) => k.toUpperCase();
+const limCat = (q) => t(`${q.lim} °C (${q.prob} %)`, `${q.lim} °C (${q.prob} %)`);
+function opcEsc(paso) {
+  normEsc();
+  const M = ESC_MET[E.emet], { g, r, pa, R } = palancasEsc();
+  const pres = (k, lista, sel) => `<div class="presets sc-pre" data-g="${k}">${lista.filter((q) => q[1] != null).map(([, x, l]) => `<button type="button" data-v="${(x * 100).toFixed(2)}" aria-pressed="${Math.abs(sel - x) < 1e-4}"><b>${pctE(x)} ${t('al año', 'a year')}</b><small>${l}</small></button>`).join('')}</div>`;
+  let h = paso(t('Ámbito', 'Scope')) + grupo('eamb', [['WLD', t('Mundo', 'World')], ...E.p.map((i) => [i, nombre(porIso.get(i))])], E.eamb);
+  h += paso(t('Emisiones', 'Emissions'), 'esc:pres') + grupo('emet', Object.entries(ESC_MET).map(([k, m]) => [k, m.corto]), E.emet)
+    + `<p class="nota">${E.emet === 'co2' ? t('Fósil y de usos del suelo: el CO2 que cuentan los presupuestos de carbono.', 'Fossil and land use: the CO2 counted by carbon budgets.')
+      : E.emet === 'co2_fosil' ? t('Solo el fósil: los presupuestos cuentan también el CO2 del suelo, así que con él solo se agotan más tarde de lo que se agotarían.', 'Fossil only: budgets also count land-use CO2, so with fossil CO2 alone they run out later than they would.')
+        : t('Todos los gases no tienen presupuesto de carbono: se comparan con las categorías de 2050 del IPCC (tabla SPM.2).', 'All gases have no carbon budget: they are compared with the IPCC 2050 categories (Table SPM.2).')}</p>`;
+  h += `<p class="nota">${t('Las cuatro palancas están encima de la gráfica; estos botones son atajos.', 'The four levers are above the chart; these buttons are shortcuts.')}</p>`;
+  h += paso(t('Crecimiento: atajos', 'Growth: shortcuts'), 'esc:met') + (R ? pres('eg', R.g, g) : '');
+  h += paso(t('Tecnología: atajos', 'Technology: shortcuts'), 'esc:met') + (R ? pres('er', R.r, r) : '');
+  h += paso(t('Población', 'Population'), 'esc:pob') + grupo('epo', [['onu', t('proyección media de la ONU (base de población)', 'UN medium projection (population dataset)')], ['fija', t(`fija en la de ${pa?.yb ?? 2024}`, `fixed at its ${pa?.yb ?? 2024} level`)]], E.epo)
+    + grupo('ep-atajo', [['0', t('palanca a 0: la senda tal cual', 'lever at 0: the path as is')]], String(+E.ep || 0), 'ep');
+  h += paso(t('Hasta: atajos', 'Up to: shortcuts')) + grupo('ehz-atajos', [['2050', '2050'], ['2100', '2100']], String(+E.ehz), 'ehz');
+  if (M.co2) {
+    h += paso(t('Presupuestos de carbono', 'Carbon budgets'), 'esc:pres') + `<div class="an-sub"><span>${t('probabilidad de no pasar de esa temperatura', 'probability of staying below that temperature')}</span>${grupo('epr', PROBS.map((p) => [p, `${p} %`]), E.epr)}</div>`
+      + (E.eamb === 'WLD' ? `<div class="an-sub"><span>${t('¿qué haría falta para no pasar de…?', 'what would it take to stay below…?')}</span>${grupo('eob', METAS.map((mt) => [mt, gradosTxt(mt)]), E.eob)}</div>` : '')
+      + `<p class="nota">${t('Forster y otros (2025), desde el comienzo de 2025.', 'Forster et al. (2025), from the beginning of 2025.')} ${btnTxt('esc:pres', t('¿De dónde salen?', 'Where do they come from?'))}</p>`;
+  } else if (E.eamb === 'WLD') {
+    h += paso(t('Categorías del IPCC para 2050', 'IPCC categories for 2050'), 'esc:pres') + `<div class="an-sub"><span>${t('¿qué haría falta para llegar a 2050 con…?', 'what would it take to reach 2050 with…?')}</span>${grupo('eob', Object.entries(AR6).map(([k, q]) => [k, `${nomCat(k)} · ${limCat(q)}: ${q.e} Gt`]), E.eob)}</div>`
+      + `<p class="nota">${t('Medianas de la tabla SPM.2 del IPCC (Grupo III); su temperatura es la de 2100.', 'Medians from IPCC Table SPM.2 (Working Group III); their temperature is that of 2100.')} ${btnTxt('esc:pres', t('¿De dónde salen?', 'Where do they come from?'))}</p>`;
+  }
+  h += `<p class="nota">${btnTxt('esc:met', t('Metodología de los escenarios', 'Scenario methodology'))}</p>`;
+  return h;
+}
+const metasEsc = () => METAS.map((mt) => ({ mt, gt: presupuesto(mt, E.epr) }));
+async function escenarios() {
+  await datosEsc();
+  const M = ESC_MET[E.emet], { g, r, d, A, pa, R } = palancasEsc(), H = Math.max(2030, Math.min(2100, Math.round(+E.ehz) || 2050));
+  if (!A || !ESC.pob) { CSV = []; return vacio(t('Sin datos para los escenarios', 'No data for the scenarios'), t('Esta construcción no trae las emisiones o la población que hacen falta.', 'This build lacks the emissions or the population needed.')); }
+  titulo(t(`¿Y si…? <b>${mayus(M.nom)}</b> ${A.de} hasta ${H} con el PIB por habitante a <b>${pctE(g)}</b> y la intensidad a <b>${pctE(r)}</b> al año`,
+    `What if…? <b>${mayus(M.nom)}</b> of ${A.nom} to ${H} with GDP per person at <b>${pctE(g)}</b> and intensity at <b>${pctE(r)}</b> a year`));
+  if (!pa) { CSV = []; return vacio(t(`${mayus(A.nom)} no tiene cifra reciente de ${M.nom}`, `${mayus(A.nom)} has no recent figure for ${M.nom}`), t('Elige otras emisiones u otro ámbito.', 'Choose other emissions or another scope.')); }
+  if (!(pa.Eb > 0)) { CSV = []; return vacio(t(`Las emisiones netas de ${A.nom} en ${pa.yb} no son positivas`, `${mayus(A.nom)}'s net emissions in ${pa.yb} are not positive`), t('Con emisiones netas negativas o nulas la cuenta (población × riqueza × intensidad) no vale: prueba con el CO2 fósil.', 'With negative or zero net emissions the identity (population × affluence × intensity) does not work: try fossil CO2.')); }
+  // población: la senda de la base (ONU o fija) movida por la palanca
+  const Pb = A.pob(pa.yb), baseP = E.epo === 'fija' ? () => Pb : (y) => A.pob(y), popRel = poblacionRel(baseP, pa.yb, d);
+  const o = { Eb: pa.Eb, yb: pa.yb, popRel, g, r, hasta: H };
+  const tray = proyectar(o), fin = tray[tray.length - 1] || { y: pa.yb, v: pa.Eb };
+  const mundo = A.iso === 'WLD', div = A.div, dU = mundo ? 1 : 0;
+  const cum = acumuladoGt(tray, RCB_DESDE, H);
+  const metas = M.co2 ? metasEsc().map((q) => ({ ...q, y: anioAgota(tray, q.gt) })) : [];
+  const v2050 = tray.find((q) => q.y === AR6_ANIO)?.v;
+  // CSV: historia de la base y escenario, con la población de la base y la del escenario
+  const hist = []; for (let y = Math.max(ESC_X0, A.y0); y <= pa.yb; y++) hist.push({ y, v: A.E(y) });
+  let acc = 0;
+  const amb = mundo ? 'Mundo' : A.nom;
+  CSV = [...hist.map((q) => ({ ambito: amb, emisiones: M.corto, anio: q.y, serie: t('dato de la base', 'dataset figure'), valor_mt: q.v, poblacion_base: A.pob(q.y), poblacion_proyeccion_onu: esProy(A.iso, q.y) ? t('sí', 'yes') : t('no', 'no') })),
+    ...tray.map((q) => { if (q.y >= RCB_DESDE) acc += q.v / 1000; return { ambito: amb, emisiones: M.corto, anio: q.y, serie: t('escenario (cuenta de la web)', 'scenario (web calculation)'), valor_mt: q.v,
+      poblacion_base: E.epo === 'fija' ? Pb : A.pob(q.y), poblacion_proyeccion_onu: E.epo === 'fija' ? t('fija', 'fixed') : esProy(A.iso, q.y) ? t('sí', 'yes') : t('no', 'no'), poblacion_escenario: Pb * q.p,
+      acumulado_desde_2025_gt: q.y >= RCB_DESDE ? acc : null, crecimiento_pib_pc_pct: g * 100, cambio_intensidad_pct: r * 100, cambio_poblacion_pct: d * 100 }; })];
+  // leyenda y cita del artículo de GEC, con su ventana de corrección y novedades
+  const cats = !M.co2 && mundo && H >= AR6_ANIO;
+  const ley = `<div class="leyenda ley-centro"><span>${muestra('', ESC_COL.hist)}${t('datos de la base (CHE)', 'dataset figures (CHE)')}</span><span>${muestra('', ESC_COL.proy, '7 4')}${t('escenario: cuenta de la web con tus palancas', 'scenario: web calculation with your levers')}</span>`
+    + (cats ? `<span><svg class="mues" viewBox="0 0 14 14" style="width:14px" aria-hidden="true"><path d="M7 1L13 7L7 13L1 7Z" fill="#fff" stroke="${ESC_COL.meta}" stroke-width="2"/></svg>${t('categorías del IPCC en 2050 (mediana y percentiles 5–95, tabla SPM.2)', 'IPCC categories in 2050 (median and 5th–95th percentiles, Table SPM.2)')}</span>` : '')
+    + (M.co2 && mundo ? `<span><svg class="mues" viewBox="0 0 14 14" style="width:14px" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="#fff" stroke="${ESC_COL.meta}" stroke-width="2"/></svg>${t(`año en que se agota cada presupuesto (${E.epr} %)`, `year each budget runs out (${E.epr} %)`)}</span>` : '')
+    + '</div>'
+    + `<p class="cita-fig">${t('Escenarios en la línea de la sección 3.4 y la figura 7 de', 'Scenarios along the lines of section 3.4 and Fig. 7 of')} ${CITA_GEC()}. ${t('Aquí, con los datos de CHE y las palancas del lector, y con las categorías de 2050 del IPCC tal como las da su tabla SPM.2 (emisiones de 2050, temperaturas de 2100).', 'Here, with CHE data and the reader\'s levers, and with the IPCC 2050 categories as its Table SPM.2 gives them (2050 emissions, 2100 temperatures).')} <button type="button" class="an-nov" data-info="esc:nov" aria-haspopup="dialog">${t('Diferencias y novedades respecto al artículo', 'Differences and updates since the paper')}</button></p>`;
+  const plot = armar('', ley);
+  plot.innerHTML = `<div class="sc-split"><div class="sc-main"></div><div class="sc-lado"><h4></h4><div class="sc-lado-svg"></div><div class="sc-term"></div></div></div>`;
+  graficoEsc(plot.querySelector('.sc-main'), A, pa, tray, H, mundo ? metas.filter((q) => q.y) : [], cats);
+  ladoEsc(plot.querySelector('.sc-lado'), A, pa, { cum, metas, v2050, H, mundo });
+  // lectura
+  const dT = pctE(d), Pfin = Pb * (fin.p ?? 1);
+  const popTxt = E.epo === 'fija'
+    ? (d ? t(`la población cambiando un ${dT} al año desde la de ${pa.yb}`, `population changing ${dT} a year from its ${pa.yb} level`) : t(`la población fija en la de ${pa.yb}`, `population fixed at its ${pa.yb} level`))
+    : (d ? t(`la población de la proyección media de la ONU movida un ${dT} al año`, `population on the UN medium projection shifted by ${dT} a year`) : t('la población de la proyección media de la ONU (base de población)', 'population on the UN medium projection (population dataset)'));
+  const cifra = (v) => `${fmt(v / div, dU)} ${A.u}`;
+  let txt = `<p>${t(`Con el PIB por habitante a <b>${pctE(g)}</b> al año, la intensidad de carbono del PIB a <b>${pctE(r)}</b> al año y ${popTxt} (${fmtC(Pfin)} personas en ${fin.y}), ${M.nom} ${A.de} pasaría de ${cifra(pa.Eb)} en ${pa.yb} a <b>${cifra(fin.v)}</b> en ${fin.y}. De ${RCB_DESDE} a ${fin.y} se emitirían <b>${fmt(cum, cum < 10 ? 2 : 0)} Gt</b>.`,
+    `With GDP per person at <b>${pctE(g)}</b> a year, carbon intensity of GDP at <b>${pctE(r)}</b> a year and ${popTxt} (${fmtC(Pfin)} people in ${fin.y}), ${M.nom} of ${A.nom} would go from ${cifra(pa.Eb)} in ${pa.yb} to <b>${cifra(fin.v)}</b> in ${fin.y}. From ${RCB_DESDE} to ${fin.y}, <b>${fmt(cum, cum < 10 ? 2 : 0)} Gt</b> would be emitted.`)}</p>`;
+  if (M.co2 && mundo) {
+    txt += `<p>${t('Presupuestos de carbono restantes desde el comienzo de 2025 (Forster y otros 2025, con un', 'Remaining carbon budgets from the beginning of 2025 (Forster et al. 2025, with a')} ${E.epr} % ${t('de probabilidad', 'probability')}): ${metas.map((q) => (q.y ? t(`el de ${gradosTxt(q.mt)} (${fmt(q.gt)} Gt) se agotaría en <b>${q.y}</b>`, `the ${gradosTxt(q.mt)} one (${fmt(q.gt)} Gt) would run out in <b>${q.y}</b>`)
+      : t(`el de ${gradosTxt(q.mt)} (${fmt(q.gt)} Gt) no se agotaría antes de ${H} (se usaría el ${fmt(100 * cum / q.gt, 0)}&nbsp;%)`, `the ${gradosTxt(q.mt)} one (${fmt(q.gt)} Gt) would not run out before ${H} (${fmt(100 * cum / q.gt, 0)}&nbsp;% used)`))).join('; ')}.</p>`;
+  } else if (M.co2) {
+    txt += `<p>${t(`Lo que emitiría ${A.nom} de ${RCB_DESDE} a ${fin.y} equivale ${metas.map((q) => `al ${fmt(100 * cum / q.gt, 1)}&nbsp;% del presupuesto mundial de ${gradosTxt(q.mt)}`).join(', ')} (${E.epr} % de probabilidad; Forster y otros 2025). Los presupuestos son del mundo entero: cuánto le tocaría a cada país es otra cuestión (véase «Responsabilidad histórica»).`,
+      `What ${A.nom} would emit from ${RCB_DESDE} to ${fin.y} equals ${metas.map((q) => `${fmt(100 * cum / q.gt, 1)}&nbsp;% of the world ${gradosTxt(q.mt)} budget`).join(', ')} (${E.epr} % probability; Forster et al. 2025). Budgets are for the whole world: what each country's share should be is another question (see «Historical responsibility»).`)}</p>`;
+  } else if (mundo) {
+    const cs = Object.entries(AR6);
+    txt += `<p>${v2050 != null ? t(`En ${AR6_ANIO} serían <b>${fmt(v2050 / 1000, 1)} Gt CO2e</b>. `, `In ${AR6_ANIO} they would be <b>${fmt(v2050 / 1000, 1)} Gt CO2e</b>. `) : t(`El horizonte no llega a ${AR6_ANIO}. `, `The horizon does not reach ${AR6_ANIO}. `)}`
+      + t('En la tabla SPM.2 del IPCC (Grupo III), ', 'In IPCC Table SPM.2 (Working Group III), ')
+      + cs.map(([k, q]) => t(`las trayectorias ${nomCat(k)}, que limitan el calentamiento a ${q.lim} °C con ${q.prob} % de probabilidad, emiten en ${AR6_ANIO} una mediana de ${q.e} Gt (${q.elo}–${q.ehi}) y llegan a 2100 con ${fmt(q.t, 1)} °C`,
+        `${nomCat(k)} pathways, which limit warming to ${q.lim} °C with ${q.prob} % probability, emit a median of ${q.e} Gt (${q.elo}–${q.ehi}) in ${AR6_ANIO} and reach ${fmt(q.t, 1)} °C in 2100`)).join('; ')
+      + `. ${t('Son temperaturas de 2100, no de 2050: el IPCC no asigna una temperatura de 2050 a un nivel de emisiones de 2050.', 'These are 2100 temperatures, not 2050 ones: the IPCC does not assign a 2050 temperature to a 2050 emissions level.')}</p>`;
+  }
+  if (M.co2) {
+    const w = calentamiento(cum);
+    txt += `<p>${t(`Con la respuesta del clima al CO2 acumulado del IPCC (0,45 °C por cada 1000 Gt), ese CO2 añadiría <b>+${fmt(w.c, 2)} °C</b> (de ${fmt(w.lo, 2)} a ${fmt(w.hi, 2)}) ${mundo ? `a los ${fmt(T2024.c, 2)} °C de calentamiento causado por el ser humano en 2024 (Forster y otros 2025)` : 'al calentamiento mundial'}. Solo cuenta el CO2: el metano y los demás gases calientan más, y por eso los presupuestos, que ya lo descuentan, se agotan antes de que esta cuenta llegue a esas temperaturas.`,
+      `With the IPCC climate response to cumulative CO2 (0.45 °C per 1000 Gt), that CO2 would add <b>+${fmt(w.c, 2)} °C</b> (${fmt(w.lo, 2)} to ${fmt(w.hi, 2)}) ${mundo ? `to the ${fmt(T2024.c, 2)} °C of human-induced warming in 2024 (Forster et al. 2025)` : 'to global warming'}. Only CO2 counts here: methane and other gases add warming, which is why budgets, which already discount it, run out before this calculation reaches those temperatures.`)}</p>`;
+  }
+  // cálculo inverso: la tasa de una palanca que, con las demás fijas, cumple la meta elegida
+  if (mundo) {
+    let rN, gN, meta;
+    if (M.co2) {
+      const gt = presupuesto(E.eob, E.epr); meta = t(`no pasar de ${fmt(gt)} Gt de ${RCB_DESDE} a ${H} (presupuesto de ${gradosTxt(E.eob)}, ${E.epr} %)`, `not exceed ${fmt(gt)} Gt from ${RCB_DESDE} to ${H} (${gradosTxt(E.eob)} budget, ${E.epr} %)`);
+      rN = resolver('r', o, gt); gN = resolver('g', o, gt);
+    } else {
+      const q = AR6[E.eob], nv = q.e * 1000;
+      meta = t(`llegar a ${AR6_ANIO} con ${q.e} Gt CO2e (mediana de ${nomCat(E.eob)}, ${q.lim} °C con ${q.prob} %)`, `reach ${AR6_ANIO} with ${q.e} Gt CO2e (${nomCat(E.eob)} median, ${q.lim} °C with ${q.prob} %)`);
+      rN = resolverNivel('r', o, AR6_ANIO, nv); gN = resolverNivel('g', o, AR6_ANIO, nv);
+    }
+    const fuera = (x, lim) => (x == null ? t(`ni con ${pctE(lim)} al año`, `not even with ${pctE(lim)} a year`) : `<b>${pctE(x)}</b> ${t('al año', 'a year')}`);
+    txt += `<p>${t(`Para ${meta}, con este crecimiento y esta población la intensidad tendría que cambiar ${fuera(rN, SOLVER.R[0])}; con esta intensidad, el PIB por habitante tendría que cambiar ${fuera(gN, SOLVER.G[0])}.`,
+      `To ${meta}, with this growth and this population intensity would have to change ${fuera(rN, SOLVER.R[0])}; with this intensity, GDP per person would have to change ${fuera(gN, SOLVER.G[0])}.`)}</p>`;
+  }
+  if (R.mejor) txt += `<p>${t(`En los datos de CHE, la intensidad de carbono del PIB ${A.de} (${M.nom}) bajó como mucho un <b>${pctE(R.mejor.r)}</b> al año en 30 años seguidos (${R.mejor.a}–${R.mejor.b}); en ${pa.yb - ESC_N}–${pa.yb}, ${pctE(R.dec[1])}.${mundo ? ` El artículo da ${pctE(GEC.mejor30 / 100)} como mejor ritmo mundial en 30 años con todos los gases, y ${pctE(GEC.requerida / 100)} como lo que haría falta para 2 °C con el crecimiento de la OCDE.` : ''}`,
+    `In CHE data, the carbon intensity of ${A.de} GDP (${M.nom}) fell at most <b>${pctE(R.mejor.r)}</b> a year over 30 consecutive years (${R.mejor.a}–${R.mejor.b}); in ${pa.yb - ESC_N}–${pa.yb}, ${pctE(R.dec[1])}.${mundo ? ` The paper gives ${pctE(GEC.mejor30 / 100)} as the best global 30-year pace with all gases, and ${pctE(GEC.requerida / 100)} as what 2 °C would require with OECD growth.` : ''}`)}</p>`;
+  leer(txt, t(`<b>La línea naranja es una cuenta de la web con tus palancas, no una proyección del proyecto ni de nadie.</b> Parte de la última cifra de la base (${pa.yb}) y mantiene las tasas constantes; la población parte de la proyección media de la ONU que da la base de población. Presupuestos de Forster y otros (2025), respuesta del clima al CO2 del IPCC AR6 y, para todos los gases, las categorías de la tabla SPM.2 del IPCC, tal como las da. No hay incertidumbre de los datos ni otros gases en el termómetro. `,
+    `<b>The orange line is a web calculation with your levers, not a projection by the project or anyone else.</b> It starts from the dataset's last figure (${pa.yb}) and keeps rates constant; population starts from the UN medium projection given by the population dataset. Budgets from Forster et al. (2025), climate response to CO2 from IPCC AR6 and, for all gases, the categories of IPCC Table SPM.2, as it gives them. No data uncertainty and no other gases in the thermometer. `)
+    + btnTxt('esc:met', t('Metodología de los escenarios', 'Scenario methodology')));
+}
+// la gráfica: historia de la base (negro) y escenario (naranja, en la zona sombreada), con los años en que se agota cada
+// presupuesto (mundo, CO2) o las categorías de 2050 del IPCC (mundo, todos los gases)
+function graficoEsc(cont, A, pa, tray, H, hitos, cats) {
+  const { svg, W, H: alto } = svgEn(cont);
+  const div = A.div, x0 = Math.max(ESC_X0, A.y0), dU = div > 1 ? 1 : 0;
+  const hist = []; for (let y = x0; y <= pa.yb; y++) { const v = A.E(y); hist.push({ y, v: v == null ? null : v / div }); }
+  const proy = [{ y: pa.yb, v: pa.Eb / div }, ...tray.map((q) => ({ y: q.y, v: q.v / div }))];
+  const refs = cats ? Object.entries(AR6) : [];
+  const vals = [...hist, ...proy].map((q) => q.v).filter((v) => v != null).concat(refs.map(([, q]) => q.ehi));
+  const lw = Math.max(2.2, F.fe / 5), ult = proy[proy.length - 1], etqFin = fmt(ult.v, dU);
+  const m = { t: Math.round(F.fe * 2.2), b: Math.round(F.fe * 2.3), r: Math.ceil(anchoTxt(etqFin, F.fl, 'slab', 700)) + Math.round(F.fe * 1.2), l: 40 };
+  const y = d3.scaleLinear([Math.min(0, d3.min(vals)), (d3.max(vals) || 1) * 1.06], [alto - m.b, m.t]).nice();
+  const my = marcas(y, false, alto - m.t - m.b, false);
+  m.l = Math.max(margenIzq(my), Math.ceil(anchoTxt('0000', F.fe) / 2) + 6);
+  const x = d3.scaleLinear([x0, H], [m.l, W - m.r]);
+  svg.append('rect').attr('x', x(pa.yb)).attr('y', m.t).attr('width', Math.max(0, x(H) - x(pa.yb))).attr('height', alto - m.t - m.b).attr('fill', ESC_COL.zona);
+  rejillaY(svg, y, my, m, W);
+  ejeAnios(svg, x, alto - m.b, x0, H);
+  svg.append('text').attr('class', 'rotulo').attr('x', m.l + 4).attr('y', m.t - Math.round(F.fe * 0.7)).text(`${A.u} ${t('al año', 'a year')}`);
+  const zt = (xx, anc, txt) => svg.append('text').attr('class', 'sc-zona').attr('x', xx).attr('y', m.t + F.fe * 1.15).attr('text-anchor', anc).text(txt);
+  zt(x(pa.yb) + 6, 'start', recorta(t('cuenta de la web', 'web calculation'), F.fe, Math.max(30, x(H) - x(pa.yb) - 10), 'txt', 700));
+  if (x(pa.yb) - m.l > anchoTxt(t('datos de la base', 'dataset figures'), F.fe, 'txt', 700) + 20) zt(x(pa.yb) - 6, 'end', t('datos de la base', 'dataset figures'));
+  if (y.domain()[0] < 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#15181e').attr('stroke-width', 1);
+  const linea = d3.line().defined((q) => q.v != null).x((q) => x(q.y)).y((q) => y(q.v));
+  svg.append('path').datum(hist).attr('d', linea).attr('fill', 'none').attr('stroke', ESC_COL.hist).attr('stroke-width', lw).attr('stroke-linejoin', 'round');
+  svg.append('path').datum(proy).attr('d', linea).attr('fill', 'none').attr('stroke', ESC_COL.proy).attr('stroke-width', lw).attr('stroke-linejoin', 'round').attr('stroke-dasharray', `${(lw * 2.4).toFixed(1)} ${(lw * 1.3).toFixed(1)}`);
+  // años en que se agota cada presupuesto: un aro sobre la línea, una guía punteada hasta abajo y el rótulo encima del eje de
+  // años; si dos rótulos se pisarían, el segundo una fila más arriba
+  let prevX = -1e9, prevW = 0, fila = 0;
+  hitos.forEach((q) => {
+    const p = proy.find((z) => z.y === q.y); if (!p) return;
+    const cx = x(p.y), cy = y(p.v), txt = `${gradosTxt(q.mt)} · ${q.y}`, w = anchoTxt(txt, F.fe, 'txt', 700) + 8;
+    fila = cx - prevX < (w + prevW) / 2 ? fila + 1 : 0; prevX = cx; prevW = w;
+    const ty = alto - m.b - F.fe * (0.8 + 1.35 * fila), anc = cx + w / 2 > W - 2 ? 'end' : 'middle';
+    svg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', cy + lw * 1.6).attr('y2', ty - F.fe * 0.9).attr('stroke', ESC_COL.meta).attr('stroke-width', 1).attr('stroke-dasharray', '2 3');
+    svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', lw * 1.6).attr('fill', '#fff').attr('stroke', ESC_COL.meta).attr('stroke-width', lw * 0.8);
+    svg.append('text').attr('class', 'sc-hito').attr('x', anc === 'end' ? cx + 4 : cx).attr('y', ty).attr('text-anchor', anc).text(txt);
+  });
+  // categorías del IPCC en 2050: la mediana (rombo) y los percentiles 5–95 (raya), con su temperatura de 2100
+  refs.forEach(([k, q], i) => {
+    const cx = x(AR6_ANIO) + (i - 1) * 5;
+    svg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', y(q.elo)).attr('y2', y(q.ehi)).attr('stroke', ESC_COL.meta).attr('stroke-width', 1.5);
+    svg.append('path').attr('d', 'M0,-6L6,0L0,6L-6,0Z').attr('transform', `translate(${cx},${y(q.e)})`).attr('fill', '#fff').attr('stroke', ESC_COL.meta).attr('stroke-width', 2);
+    // rótulo corto junto al rombo (la categoría, su límite y su temperatura de 2100 van al lado, en el panel)
+    svg.append('text').attr('class', 'sc-hito').attr('x', x(AR6_ANIO) - 12).attr('y', y(q.e)).attr('dy', '0.35em').attr('text-anchor', 'end').text(`${nomCat(k)} · ${q.e}`);
+  });
+  svg.append('text').attr('class', 'etq-fin').attr('x', x(H) + 6).attr('y', y(ult.v)).attr('dy', '0.35em').attr('fill', ESC_COL.proy).text(etqFin);
+  const regla = svg.append('line').attr('y1', m.t).attr('y2', alto - m.b).attr('stroke', '#15181e').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(1, W - m.l - m.r)).attr('height', Math.max(1, alto - m.t - m.b)).attr('fill', 'transparent')
+    .on('mousemove', (ev) => {
+      const yr = Math.max(x0, Math.min(H, Math.round(x.invert(d3.pointer(ev)[0]))));
+      regla.attr('x1', x(yr)).attr('x2', x(yr)).style('display', null);
+      const enProy = yr > pa.yb, p = enProy ? proy.find((z) => z.y === yr) : hist.find((z) => z.y === yr), tr = enProy ? tray.find((z) => z.y === yr) : null;
+      const cumY = enProy && yr >= RCB_DESDE ? acumuladoGt(tray, RCB_DESDE, yr) : null;
+      tip(`<b>${yr}</b> · ${enProy ? t('escenario (cuenta de la web)', 'scenario (web calculation)') : t('dato de la base', 'dataset figure')}<br>${A.M.corto}: <span class="t-num">${p?.v != null ? fmt(p.v, dU) : '—'}</span> ${A.u}`
+        + (cumY != null ? `<br>${t(`acumulado desde ${RCB_DESDE}`, `cumulative since ${RCB_DESDE}`)}: <span class="t-num">${fmt(cumY, cumY < 10 ? 2 : 0)}</span> Gt` : '')
+        + (tr ? `<br>${t('población del escenario', 'scenario population')}: <span class="t-num">${fmtC(A.pob(pa.yb) * tr.p)}</span>${E.epo !== 'fija' && !E.ep && esProy(A.iso, yr) ? ` <span class="t-est">${t('proyección de la ONU', 'UN projection')}</span>` : ''}` : ''), ev);
+    })
+    .on('mouseleave', () => { regla.style('display', 'none'); tip(null); });
+}
+// al lado: lo emitido de 2025 al horizonte frente a los presupuestos (CO2) o las emisiones de 2050 frente a las categorías del
+// IPCC (todos los gases), y el termómetro TCRE debajo
+function ladoEsc(lado, A, pa, { cum, metas, v2050, H, mundo }) {
+  const M = A.M, cont = lado.querySelector('.sc-lado-svg'), h4 = lado.querySelector('h4'), term = lado.querySelector('.sc-term');
+  let filas, valor, etqValor;
+  if (M.co2) {
+    h4.textContent = t(`Lo emitido de ${RCB_DESDE} a ${H} y los presupuestos (${E.epr} %)`, `Emitted ${RCB_DESDE}–${H} and the budgets (${E.epr} %)`);
+    valor = cum; etqValor = `${fmt(cum, cum < 10 ? 2 : 0)} Gt`;
+    filas = metas.map((q) => ({ v: q.gt, l1: `${gradosTxt(q.mt)}: ${fmt(q.gt)} Gt`, l2: mundo ? (q.y ? t(`se agota en ${q.y}`, `runs out in ${q.y}`) : t(`queda en ${H}`, `left in ${H}`)) : t(`usa el ${fmt(100 * cum / q.gt, 1)} %`, `uses ${fmt(100 * cum / q.gt, 1)} %`) }));
+    const w = calentamiento(cum);
+    term.innerHTML = `<b>+${fmt(w.c, 2)} °C</b> <small>(${fmt(w.lo, 2)}–${fmt(w.hi, 2)})</small><span>${t(`por el CO2 de ${RCB_DESDE} a ${H}${mundo ? `, sobre ${fmt(T2024.c, 2)} °C en 2024` : ''}`, `from the CO2 of ${RCB_DESDE}–${H}${mundo ? `, on top of ${fmt(T2024.c, 2)} °C in 2024` : ''}`)}</span>`;
+  } else if (mundo && v2050 != null) {
+    h4.textContent = t(`Emisiones de ${AR6_ANIO} y las categorías del IPCC`, `${AR6_ANIO} emissions and the IPCC categories`);
+    valor = v2050 / 1000; etqValor = `${fmt(valor, 1)} Gt`;
+    filas = Object.entries(AR6).map(([k, q]) => ({ v: q.e, l1: `${nomCat(k)} · ${limCat(q)}: ${q.e} Gt`, l2: t(`${fmt(q.t, 1)} °C en 2100 · ${valor > q.e ? '+' : ''}${fmt(100 * (valor / q.e - 1), 0)} %`, `${fmt(q.t, 1)} °C in 2100 · ${valor > q.e ? '+' : ''}${fmt(100 * (valor / q.e - 1), 0)} %`) }));
+    term.innerHTML = `<span>${t('Sin termómetro: la respuesta del clima al CO2 acumulado solo vale para el CO2. La temperatura de cada categoría es la de 2100.', 'No thermometer: the climate response to cumulative CO2 applies to CO2 only. Each category\'s temperature is that of 2100.')}</span>`;
+  } else {
+    h4.textContent = t('Sin referencias', 'No references');
+    term.innerHTML = `<span>${mundo ? t(`Las categorías del IPCC son de ${AR6_ANIO}: lleva el horizonte a ${AR6_ANIO} o más.`, `The IPCC categories are for ${AR6_ANIO}: move the horizon to ${AR6_ANIO} or later.`)
+      : t(`Las categorías del IPCC son del mundo entero; para ${A.nom} se ve solo su trayectoria.`, `The IPCC categories are for the whole world; for ${A.nom} only its path is shown.`)}</span>`;
+    return;
+  }
+  const { svg, W, H: alto } = svgEn(cont);
+  const top = Math.max(valor, d3.max(filas, (f) => f.v)) * 1.08;
+  const m = { t: Math.round(F.fe * 1.4), b: Math.round(F.fe * 0.6), l: 4 };
+  const bw = Math.max(26, Math.min(56, W * 0.24)), xT = m.l + bw + 10;
+  const ys = d3.scaleLinear([0, top], [alto - m.b, m.t]);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', bw).attr('height', alto - m.t - m.b).attr('fill', '#f3efe6');
+  svg.append('rect').attr('x', m.l).attr('y', ys(valor)).attr('width', bw).attr('height', Math.max(1, ys(0) - ys(valor))).attr('fill', ESC_COL.proy);
+  // la cifra encima de la barra; si ahí pisa la raya de un presupuesto y la barra es alta, dentro de ella, en blanco
+  const dentro = ys(0) - ys(valor) > F.fe * 2 && filas.some((f) => Math.abs(ys(f.v) - (ys(valor) - 5 - F.fe * 0.4)) < F.fe * 1.1);
+  svg.append('text').attr('class', dentro ? 'sc-hito sc-dentro' : 'sc-hito').attr('x', m.l + bw / 2).attr('y', dentro ? ys(valor) + F.fe * 1.15 : Math.max(F.fe, ys(valor) - 5)).attr('text-anchor', 'middle').text(etqValor);
+  // rótulos de los presupuestos o las categorías, sin pisarse (dos líneas cada uno)
+  const alto2 = F.fe * 2.4; let prev = Infinity;
+  [...filas].sort((a, b) => a.v - b.v).forEach((f) => {
+    const yy = ys(f.v); let ty = Math.min(yy, prev - alto2); prev = ty;
+    svg.append('line').attr('x1', m.l - 2).attr('x2', m.l + bw + 4).attr('y1', yy).attr('y2', yy).attr('stroke', ESC_COL.meta).attr('stroke-width', 2);
+    if (Math.abs(ty - yy) > 2) svg.append('line').attr('x1', m.l + bw + 4).attr('x2', xT - 2).attr('y1', yy).attr('y2', ty).attr('stroke', ESC_COL.meta).attr('stroke-width', 1);
+    ty = Math.max(F.fe, ty);
+    svg.append('text').attr('class', 'sc-rot').attr('x', xT).attr('y', ty).attr('dy', '0.35em').text(recorta(f.l1, F.fe, W - xT - 2, 'txt', 700));
+    svg.append('text').attr('class', 'sc-rot gris').attr('x', xT).attr('y', ty + F.fe * 1.15).attr('dy', '0.35em').text(recorta(f.l2, F.fe, W - xT - 2, 'txt', 500));
+  });
+}
+// ───────── metodología de los escenarios (Juan, 3-dic-2026: «aquí hacerlo bien y explicar la metodología») ─────────
+const secEsc = (h, cuerpo) => `<section class="v-sec"><h3>${h}</h3>${cuerpo}</section>`;
+function infoEscMet() {
+  const { pa, R } = palancasEsc(), yb = pa?.yb ?? t('partida', 'start');
+  const cats = Object.entries(AR6).map(([k, q]) => `${nomCat(k)} (${limCat(q)}): ${q.e} [${q.elo}–${q.ehi}] Gt → ${fmt(q.t, 1)} °C`).join('; ');
+  ventana(t('Metodología de los escenarios', 'Scenario methodology'),
+    secEsc(t('1. Qué es dato de CHE y qué es cuenta de la web', '1. What is CHE data and what is a web calculation'),
+      `<ul><li><b>${t('Datos', 'Data')}</b>: ${t('la línea negra (emisiones de la base de emisiones de CHE: el total mundial de la base para el CO2; la suma de los países con cifra para todos los gases; la serie del país), el PIB y la población históricos de las bases de PIB y de población, y la población de 2024 a 2100, que es la proyección de variante media de la ONU (WPP 2024) tal como la da la base de población.', 'the black line (emissions from the CHE emissions dataset: the dataset world total for CO2; the sum of countries with figures for all gases; the country series), historical GDP and population from the GDP and population datasets, and population from 2024 to 2100, which is the UN medium-variant projection (WPP 2024) as given by the population dataset.')}</li>`
+      + `<li><b>${t('Cuenta de la web', 'Web calculation')}</b>: ${t('todo lo naranja (la trayectoria, lo acumulado, los años en que se agota cada presupuesto, el termómetro y el cálculo inverso) y las tasas de los atajos. No son cifras del proyecto ni se pueden citar como tales: las mueve el lector.', 'everything orange (the path, cumulative emissions, the years each budget runs out, the thermometer and the inverse calculation) and the shortcut rates. They are not project figures and cannot be cited as such: the reader moves them.')}</li>`
+      + `<li><b>${t('Constantes publicadas', 'Published constants')}</b>: ${t('presupuestos de carbono, respuesta del clima al CO2 acumulado (TCRE), calentamiento de 2024 y categorías del IPCC para 2050, cada una con su cita (abajo y en «¿De dónde salen?»).', 'carbon budgets, the climate response to cumulative CO2 (TCRE), 2024 warming and the IPCC categories for 2050, each with its citation (below and in «Where do they come from?»).')}</li></ul>`)
+    + secEsc(t('2. La identidad de Kaya y la fórmula', '2. The Kaya identity and the formula'),
+      `<p>${t('Emisiones = población × PIB por habitante × intensidad de carbono del PIB (emisiones ÷ PIB). Cada factor cambia a una tasa constante que fija una palanca:', 'Emissions = population × GDP per person × carbon intensity of GDP (emissions ÷ GDP). Each factor changes at a constant rate set by a lever:')}</p>`
+      + `<p class="formula"><b>E<sub>t</sub> = E<sub>${yb}</sub> × (P<sub>t</sub> ÷ P<sub>${yb}</sub>) × [(1 + g) × (1 + r)]<sup>t − ${yb}</sup></b><br><b>P<sub>t</sub> = P<sup>${t('base', 'base')}</sup><sub>t</sub> × (1 + d)<sup>t − ${yb}</sup></b></p>`
+      + `<p>${t('g: crecimiento anual del PIB por habitante; r: cambio anual de la intensidad (negativo, mejora técnica o cambio de fuentes de energía); d: palanca de población, cambio anual sobre la senda de la base, que es la proyección de la ONU o la población fija en la de partida (con d = 0 queda tal cual). El horizonte va de 2030 a 2100.', 'g: annual growth of GDP per person; r: annual change in intensity (negative means technical improvement or a change of energy sources); d: population lever, annual change on the base path, which is the UN projection or population fixed at the starting level (with d = 0 it stays as is). The horizon runs from 2030 to 2100.')}</p>`)
+    + secEsc(t('3. Punto de partida y de dónde sale cada cosa', '3. Starting point and where each thing comes from'),
+      `<ul><li>${t(`Año de partida: el último con cifra de la base (aquí, ${yb}; en el mundo, 2024 con el CO2 y 2023 con todos los gases). Lo emitido se suma desde el 1 de enero de ${RCB_DESDE}, que es cuando empiezan los presupuestos.`, `Starting year: the last with a dataset figure (here, ${yb}; for the world, 2024 with CO2 and 2023 with all gases). Emissions are summed from 1 January ${RCB_DESDE}, when the budgets start.`)}</li>`
+      + `<li>${t('Población: base de población, hasta 2023 cifras de la ONU y desde 2024 su proyección de variante media; el mundo es la suma de sus 199 países que hace la propia base.', 'Population: population dataset, UN figures up to 2023 and its medium-variant projection from 2024; the world is the sum of its 199 countries made by the dataset itself.')}</li>`
+      + `<li>${t(`Presupuestos de carbono restantes desde el comienzo de 2025, solo CO2 (fósil y del suelo), por probabilidad: ${CITA_FORSTER()}, tabla 8.`, `Remaining carbon budgets from the beginning of 2025, CO2 only (fossil and land use), by probability: ${CITA_FORSTER()}, Table 8.`)}</li>`
+      + `<li>${t(`TCRE, 0,45 °C (0,27–0,63) por cada 1000 Gt de CO2: ${CITA_IPCC()}, D.1.1; calentamiento causado por el ser humano en 2024, 1,36 °C (1,1–1,7): Forster y otros (2025), p. 2659.`, `TCRE, 0.45 °C (0.27–0.63) per 1000 Gt of CO2: ${CITA_IPCC()}, D.1.1; human-induced warming in 2024, 1.36 °C (1.1–1.7): Forster et al. (2025), p. 2659.`)}</li>`
+      + `<li>${t(`Todos los gases: categorías de trayectorias del IPCC, emisiones de 2050 y calentamiento de 2100 (${cats}): ${CITA_IPCC3()}, tabla SPM.2.`, `All gases: IPCC pathway categories, 2050 emissions and 2100 warming (${cats}): ${CITA_IPCC3()}, Table SPM.2.`)}</li>`
+      + `<li>${t(`Atajos: tasas medias anuales compuestas de las series de CHE entre dos años con cifra, (final ÷ inicio)<sup>1/años</sup> − 1: la última década, desde 1950 y, para la intensidad, el tramo de 30 años con la caída más rápida${R ? ` (buscado desde ${R.desde})` : ''}; en el mundo, el PIB y la población son la suma de los países con las dos cifras. El −5,7 % es el que imprime el artículo.`, `Shortcuts: compound annual average rates of CHE series between two years with figures, (end ÷ start)<sup>1/years</sup> − 1: the last decade, since 1950 and, for intensity, the 30-year span with the fastest fall${R ? ` (searched from ${R.desde})` : ''}; for the world, GDP and population are the sum of countries with both figures. The −5.7 % one is printed in the paper.`)}</li></ul>`)
+    + secEsc(t('4. El cálculo inverso', '4. The inverse calculation'),
+      `<p>${t(`Con el CO2: la tasa de una palanca (intensidad o crecimiento) que, con las demás fijas, hace que lo emitido de ${RCB_DESDE} al horizonte sea justo el presupuesto elegido. Se busca por bisección, como en el antiguo What if?, entre ${pctE(SOLVER.R[0])} y ${pctE(SOLVER.R[1])} al año para la intensidad y entre ${pctE(SOLVER.G[0])} y ${pctE(SOLVER.G[1])} para el crecimiento; si ni con el extremo se llega, se dice. Con todos los gases: la tasa que lleva las emisiones de 2050 justo a la mediana de la categoría elegida, que se despeja directamente: (1 + g)(1 + r) = (nivel ÷ (E<sub>partida</sub> × P<sub>2050</sub> ÷ P<sub>partida</sub>))<sup>1/años</sup>.`,
+        `With CO2: the rate of one lever (intensity or growth) that, with the others fixed, makes emissions from ${RCB_DESDE} to the horizon exactly equal to the chosen budget. It is found by bisection, as in the old What if?, between ${pctE(SOLVER.R[0])} and ${pctE(SOLVER.R[1])} a year for intensity and between ${pctE(SOLVER.G[0])} and ${pctE(SOLVER.G[1])} for growth; if not even the bracket end reaches it, the page says so. With all gases: the rate that brings 2050 emissions exactly to the median of the chosen category, solved directly: (1 + g)(1 + r) = (level ÷ (E<sub>start</sub> × P<sub>2050</sub> ÷ P<sub>start</sub>))<sup>1/years</sup>.`)}</p>`)
+    + secEsc(t('5. Lo que no hace', '5. What it does not do'),
+      `<ul><li>${t('No da incertidumbre de los datos ni de la proyección: la trayectoria es una sola línea. Los rangos del termómetro y las probabilidades de los presupuestos son solo los de la respuesta del clima al CO2 (TCRE).', 'It gives no uncertainty for the data or the projection: the path is a single line. The thermometer ranges and budget probabilities only reflect the climate response to CO2 (TCRE).')}</li>`
+      + `<li>${t('El termómetro solo cuenta el CO2: no suma lo que calientan el metano, el óxido nitroso y los demás gases, ni lo que enfrían los aerosoles. Los presupuestos sí lo descuentan, y por eso se agotan antes de que el termómetro llegue a esas temperaturas. Con todos los gases no hay termómetro.', 'The thermometer only counts CO2: it does not add the warming from methane, nitrous oxide and other gases, nor the cooling from aerosols. Budgets do discount it, which is why they run out before the thermometer reaches those temperatures. With all gases there is no thermometer.')}</li>`
+      + `<li>${t('Nada retroalimenta: el crecimiento no cambia la población ni la técnica, y las tasas no cambian en todo el tramo. Con el CO2 total, el CO2 del suelo se mueve con el PIB como el fósil, que es una simplificación.', 'Nothing feeds back: growth changes neither population nor technology, and rates stay the same throughout. With total CO2, land-use CO2 moves with GDP like fossil CO2, which is a simplification.')}</li>`
+      + `<li>${t('Los presupuestos y las categorías son del mundo entero; para un país solo se dice qué parte usaría, sin juzgar cuánto le tocaría.', 'Budgets and categories are for the whole world; for a country the page only says what share it would use, without judging what it should get.')}</li></ul>`)
+    + secEsc(t('6. Diferencias con el artículo', '6. Differences from the paper'),
+      `<p>${t('El artículo de Global Environmental Change (2025) hizo la misma pregunta con otros datos (Global Carbon Project, Jones y otros, PRIMAP-hist y Maddison 2020) y desde 2019. Aquí cambian los datos, el punto de partida y las palancas, y las categorías del IPCC se toman tal como las da su tabla SPM.2 (la de 3 °C es C6, con 52 Gt en 2050, y las temperaturas de las categorías son de 2100). Las cifras y por qué cambian, en la ventana «Diferencias y novedades respecto al artículo».', 'The Global Environmental Change paper (2025) asked the same question with other data (Global Carbon Project, Jones et al., PRIMAP-hist and Maddison 2020) and from 2019. Here data, starting point and levers change, and the IPCC categories are taken as its Table SPM.2 gives them (the 3 °C one is C6, with 52 Gt in 2050, and the categories\' temperatures are for 2100). Figures and why they change are in the window «Differences and updates since the paper».')} <button type="button" class="an-nov" data-info="esc:nov">${t('Abrirla', 'Open it')}</button></p>`));
+  dlg.querySelector('[data-info="esc:nov"]')?.addEventListener('click', () => novedadesEsc());
+}
+function infoEscPres() {
+  const filas = METAS.map((mt) => `<tr><td>${gradosTxt(mt)}</td>${PROBS.map((p) => `<td class="n">${fmt(RCB[mt][p])}</td>`).join('')}</tr>`).join('');
+  const filasC = Object.entries(AR6).map(([k, q]) => `<tr><td>${nomCat(k)}</td><td>${t(`limitar a ${q.lim} °C (${q.prob} %)`, `limit to ${q.lim} °C (${q.prob} %)`)}</td><td class="n">${q.e} <small>(${q.elo}–${q.ehi})</small></td><td class="n">${fmt(q.t, 1)} <small>(${fmt(q.tlo, 1)}–${fmt(q.thi, 1)})</small></td></tr>`).join('');
+  ventana(t('Presupuestos, termómetro y categorías', 'Budgets, thermometer and categories'), secEsc(t('Presupuestos de carbono restantes', 'Remaining carbon budgets'),
+    `<p>${t('Gt de CO2 desde el comienzo de 2025, por probabilidad de no pasar de esa temperatura (solo por la incertidumbre de la TCRE). Tal como los imprime la tabla 8 (p. 2663) de', 'Gt of CO2 from the beginning of 2025, by probability of staying below that temperature (TCRE uncertainty only). As printed in Table 8 (p. 2663) of')} ${CITA_FORSTER()}.</p>`
+    + `<table class="che tabla-an v-tabla"><thead><tr><th></th>${PROBS.map((p) => `<th>${p} %</th>`).join('')}</tr></thead><tbody>${filas}</tbody></table>`
+    + `<p class="nota">${t('Cuentan todo el CO2, fósil y de usos del suelo, y ya descuentan lo que calentarán el metano y los demás gases. La franja del espacio seguro usa los del IPCC AR6 desde 2020 (500 Gt para 1,5 °C con un 50 %), como la base de emisiones; esta actualización deja menos.', 'They count all CO2, fossil and land use, and already discount the warming from methane and other gases. The safe-space band uses the IPCC AR6 ones from 2020 (500 Gt for 1.5 °C at 50 %), as the emissions dataset does; this update leaves less.')}</p>`)
+    + secEsc(t('Termómetro', 'Thermometer'), `<p>${t(`Cada 1000 Gt de CO2 acumulado calientan probablemente de ${fmt(TCRE.lo, 2)} a ${fmt(TCRE.hi, 2)} °C, con ${fmt(TCRE.c, 2)} °C de mejor estimación (TCRE):`, `Each 1000 Gt of cumulative CO2 likely causes ${fmt(TCRE.lo, 2)} to ${fmt(TCRE.hi, 2)} °C of warming, with a best estimate of ${fmt(TCRE.c, 2)} °C (TCRE):`)} ${CITA_IPCC()}, D.1.1. ${t('Es la misma TCRE con la que la base de emisiones atribuye el calentamiento del CO2 a cada país.', 'It is the same TCRE the emissions dataset uses to attribute CO2 warming to each country.')}</p>`
+      + `<p>${t(`Calentamiento causado por el ser humano en 2024: ${fmt(T2024.c, 2)} °C (de ${fmt(T2024.lo, 1)} a ${fmt(T2024.hi, 1)}) sobre 1850–1900, de`, `Human-induced warming in 2024: ${fmt(T2024.c, 2)} °C (${fmt(T2024.lo, 1)} to ${fmt(T2024.hi, 1)}) above 1850–1900, from`)} ${CITA_FORSTER()}, p. 2659.</p>`)
+    + secEsc(t('Categorías del IPCC para todos los gases', 'IPCC categories for all gases'), `<p>${t('Emisiones de todos los gases en 2050 (mediana y percentiles 5–95, Gt CO2e al año) y calentamiento en 2100 (mediana y percentiles 5–95, con un 50 % de probabilidad) de las trayectorias de cada categoría, tal como los imprime la tabla SPM.2 de', 'All-gas emissions in 2050 (median and 5th–95th percentiles, Gt CO2e a year) and warming in 2100 (median and 5th–95th percentiles, 50 % probability) of the pathways in each category, as printed in Table SPM.2 of')} ${CITA_IPCC3()}.</p>`
+      + `<table class="che tabla-an v-tabla"><thead><tr><th></th><th>${t('categoría', 'category')}</th><th>${t('Gt en 2050', 'Gt in 2050')}</th><th>${t('°C en 2100', '°C in 2100')}</th></tr></thead><tbody>${filasC}</tbody></table>`
+      + `<p class="nota">${t('Las categorías emparejan emisiones de 2050 con temperaturas de 2100: no dicen qué temperatura habrá en 2050. El artículo tomó 35 Gt (el percentil 95 de C4) como referencia de 3 °C; la categoría de 3 °C es C6.', 'The categories pair 2050 emissions with 2100 temperatures: they do not say what the temperature will be in 2050. The paper took 35 Gt (the 95th percentile of C4) as a 3 °C reference; the 3 °C category is C6.')}</p>`));
+}
+function infoEscPob() {
+  ventana(t('La población de los escenarios', 'Population in the scenarios'), `<p>${t('El punto de partida es la de la base de población, tal cual (data/che/escenarios.json): hasta 2023, las cifras de la ONU (World Population Prospects 2024); desde 2024, su proyección de variante media hasta 2100, que la base marca como estimada. El mundo es la suma de sus 199 países que hace la propia base. El visor no proyecta población.', 'The starting point is the population dataset\'s, as is (data/che/escenarios.json): up to 2023, UN figures (World Population Prospects 2024); from 2024, its medium-variant projection to 2100, which the dataset flags as estimated. The world is the sum of its 199 countries made by the dataset itself. The viewer does not project population.')}</p>`
+    + `<p>${t('La palanca «Población» es una cuenta de la web: mueve esa senda un tanto por ciento al año (P<sub>t</sub> = P<sup>base</sup><sub>t</sub> × (1 + d)<sup>t − partida</sup>); en 0 queda la proyección de la ONU tal cual. Con «fija», la senda de la base es la población del año de partida y la palanca la hace crecer o caer a ese ritmo.', 'The «Population» lever is a web calculation: it shifts that path by a percentage each year (P<sub>t</sub> = P<sup>base</sup><sub>t</sub> × (1 + d)<sup>t − start</sup>); at 0 it is the UN projection as is. With «fixed», the base path is the starting-year population and the lever makes it grow or fall at that pace.')}</p>`
+    + `<p>${t('Las variantes baja y alta de la ONU, que tenía el antiguo What if?, no están en la base: se verán cuando la base de población las dé.', 'The UN low and high variants, which the old What if? had, are not in the dataset: they will be shown when the population dataset provides them.')}</p>`);
+}
+// ventana «Diferencias y novedades respecto al artículo» (como en recesiones; redacción neutra hasta la ficha CHE-66): las categorías del IPCC y sus
+// cifras frente a las de CHE calculadas aquí mismo
+async function novedadesEsc() {
+  const tit = t('Diferencias y novedades respecto al artículo', 'Differences and updates since the paper');
+  const n = ventana(tit, `<p class="cargando">${t('Calculando…', 'Computing…')}</p>`);
+  await datosEsc();
+  if (!dlg.open || +dlg.dataset.n !== n) return;
+  const A = AGR_ESP.gei_co2e, mb = A?.mundo_base;
+  // las dos cifras de 2050 de la sección 3.4, rehechas con el método del propio artículo: 0,5 kg × (1 + tasa)^años
+  const nA = GEC.anio - GEC.desde, kgReq = GEC.kgHoy * (1 + GEC.requerida / 100) ** nA, kgRec = GEC.kgHoy * (1 + GEC.reciente / 100) ** nA;
+  const cats = Object.entries(AR6).map(([k, q]) => `<tr><td>${nomCat(k)}</td><td>${t(`limitar a ${q.lim} °C (${q.prob} %)`, `limit to ${q.lim} °C (${q.prob} %)`)}</td><td class="n">${q.e} <small>(${q.elo}–${q.ehi})</small></td><td class="n">${fmt(q.t, 1)} <small>(${fmt(q.tlo, 1)}–${fmt(q.thi, 1)})</small></td></tr>`).join('');
+  const correccion = `<h3>${t('Cómo se leen aquí las categorías del IPCC', 'How the IPCC categories are read here')}</h3>`
+    + `<p>${t(`El artículo compara sus emisiones de 2050 con dos referencias del IPCC: «approximately 20 GtCO2-eq for C3 and 35 GtCO2-eq for C4» (sección 2.3), que trata como 2 °C y 3 °C; las bandas de la figura 7 se llaman «temperature outcomes by 2050» y la sección 4.2 concluye que «temperatures would exceed the 3° threshold by 2050». La tabla SPM.2 del IPCC (Grupo III) las da así:`,
+      `The paper compares its 2050 emissions with two IPCC references: «approximately 20 GtCO2-eq for C3 and 35 GtCO2-eq for C4» (section 2.3), treated as 2 °C and 3 °C; the bands of Fig. 7 are called «temperature outcomes by 2050» and section 4.2 concludes that «temperatures would exceed the 3° threshold by 2050». IPCC Table SPM.2 (Working Group III) gives them as follows:`)}</p>`
+    + `<ul><li>${t('las categorías emparejan emisiones de 2050 con temperaturas de 2100, no de 2050;', 'the categories pair 2050 emissions with 2100 temperatures, not 2050 ones;')}</li>`
+    + `<li>${t('35 Gt es el percentil 95 de C4, que es una categoría de 2 °C (más del 50 %), no la mediana de una de 3 °C;', '35 Gt is the 95th percentile of C4, a 2 °C category (more than 50 %), not the median of a 3 °C one;')}</li>`
+    + `<li>${t('la categoría de 3 °C (más del 50 %) es C6: 52 Gt (45–57) en 2050 y 2,7 °C (2,4–2,9) en 2100.', 'the 3 °C category (more than 50 %) is C6: 52 Gt (45–57) in 2050 and 2.7 °C (2.4–2.9) in 2100.')}</li></ul>`
+    + `<table class="che tabla-an v-tabla"><thead><tr><th></th><th>${t('categoría', 'category')}</th><th>${t('Gt CO2e en 2050', 'Gt CO2e in 2050')}</th><th>${t('°C en 2100', '°C in 2100')}</th></tr></thead><tbody>${cats}</tbody></table>`
+    + `<p>${t('Aquí, con todos los gases, la gráfica y el cálculo inverso usan esas tres categorías tal como las da la tabla, con su temperatura de 2100. La referencia de C3 (20 Gt, 2 °C) y la caída del −5,7 % que de ella sale son las del artículo.', 'Here, with all gases, the chart and the inverse calculation use those three categories as the table gives them, with their 2100 temperature. The C3 reference (20 Gt, 2 °C) and the −5.7 % fall derived from it are the paper\'s.')}</p>`
+    + `<p>${t(`Con el método de la sección 3.4 del artículo, con una intensidad de ${fmt(GEC.kgHoy, 1)} kg CO2e por dólar en ${GEC.desde}, caer un 5,7 % al año hasta ${GEC.anio} deja ≈ ${fmt(kgReq, 2)} kg y caer un 2,2 % deja ≈ ${fmt(kgRec, 2)} kg; el artículo imprime ${fmt(GEC.kgReq, 3)} y ${fmt(GEC.kgRec, 2)}.`,
+      `With the method of the paper's section 3.4, with an intensity of ${fmt(GEC.kgHoy, 1)} kg CO2e per dollar in ${GEC.desde}, falling 5.7 % a year to ${GEC.anio} leaves ≈ ${fmt(kgReq, 2)} kg and falling 2.2 % leaves ≈ ${fmt(kgRec, 2)} kg; the paper prints ${fmt(GEC.kgReq, 3)} and ${fmt(GEC.kgRec, 2)}.`)} ${t('Nada de esto toca la descomposición histórica ni las series del artículo.', 'None of this affects the paper\'s historical decomposition or series.')}</p>`;
+  if (!mb) return ventana(tit, correccion + `<p>${t('Esta construcción no trae los totales mundiales de la base de emisiones.', 'This build lacks the emissions dataset\'s world totals.')}</p>`);
+  // todos los gases del mundo: el total de la base es un rango (por el metano), así que cada cifra sale con la baja y la alta
+  const Iw = (arr) => (y) => { const e = arr[y - A.y0], q = pibMundo(y); return e > 0 && q ? e / q.g : null; };
+  let yU = A.y1; while (yU > 2000 && mb.lo[yU - A.y0] == null) yU--;
+  const dos = (f) => ['lo', 'hi'].map((k) => f(mb[k], Iw(mb[k])));
+  const largo = dos((arr, I) => tasaMedia(I(1820), I(2018), 2018 - 1820));
+  const mej = dos((arr, I) => mejorTramo(I, 1820, yU, ESC_TRAMO));
+  const req = dos((arr) => (GEC.c3 * 1000 / arr[yU - A.y0]) ** (1 / (GEC.anio - yU)) / (1 + GEC.pibOcde / 100) - 1);
+  const rango = (a, b) => (a == null || b == null ? '—' : Math.abs(a - b) < 5e-5 ? pctE(a) : `${pctE(Math.max(a, b))} ${t('a', 'to')} ${pctE(Math.min(a, b))}`);
+  const fila = (txt, ref, che) => `<tr><td>${txt}</td><td class="n">${ref}</td><td class="n"><b>${che}</b></td></tr>`;
+  const tramos = mej.every(Boolean) ? [...new Set(mej.map((q) => `${q.a}–${q.b}`))].join(t(' y ', ' and ')) : '';
+  ventana(tit, correccion
+    + `<h3>${t('Las cifras del artículo con los datos de CHE', 'The paper\'s figures with CHE data')}</h3>`
+    + `<p>${t('El artículo mide la intensidad de carbono del PIB mundial con todos los gases y pregunta si algún ritmo de la historia basta para el crecimiento previsto y los 2 °C. Con los datos de CHE, las mismas cifras salen así (todos los gases del mundo: el total de la base, que es un rango por el metano):', 'The paper measures the carbon intensity of world GDP with all gases and asks whether any historical pace is enough for projected growth and 2 °C. With CHE data, the same figures come out as follows (all gases for the world: the dataset total, a range because of methane):')}</p>`
+    + `<table class="che tabla-an v-tabla"><thead><tr><th></th><th>${t('artículo', 'paper')}</th><th>CHE</th></tr></thead><tbody>`
+    + fila(t('Cambio medio anual de la intensidad, 1820–2018', 'Average annual change in intensity, 1820–2018'), pctE(GEC.media1820 / 100), rango(...largo))
+    + fila(t(`Mejor tramo de 30 años${tramos ? ` (CHE: ${tramos})` : ''}`, `Best 30-year span${tramos ? ` (CHE: ${tramos})` : ''}`), pctE(GEC.mejor30 / 100), rango(mej[0]?.r, mej[1]?.r))
+    + fila(t(`Caída que pedirían 2 °C (C3, ${GEC.c3} Gt en 2050) y el PIB de la OCDE (+2,6 % al año): artículo desde ${GEC.desde}, CHE desde ${yU}`, `Fall that 2 °C (C3, ${GEC.c3} Gt in 2050) and OECD GDP (+2.6 % a year) would require: paper from ${GEC.desde}, CHE from ${yU}`), pctE(GEC.requerida / 100), rango(...req))
+    + '</tbody></table>'
+    + `<h3>${t('Por qué cambian', 'Why they change')}</h3><ul>`
+    + `<li><b>${t('Emisiones nuevas', 'New emissions')}</b>: ${t('el artículo tomó el CO2 fósil del Global Carbon Project, el de usos del suelo de Jones y otros (2023), llevado atrás hasta 1820 con LUH2, y el metano, el óxido nitroso y los gases fluorados de PRIMAP-hist; aquí, las reestimaciones de CHE desde los registros históricos, sin gases fluorados.', 'the paper took fossil CO2 from the Global Carbon Project, land-use CO2 from Jones et al. (2023), extended back to 1820 with LUH2, and methane, nitrous oxide and fluorinated gases from PRIMAP-hist; here, CHE\'s re-estimates from historical records, without fluorinated gases.')}</li>`
+    + `<li><b>${t('Otro PIB', 'Another GDP')}</b>: ${t('el artículo usó el Maddison Project 2020 en ocho regiones; aquí, la suma de los países del panel de PIB de CHE, construido sobre el Maddison Project 2023.', 'the paper used the 2020 Maddison Project in eight regions; here, the sum of the countries in CHE\'s GDP panel, built on the 2023 Maddison Project.')}</li>`
+    + `<li><b>${t('Otro punto de partida', 'Another starting point')}</b>: ${t(`el artículo mide la caída necesaria de ${GEC.desde} a 2050; aquí, desde ${yU}, el último año con cifra: con menos años por delante, la caída tiene que ser más rápida.`, `the paper measures the required fall from ${GEC.desde} to 2050; here, from ${yU}, the last year with figures: with fewer years ahead, the fall has to be faster.`)}</li></ul>`
+    + `<p>${t('En la página, la gráfica hace la misma pregunta con las palancas del lector: el CO2 frente a los presupuestos de Forster y otros (2025) y todos los gases frente a las categorías de la tabla SPM.2 del IPCC.', 'On the page, the chart asks the same question with the reader\'s levers: CO2 against the Forster et al. (2025) budgets and all gases against the categories of IPCC Table SPM.2.')}</p>`
+    + `<p class="nota">${t('Cifras de CHE calculadas en el momento con los datos provisionales de ahora; cambiarán cuando cambien los datos. Las del artículo son las publicadas: resumen y secciones 2.3, 3.4 y 4.2 (pp. 3, 7–9). Tabla SPM.2: IPCC (2022), Grupo III.', 'CHE figures computed on the spot with the current provisional data; they will change when the data change. The paper\'s are as published: abstract and sections 2.3, 3.4 and 4.2 (pp. 3, 7–9). Table SPM.2: IPCC (2022), Working Group III.')}</p>`);
+}
+
 // ───────── 5 responsabilidad histórica (métodos de la base: resp/<metodo>.json) ─────────
 // Cada fichero trae v (la cifra) y, si la base la da, c (cuota sobre el total mundial, en %) y, en todos los gases, vb/va y
 // cb/ca (el total mundial es un rango por el metano; donde no hay c, la cuota solo existe como rango). En un crédito (exceso
@@ -2685,10 +3159,11 @@ function ventanaFila(r, paises, CF, est) {
 }
 
 // ───────── montar ─────────
-const FN = { relaciones, intensidades, desacople, espacio, recesiones, factores, responsabilidad };
+const FN = { relaciones, intensidades, desacople, espacio, recesiones, factores, escenarios, responsabilidad };
 // botones de ventana flotante dentro de la gráfica o de la lectura (la columna de opciones tiene los suyos)
 document.querySelector('.an-lienzo').addEventListener('click', (e) => { const b = e.target.closest('[data-info]'); if (b) abrirInfo(b.dataset.info); });
-function montar() { montarOpciones(); montarMandos(); return dibujar(); }
+// escenarios: sus opciones y sus palancas necesitan antes los datos (las tasas de referencia salen de ellos)
+async function montar() { if (E.am === 'escenarios') await datosEsc(); montarOpciones(); montarMandos(); return dibujar(); }
 let turno = 0;
 async function dibujar(rapido) {
   const mio = ++turno;

@@ -1,0 +1,146 @@
+{
+ "schema": "fossil_fuels_historical/wiki_pais@1/diferencias",
+ "iso3": "MUS",
+ "cabecera_es": "Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. Mauricio: antes de 1950 CHE suma 4,47 Mt de CO₂ de carbón, petróleo y gas y el GCP no da cifra; desde 1950 las dos series son la misma cifra. CHE estima también el término «otros fósiles» de 1970-2024 con CEDS (0,186 Mt).",
+ "cabecera_en": "We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, edition 2026v11; Andrew and Peters 2026), which comes from CDIAC: it starts from CDIAC‑FF (Gilfillan and Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew and Peters 2026, 5), whose national series before 1950 is that of Andres et al. 1999. From 1950 on it is a very reliable series and CHE takes its figure: CHE's CO₂ from coal, oil, gas and cement is the GCP figure as it stands, with three exceptions: flaring in the years before the first one the GCP gives it (149 countries, 1,184 Mt), the «other fossil» term from 1970 on, which CHE estimates with CEDS where the GCP does not give it (202 countries, 5,198 Mt), and one manual correction (gas of Argentina in 1950). Before 1950 the GCP historical series are limited: they come from Etemad and Luciani production and Mitchell trade, without bunkers or stock changes («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) and without trade where Mitchell does not give it. That is why CHE builds its own with the same method, energy times emission factors, from its own energy dataset, and going back from 1949 to 1940 it moves its factor towards the one the GCP implies, so that the series joins without a jump in 1950. Mauritius: before 1950 CHE adds up to 4.47 Mt of CO₂ from coal, oil and gas and the GCP gives no figure; from 1950 on both series are the same figure. CHE also estimates the «other fossil» term for 1970-2024 with CEDS (0.186 Mt).",
+ "cabecera_pais_es": "Mauricio: antes de 1950 CHE suma 4,47 Mt de CO₂ de carbón, petróleo y gas y el GCP no da cifra; desde 1950 las dos series son la misma cifra. CHE estima también el término «otros fósiles» de 1970-2024 con CEDS (0,186 Mt).",
+ "cabecera_pais_en": "Mauritius: before 1950 CHE adds up to 4.47 Mt of CO₂ from coal, oil and gas and the GCP gives no figure; from 1950 on both series are the same figure. CHE also estimates the «other fossil» term for 1970-2024 with CEDS (0.186 Mt).",
+ "gcp": {
+  "tipo": "grandes_comercio",
+  "tipo_es": "Cambios grandes por el comercio que el GCP no da",
+  "tipo_en": "Large changes due to trade the GCP leaves out",
+  "tipo_porque_es": "Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 4,47 Mt, un nan % del GCP de esos años. Vienen sobre todo del comercio que el GCP no tiene (63,5 % de ellas).",
+  "tipo_porque_en": "Before 1950, the differences by fuel and period, added without sign, are 4.47 Mt, nan % of the GCP in those years. They come mainly from trade the GCP does not have (63.5 % of them).",
+  "antes_1950": {
+   "che_mt": 4.469147601722908,
+   "gcp_mt": 0.0,
+   "diferencias_sin_signo_mt": 4.469147601722908,
+   "desviacion_pct": null,
+   "partes_sin_signo_mt": {
+    "tr": 9.857711976269158,
+    "bs": 0.0,
+    "ot": 5.525511654691451,
+    "resto": 0.1369472801452004
+   }
+  },
+  "partidas": [
+   {
+    "combustible": "coal",
+    "desde": 1900,
+    "hasta": 1949,
+    "che_mt": 3.546641992233563,
+    "gcp_mt": 0.0,
+    "dif_mt": 3.546641992233563,
+    "dif_pct": null,
+    "que_cuenta_el_gcp": "sin_comercio",
+    "partes_mt": {
+     "comercio": 5.988359839188081,
+     "bunkers_existencias": 0.0,
+     "factores_produccion_territorio": -2.558500305425719,
+     "sin_energia_empalme_reparto": 0.1167824584712007
+    },
+    "texto_es": "Carbón, 1900-1949: CHE 3,55 Mt y GCP 0 Mt (CHE − GCP: +3,55 Mt). De dónde sale el GCP: de la producción de Etemad y Luciani, sin comercio; cuenta toda la producción como si se quemara en el país. Mitchell, la fuente de comercio del CDIAC, no trae comercio de carbón de este país en esos años. Qué supone: sin cifra de comercio, la fórmula del CDIAC (producción más importación menos exportación, con búnkeres y existencias a cero antes de 1950) da un consumo igual a la producción. Qué hace CHE: parte de su consumo aparente, con la importación de Statistical Abstract del Reino Unido, colonias y la exportación de Statistical Abstract del Reino Unido, colonias. Por partes: comercio que el GCP no tiene +5,99 Mt y factores, producción y territorio −2,56 Mt.",
+    "texto_en": "Coal, 1900-1949: CHE 3.55 Mt and GCP 0 Mt (CHE − GCP: +3.55 Mt). Where the GCP comes from: Etemad and Luciani production, without trade; it counts all the production as if it were burnt in the country. Mitchell, the CDIAC trade source, gives no coal trade for this country in those years. What it assumes: with no trade figure, the CDIAC formula (production plus imports minus exports, with bunkers and stocks at zero before 1950) gives consumption equal to production. What CHE does: it starts from its apparent consumption, with imports from UK Statistical Abstract, colonies and exports from UK Statistical Abstract, colonies. By parts: trade the GCP does not have +5.99 Mt and factors, production and territory −2.56 Mt."
+   }
+  ],
+  "partidas_menores": 0,
+  "empalme_1950": [
+   {
+    "combustible": "coal",
+    "anio_0": 1949,
+    "anio_1": 1950,
+    "gcp_antes_mt": 0.0,
+    "gcp_despues_mt": 0.12824,
+    "salta": false,
+    "exportacion_sobre_produccion": null,
+    "texto_es": "Empalme en 1950, carbón: el GCP pasa de 0 Mt en 1949 a 0,128 Mt en 1950 (− %); nuestro consumo cambia un +17,9 % esos mismos años. Empalma sin salto. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.",
+    "texto_en": "Join at 1950, coal: the GCP goes from 0 Mt in 1949 to 0.128 Mt in 1950 (− %); our consumption changes by +17.9 % in the same years. It joins without a jump. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies."
+   }
+  ],
+  "desde_1950": [
+   {
+    "combustible": "oil",
+    "razon_mediana": 0.9795,
+    "razon_1950_1969": 1.1463,
+    "razon_2010_2024": 0.9797,
+    "diferencia_sin_signo_mt": 3.2,
+    "origen_gcp_desde_1995": "CDIAC_ONU",
+    "texto_es": "Desde 1950, petróleo: nuestra energía por el factor del IPCC da de mediana 0,98 veces el GCP (1,15 en 1950-1969 y 0,98 en 2010-2024); la diferencia acumulada, sin signo, es de 3,20 Mt, un 3,3 % del GCP. CHE toma el GCP, así que esto no cambia nuestras emisiones: dice por qué nuestra energía no da lo mismo. El factor que implica el GCP baja de 1,15 a 0,98: son los usos no energéticos del petróleo, que el método del CDIAC descuenta («For liquids and gases we must account not only for inefficient combustion but also for non-fuel uses.», Marland y Rotty 1984, 233; «NEi values are explicitly subtracted out for liquids based on the UN energy statistics codes», Gilfillan y Marland 2021, 1671) y nuestro consumo aparente no. Saltos: 1964 (−16,0 %, nuestra energía salta con la misma fuente), 1965 (+33,0 %, nuestra energía salta con la misma fuente), 1967 (+31,0 %, salta el propio GCP), 1968 (+26,0 %, salta el propio GCP), 1970 (−53,0 %, nuestra energía salta con la misma fuente) y 2024 (+22,0 %, el GCP cambia de origen).",
+    "texto_en": "From 1950 on, oil: our energy times the IPCC factor gives a median of 0.98 times the GCP (1.15 in 1950-1969 and 0.98 in 2010-2024); the cumulative difference, without sign, is 3.20 Mt, 3.3 % of the GCP. CHE takes the GCP, so this does not change our emissions: it says why our energy does not give the same. The factor the GCP implies falls from 1.15 to 0.98: these are the non-energy uses of oil, which the CDIAC method discounts («For liquids and gases we must account not only for inefficient combustion but also for non-fuel uses.», Marland and Rotty 1984, 233; «NEi values are explicitly subtracted out for liquids based on the UN energy statistics codes», Gilfillan and Marland 2021, 1671) and our apparent consumption does not. Jumps: 1964 (−16.0 %, our energy jumps with the same source), 1965 (+33.0 %, our energy jumps with the same source), 1967 (+31.0 %, the GCP itself jumps), 1968 (+26.0 %, the GCP itself jumps), 1970 (−53.0 %, our energy jumps with the same source), and 2024 (+22.0 %, the GCP changes origin)."
+   },
+   {
+    "combustible": "coal",
+    "razon_mediana": 1.0645,
+    "razon_1950_1969": 1.072,
+    "razon_2010_2024": 0.9574,
+    "diferencia_sin_signo_mt": 3.96,
+    "origen_gcp_desde_1995": "CDIAC_ONU",
+    "texto_es": "Desde 1950, carbón: nuestra energía por el factor del IPCC da de mediana 1,06 veces el GCP (1,07 en 1950-1969 y 0,96 en 2010-2024); la diferencia acumulada, sin signo, es de 3,96 Mt, un 10,7 % del GCP. CHE toma el GCP, así que esto no cambia nuestras emisiones: dice por qué nuestra energía no da lo mismo. Saltos: 1963 (−25,0 %, salta el propio GCP), 1966 (+32,0 %, salta el propio GCP), 1981 (−15,0 %, nuestra energía salta con la misma fuente), 1983 (−28,0 %, nuestra energía salta con la misma fuente), 1998 (−15,0 %, nuestra energía salta con la misma fuente) y 2024 (−15,0 %, el GCP cambia de origen).",
+    "texto_en": "From 1950 on, coal: our energy times the IPCC factor gives a median of 1.06 times the GCP (1.07 in 1950-1969 and 0.96 in 2010-2024); the cumulative difference, without sign, is 3.96 Mt, 10.7 % of the GCP. CHE takes the GCP, so this does not change our emissions: it says why our energy does not give the same. Jumps: 1963 (−25.0 %, the GCP itself jumps), 1966 (+32.0 %, the GCP itself jumps), 1981 (−15.0 %, our energy jumps with the same source), 1983 (−28.0 %, our energy jumps with the same source), 1998 (−15.0 %, our energy jumps with the same source), and 2024 (−15.0 %, the GCP changes origin)."
+   }
+  ],
+  "empalme_che_1950": [],
+  "excepciones_desde_1950": {
+   "fossil_other": {
+    "anios": [
+     1970,
+     1971,
+     1972,
+     1973,
+     1974,
+     1975,
+     1976,
+     1977,
+     1978,
+     1979,
+     1980,
+     1981,
+     1982,
+     1983,
+     1984,
+     1985,
+     1986,
+     1987,
+     1988,
+     1989,
+     1990,
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "mt": 0.1856198638209532
+   }
+  }
+ }
+}

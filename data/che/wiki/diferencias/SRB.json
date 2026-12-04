@@ -1,0 +1,87 @@
+{
+ "schema": "fossil_fuels_historical/wiki_pais@1/diferencias",
+ "iso3": "SRB",
+ "cabecera_es": "Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. Serbia: antes de 1950 CHE suma 118,3 Mt de CO₂ de carbón, petróleo y gas y el GCP 112,4 Mt, así que CHE queda un 5,2 % por encima. Desde 1950 las dos series son la misma cifra.",
+ "cabecera_en": "We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, edition 2026v11; Andrew and Peters 2026), which comes from CDIAC: it starts from CDIAC‑FF (Gilfillan and Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew and Peters 2026, 5), whose national series before 1950 is that of Andres et al. 1999. From 1950 on it is a very reliable series and CHE takes its figure: CHE's CO₂ from coal, oil, gas and cement is the GCP figure as it stands, with three exceptions: flaring in the years before the first one the GCP gives it (149 countries, 1,184 Mt), the «other fossil» term from 1970 on, which CHE estimates with CEDS where the GCP does not give it (202 countries, 5,198 Mt), and one manual correction (gas of Argentina in 1950). Before 1950 the GCP historical series are limited: they come from Etemad and Luciani production and Mitchell trade, without bunkers or stock changes («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) and without trade where Mitchell does not give it. That is why CHE builds its own with the same method, energy times emission factors, from its own energy dataset, and going back from 1949 to 1940 it moves its factor towards the one the GCP implies, so that the series joins without a jump in 1950. Serbia: before 1950 CHE adds up to 118.3 Mt of CO₂ from coal, oil and gas and the GCP to 112.4 Mt, so CHE is 5.2 % above. From 1950 on both series are the same figure.",
+ "cabecera_pais_es": "Serbia: antes de 1950 CHE suma 118,3 Mt de CO₂ de carbón, petróleo y gas y el GCP 112,4 Mt, así que CHE queda un 5,2 % por encima. Desde 1950 las dos series son la misma cifra.",
+ "cabecera_pais_en": "Serbia: before 1950 CHE adds up to 118.3 Mt of CO₂ from coal, oil and gas and the GCP to 112.4 Mt, so CHE is 5.2 % above. From 1950 on both series are the same figure.",
+ "gcp": {
+  "tipo": "pequenas",
+  "tipo_es": "Cambios pequeños",
+  "tipo_en": "Small changes",
+  "tipo_porque_es": "Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 14,0 Mt, un 12,5 % del GCP de esos años. Vienen sobre todo de años en que CHE no tiene energía del país, del empalme o de repartos de unidades mayores (95,9 % de ellas). Además de lo que usa el GCP (Etemad y Luciani, Mitchell), la energía de CHE antes de 1950 usa USBM, Minerals Yearbook y BGS, World Mineral Statistics.",
+  "tipo_porque_en": "Before 1950, the differences by fuel and period, added without sign, are 14.0 Mt, 12.5 % of the GCP in those years. They come mainly from years in which CHE has no energy for the country, from the join or from splitting larger units (95.9 % of them). Besides what the GCP uses (Etemad and Luciani, Mitchell), CHE's energy before 1950 uses USBM, Minerals Yearbook and BGS, World Mineral Statistics.",
+  "antes_1950": {
+   "che_mt": 118.26682764430876,
+   "gcp_mt": 112.43979,
+   "diferencias_sin_signo_mt": 14.004208535747035,
+   "desviacion_pct": 12.454851201471502,
+   "partes_sin_signo_mt": {
+    "tr": 0.0,
+    "bs": 0.0,
+    "ot": 0.6105083971275748,
+    "resto": 14.232037313221769
+   }
+  },
+  "partidas": [
+   {
+    "combustible": "coal",
+    "desde": 1930,
+    "hasta": 1949,
+    "che_mt": 78.63782923129105,
+    "gcp_mt": 68.879723,
+    "dif_mt": 9.758106231291052,
+    "dif_pct": 14.166877865189806,
+    "que_cuenta_el_gcp": "sin_distinguir",
+    "partes_mt": {
+     "comercio": 0.0,
+     "bunkers_existencias": 0.0,
+     "factores_produccion_territorio": 0.033822951089574005,
+     "sin_energia_empalme_reparto": 9.724283280201476
+    },
+    "texto_es": "Carbón, 1930-1949: CHE 78,6 Mt y GCP 68,9 Mt (CHE − GCP: +9,76 Mt, +14,2 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente; la producción sale de USBM, Minerals Yearbook. Por partes: años sin energía, empalme y reparto +9,72 Mt. Saltos del GCP en ese tramo: 1945 (− %, otro cambio brusco, sin causa identificada aquí), 1946 (+95,9 %, otro cambio brusco, sin causa identificada aquí) y 1947 (+37,6 %, otro cambio brusco, sin causa identificada aquí). Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no se distingue (el comercio pesa poco); GCP 2021v34 cambia 52 años (1885-1949; +108,6 Mt); GCP 2023v28 cambia 52 años (1885-1949; +2,76 Mt); GCP 2024v17 cambia 52 años (1885-1949; −0,080 Mt); GCP 2025v15 cambia 52 años (1885-1949; −0,483 Mt); GCP 2026v11 cambia 52 años (1885-1949; +0,303 Mt).",
+    "texto_en": "Coal, 1930-1949: CHE 78.6 Mt and GCP 68.9 Mt (CHE − GCP: +9.76 Mt, +14.2 %). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption; production comes from USBM, Minerals Yearbook. By parts: years without energy, join and splits +9.72 Mt. Jumps in the GCP series in that span: 1945 (− %, another sharp change, with no cause identified here), 1946 (+95.9 %, another sharp change, with no cause identified here), and 1947 (+37.6 %, another sharp change, with no cause identified here). Editions: from CDIAC NDP‑030, 1751-2008 to CDIAC‑FF 1750-2022: do not have the country or those years; from GCP 2021v34 to GCP 2026v11: cannot be told apart (trade weighs little); GCP 2021v34 changes 52 years (1885-1949; +108.6 Mt); GCP 2023v28 changes 52 years (1885-1949; +2.76 Mt); GCP 2024v17 changes 52 years (1885-1949; −0.080 Mt); GCP 2025v15 changes 52 years (1885-1949; −0.483 Mt); GCP 2026v11 changes 52 years (1885-1949; +0.303 Mt)."
+   }
+  ],
+  "partidas_menores": 0,
+  "empalme_1950": [
+   {
+    "combustible": "coal",
+    "anio_0": 1949,
+    "anio_1": 1950,
+    "gcp_antes_mt": 8.003199,
+    "gcp_despues_mt": 7.396732,
+    "salta": false,
+    "exportacion_sobre_produccion": 0.0,
+    "texto_es": "Empalme en 1950, carbón: el GCP pasa de 8,00 Mt en 1949 a 7,40 Mt en 1950 (−7,6 %); nuestro consumo cambia un +14,1 % esos mismos años. Empalma bien porque el comercio pesa poco frente al uso. Por ediciones, el cambio de 1949 a 1950 es: de GCP 2021v34 a GCP 2025v15 −7,3 % y GCP 2026v11 −7,6 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.",
+    "texto_en": "Join at 1950, coal: the GCP goes from 8.00 Mt in 1949 to 7.40 Mt in 1950 (−7.6 %); our consumption changes by +14.1 % in the same years. It joins well because trade weighs little against use. By edition, the change from 1949 to 1950 is: from GCP 2021v34 to GCP 2025v15 −7.3 % and GCP 2026v11 −7.6 %. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies."
+   }
+  ],
+  "desde_1950": [],
+  "empalme_che_1950": [
+   {
+    "combustible": "oil",
+    "che_1949_mt": 0.155227,
+    "che_1950_mt": 0.292811,
+    "salto_pct": 88.6341,
+    "veces_lo_normal": 3.59007,
+    "causa": "energia_cambia_de_fuente_en_1950",
+    "declarado": "no",
+    "texto_es": "Empalme de CHE en 1950, petróleo: nuestra serie pasa de 0,155 Mt en 1949 a 0,293 Mt en 1950 (+88,6 %), 3,6 veces el cambio normal de esos años. Causa: nuestra energía cambia de fuente en 1950 (hasta 1949, una cifra sin fuente con nombre; desde 1950, ONU, Estadísticas de energía (desde 1950)) y cambia un +29,5 %. No está declarado; entra en la revisión de saltos por cambio de fuente prevista para la v2.2 de la energía.",
+    "texto_en": "CHE's join at 1950, oil: our series goes from 0.155 Mt in 1949 to 0.293 Mt in 1950 (+88.6 %), 3.6 times the normal change of those years. Cause: our energy changes source in 1950 (up to 1949, a figure with no named source; from 1950, UN Energy Statistics (from 1950)) and changes by +29.5 %. It is not declared; it falls under the review of jumps from source changes planned for v2.2 of the energy series."
+   },
+   {
+    "combustible": "gas",
+    "che_1949_mt": 0.005146,
+    "che_1950_mt": 0.025666,
+    "salto_pct": 398.756,
+    "veces_lo_normal": 4.21096,
+    "causa": "1949_no_es_energia_escalada",
+    "declarado": "no",
+    "texto_es": "Empalme de CHE en 1950, gas: nuestra serie pasa de 0,005 Mt en 1949 a 0,026 Mt en 1950 (+398,8 %), 4,2 veces el cambio normal de esos años. Causa: la cifra de 1949 no es nuestra energía escalada sino el GCP tal cual. No está declarado; entra en la revisión de saltos por cambio de fuente prevista para la v2.2 de la energía.",
+    "texto_en": "CHE's join at 1950, gas: our series goes from 0.005 Mt in 1949 to 0.026 Mt in 1950 (+398.8 %), 4.2 times the normal change of those years. Cause: the 1949 figure is not our scaled energy but the GCP as it stands. It is not declared; it falls under the review of jumps from source changes planned for v2.2 of the energy series."
+   }
+  ],
+  "excepciones_desde_1950": {}
+ }
+}

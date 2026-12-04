@@ -265,6 +265,24 @@ En 8 series (territorio, combustible, flujo y tramo) una fuente repite la cifra 
 
 Esta sección compara el CO₂ de la quema de carbón, petróleo y gas de Sint Maarten que publica CHE (Comparative Historical Emissions, versión candidata sin sello) con el que da el Global Carbon Project (GCP, edición 2026v11). Antes de 1950, el CO₂ de CHE sale de la energía de esta ficha (consumo aparente, en las fronteras de hoy) multiplicada por factores de emisión; desde 1950, CHE usa las cifras nacionales del GCP, de modo que ahí la comparación es un control de nuestra energía y de los factores. Los factores del método son: carbón 94,6 t/TJ por 1, petróleo 73,3 t/TJ por 0,985 y gas 56,1 t/TJ por 0,98 (el factor de emisión por defecto del IPCC de 2006 por el factor de definición del método), es decir 94,6, 72,2 y 55,0 t/TJ. El cemento, las antorchas y otros procesos no se comparan, porque en las dos series los pone el GCP. Las cifras están en millones de toneladas de CO₂ (Mt) y salen por código de los ficheros fijados.
 
+### Diferencias relevantes con el GCP
+
+Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999. Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, con tres excepciones: las antorchas de los años anteriores al primero en que el GCP las da (149 países, 1.184 Mt), el término «otros fósiles» desde 1970, que CHE estima con CEDS donde el GCP no lo da (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía, y de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP para que la serie empalme sin salto en 1950. Sint Maarten: antes de 1950 CHE suma 4,07 Mt de CO₂ de carbón, petróleo y gas y el GCP no da cifra; desde 1950 las dos series son la misma cifra.
+
+**Tipo de país: cambios grandes por otra causa.** Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 4,07 Mt, un nan % del GCP de esos años. Vienen sobre todo de los factores, la cifra de producción o el territorio (54,7 % de ellas), no del comercio.
+
+#### Lo que importa antes de 1950
+
+- Petróleo, 1900-1929: CHE 4,07 Mt y GCP 0 Mt (CHE − GCP: +4,07 Mt). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente de esos años. Por partes: factores, producción y territorio +3,95 Mt. Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2023v43: no casan ni con nuestra producción ni con nuestro consumo; de GCP 2024v17 a GCP 2026v11: no tienen el país o esos años; GCP 2021v34 cambia 23 años (1926-1948; +6,43 Mt); GCP 2022v27 cambia 23 años (1926-1948; +0,221 Mt); GCP 2023v28 cambia 23 años (1926-1948; −0,424 Mt); GCP 2024v17 cambia 23 años (1926-1948; −6,23 Mt).
+
+#### Empalme en 1950
+
+- Empalme en 1950, petróleo: el GCP pasa de 0,877 Mt en 1950 a 1,31 Mt en 1951 (+49,3 %); nuestro consumo cambia un +43,0 % esos mismos años. Empalma sin salto. Por ediciones, el cambio de 1950 a 1951 es: de GCP 2021v34 a GCP 2025v15 +57,7 % y GCP 2026v11 +49,3 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.
+
+#### Ediciones del CDIAC y del GCP revisadas
+
+Se han revisado 18 ediciones, año a año antes de 1950: 9 del CDIAC (CDIAC NDP‑030, 1751-2008, CDIAC NDP‑030, 1751-2009, CDIAC NDP‑030, 1751-2010, CDIAC NDP‑030, 1751-2011, CDIAC NDP‑030, 1751-2013, CDIAC NDP‑030, 1751-2014, CDIAC‑FF 1751-2017, CDIAC‑FF 1750-2022 (primera versión) y CDIAC‑FF 1750-2022) y 9 del GCP (GCP 2021v34, GCP 2022v27, GCP 2023v28, GCP 2023v36, GCP 2023v43, GCP 2024v17, GCP 2024v18, GCP 2025v15 y GCP 2026v11). Además, los ficheros nacionales anuales del Global Carbon Budget de 2019 a 2025, que dan solo el total: los de 2019 a 2021 empiezan en 1959 y los de 2022 a 2025 dan antes de 1950 el mismo total que el fichero por combustible del GCP del mismo año en 619 de 649 países casados por nombre. No se han conseguido las ediciones nacionales del CDIAC anteriores a la de 1751-2008, ni las de CDIAC‑FF entre la de 1751-2017 y la de 1750-2022 (la página del productor ya solo ofrece la última), ni ficheros por combustible del GCP anteriores a 2021v34 (hasta 2020 el GCP tomaba las cifras nacionales del CDIAC; sus ficheros nacionales de 2019 a 2021 empiezan en 1959). Lo que más cambia entre ediciones antes de 1950: en la edición del CDIAC de 2013 (CDIAC NDP‑030, 1751-2010) cambia el petróleo de 20 países (4.698 Mt sin signo). Suben 9 exportadores (como Estados Unidos, Irán y México), que pasan de restar la exportación a contar la producción, y bajan 11 importadores (como Reino Unido, Australia y Alemania), que pierden importación: todo apunta a que esa edición deja fuera parte del comercio de petróleo. En el Reino Unido la pérdida es la importación de productos desde 1920, un error que su documentación explica («Investigation of the original data source for oil trade (Mitchell, 1993) used by Andres et al. (1999) reveals a transcription error.», Andrew y Peters 2026, 11) y que el GCP corrige en GCP 2024v17 y el CDIAC en CDIAC‑FF 1750-2022; los ficheros del CDIAC no explican el resto del cambio.
+
 ### Hasta 1960: cómo se hace cada serie, saltos y ediciones
 
 Esta parte se centra en 1960 y antes, como el artículo de datos de CHE: cómo construye el GCP su serie, cómo la construye CHE, dónde salta la serie del GCP y si las ediciones del GCP cambian algo propio respecto de CDIAC.
@@ -299,14 +317,14 @@ Salto en la serie del GCP: su cifra cambia respecto del año anterior en un coci
 |---|---|---|---|---|---|
 | 1951 | Total de carbón, petróleo y gas | +0,432 | +49,3 | Cambio de fuente del GCP en el paso a las estadísticas de la ONU | CDIAC con las estadísticas de energía de la ONU |
 | 1951 | Petróleo | +0,432 | +49,3 | Cambio de fuente del GCP en el paso a las estadísticas de la ONU | CDIAC con las estadísticas de energía de la ONU |
-| 1952 | Total de carbón, petróleo y gas | −0,526 | −40,1 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1952 | Petróleo | −0,526 | −40,1 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1954 | Total de carbón, petróleo y gas | +0,890 | +100,9 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1954 | Petróleo | +0,890 | +100,9 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1956 | Total de carbón, petróleo y gas | +0,632 | +39,5 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1956 | Petróleo | +0,632 | +39,5 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1957 | Total de carbón, petróleo y gas | −0,576 | −25,8 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
-| 1957 | Petróleo | −0,576 | −25,8 | Otro cambio brusco, sin causa identificada aquí | CDIAC con las estadísticas de energía de la ONU |
+| 1952 | Total de carbón, petróleo y gas | −0,526 | −40,1 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1952 | Petróleo | −0,526 | −40,1 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1954 | Total de carbón, petróleo y gas | +0,890 | +100,9 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1954 | Petróleo | +0,890 | +100,9 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1956 | Total de carbón, petróleo y gas | +0,632 | +39,5 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1956 | Petróleo | +0,632 | +39,5 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1957 | Total de carbón, petróleo y gas | −0,576 | −25,8 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
+| 1957 | Petróleo | −0,576 | −25,8 | Sigue al consumo de energía del país en nuestra base: un cambio real del uso | CDIAC con las estadísticas de energía de la ONU |
 
 #### Ediciones del GCP y de CDIAC‑FF, 1750-1960
 

@@ -482,6 +482,8 @@ const PARTES = [
   ['energia', t('Energía fósil', 'Fossil energy')], ['afolu', 'AFOLU'], ['pib', t('PIB', 'GDP')], ['idh', t('IDH', 'HDI')], ['general', t('General', 'General')],
 ];
 const Q = new URLSearchParams(location.search);
+// apartado al que lleva un enlace (#cmp-ehp desde la sección general): se guarda antes de que guardaURL reescriba la dirección
+const ANCLA0 = location.hash.slice(1);
 const ST = {
   iso: porIso.has(Q.get('pais')) ? Q.get('pais') : 'ESP',
   parte: PARTES.some(([k]) => k === Q.get('parte')) ? Q.get('parte') : 'energia',
@@ -615,8 +617,9 @@ async function pintaParte() {
 const cabParte = (titulo, lede, secs) => { let n = 0; return `<h3 class="parte-tit">${titulo}</h3>${lede ? `<p class="lede">${lede}</p>` : ''}
   ${secs?.length ? `<nav class="indice-parte">${secs.map(([id, l, extra]) => { if (extra) return `<a href="#${id}" class="rev">${l}</a>`; n += 1; return `<a href="#${id}"><i>${n}</i>${l}</a>`; }).join('')}</nav>` : ''}`; };
 const secH = (id, n, titulo) => `<h4 class="sec${n ? '' : ' rev'}" id="${id}">${n ? `<span>${n}</span>` : ''}${titulo}</h4>`;
+// el índice de la parte y los enlaces internos «a.salta» (el aviso de la revisión detallada que lleva a las comparaciones)
 function enlazaIndice(cont) {
-  cont.querySelectorAll('.indice-parte a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); cont.querySelector(a.getAttribute('href'))?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+  cont.querySelectorAll('.indice-parte a, a.salta').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); cont.querySelector(a.getAttribute('href'))?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
 }
 
 // ════════════════════════════════════════════════════════════════════════════════════════════
@@ -743,7 +746,7 @@ function grafEhpGeneral(el, ley, filasE) {
     svg.append('line').attr('x1', x(1)).attr('x2', x(1)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', COL.tinta).attr('stroke-width', 1.1).attr('stroke-dasharray', '4 3');
     isos.forEach((iso, i) => {
       const yy = m.t + i * fila + fila / 2;
-      const a = svg.append('a').attr('href', `metodologia.html?pais=${iso}&parte=energia`);
+      const a = svg.append('a').attr('href', `metodologia.html?pais=${iso}&parte=energia#cmp-ehp`);   // a su comparación, al final de la energía
       a.append('text').attr('class', 'rotulo ehp-pais').attr('x', lab).attr('y', yy + 4).attr('text-anchor', 'end').text(nombrePais(iso));
       if (i % 2 === 0) svg.insert('rect', ':first-child').attr('x', 0).attr('y', yy - fila / 2).attr('width', W).attr('height', fila).attr('fill', '#f7f5ef');
       const mios = filasE.filter((r) => r.iso === iso && r.combustible === k).sort((p, q) => p.desde - q.desde);
@@ -869,7 +872,7 @@ function lineasEhp(L, iso) {
     </figure>
     ${tx.total_es ? `<p class="nota">${esc(t(tx.total_es, tx.total_en))}</p>` : ''}`;
   return {
-    html, frente, descargable: !!ext.descargable, licencia: t(ext.licencia_texto_es, ext.licencia_texto_en),
+    html, frente, esEhp, nomExt, descargable: !!ext.descargable, licencia: t(ext.licencia_texto_es, ext.licencia_texto_en),
     pinta(cont) {
       const el = cont.querySelector('.ehp-lin-paneles');
       if (!el) return;
@@ -879,27 +882,43 @@ function lineasEhp(L, iso) {
   };
 }
 // comparación con el Energy History Project (o Visualizing Energy): las cuatro gráficas año a año y, debajo, el resumen por
-// periodos en gráfica y tabla
+// periodos en gráfica y tabla, con la cita y la licencia al pie (el recuadro y su título los pone seccionComparaciones)
 function ehpHTML(dt, cita, lin) {
   const ce = dt.comparacion_ehp || {};
   const terr = t(ce.territorio_es, ce.territorio_en) || '';
   const per = ce.periodos || [];
   const lic = lin ? (lin.descargable ? esc(lin.licencia) : t('Las cifras del proyecto se enseñan solo en gráfica, con su cita, y no van a ningún fichero de descarga.', 'The project figures are shown only in charts, with their citation, and go to no download file.'))
     : t('Las cifras del proyecto se citan y no se redistribuyen.', 'The project figures are cited and not redistributed.');
-  const fuente = `${t('Serie comparada', 'Series compared')}: Energy History Project${terr ? `, ${t('territorio', 'territory')}: ${esc(terr)}` : ''}. ${cita ? `${esc(cita)}${/[.!?]$/.test(cita.trim()) ? '' : '.'}` : ''}`;
-  const figPer = `<figure class="grafica ehp-per"><p class="g-titulo">${t('Razón CHE ÷ Energy History Project, por periodo', 'Ratio CHE ÷ Energy History Project, by period')}</p>
+  // el proyecto comparado: el Energy History Project o, en los Estados Unidos, Visualizing Energy (nombre del fichero de líneas)
+  const nomP = lin && !lin.esEhp ? esc(lin.nomExt) : 'Energy History Project';
+  const fuente = `${t('Serie comparada', 'Series compared')}: ${nomP}${terr ? `, ${t('territorio', 'territory')}: ${esc(terr)}` : ''}. ${cita ? `${esc(cita)}${/[.!?]$/.test(cita.trim()) ? '' : '.'}` : ''}`;
+  const figPer = `<figure class="grafica ehp-per" data-sin-serie="1"><p class="g-titulo">${t(`Razón CHE ÷ ${nomP}, por periodo`, `Ratio CHE ÷ ${nomP}, by period`)}</p>
       <p class="g-sub">${t('Consumo aparente de CHE dividido por la serie del proyecto. Cada tramo es un periodo: la raya gruesa es la razón mediana de sus años, con su diferencia en %, y la banda va de la razón mínima a la máxima. La línea de trazos, 1, es «iguales»; por debajo, CHE queda por debajo del proyecto. Escala logarítmica de 0,5 a 2: un triángulo marca la banda que se sale.', 'CHE apparent consumption divided by the project series. Each span is a period: the thick bar is the median ratio of its years, with its difference in %, and the band runs from the minimum to the maximum ratio. The dashed line, 1, means "equal"; below it, CHE is below the project. Logarithmic scale from 0.5 to 2: a triangle marks a band that goes off the scale.')}</p>
       <div class="ehp-paneles"></div></figure>`;
-  return `<div class="det-ehp" id="rev-ehp">
-    <h5 class="sub">${lin ? t(`${lin.frente}: año a año y por periodos`, `${lin.frente}: year by year and by period`) : t('CHE frente a las series de los historiadores, por periodos', 'CHE against the historians\' series, by period')}</h5>
-    ${lin ? lin.html : ''}
+  return `${lin ? lin.html : ''}
     ${figPer}
     ${tablaPeriodosEhp(per, 2)}
-    <p class="g-pie">${t('Por periodos se resume la razón de cada combustible.', 'By period, the ratio of each fuel is summarised.')} ${fuente} ${lic}</p>
-  </div>`;
+    <p class="g-pie">${t('Por periodos se resume la razón de cada combustible.', 'By period, the ratio of each fuel is summarised.')} ${fuente} ${lic}</p>`;
 }
 
-// los bloques del fichero, como prosa; el bloque de la tabla se sustituye por la comparación (sin la columna de diferencias)
+// La revisión detallada de un país (wiki/detalle/<ISO>.json), repartida en dos (Juan, 3-dic-2026: las comparaciones con series
+// existentes van «después de deduplicación, relleno, etc., después de todo»):
+//  · ext: la comparación con el Energy History Project o Visualizing Energy (el fichero entero si ese es su título; en el Reino
+//    Unido, su apartado), con las gráficas año a año y por periodos, para la sección final «Comparaciones con series existentes»;
+//  · otras: los demás apartados «Comparación con…» (Reino Unido: DESNZ y Fouquet), también para la sección final;
+//  · rev: el resto de la revisión (solo el Reino Unido), que se queda tras «Series comparadas», con un aviso donde estaban las
+//    comparaciones.
+// El texto sale tal cual del fichero, salvo las frases que leen la gráfica por periodos («Carbón: 1850-1899: razón mediana…»:
+// nada de lecturas automáticas, Juan, 3-dic), la cita y la licencia del proyecto (van al pie de las gráficas) y la causa «sin
+// explicar» (la explicación la da la base en «Diferencias relevantes»). Una causa con contenido (Reino Unido) va en ese bloque.
+const RE_EXT = /Energy History Project|Visualizing Energy/;
+const RE_CMP = /^(Comparaci[oó]n con|Comparison with)\s/i;
+const RE_LEE_PER = /^(Carb[oó]n|Petr[oó]leo|Gas|Coal|Oil): \d{4}[-–]\d{4}: /;
+const RE_CITA_LIC = /^(Las cifras del proyecto se citan|The project'?s? figures are cited|Fuente del proyecto:|Source of the project:|Para el Reino Unido se dibujan las dos series|For the United Kingdom,? both series)/;
+const RE_CAUSA = /^(Causa probable de las diferencias|Likely cause of the differences|Probable cause of the differences)\s*:/i;
+const RE_SIN_CAUSA = /sin explicar|unexplained|not explained/i;
+const RE_OFICIAL = /^(Petr[oó]leo y gas frente a la serie oficial|Oil and gas against the official series)/i;
+const sinCmp = (s) => mayus(String(s || '').replace(/^(Comparaci[oó]n con (el |la |los |las )?|Comparison with (the )?)/i, '').trim());
 function seccionDetalle(dt, tab, iso, L) {
   const bl = (EN ? dt.bloques_en : dt.bloques_es) || [];
   const clave = EN ? 'contenido_en' : 'contenido_es';
@@ -908,63 +927,233 @@ function seccionDetalle(dt, tab, iso, L) {
   const citaF = t(ce.cita_es, ce.cita_en) || '';
   const refWarde = bl.filter((b) => b.tipo === 'lista').flatMap((b) => b.filas || []).find((f) => /Warde/.test(f));
   const cita = citaF.replace(/^[^:]*:\s*/, '').trim().length > 12 ? citaF : (refWarde || citaF);
-  const esUK = !!ce.figura; // el Reino Unido tiene la revisión detallada entera (su etiqueta en el índice es otra)
   // las cuatro gráficas año a año frente al proyecto (data/che/ehp_lineas); en el Reino Unido sustituyen a las dos líneas y
   // la razón anual que tenía antes (3-dic-2026: «consistently»)
   const lin = lineasEhp(L, iso);
-  let linPuesta = false;
-  const out = [];
-  // con la gráfica por periodos, las frases «Carbón: 1850-1899: razón mediana…» la repiten, y la licencia y la cita del
-  // proyecto ya van al pie del recuadro: no se repiten en la prosa
-  const conPer = (ce.periodos || []).some((r) => r.n_anios > 0) && bl.some((b) => b.tipo === 'tabla');
-  const repite = (c) => conPer && (/^(Carb[oó]n|Petr[oó]leo|Gas|Coal|Oil): \d{4}[-–]\d{4}: /.test(c)
-    || /^(Las cifras del proyecto se citan|The project'?s? figures are cited|Fuente del proyecto:|Source of the project:|Para el Reino Unido se dibujan las dos series|For the United Kingdom,? both series)/.test(c));
+  const conPer = (ce.periodos || []).some((r) => r.n_anios > 0);
   const tituloH = (bl.find((b) => b.tipo === 'h') || {})[clave] || '';
-  if (/Energy History Project/.test(tituloH)) out.push(presentaEhp());
+  const todoExt = RE_EXT.test(tituloH);
+  // apartados: lo que va antes del primer h3 y cada h3 con sus bloques
+  const grupos = [];
   bl.forEach((b) => {
-    const c = b[clave];
     if (b.tipo === 'h') return;
-    if (b.tipo === 'h3') { out.push(`<h5 class="sub">${esc(c)}</h5>`); if (/Energy History Project/.test(c)) out.push(presentaEhp()); }
-    // «sin explicar con los datos de la base» no dice nada al lector: se dice que el análisis está en marcha (Juan, 2-dic: analizar
-    // en detalle las diferencias con el EHP; lo hace la base)
-    else if (b.tipo === 'p' && /sin explicar con los datos de la base|not explained with the dataset/i.test(c)) out.push(`<p><b>${t('Causa de las diferencias:', 'Cause of the differences:')}</b> ${t('se está analizando país a país; el resultado irá aquí.', 'being analysed country by country; the result will go here.')}</p>`);
-    else if (b.tipo === 'p') { if (!repite(c)) out.push(`<p>${conArranque(c)}</p>`); }
-    else if (b.tipo === 'lista') {
+    if (b.tipo === 'h3' || !grupos.length) grupos.push({ tit: b.tipo === 'h3' ? b[clave] || '' : '', bs: [] });
+    if (b.tipo !== 'h3') grupos[grupos.length - 1].bs.push(b);
+  });
+  const esExt = (g) => todoExt || RE_EXT.test(g.tit);
+  const esOtra = (g) => !esExt(g) && RE_CMP.test(g.tit);
+  const tablaSinDif = (b) => { // sin periodos en los datos: la tabla del bloque, sin la columna de diferencias
+    const [cab, cuerpo] = b.filas || [[], []];
+    const keep = cab.map((h, j) => (/diferencia|difference/i.test(h) ? -1 : j)).filter((j) => j >= 0);
+    return `<div class="tabla-desliza"><table class="che"><thead><tr>${keep.map((j) => `<th>${esc(cab[j])}</th>`).join('')}</tr></thead><tbody>${cuerpo.map((r) => `<tr>${keep.map((j) => `<td${j > 1 ? ' class="n"' : ''}>${esc(r[j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  };
+  const prosa = (b) => {
+    const c = b[clave];
+    if (b.tipo === 'p') return c ? `<p>${conArranque(c)}</p>` : '';
+    if (b.tipo === 'lista') {
       const fs = b.filas || [];
       const conAnios = fs.length && fs.every((f) => /^\d{4}([-–]\d{4})?: /.test(f));
-      out.push(conAnios
+      return conAnios
         ? `<ul class="fronteras det-per">${fs.map((f) => { const k = f.indexOf(': '); return `<li><span class="anios">${esc(f.slice(0, k))}</span><div>${esc(f.slice(k + 2))}</div></li>`; }).join('')}</ul>`
-        : `<ul class="det-refs">${fs.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`);
-    } else if (b.tipo === 'tabla') {
-      if ((ce.periodos || []).some((r) => r.n_anios > 0)) { out.push(ehpHTML(dt, cita, lin)); linPuesta = true; }
-      else { // sin periodos en los datos: la tabla del bloque, sin la columna de diferencias
-        const [cab, cuerpo] = b.filas || [[], []];
-        const keep = cab.map((h, j) => (/diferencia|difference/i.test(h) ? -1 : j)).filter((j) => j >= 0);
-        out.push(`<div class="tabla-desliza"><table class="che"><thead><tr>${keep.map((j) => `<th>${esc(cab[j])}</th>`).join('')}</tr></thead><tbody>${cuerpo.map((r) => `<tr>${keep.map((j) => `<td${j > 1 ? ' class="n"' : ''}>${esc(r[j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
-      }
+        : `<ul class="det-refs">${fs.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`;
     }
-  });
-  if (lin && !linPuesta) out.push(`<div class="det-ehp" id="rev-ehp"><h5 class="sub">${lin.frente}</h5>${lin.html}</div>`);
-  const tituloBl = (bl.find((b) => b.tipo === 'h') || {})[clave] || t('Revisión detallada', 'Detailed review');
-  const etiqueta = bl.some((b) => b.tipo === 'h3') ? t('Revisión detallada', 'Detailed review') : tituloBl;
-  return {
-    etiqueta,
-    corta: esUK ? etiqueta : t('Historiadores', 'Historians'),
-    html: `<section class="detalle">${secH('rev', 0, esc(tituloBl))}${out.join('\n')}</section>`,
-    pinta(cont) {
-      const ep = cont.querySelector('#rev-ehp .ehp-paneles');
-      if (ep) grafPeriodosEhp(ep, ce.periodos || []);
-      lin?.pinta(cont);
-    },
+    return b.tipo === 'tabla' ? tablaSinDif(b) : '';
   };
+  // la comparación con el proyecto: lo de antes de la tabla, las gráficas (en el sitio de la tabla), la causa y lo de después
+  const ext = { antes: [], causa: [], despues: [] };
+  const oficial = [];
+  let tabla = null, pasada = false;
+  grupos.filter(esExt).forEach((g) => g.bs.forEach((b) => {
+    const c = b[clave] || '';
+    if (b.tipo === 'tabla') { tabla = b; pasada = true; return; }
+    if (b.tipo === 'p') {
+      if ((conPer || lin) && RE_LEE_PER.test(c)) return;
+      if (conPer && RE_CITA_LIC.test(c)) return;
+      if (RE_OFICIAL.test(c)) { oficial.push(prosa(b)); return; }
+      if (RE_CAUSA.test(c)) { if (!RE_SIN_CAUSA.test(c.replace(RE_CAUSA, ''))) ext.causa.push(prosa(b)); return; }
+    }
+    (pasada ? ext.despues : ext.antes).push(prosa(b));
+  }));
+  const hayExt = !!lin || conPer || grupos.some(esExt);
+  const graf = conPer ? ehpHTML(dt, cita, lin) : `${lin ? lin.html : ''}${tabla ? tablaSinDif(tabla) : ''}`;
+  const tituloExt = sinCmp(todoExt ? tituloH : (grupos.find((g) => RE_EXT.test(g.tit))?.tit || '')) || lin?.nomExt || 'Energy History Project';
+  const esEhp = RE_EXT.test(tituloExt) ? /Energy History Project/.test(tituloExt) : (lin ? lin.esEhp : true);
+  // las demás comparaciones (con su título si hay más de una) y el párrafo de petróleo y gas frente a la serie oficial
+  const otrasG = grupos.filter(esOtra);
+  const otrasHtml = [...otrasG.map((g) => `${otrasG.length > 1 ? `<h6 class="cmp-h6">${esc(sinCmp(g.tit))}</h6>` : ''}${g.bs.map(prosa).join('')}`), ...oficial].join('');
+  // el resto de la revisión: solo si queda algo que no sea comparación
+  let rev = null;
+  if (grupos.some((g) => !esExt(g) && !esOtra(g) && g.bs.length)) {
+    let aviso = false;
+    const out = [];
+    grupos.forEach((g) => {
+      if (esExt(g) || esOtra(g)) {
+        if (!aviso) out.push(`<p class="nota cmp-aviso">${t('Las comparaciones con otras series están al final de esta parte, en <a href="#cmp" class="salta">«Comparaciones con series existentes»</a>.', 'The comparisons with other series are at the end of this part, under <a href="#cmp" class="salta">"Comparisons with existing series"</a>.')}</p>`);
+        aviso = true;
+        return;
+      }
+      if (g.tit) out.push(`<h5 class="sub">${esc(g.tit)}</h5>`);
+      g.bs.forEach((b) => out.push(prosa(b)));
+    });
+    const tituloBl = tituloH || t('Revisión detallada', 'Detailed review');
+    const corta = grupos.some((g) => g.tit) ? t('Revisión detallada', 'Detailed review') : tituloBl;
+    rev = { corta, html: `<section class="detalle">${secH('rev', 0, esc(tituloBl))}${out.join('\n')}</section>`, pinta() {} };
+  }
+  return {
+    rev,
+    ext: hayExt ? {
+      titulo: tituloExt, esEhp, antes: ext.antes.join(''), graf, causa: ext.causa.join(''), despues: ext.despues.join(''),
+      pinta(cont) {
+        const ep = cont.querySelector('#cmp-ehp .ehp-paneles');
+        if (ep) grafPeriodosEhp(ep, ce.periodos || []);
+        lin?.pinta(cont);
+      },
+    } : null,
+    otras: otrasHtml ? { titulo: otrasG.length === 1 ? sinCmp(otrasG[0].tit) : t('Otras series del país', 'Other series for the country'), html: otrasHtml } : null,
+  };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════
+// COMPARACIONES CON SERIES EXISTENTES: la sección final de la energía de cada país (Juan, 3-dic-2026: «al final hay sección de
+// comparaciones con series existentes y ahí metes lo de Energy History Project y explicas a qué se deben diferencias, y también
+// lo del Global Carbon Project y explicas diferencias»; sin el texto «Qué se ve»: «gráficos, y se explica no qué se ve, sino con
+// detalle la causa cuando hay cambios sustanciales»). Cada comparación: una cabecera (qué es la serie de referencia), sus gráficas
+// y el bloque «Diferencias relevantes»; desde el 4-dic-2026, cabeceras y diferencias son los textos de la base
+// (diferenciasRelevantes). cabGcp, con los hechos que confirmó la capataz «che» el 3-dic-2026 (CHE-65), queda de respaldo para un
+// país sin fichero de diferencias; la cita es la del GCP que ya usa la página (REFS.gcp).
+// ════════════════════════════════════════════════════════════════════════════════════════════
+const cabGcp = () =>`<p>${t(`<b>La referencia.</b> El CO2 fósil de CHE toma como referencia el Global Carbon Project ${cita('gcp')}, cuyas cifras vienen de las estadísticas de energía de la ONU y del método de CDIAC. Desde 1950 es una referencia muy fiable: el CO2 de carbón, petróleo, gas y cemento de CHE es su cifra tal cual. Hay tres excepciones: las antorchas antes del primer año en que el GCP las da, que se estiman; el término «otros fósiles» desde 1970, que el GCP no separa y se estima con CEDS; y una corrección a mano (Argentina, gas, 1950).`,
+    `<b>The reference.</b> CHE's fossil CO2 takes the Global Carbon Project as its reference ${cita('gcp')}; its figures come from United Nations energy statistics and the CDIAC method. From 1950 it is a very reliable reference: CHE's CO2 from coal, oil, gas and cement is its figure as is. There are three exceptions: flaring before the first year in which the GCP gives it, which is estimated; the "other fossil" term from 1970, which the GCP does not separate and is estimated with CEDS; and one manual correction (Argentina, gas, 1950).`)}</p>
+  <p>${t('<b>Antes de 1950.</b> El GCP se apoya en series históricas limitadas: la producción de cada país y el comercio solo donde lo hay. Donde falta el comercio, un país que importa mucho sale por debajo y uno que exporta mucho, por encima. CHE construye su propia cifra con su energía (el consumo aparente: producción y comercio, con búnkeres y existencias) por factores de emisión del mismo tipo; en 1940-1949 el factor se acerca al del GCP para que 1950 empalme sin salto. Ahí está la diferencia entre las dos series, y por eso la comparación se centra en 1960 y antes.',
+    '<b>Before 1950.</b> The GCP relies on limited historical series: each country\'s production, and trade only where it is available. Where trade is missing, a country that imports a lot comes out lower and one that exports a lot, higher. CHE builds its own figure from its own energy (apparent consumption: production and trade, with bunkers and stocks) times emission factors of the same kind; in 1940-1949 the factor converges on the GCP\'s so that 1950 joins without a jump. That is where the two series differ, and why the comparison focuses on 1960 and earlier.')}</p>`;
+const cabExt = (x) => (x.esEhp
+  ? t('<b>Series de historiadores.</b> El Energy History Project reúne series de consumo de energía reconstruidas país a país por historiadores de la energía, a partir de las estadísticas nacionales y de la literatura histórica de cada país; la autoría de la serie de este país se cita al pie de las gráficas. Son series hechas por especialistas de cada país, más finas que las compilaciones internacionales de las que parte CHE, y por eso su contraste más exigente. Las diferencias de este país se explican abajo.',
+    '<b>Historians\' series.</b> The Energy History Project gathers energy consumption series rebuilt country by country by energy historians, from each country\'s national statistics and historical literature; the authors of this country\'s series are cited under the charts. They are series built by specialists on each country, finer than the international compilations CHE starts from, and therefore its most demanding check. This country\'s differences are explained below.')
+  : /Visualizing Energy/.test(x.titulo)
+    ? t('<b>La serie de referencia.</b> Visualizing Energy publica el consumo de energía primaria por fuente de los Estados Unidos de O\'Connor y Cleveland (2014), revisado por el propio proyecto; la cita completa va al pie de las gráficas. En los Estados Unidos hace el papel del Energy History Project. Las diferencias se explican abajo.',
+      '<b>The reference series.</b> Visualizing Energy publishes O\'Connor and Cleveland\'s (2014) primary energy consumption by source for the United States, revised by the project itself; the full citation is under the charts. For the United States it plays the role of the Energy History Project. The differences are explained below.')
+    : t(`<b>La serie de referencia.</b> ${esc(x.titulo)}; la cita completa va al pie de las gráficas. Las diferencias se explican abajo.`, `<b>The reference series.</b> ${esc(x.titulo)}; the full citation is under the charts. The differences are explained below.`));
+
+// ───────── La explicación de las diferencias, país a país (capataz «che», contrato de la wiki d7d03b87, 4-dic-2026):
+//  · data/che/wiki/diferencias/<ISO>.json: cabecera del país, y en «gcp» el tipo de país y su porqué, las partidas con su causa,
+//    los empalmes de 1950 (del GCP y de CHE) y lo de después de 1950; en «ehp» (los 11 países de la comparación) la intro y las
+//    partidas; en España, «atlas_nadal»;
+//  · data/che/wiki/diferencias_comun.json: la cabecera común, los cuatro tipos, las ediciones del CDIAC y del GCP revisadas y el
+//    texto de la energía al CO2 (sección 7).
+// Devuelve lo de cada comparación ('gcp' o 'ehp'), o null si el país no tiene fichero o no tiene esa comparación. Solo se pide el
+// fichero de los países de la tabla del GCP (gcp_lineas/textos.json > paises, los mismos 218): un 404 ensucia la consola.
+// Todas las cifras van dentro de los textos de la base: el visor no escribe ninguna.
+const difComun = () => cargar('wiki/diferencias_comun.json').catch(() => null);
+async function diferenciasRelevantes(iso, cual) {   // cual: 'gcp' | 'ehp'
+  const tx = await cargar('gcp_lineas/textos.json').catch(() => null);
+  if (!(tx?.paises || []).includes(iso)) return null;
+  const [d, comun] = await Promise.all([cargar(`wiki/diferencias/${iso}.json`).catch(() => null), difComun()]);
+  if (!d) return null;
+  if (cual === 'gcp') return d.gcp ? { gcp: d.gcp, comun, cab: t(comun?.cabecera_comun_es || d.cabecera_es, comun?.cabecera_comun_en || d.cabecera_en), pais: t(d.cabecera_pais_es, d.cabecera_pais_en) || '' } : null;
+  if (cual === 'ehp') return d.ehp || d.atlas_nadal ? { ehp: d.ehp || null, atlas: d.atlas_nadal || null } : null;
+  return null;
+}
+const pendienteDif = () => `<p class="cmp-pend">${t('La explicación de las diferencias de este país la está preparando la base de energía.', "The explanation of this country's differences is being prepared by the energy dataset.")}</p>`;
+const parrafos = (xs) => xs.map((x) => t(x.texto_es, x.texto_en)).filter(Boolean).map((s) => `<p>${conArranque(s)}</p>`).join('');
+// la cabecera del país en frases: lo de antes de 1950 va arriba y lo de las excepciones desde 1950 (antorchas, «otros fósiles», la
+// corrección a mano) pasa al apartado «Desde 1950»
+const RE_EXCEPCION = /antorchas|flaring|otros fósiles|other fossil|corrección a mano|manual correction/i;
+const frases = (s) => String(s || '').split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ«])/).filter(Boolean);
+// GCP, arriba: la cabecera común y la del país (Juan, 3-dic: «tomamos esta como referencia, tomada de CDIAC (con cita); desde
+// 1950 muy fiable…; pero antes, problemas por series históricas limitadas») y el tipo de país, destacado, entre los cuatro
+function cabGcpBase(D) {
+  const pais = frases(D.pais).filter((f) => !RE_EXCEPCION.test(f)).join(' ');
+  const tipos = D.comun?.tipos || {};
+  const orden = ['igual', 'pequenas', 'grandes_comercio', 'grandes_otra'].filter((k) => tipos[k]);
+  const tipoTxt = t(D.gcp.tipo_es, D.gcp.tipo_en) || (tipos[D.gcp.tipo] ? t(tipos[D.gcp.tipo].es, tipos[D.gcp.tipo].en) : '');
+  return `<div class="cmp-cab"><p>${esc(D.cab)} ${cita('gcp')}</p>${pais ? `<p>${conArranque(pais)}</p>` : ''}</div>
+    <div class="cmp-tipo">
+      <p class="cmp-tipo-t">${t('Tipo de país', 'Type of country')}: <b>${esc(tipoTxt)}</b></p>
+      ${orden.length ? `<ol class="cmp-tipos" aria-label="${t('Los cuatro tipos de país', 'The four types of country')}">${orden.map((k) => `<li${k === D.gcp.tipo ? ' class="este" aria-current="true"' : ''}>${esc(t(tipos[k].es, tipos[k].en))}</li>`).join('')}</ol>` : ''}
+      ${t(D.gcp.tipo_porque_es, D.gcp.tipo_porque_en) ? `<p class="cmp-tipo-p">${esc(t(D.gcp.tipo_porque_es, D.gcp.tipo_porque_en))}</p>` : ''}
+    </div>`;
+}
+// GCP, debajo de las gráficas: diferencias relevantes (las menores, plegadas), el empalme de 1950, desde 1950 y las ediciones
+function difGcpHTML(D) {
+  const g = D.gcp, C = D.comun || {};
+  const menores = Array.isArray(g.partidas_menores) ? g.partidas_menores : [];
+  const nMenores = Array.isArray(g.partidas_menores) ? 0 : +g.partidas_menores || 0;
+  const excep = frases(D.pais).filter((f) => RE_EXCEPCION.test(f)).join(' ');
+  const emp = [...(g.empalme_1950 || []), ...(g.empalme_che_1950 || [])];
+  const d50 = g.desde_1950 || [];
+  const mas = (resumen, cuerpo) => `<details class="cmp-mas"><summary>${resumen}</summary>${cuerpo}</details>`;
+  let h = `<div class="cmp-dif"><p class="cmp-dif-t">${t('Diferencias relevantes', 'Relevant differences')}</p>
+    ${(g.partidas || []).length ? parrafos(g.partidas) : `<p>${t('La base no señala diferencias relevantes por combustible y periodo en este país.', 'The dataset flags no relevant differences by fuel and period for this country.')}</p>`}
+    ${menores.length ? mas(t('Diferencias menores', 'Minor differences'), parrafos(menores)) : nMenores ? `<p class="nota">${t(`Además, ${nMenores} diferencias menores.`, `Also, ${nMenores} minor differences.`)}</p>` : ''}</div>`;
+  if (emp.length) h += `<div class="cmp-sub"><p class="cmp-sub-t">${t('El empalme de 1950', 'The join at 1950')}</p>${parrafos(emp)}</div>`;
+  if (excep || d50.length) {
+    h += `<div class="cmp-sub"><p class="cmp-sub-t">${t('Desde 1950', 'From 1950')}</p>${excep ? `<p>${esc(excep)}</p>` : ''}
+      ${d50.length ? mas(t('Por qué nuestra energía, por el factor del IPCC, no da la misma cifra que el GCP (no cambia nuestras emisiones)', 'Why our energy, times the IPCC factor, does not give the GCP figure (it does not change our emissions)'), parrafos(d50)) : ''}</div>`;
+  }
+  // ediciones revisadas: el texto (sin la frase de las no conseguidas, que va aparte), el hallazgo, la lista y lo que no se consiguió
+  const eds = C.ediciones_revisadas || [];
+  if (eds.length || C.ediciones_es) {
+    const nc = t(C.ediciones_no_conseguidas_es, C.ediciones_no_conseguidas_en) || '';
+    let ed = t(C.ediciones_es, C.ediciones_en) || '';
+    if (nc && ed.endsWith(nc)) ed = ed.slice(0, -nc.length).trim();
+    const FAM = { cdiac: 'CDIAC', gcp: 'Global Carbon Project', gcb_nacional: t('Global Carbon Budget, ficheros nacionales', 'Global Carbon Budget, national files') };
+    const doi = (s) => { const m = String(s || '').match(/10\.\d{4,}\/[^\s)]+/); return m ? esc(s).replace(esc(m[0]), `<a href="https://doi.org/${esc(m[0])}" target="_blank" rel="noopener">${esc(m[0])}</a>`) : esc(s); };
+    const li = (e) => `<li><b>${esc(e.nombre || e.edicion)}</b>. ${esc(e.cita || '')}${e.doi ? ` ${doi(e.doi)}.` : ''}${e.publicada ? ` <span class="nw">${t('Publicada', 'Published')} ${esc(e.publicada)}</span>.` : ''}${e.url_descarga ? ` <a href="${esc(e.url_descarga)}" target="_blank" rel="noopener">${t('fichero', 'file')}</a>` : ''}</li>`;
+    const grupos = d3.groups(eds, (e) => e.familia || '');
+    h += `<details class="cmp-ediciones"><summary>${t('Ediciones del CDIAC y del GCP revisadas', 'CDIAC and GCP editions reviewed')}</summary>
+      ${ed ? `<p>${esc(ed)}</p>` : ''}${t(C.hallazgo_ediciones_es, C.hallazgo_ediciones_en) ? `<p>${conArranque(t(C.hallazgo_ediciones_es, C.hallazgo_ediciones_en))}</p>` : ''}
+      ${grupos.map(([f, es]) => `<p class="cmp-ed-t">${esc(FAM[f] || f)}</p><ul class="cmp-ed">${es.map(li).join('')}</ul>`).join('')}
+      ${nc ? `<p class="nota">${esc(nc)}</p>` : ''}</details>`;
+  }
+  return h;
+}
+// EHP o Visualizing Energy, debajo de las gráficas: título, intro y partidas de la base; sin ellas, la causa que traiga la ficha
+// del país (Reino Unido) o la línea de que se está preparando
+function difExtHTML(E, causa) {
+  const e = E?.ehp;
+  if (!e) return causa ? `<div class="cmp-dif"><p class="cmp-dif-t">${t('Diferencias relevantes', 'Relevant differences')}</p>${causa}</div>` : pendienteDif();
+  return `<div class="cmp-dif"><p class="cmp-dif-t">${esc(t(e.titulo_es, e.titulo_en) || t('Diferencias relevantes', 'Relevant differences'))}</p>
+    ${t(e.intro_es, e.intro_en) ? `<p class="cmp-intro">${esc(t(e.intro_es, e.intro_en))}</p>` : ''}${parrafos(e.partidas || [])}</div>`;
+}
+// España: la comparación con el Atlas de la industrialización (Nadal, dir., 2003): solo razones por periodo (derechos sin resolver)
+const atlasHTML = (A) => `<section class="cmp-bloque" id="cmp-atlas">
+    <h5 class="sub">${esc(t(A.titulo_es, A.titulo_en))}</h5>
+    ${t(A.intro_es, A.intro_en) ? `<div class="cmp-cab"><p>${esc(t(A.intro_es, A.intro_en))}</p></div>` : ''}
+    <div class="cmp-lista">${parrafos([...(A.partidas || [])].sort((a, z) => (a.orden ?? 0) - (z.orden ?? 0)))}</div>
+  </section>`;
+// la sección entera (sin su título h4, que pone cada parte): presentación, Energy History Project (o Visualizing Energy), el Atlas
+// en España, Global Carbon Project y, en el Reino Unido, las otras series del país
+async function seccionComparaciones(iso, det, gcpL) {
+  const ext = det?.ext || null, otras = det?.otras || null;
+  const secG = seccionGcp(gcpL, iso);
+  const [difE, difG] = await Promise.all([diferenciasRelevantes(iso, 'ehp'), diferenciasRelevantes(iso, 'gcp')]);
+  const html = `<p class="lede cmp-lede">${t('CHE frente a las series que ya existían para este país. Cada comparación dice primero qué es la serie de referencia y de dónde sale; luego vienen las gráficas y, debajo, a qué se deben las diferencias que importan.', 'CHE against the series that already existed for this country. Each comparison first says what the reference series is and where it comes from; then come the charts and, below them, what the differences that matter are due to.')}</p>
+    ${ext ? `<section class="cmp-bloque" id="cmp-ehp">
+      <h5 class="sub">${esc(ext.titulo)}</h5>
+      <div class="cmp-cab"><p>${cabExt(ext)}</p></div>
+      ${ext.antes}
+      ${ext.graf}
+      ${difExtHTML(difE, ext.causa)}
+      ${ext.despues}
+    </section>` : `<p class="nota cmp-sin" id="cmp-ehp"><b>Energy History Project.</b> ${t('Para este país no hay comparación con las series de los historiadores de la energía.', 'For this country there is no comparison with the energy historians\' series.')}</p>`}
+    ${difE?.atlas ? atlasHTML(difE.atlas) : ''}
+    <section class="cmp-bloque" id="cmp-gcp">
+      <h5 class="sub">Global Carbon Project</h5>
+      ${difG ? cabGcpBase(difG) : `<div class="cmp-cab">${cabGcp()}</div>`}
+      ${secG.html}
+      ${difG ? difGcpHTML(difG) : pendienteDif()}
+    </section>
+    ${otras ? `<section class="cmp-bloque detalle" id="cmp-otras"><h5 class="sub">${esc(otras.titulo)}</h5>${otras.html}</section>` : ''}`;
+  return { html, pinta(cont) { ext?.pinta(cont); secG.pinta(cont); } };
 }
 
 // ───────── El CO2 de CHE frente al Global Carbon Project, por combustible (Juan, 3-dic-2026: «la comparación con GCP la
 // quiero en coal, oil, gas separado y total; que se centre en 1960 y antes, como en el paper de datos, mostrando si hay
 // cambios fuertes, porque ellos no meten datos [de comercio]»). Cifras, clases y motivos de la tabla gcp_lineas_anuales
-// del contrato de la wiki (data/che/gcp_lineas, build_che.py > gcp_lineas); el visor solo dibuja y, para la lectura,
-// cuenta la mediana y la mayor diferencia. Si la tabla trae columnas salto_gcp* u origen_gcp* (anunciadas por la base),
-// se dibujan solas: marcas de salto sobre la línea del GCP y franjas rotuladas por el origen de su cifra.
+// del contrato de la wiki (data/che/gcp_lineas, build_che.py > gcp_lineas); el visor solo dibuja (la lectura automática «Qué
+// se ve» se quitó el 3-dic-2026). Si la tabla trae columnas salto_gcp* u origen_gcp* (anunciadas por la base), se dibujan
+// solas: marcas de salto sobre la línea del GCP y franjas rotuladas por el origen de su cifra. Desde el 3-dic-2026 va en la
+// sección final «Comparaciones con series existentes» (seccionComparaciones).
 const GCP_ORD = ['coal', 'oil', 'gas', 'coal_oil_gas'];
 const GCP_CORTE = 1960;
 const GCP_DE = { coal: t('del carbón', 'coal'), oil: t('del petróleo', 'oil'), gas: t('del gas', 'gas'), coal_oil_gas: t('del total de carbón, petróleo y gas', 'total coal, oil and gas') };
@@ -1046,46 +1235,6 @@ function porQueFalta(lado, comb, y, lims) {
   if (y < L[0]) return t(`la serie de ${nom} ${deQ} empieza en ${L[0]}`, `${deQ} ${nom} series starts in ${L[0]}`);
   if (y > L[1]) return t(`la serie de ${nom} ${deQ} acaba en ${L[1]}`, `${deQ} ${nom} series ends in ${L[1]}`);
   return t(`${quien} no tiene cifra de ${nom} ese año`, `${mayus(quien)} has no ${nom} figure that year`);
-}
-// una frase por combustible: hasta 1960, la mediana de la diferencia en % en los años en que CHE tiene cifra propia (no la
-// del GCP tal cual) y el año de la mayor diferencia en Mt; cuentas del visor sobre cifras de la tabla
-function lecturaGcp(k, F, ex, tx) {
-  const hasta = F.filter((f) => f.y <= GCP_CORTE && (f.che != null || f.gcp != null));
-  const propios = hasta.filter((f) => f.cl && f.cl !== 'observed' && f.dif != null);
-  const tomados = hasta.filter((f) => f.cl === 'observed' && f.dif != null);
-  const conPct = propios.filter((f) => f.pct != null);
-  const nSin = { total_parcial: 0, falta_una_serie: 0 };
-  hasta.forEach((f) => { if (f.mdif in nSin) nSin[f.mdif]++; });
-  const de = GCP_DE[k];
-  if (!hasta.length) return t(`Hasta ${GCP_CORTE}, ninguna de las dos series tiene cifra.`, `Up to ${GCP_CORTE}, neither series has a figure.`);
-  let s;
-  if (!propios.length) {
-    s = tomados.length ? t(`Hasta ${GCP_CORTE}, en todos los años con las dos cifras CHE toma tal cual la cifra ${de} del GCP: no hay diferencia.`, `Up to ${GCP_CORTE}, in every year with both figures CHE takes the GCP's ${de} figure as is: there is no difference.`)
-      : t(`Hasta ${GCP_CORTE} no hay ningún año con las dos cifras ${de} que comparar.`, `Up to ${GCP_CORTE} there is no year with both ${de} figures to compare.`);
-  } else {
-    const med = conPct.length ? d3.median(conPct, (f) => f.pct) : null;
-    const mx = d3.greatest(propios, (f) => Math.abs(f.dif));
-    const tr = span([d3.min(propios, (f) => f.y), d3.max(propios, (f) => f.y)]);
-    const casi = med != null && Math.abs(med) < 0.05;
-    const medTxt = med == null ? '' : casi
-      ? t(`Hasta ${GCP_CORTE}, el CO2 ${de} de CHE y el del GCP son prácticamente iguales en la mediana de los ${conPct.length} años en que CHE tiene cifra propia (${tr})`, `Up to ${GCP_CORTE}, CHE's and the GCP's ${de} CO2 are practically equal in the median of the ${conPct.length} years in which CHE has its own figure (${tr})`)
-      : t(`Hasta ${GCP_CORTE}, el CO2 ${de} de CHE es un ${fmt(Math.abs(med), 1)} % ${med > 0 ? 'mayor' : 'menor'} que el del GCP en la mediana de los ${conPct.length} años en que CHE tiene cifra propia (${tr})`, `Up to ${GCP_CORTE}, CHE's ${de} CO2 is ${fmt(Math.abs(med), 1)} % ${med > 0 ? 'higher' : 'lower'} than the GCP's in the median of the ${conPct.length} years in which CHE has its own figure (${tr})`);
-    const mxTxt = t(`la diferencia más grande, en ${mx.y} (CHE ${fmt(mx.che)} Mt frente a ${fmt(mx.gcp)} Mt del GCP: ${conSigno(mx.dif)} Mt${mx.pct != null ? `, ${conSigno(mx.pct, 1)} %` : ''})`, `the largest difference is in ${mx.y} (CHE ${fmt(mx.che)} Mt against ${fmt(mx.gcp)} Mt for the GCP: ${conSigno(mx.dif)} Mt${mx.pct != null ? `, ${conSigno(mx.pct, 1)} %` : ''})`);
-    s = medTxt ? `${medTxt}; ${mxTxt}.` : `${mayus(mxTxt)}.`;
-    if (tomados.length) s += ` ${t(`En ${spansTxt(tramosDe(tomados.map((f) => f.y)), 3)} CHE toma la cifra del GCP tal cual.`, `In ${spansTxt(tramosDe(tomados.map((f) => f.y)), 3)} CHE takes the GCP figure as is.`)}`;
-  }
-  const sin = [nSin.falta_una_serie ? t(`${nSin.falta_una_serie} en que una de las dos series no tiene cifra`, `${nSin.falta_una_serie} in which one of the two series has no figure`) : '',
-    nSin.total_parcial ? t(`${nSin.total_parcial} en que uno de los dos totales es parcial`, `${nSin.total_parcial} in which one of the two totals is partial`) : ''].filter(Boolean);
-  if (sin.length) s += ` ${t('Años sin diferencia hasta ', 'Years without a difference up to ')}${GCP_CORTE}: ${sin.join(t(' y ', ' and '))}.`;
-  // cambios fuertes: los saltos de la serie del GCP hasta 1960 y con qué coinciden (recuento de las marcas de la base)
-  const saltos = ex ? hasta.filter((f) => haySalto(f, ex)) : [];
-  if (saltos.length) {
-    const porTipo = d3.rollup(saltos.flatMap((f) => (tiposSalto(f, ex).length ? tiposSalto(f, ex) : ['otro'])), (v) => v.length, (c) => c);
-    const partes = [...porTipo].sort((a, b) => (a[0] === 'otro') - (b[0] === 'otro') || b[1] - a[1])
-      .map(([c, n]) => `${c === 'otro' ? t('sin causa identificada', 'no cause identified') : etqSalto(tx, c).corta}: ${n}`);
-    s += ` ${t(`Saltos bruscos de la serie del GCP hasta ${GCP_CORTE}: ${saltos.length}`, `Sharp jumps in the GCP series up to ${GCP_CORTE}: ${saltos.length}`)} (${partes.join('; ')}).`;
-  }
-  return s;
 }
 // un panel: arriba las dos líneas (Mt CO2), debajo la franja de la diferencia CHE − GCP con su línea de cero
 function grafGcp(caja, k, F, o) {
@@ -1235,7 +1384,8 @@ function tipGcp(f, k, o) {
   }
   return h;
 }
-// la sección entera: texto, mandos, las cuatro gráficas (2 × 2; 1 × 4 en el teléfono), la lectura y las citas
+// la comparación con el GCP: mandos, las cuatro gráficas (2 × 2; 1 × 4 en el teléfono) y las citas. Sin lectura automática
+// («Qué se ve»: Juan, 3-dic-2026, no la quiere); la causa de las diferencias va en «Diferencias relevantes»
 function seccionGcp(G, iso) {
   const { tx, d } = G || {};
   if (!tx || !d) return { html: `<p class="nota">${t('Este país no está en la tabla que compara el CO2 de CHE con el del Global Carbon Project.', 'This country is not in the table comparing CHE\'s CO2 with the Global Carbon Project\'s.')}</p>`, pinta: () => {} };
@@ -1263,9 +1413,9 @@ function seccionGcp(G, iso) {
     return orden.filter((c) => vistos.has(c) && colOrigen(c)).map((c) => `<span><i class="cuad" style="background-color:${colOrigen(c)};border:1px solid #c9c4b8"></i>${esc(etqOrigen(tx, c).corta)}</span>`).join('')
       + (vistos.has('onu_desde_1950') ? `<span><i class="cuad" style="background-color:#fff;border:1px solid #c9c4b8"></i>${esc(etqOrigen(tx, 'onu_desde_1950').corta)}</span>` : '');
   };
-  const lecturas = GCP_ORD.filter((k) => porC[k]).map((k) => `<p><b>${esc(nomC(k))}.</b> ${lecturaGcp(k, porC[k].filas, haySaltos ? ex : null, tx)}</p>`).join('');
   const cita2 = (s) => `${esc(t(s.linea_es, s.linea_en))}${s.licencia_es ? ` ${esc(t(s.licencia_es, s.licencia_en))}` : ''}`;
-  const html = `<p>${t('Las dos series miden lo mismo: el CO2 de quemar carbón, petróleo y gas en el país, sin cemento ni antorchas. Desde 1950, CHE toma en general la cifra del GCP; antes, la reconstruye con el consumo aparente de su propia base (producción y comercio, con búnkeres y existencias) por los factores de emisión. Antes de 1950 el GCP no siempre recoge el comercio de combustibles, y donde no lo hace, un país que importa mucho sale por debajo y uno que exporta mucho, por encima. Por eso, como en el artículo de datos, la comparación se centra en 1960 y antes. Cada panel es un combustible; debajo de cada uno, la diferencia año a año.', 'Both series measure the same thing: CO2 from burning coal, oil and gas in the country, without cement or flaring. From 1950, CHE generally takes the GCP figure; before that, it rebuilds it from the apparent consumption in its own dataset (production and trade, with bunkers and stocks) times emission factors. Before 1950 the GCP does not always include the fuel trade, and where it does not, a country that imports a lot comes out lower and one that exports a lot, higher. That is why, as in the data paper, the comparison focuses on 1960 and earlier. Each panel is one fuel; under each one, the difference year by year.')}</p>
+  // por qué difieren lo dice la cabecera fija de seccionComparaciones (cabGcp); aquí solo qué miden y cómo se leen las gráficas
+  const html = `<p>${t('Las gráficas comparan lo mismo en las dos series: el CO2 de quemar carbón, petróleo y gas en el país, sin cemento ni antorchas. Cada panel es un combustible; debajo de cada uno, la diferencia año a año.', 'The charts compare the same thing in both series: CO2 from burning coal, oil and gas in the country, without cement or flaring. Each panel is one fuel; under each one, the difference year by year.')}</p>
     <div class="cand-ctl" id="gcp-ctl">
       <div class="pastillas g-modo${sin1960 ? ' apagado' : ''}" data-g="ventana" role="group"><button type="button" data-v="1960" aria-pressed="${!sin1960 && GCPV.ventana === '1960'}" ${sin1960 ? 'disabled' : ''}>${t(`hasta ${GCP_CORTE}`, `up to ${GCP_CORTE}`)}</button><button type="button" data-v="todo" aria-pressed="${sin1960 || GCPV.ventana === 'todo'}">${t('serie entera', 'whole series')}</button></div>
       <div class="pastillas g-modo" data-g="dif" role="group"><button type="button" data-v="pct" aria-pressed="${GCPV.dif === 'pct'}">${t('diferencia en %', 'difference in %')}</button><button type="button" data-v="mt" aria-pressed="${GCPV.dif === 'mt'}">${t('en Mt', 'in Mt')}</button></div>
@@ -1279,7 +1429,6 @@ function seccionGcp(G, iso) {
       ${ex.origen ? '<div class="leyenda gcp-ley-origen" id="gcp-ley-origen"></div>' : ''}
       <div class="gcp-paneles" id="g-gcp">${GCP_ORD.map((k) => `<div class="gcp-panel" data-c="${k}"><p class="gcp-panel-t">${esc(nomC(k))}</p><div class="gcp-svg"></div></div>`).join('')}</div>
       <figcaption class="g-pie">${cita2(serie('che'))} ${cita2(serie('gcp'))} ${cita('gcp')}</figcaption>
-      <div class="g-pie lectura gcp-lectura"><b>${t('Qué se ve.', 'What you see.')}</b>${lecturas}<p class="nota">${t('La mediana y la mayor diferencia son cuentas del visor sobre las cifras de la tabla; no entran los años en que CHE toma la cifra del GCP tal cual.', 'The median and the largest difference are viewer calculations on the figures in the table; years in which CHE takes the GCP figure as is are left out.')}</p></div>
     </figure>
     ${tx.total_es ? `<p class="nota">${esc(t(tx.total_es, tx.total_en))}</p>` : ''}
     ${haySaltos && tx.salto_es ? `<p class="nota">${esc(t(tx.salto_es, tx.salto_en))}</p>` : ''}`;
@@ -1314,16 +1463,27 @@ async function parteEnergia(cont) {
   }
   const bloques = tab.bloques || [];
   const clave = (c, f) => `${c}_${f}`;
-  const [wp, dt, gcpL, ehpL] = await Promise.all([cargar(`wiki/paises/${iso}.json`).catch(() => null), cargarDetalle(iso, tab), cargarGcp(iso), cargarEhpL(iso)]);
-  const rev = dt || ehpL ? seccionDetalle(dt || {}, tab, iso, ehpL) : null;
-  const secGcp = seccionGcp(gcpL, iso);
+  const [wp, dt, gcpL, ehpL, comun] = await Promise.all([cargar(`wiki/paises/${iso}.json`).catch(() => null), cargarDetalle(iso, tab), cargarGcp(iso), cargarEhpL(iso), difComun()]);
+  // sección 7, «Del petajulio al CO2»: el texto de la base (diferencias_comun.json > metodo_energia_a_co2), con su primera frase
+  // de entradilla y las citas del GCP y del IPCC; sin el fichero, el texto fijo de la capataz (3-dic) que va más abajo
+  const metodoCO2 = (() => {
+    const s = t(comun?.metodo_energia_a_co2_es, comun?.metodo_energia_a_co2_en);
+    if (!s) return '';
+    const [f0, ...resto] = frases(s);
+    return `${f0.length < 80 ? `<b>${esc(f0)}</b> ${esc(resto.join(' '))}` : esc(s)} ${cita('gcp', 'ipcc')}`;
+  })();
+  // la revisión detallada se queda tras «Series comparadas» (solo el Reino Unido); sus comparaciones, la del Energy History
+  // Project y la del GCP van a la sección final «Comparaciones con series existentes»
+  const detalle = dt || ehpL ? seccionDetalle(dt || {}, tab, iso, ehpL) : null;
+  const rev = detalle?.rev || null;
+  const cmp = await seccionComparaciones(iso, detalle, gcpL);
   const flujosTot = wp?.total_fosil?.flujos || [];
   const disponibles = [...COMB.flatMap(([c, ce]) => FLUJO.map(([f, fe]) => [clave(c, f), bloques.find((b) => b.combustible === ce && b.flujo === fe)])).filter(([, b]) => b),
     ...FLUJO.map(([f, fe]) => [clave('total', f), flujosTot.find((x) => x.flujo === fe)]).filter(([, b]) => b)];
   if (!disponibles.some(([k]) => k === ST.serie)) ST.serie = (disponibles.find(([k]) => k === 'carbon_prod') || disponibles[0])?.[0];
   guardaURL();
   const [c, fl] = ST.serie.split('_');
-  if (c === 'total') return parteTotal(cont, { wp, fl, disponibles, resumen: enWiki.get(iso), rev });
+  if (c === 'total') return parteTotal(cont, { wp, fl, disponibles, resumen: enWiki.get(iso), rev, cmp });
   const ce = COMB.find((x) => x[0] === c)[1], fe = FLUJO.find((x) => x[0] === fl)[1];
   const b = bloques.find((x) => x.combustible === ce && x.flujo === fe);
   const nomSerie = `${COMB.find((x) => x[0] === c)[2]} · ${FLUJO.find((x) => x[0] === fl)[2]}`;
@@ -1364,7 +1524,7 @@ async function parteEnergia(cont) {
   const final = core?.series?.[`ene_${c}_${fl}`] ? filas(core.series[`ene_${c}_${fl}`]) : [];
   const ejB = ejemplos.filter((e) => e.combustible === ce && e.flujo === fe);
   const ejImg = ejemplos.filter((e) => e.img);
-  const secs = [['e1', t('Fuentes', 'Sources')], ['e2', t('Series comparadas', 'Series compared')], ...(rev ? [['rev', rev.corta, true]] : []), ['e3', t('Deduplicación', 'Deduplication')], ['e4', t('Relleno de huecos', 'Gap filling')], ['e5', t('Fronteras', 'Borders')], ['e6', t('Ver en la fuente', 'See it in the source')], ['e7', t('Del petajulio al CO2', 'From petajoule to CO2')], ['e8', t('CHE frente al GCP', 'CHE against the GCP')], ['e9', t('Ficha escrita', 'Written sheet')]];
+  const secs = [['e1', t('Fuentes', 'Sources')], ['e2', t('Series comparadas', 'Series compared')], ...(rev ? [['rev', rev.corta, true]] : []), ['e3', t('Deduplicación', 'Deduplication')], ['e4', t('Relleno de huecos', 'Gap filling')], ['e5', t('Fronteras', 'Borders')], ['e6', t('Ver en la fuente', 'See it in the source')], ['e7', t('Del petajulio al CO2', 'From petajoule to CO2')], ['e8', t('Ficha escrita', 'Written sheet')], ['cmp', t('Comparaciones', 'Comparisons')]];
   const resumen = enWiki.get(iso);
   const segEst = EST_ENE.map(([k, color, ray]) => ({ label: esc(etiquetaEstadoEne(k)), v: b[`n_anios_${k}`] || 0, color, rayado: ray, vacio: k === 'sin_dato' }));
   // colores: las fuentes que alguna vez son la elegida, cada una con el suyo; las demás, en gris
@@ -1507,18 +1667,18 @@ async function parteEnergia(cont) {
     : `<p class="nota">${ejemplos.length ? t('Esta serie no tiene ejemplos con página; los de arriba son de otras series del país.', 'This series has no examples with a page; those above are from other series of the country.') : t('La base todavía no tiene ejemplos con página para este país.', 'The base does not yet have examples with a page for this country.')}</p>`}
 
     ${secH('e7', 7, t('Del petajulio al CO2', 'From petajoule to CO2'))}
-    <p>${t(`Desde 1950, CHE usa el CO2 fósil del Global Carbon Project tal como se publica ${cita('gcp')}. Antes, lo reconstruye con el consumo aparente de cada combustible por el factor de emisión por defecto del IPCC ${cita('ipcc')} (carbón 94,6, petróleo 73,3 y gas natural 56,1 t de CO2 por TJ), y lo enlaza con el GCP en 1950 con una razón que siempre queda entre 0,5 y 2. El cemento, las antorchas y «otros» son del GCP en todos los años.`, `From 1950, CHE uses fossil CO2 from the Global Carbon Project as published ${cita('gcp')}. Before that, it rebuilds it from apparent consumption of each fuel times the IPCC default emission factor ${cita('ipcc')} (coal 94.6, oil 73.3 and natural gas 56.1 t CO2 per TJ), and links it to GCP in 1950 with a ratio that always stays between 0.5 and 2. Cement, flaring and "other" come from GCP in all years.`)}</p>
+    <p>${metodoCO2 || t(`Desde 1950, el CO2 del carbón, el petróleo, el gas, el cemento y las antorchas de CHE es el del Global Carbon Project (GCP, edición 2026v11) tal como se publica ${cita('gcp')}. El GCP lo calcula con las estadísticas de energía de la ONU y los factores del CDIAC. Antes de 1950, CHE lo reconstruye con su propia energía: el consumo aparente de cada combustible por el factor de emisión por defecto del IPCC 2006 ${cita('ipcc')} (carbón 94,6, petróleo 73,3 y gas natural 56,1 t de CO2 por TJ; un solo factor para todo el carbón, y para el crudo y sus productos), multiplicado por un factor de enlace propio de cada país y combustible. En 1950 ese factor es la razón entre la cifra del GCP y la nuestra, de modo que el empalme no tiene salto; si esa razón cae fuera de 0,5-2, se usa la razón mundial de 1950. Hacia atrás, en diez años (1949 a 1940), el factor se acerca a la fracción oxidada que usa el CDIAC (1 en el carbón, 0,985 en el petróleo y 0,98 en el gas), y antes de 1940 se queda en ella. Los huecos dentro de una serie se rellenan entre años con dato o con la forma de la serie del GCP, y las unidades que el GCP agrupa se reparten con sus cuotas nacionales. El cemento es el del GCP en todos los años. Las antorchas son las del GCP; antes del primer año en que el GCP las da para un país, se estiman con la producción de crudo de nuestra energía por la razón entre antorchas y crudo de ese país en sus primeros años con dato, con confianza baja. El término «otros» es el del GCP donde existe; desde 1970, en los países donde el GCP no lo da, se estima con CEDS (procesos industriales) al nivel de nuestra serie, con confianza baja, y entra en el total. Hay una corrección a mano: el gas de Argentina en 1950, un error claro del GCP, se calcula con nuestra energía y el factor de 1949 y 1951.`, `From 1950, CHE's CO2 from coal, oil, gas, cement and flaring is the Global Carbon Project's (GCP, edition 2026v11) as published ${cita('gcp')}. The GCP computes it from UN energy statistics and CDIAC factors. Before 1950, CHE rebuilds it from its own energy: the apparent consumption of each fuel times the IPCC 2006 default emission factor ${cita('ipcc')} (coal 94.6, oil 73.3 and natural gas 56.1 t CO2 per TJ; one factor for all coal, and for crude oil and its products), times a linking factor specific to each country and fuel. In 1950 that factor is the ratio between the GCP figure and ours, so the splice has no step; if that ratio falls outside 0.5-2, the world ratio of 1950 is used instead. Going back over ten years (1949 to 1940), the factor moves towards the oxidised fraction used by CDIAC (1 for coal, 0.985 for oil and 0.98 for gas), and before 1940 it stays there. Gaps inside a series are filled between years with data or with the shape of the GCP series, and units the GCP groups together are split with its national shares. Cement is the GCP's in every year. Flaring is the GCP's; before the first year the GCP gives it for a country, it is estimated from the crude oil production of our energy times that country's flaring-to-crude ratio in its first years with data, with low confidence. The “other” term is the GCP's where it exists; from 1970, in countries where the GCP does not give it, it is estimated with CEDS (industrial processes) at the level of our series, with low confidence, and it enters the total. There is one manual correction: Argentina's gas in 1950, a clear GCP error, is computed from our energy with the factor of 1949 and 1951.`)}</p>
     ${core?.series?.co2_fosil ? figura({ id: 'g-co2', titulo: t(`CO2 fósil de ${nombrePais(iso)}`, `Fossil CO2 of ${nombrePais(iso)}`), sub: t('Millones de toneladas de CO2. Discontinuo: estimado aquí; gris, lo que publica el GCP.', 'Million tonnes of CO2. Dashed: estimated here; grey, what GCP publishes.') }) : ''}
 
-    ${secH('e8', 8, t('El CO2 de CHE frente al Global Carbon Project', "CHE's CO2 against the Global Carbon Project"))}
-    ${secGcp.html}
+    ${secH('e8', 8, t('La ficha escrita del país', 'The written country sheet'))}
+    ${md ? `<details class="wiki-pais"><summary>${t('Abrir la ficha escrita por el equipo de datos de energía fósil', 'Open the sheet written by the fossil-energy data team')}</summary>${fichaHTML(limpiaFicha(md))}</details>` : `<div class="caja-pendiente">${t('La ficha escrita de este país está por completar.', 'The written sheet for this country is still to be completed.')}</div>`}
 
-    ${secH('e9', 9, t('La ficha escrita del país', 'The written country sheet'))}
-    ${md ? `<details class="wiki-pais"><summary>${t('Abrir la ficha escrita por el equipo de datos de energía fósil', 'Open the sheet written by the fossil-energy data team')}</summary>${fichaHTML(limpiaFicha(md))}</details>` : `<div class="caja-pendiente">${t('La ficha escrita de este país está por completar.', 'The written sheet for this country is still to be completed.')}</div>`}`;
+    ${secH('cmp', 9, t('Comparaciones con series existentes', 'Comparisons with existing series'))}
+    ${cmp.html}`;
   enlazaIndice(cont);
   enlazaSelector(cont, c, fl, disponibles);
   rev?.pinta(cont);
-  secGcp.pinta(cont);
+  cmp.pinta(cont);
   cont.querySelectorAll('[data-pagina]').forEach((el) => el.addEventListener('click', () => abrirPagina(el.dataset.pagina, el.dataset.pie)));
   // gráficas
   const ocultas = new Set();   // fuentes ocultas; '_final' es la serie final de CHE
@@ -1605,7 +1765,7 @@ const selectorHTML = (c, fl, disponibles) => `<div class="series-sel">
 const PARTE_COMB = { coal: [t('carbón', 'coal'), '#2a2a2a'], oil: [t('petróleo', 'oil'), COL.naranja], gas: [t('gas natural', 'natural gas'), COL.azul] };
 // total fósil: producto de la base (carbón + petróleo + gas); si un combustible aún no tiene cifra en la base, el total es una
 // cota mínima (unidad de datos, 2-dic-2026), nunca completado con ceros
-function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
+function parteTotal(cont, { wp, fl, disponibles, resumen, rev, cmp }) {
   const tf = wp.total_fosil;
   const fe = FLUJO.find((x) => x[0] === fl)[1];
   const F = tf.flujos.find((x) => x.flujo === fe);
@@ -1639,9 +1799,12 @@ function parteTotal(cont, { wp, fl, disponibles, resumen, rev }) {
     ${barra100(segs, t('Años del total según la clase de cifra', 'Years of the total by kind of figure'))}
     ${figura({ id: 'g-total', titulo: t('El total y sus partes', 'The total and its parts'), sub: t('Petajulios. Áreas: carbón, petróleo y gas; línea: el total, continua si está completo y punteada gris si es una cota mínima. La franja rayada bajo el eje marca los años con cota mínima.', 'Petajoules. Areas: coal, oil and gas; line: the total, solid when complete and dotted grey when a lower bound. The hatched band under the axis marks lower-bound years.') })}
     ${tramosP.length ? `<h5 class="sub">${t('Años con cota mínima', 'Lower-bound years')}</h5><div class="tabla-desliza"><table class="che"><thead><tr><th>${t('Años', 'Years')}</th><th>${t('Qué falta', 'What is missing')}</th></tr></thead><tbody>
-      ${tramosP.map((r) => { const em = empieza(r.faltan, r.b); return `<tr><td class="anios">${span([r.a, r.b])}</td><td>${esc(plantilla.replace('{falta}', falta(r.faltan)))}${em ? `<br><small class="nota">${esc(mayus(em))}.</small>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="nota">${t('Ningún año de esta serie es una cota mínima: todos tienen cifra de los tres combustibles.', 'No year of this series is a lower bound: all have figures for the three fuels.')}</p>`}`;
+      ${tramosP.map((r) => { const em = empieza(r.faltan, r.b); return `<tr><td class="anios">${span([r.a, r.b])}</td><td>${esc(plantilla.replace('{falta}', falta(r.faltan)))}${em ? `<br><small class="nota">${esc(mayus(em))}.</small>` : ''}</td></tr>`; }).join('')}</tbody></table></div>` : `<p class="nota">${t('Ningún año de esta serie es una cota mínima: todos tienen cifra de los tres combustibles.', 'No year of this series is a lower bound: all have figures for the three fuels.')}</p>`}
+    ${cmp ? `<h4 class="sec" id="cmp">${t('Comparaciones con series existentes', 'Comparisons with existing series')}</h4>${cmp.html}` : ''}`;
   enlazaSelector(cont, 'total', fl, disponibles);
+  enlazaIndice(cont);
   rev?.pinta(cont);
+  cmp?.pinta(cont);
   const el = document.getElementById('g-total');
   if (!conDato.length) { el.innerHTML = `<p class="nota">${t('Sin cifras.', 'No figures.')}</p>`; return; }
   el.insertAdjacentHTML('beforebegin', `${leyendaCuad(comb.map((k) => ({ label: PARTE_COMB[k][0], color: PARTE_COMB[k][1] })))}${leyendaLinea([{ label: t('total completo', 'complete total'), color: COL.tinta, ancho: 2.2 }, { label: t('cota mínima: algún combustible aún no tiene cifra en la base', 'lower bound: some fuel has no figure yet in the dataset'), color: COL.gris, ancho: 2, dash: '2 3' }])}`);
@@ -2122,6 +2285,8 @@ function pintaResp(cont) {
 
 // ───────── arranque ─────────
 await pintaFicha();
-// un enlace con país baja directamente a su ficha
-if (Q.get('pais')) document.getElementById('ficha').scrollIntoView({ block: 'start' });
+// un enlace con país baja directamente a su ficha, o al apartado que nombre si está en la parte abierta
+const ancla = ANCLA0 ? document.getElementById(ANCLA0) : null;
+if (ancla && document.getElementById('ficha').contains(ancla)) ancla.scrollIntoView({ block: 'start' });
+else if (Q.get('pais')) document.getElementById('ficha').scrollIntoView({ block: 'start' });
 window.__che = { listo: true };
