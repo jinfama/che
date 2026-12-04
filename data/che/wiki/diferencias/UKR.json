@@ -24,7 +24,7 @@
    }
   },
   "partidas": [],
-  "partidas_menores": 0,
+  "partidas_menores": 8,
   "empalme_1950": [
    {
     "combustible": "gas",

@@ -43,7 +43,7 @@
     "texto_en": "Oil, 1930-1949: CHE 137.6 Mt and GCP 18.1 Mt (CHE − GCP: +119.5 Mt, +662.1 %). Where the GCP comes from: CDIAC, but it matches neither our production nor our consumption: most likely another territory or another production figure. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory +125.3 Mt. Editions: CDIAC NDP‑030, 1751-2010 changes 40 years (1909-1949; −108.0 Mt); the CDIAC files do not explain the change."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 5,
   "empalme_1950": [
    {
     "combustible": "oil",

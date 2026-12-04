@@ -481,6 +481,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 - Oil, 1930-1949: CHE 30.2 Mt and GCP 0.033 Mt (CHE − GCP: +30.2 Mt, +91,673.3 %). Where the GCP comes from: production minus exports; it does not add imports. Mitchell, the CDIAC trade source, gives no oil trade for this country in those years. What it assumes: with no trade figure, the CDIAC formula (production plus imports minus exports, with bunkers and stocks at zero before 1950) gives consumption equal to production. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from Darmstadter and others, Energy in the World Economy. By parts: trade the GCP does not have +34.0 Mt. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
 
+There are 4 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, oil: the GCP goes from 0.004 Mt in 1949 to 2.43 Mt in 1950 (+66,265.2 %); our consumption changes by +11.2 % in the same years. It jumps with no clear cause in the dataset. By edition, the change from 1949 to 1950 is: from CDIAC NDP‑030, 1751-2008 to CDIAC‑FF 1751-2017 +71,100.0 %, from CDIAC‑FF 1750-2022 (first version) to CDIAC‑FF 1750-2022 +66,200.0 %, from GCP 2021v34 to GCP 2025v15 +71,138.9 %, and GCP 2026v11 +66,265.2 %. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

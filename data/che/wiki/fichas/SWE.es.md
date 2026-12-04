@@ -459,7 +459,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1900-1929: CHE 291,2 Mt y GCP 345,4 Mt (CHE − GCP: −54,2 Mt, −15,7 %). De dónde sale el GCP: de la producción y el comercio (producción más importación menos exportación). Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −67,2 Mt. Saltos del GCP en ese tramo: 1917 (−56,7 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1920 (+36,7 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1921 (−43,3 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1922 (+68,8 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso) y 1927 (+43,4 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+- Carbón, 1900-1929: CHE 291,2 Mt y GCP 345,4 Mt (CHE − GCP: −54,2 Mt, −15,7 %). De dónde sale el GCP: de la producción y el comercio (producción más importación menos exportación). Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −67,2 Mt. Saltos del GCP en ese tramo: 1917 (−56,7 %, sigue a nuestro consumo de energía), 1920 (+36,7 %, sigue a nuestro consumo de energía), 1921 (−43,3 %, sigue a nuestro consumo de energía), 1922 (+68,8 %, sigue a nuestro consumo de energía) y 1927 (+43,4 %, sigue a nuestro consumo de energía). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+
+Hay 6 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

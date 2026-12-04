@@ -490,7 +490,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1900-1949: CHE 294,5 Mt y GCP 349,6 Mt (CHE − GCP: −55,1 Mt, −15,8 %). De dónde sale el GCP: de la producción y el comercio (producción más importación menos exportación). Qué hace CHE: parte de su consumo aparente, con la importación de Mitchell, International Historical Statistics y la exportación de BGS, World Mineral Statistics. Por partes: búnkeres y existencias +46,2 Mt y factores, producción y territorio −99,3 Mt. Saltos del GCP en ese tramo: 1921 (−38,3 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1940 (−32,5 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1945 (−67,3 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1946 (+217,7 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso) y 1947 (+60,1 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso) y 6 más. Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+- Carbón, 1900-1949: CHE 294,5 Mt y GCP 349,6 Mt (CHE − GCP: −55,1 Mt, −15,8 %). De dónde sale el GCP: de la producción y el comercio (producción más importación menos exportación). Qué hace CHE: parte de su consumo aparente, con la importación de Mitchell, International Historical Statistics y la exportación de BGS, World Mineral Statistics. Por partes: búnkeres y existencias +46,2 Mt y factores, producción y territorio −99,3 Mt. Saltos del GCP en ese tramo: 1921 (−38,3 %, sigue a nuestro consumo de energía), 1940 (−32,5 %, sigue a nuestro consumo de energía), 1945 (−67,3 %, sigue a nuestro consumo de energía), 1946 (+217,7 %, sigue a nuestro consumo de energía) y 1947 (+60,1 %, sigue a nuestro consumo de energía) y 6 más. Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+
+Hay 4 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

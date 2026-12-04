@@ -448,7 +448,9 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 #### What matters before 1950
 
-- Coal, 1900-1949: CHE 117.6 Mt and GCP 149.1 Mt (CHE − GCP: −31.4 Mt, −21.1 %). Where the GCP comes from: production and trade (production plus imports minus exports). What CHE does: it starts from its apparent consumption, with imports from Mitchell, International Historical Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −26.4 Mt. Jumps in the GCP series in that span: 1917 (−46.0 %, follows the country's energy consumption in our dataset: a real change in use), 1919 (+94.1 %, follows the country's energy consumption in our dataset: a real change in use), 1922 (+36.2 %, follows the country's energy consumption in our dataset: a real change in use), 1940 (−22.0 %, follows the country's energy consumption in our dataset: a real change in use), and 1947 (+36.8 %, follows the country's energy consumption in our dataset: a real change in use) and 1 more. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+- Coal, 1900-1949: CHE 117.6 Mt and GCP 149.1 Mt (CHE − GCP: −31.4 Mt, −21.1 %). Where the GCP comes from: production and trade (production plus imports minus exports). What CHE does: it starts from its apparent consumption, with imports from Mitchell, International Historical Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −26.4 Mt. Jumps in the GCP series in that span: 1917 (−46.0 %, follows our energy consumption), 1919 (+94.1 %, follows our energy consumption), 1922 (+36.2 %, follows our energy consumption), 1940 (−22.0 %, follows our energy consumption), and 1947 (+36.8 %, follows our energy consumption) and 1 more. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+
+There are 4 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
 
 #### Join at 1950
 

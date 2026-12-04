@@ -362,6 +362,8 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 - Petróleo, 1930-1949: CHE 1,03 Mt y GCP 0 Mt (CHE − GCP: +1,03 Mt). De dónde sale el GCP: de la producción de Etemad y Luciani, sin comercio; cuenta toda la producción como si se quemara en el país. Mitchell, la fuente de comercio del CDIAC, no trae comercio de petróleo de este país en esos años. Qué supone: sin cifra de comercio, la fórmula del CDIAC (producción más importación menos exportación, con búnkeres y existencias a cero antes de 1950) da un consumo igual a la producción. Qué hace CHE: parte de su consumo aparente y suma la importación de BGS, World Mineral Statistics. Por partes: comercio que el GCP no tiene +1,08 Mt.
 
+Hay 3 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
+
 #### Empalme en 1950
 
 - Empalme en 1950, petróleo: el GCP pasa de 0 Mt en 1949 a 0,106 Mt en 1950 (− %); nuestro consumo cambia un +55,6 % esos mismos años. Empalma sin salto. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.

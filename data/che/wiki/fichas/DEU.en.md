@@ -617,7 +617,9 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 #### What matters before 1950
 
-- Coal, 1900-1929: CHE 11,169 Mt and GCP 13,046 Mt (CHE − GCP: −1,878 Mt, −14.4 %). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption, with imports from Mitchell, International Historical Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −686.3 Mt and years without energy, join and splits −1,062 Mt. Jumps in the GCP series in that span: 1919 (−23.0 %, GCP double counting in central Europe (Upper Silesia and the Czech lands)), 1923 (−27.1 %, follows the country's energy consumption in our dataset: a real change in use), and 1924 (+36.1 %, follows the country's energy consumption in our dataset: a real change in use). Editions: CDIAC NDP‑030, 1751-2010 changes one year (1945; −20.1 Mt); the CDIAC files do not explain the change; GCP 2021v34 changes 5 years (1945-1949; +1,483 Mt).
+- Coal, 1900-1929: CHE 11,169 Mt and GCP 13,046 Mt (CHE − GCP: −1,878 Mt, −14.4 %). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption, with imports from Mitchell, International Historical Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −686.3 Mt and years without energy, join and splits −1,062 Mt. Jumps in the GCP series in that span: 1919 (−23.0 %, GCP double counting in central Europe), 1923 (−27.1 %, follows our energy consumption), and 1924 (+36.1 %, follows our energy consumption). Editions: CDIAC NDP‑030, 1751-2010 changes one year (1945; −20.1 Mt); the CDIAC files do not explain the change; GCP 2021v34 changes 5 years (1945-1949; +1,483 Mt).
+
+There are 8 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
 
 #### Join at 1950
 

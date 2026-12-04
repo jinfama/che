@@ -506,7 +506,9 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 #### What matters before 1950
 
-- Coal, 1930-1949: CHE 250.1 Mt and GCP 318.5 Mt (CHE − GCP: −68.4 Mt, −21.5 %). Where the GCP comes from: CDIAC, but it matches neither our production nor our consumption: most likely another territory or another production figure. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −101.0 Mt. Jumps in the GCP series in that span: 1945 (−30.2 %, another sharp change, with no cause identified here) and 1948 (−21.1 %, follows the country's energy consumption in our dataset: a real change in use). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+- Coal, 1930-1949: CHE 250.1 Mt and GCP 318.5 Mt (CHE − GCP: −68.4 Mt, −21.5 %). Where the GCP comes from: CDIAC, but it matches neither our production nor our consumption: most likely another territory or another production figure. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −101.0 Mt. Jumps in the GCP series in that span: 1945 (−30.2 %, no clear cause in the data) and 1948 (−21.1 %, follows our energy consumption). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+
+There are 6 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
 
 #### Join at 1950
 

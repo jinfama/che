@@ -437,6 +437,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 - Oil, 1930-1949: CHE 7.69 Mt and GCP 9.37 Mt (CHE − GCP: −1.68 Mt, −17.9 %). Where the GCP comes from: CDIAC, but it matches neither our production nor our consumption: most likely another territory or another production figure. What CHE does: it starts from its apparent consumption for those years. By parts: factors, production and territory −3.69 Mt and years without energy, join and splits +2.01 Mt. Editions: from CDIAC NDP‑030, 1751-2008 to CDIAC‑FF 1750-2022: do not have the country or those years; from GCP 2021v34 to GCP 2026v11: match neither our production nor our consumption; GCP 2021v34 changes 90 years (1860-1949; +14.6 Mt); its change log records it: «Following Andrew (2020a), the GCP makes corrections to emissions in the Soviet Union in the 1940s and Curacao in the 1930s and 1940s.» (Andrew and Peters 2026, 25); GCP 2022v27 changes 90 years (1860-1949; −0.889 Mt); GCP 2023v28 changes 90 years (1860-1949; −0.155 Mt); GCP 2024v17 changes 90 years (1860-1949; +0.160 Mt); GCP 2025v15 changes 82 years (1868-1949; +0.016 Mt); GCP 2026v11 changes 90 years (1860-1949; +0.239 Mt).
 
+There are 7 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, oil: the GCP goes from 0.693 Mt in 1949 to 0.730 Mt in 1950 (+5.3 %); our consumption changes by +11.5 % in the same years. It joins without a jump. By edition, the change from 1949 to 1950 is: from GCP 2021v34 to GCP 2025v15 +10.4 % and GCP 2026v11 +5.3 %. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

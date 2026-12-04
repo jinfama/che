@@ -421,7 +421,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1930-1949: CHE 78,6 Mt y GCP 68,9 Mt (CHE − GCP: +9,76 Mt, +14,2 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente; la producción sale de USBM, Minerals Yearbook. Por partes: años sin energía, empalme y reparto +9,72 Mt. Saltos del GCP en ese tramo: 1945 (− %, otro cambio brusco, sin causa identificada aquí), 1946 (+95,9 %, otro cambio brusco, sin causa identificada aquí) y 1947 (+37,6 %, otro cambio brusco, sin causa identificada aquí). Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no se distingue (el comercio pesa poco); GCP 2021v34 cambia 52 años (1885-1949; +108,6 Mt); GCP 2023v28 cambia 52 años (1885-1949; +2,76 Mt); GCP 2024v17 cambia 52 años (1885-1949; −0,080 Mt); GCP 2025v15 cambia 52 años (1885-1949; −0,483 Mt); GCP 2026v11 cambia 52 años (1885-1949; +0,303 Mt).
+- Carbón, 1930-1949: CHE 78,6 Mt y GCP 68,9 Mt (CHE − GCP: +9,76 Mt, +14,2 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente; la producción sale de USBM, Minerals Yearbook. Por partes: años sin energía, empalme y reparto +9,72 Mt. Saltos del GCP en ese tramo: 1945 (+2,29 Mt, sin causa clara en los datos), 1946 (+95,9 %, sin causa clara en los datos) y 1947 (+37,6 %, sin causa clara en los datos). Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no se distingue (el comercio pesa poco); GCP 2021v34 cambia 52 años (1885-1949; +108,6 Mt); GCP 2023v28 cambia 52 años (1885-1949; +2,76 Mt); GCP 2024v17 cambia 52 años (1885-1949; −0,080 Mt); GCP 2025v15 cambia 52 años (1885-1949; −0,483 Mt); GCP 2026v11 cambia 52 años (1885-1949; +0,303 Mt).
+
+Hay 4 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

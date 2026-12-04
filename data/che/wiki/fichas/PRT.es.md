@@ -448,7 +448,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1900-1949: CHE 117,6 Mt y GCP 149,1 Mt (CHE − GCP: −31,4 Mt, −21,1 %). De dónde sale el GCP: de la producción y el comercio (producción más importación menos exportación). Qué hace CHE: parte de su consumo aparente, con la importación de Mitchell, International Historical Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −26,4 Mt. Saltos del GCP en ese tramo: 1917 (−46,0 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1919 (+94,1 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1922 (+36,2 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso), 1940 (−22,0 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso) y 1947 (+36,8 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso) y 1 más. Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+- Carbón, 1900-1949: CHE 117,6 Mt y GCP 149,1 Mt (CHE − GCP: −31,4 Mt, −21,1 %). De dónde sale el GCP: de la producción y el comercio (producción más importación menos exportación). Qué hace CHE: parte de su consumo aparente, con la importación de Mitchell, International Historical Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −26,4 Mt. Saltos del GCP en ese tramo: 1917 (−46,0 %, sigue a nuestro consumo de energía), 1919 (+94,1 %, sigue a nuestro consumo de energía), 1922 (+36,2 %, sigue a nuestro consumo de energía), 1940 (−22,0 %, sigue a nuestro consumo de energía) y 1947 (+36,8 %, sigue a nuestro consumo de energía) y 1 más. Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+
+Hay 4 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

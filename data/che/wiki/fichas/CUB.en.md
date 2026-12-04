@@ -446,6 +446,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 - Oil, 1930-1949: CHE 55.0 Mt and GCP 0.158 Mt (CHE − GCP: +54.8 Mt, +34,780.5 %). Where the GCP comes from: CDIAC, but it matches neither our production nor our consumption: most likely another territory or another production figure. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory +55.3 Mt. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
 - Oil, 1900-1929: CHE 28.1 Mt and GCP 0 Mt (CHE − GCP: +28.1 Mt). The GCP gives no figure although the country had production. What CHE does: it starts from its apparent consumption and adds imports from BGS, World Mineral Statistics. By parts: factors, production and territory +28.1 Mt. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
 
+There are 4 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, oil: the GCP goes from 0.029 Mt in 1949 to 5.01 Mt in 1950 (+16,975.0 %); our consumption changes by +5.1 % in the same years. It jumps with no clear cause in the dataset. By edition, the change from 1949 to 1950 is: from CDIAC NDP‑030, 1751-2008 to CDIAC‑FF 1751-2017 +18,062.5 %, from CDIAC‑FF 1750-2022 (first version) to CDIAC‑FF 1750-2022 +16,975.0 %, from GCP 2021v34 to GCP 2025v15 +18,050.6 %, and GCP 2026v11 +16,975.0 %. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

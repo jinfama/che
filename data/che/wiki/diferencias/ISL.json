@@ -43,7 +43,7 @@
     "texto_en": "Coal, 1930-1949: CHE 6.63 Mt and GCP 3.37 Mt (CHE − GCP: +3.26 Mt, +96.9 %). Where the GCP comes from: not CDIAC but «GCP», according to the GCP's own label. What CHE does: it starts from its apparent consumption and adds imports from BGS, World Mineral Statistics. By parts: factors, production and territory +3.35 Mt. Editions: GCP 2023v28 changes 10 years (1940-1949; +3.21 Mt); its change log records it: «Estimation from Iceland’s energy data 1940-1949» (Andrew and Peters 2026, 43); GCP 2026v11 changes 10 years (1940-1949; −0.017 Mt)."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 3,
   "empalme_1950": [
    {
     "combustible": "coal",

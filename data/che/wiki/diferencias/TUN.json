@@ -61,7 +61,7 @@
     "texto_en": "Oil, 1930-1949: CHE 4.57 Mt and GCP 0 Mt (CHE − GCP: +4.57 Mt). Where the GCP comes from: Etemad and Luciani production, without trade; it counts all the production as if it were burnt in the country. Mitchell, the CDIAC trade source, gives no oil trade for this country in those years. What it assumes: with no trade figure, the CDIAC formula (production plus imports minus exports, with bunkers and stocks at zero before 1950) gives consumption equal to production. What CHE does: it starts from its apparent consumption and adds imports from BGS, World Mineral Statistics. By parts: trade the GCP does not have +5.43 Mt."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 3,
   "empalme_1950": [
    {
     "combustible": "coal",

@@ -61,7 +61,7 @@
     "texto_en": "Coal, 1930-1949: CHE 1.08 Mt and GCP 0 Mt (CHE − GCP: +1.08 Mt). The GCP gives no figure although the country had production. What CHE does: it starts from its apparent consumption; production comes from UN, World Energy Supplies 1929-1950. By parts: factors, production and territory +1.07 Mt."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 2,
   "empalme_1950": [
    {
     "combustible": "coal",

@@ -491,6 +491,8 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 - Carbón, 1900-1929: CHE 1.011 Mt y GCP 1.159 Mt (CHE − GCP: −148,0 Mt, −12,8 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente; la producción sale de Mitchell, International Historical Statistics. Por partes: factores, producción y territorio +347,1 Mt y años sin energía, empalme y reparto −495,2 Mt. Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no se distingue (el comercio pesa poco); GCP 2021v34 cambia 90 años (1860-1949; +2.685 Mt); GCP 2026v11 cambia 90 años (1860-1949; −7,06 Mt).
 
+Hay 5 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
+
 #### Empalme en 1950
 
 - Empalme en 1950, carbón: el GCP pasa de 55,4 Mt en 1949 a 55,7 Mt en 1950 (+0,7 %); nuestro consumo cambia un +4,0 % esos mismos años. Empalma bien porque el comercio pesa poco frente al uso. El escalón de 1949 a 1950 está en todas las ediciones que tienen esos años. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.

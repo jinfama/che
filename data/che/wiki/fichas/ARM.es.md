@@ -437,6 +437,8 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 - Petróleo, 1930-1949: CHE 7,69 Mt y GCP 9,37 Mt (CHE − GCP: −1,68 Mt, −17,9 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente de esos años. Por partes: factores, producción y territorio −3,69 Mt y años sin energía, empalme y reparto +2,01 Mt. Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no casan ni con nuestra producción ni con nuestro consumo; GCP 2021v34 cambia 90 años (1860-1949; +14,6 Mt); su registro de cambios lo anota: «Following Andrew (2020a), the GCP makes corrections to emissions in the Soviet Union in the 1940s and Curacao in the 1930s and 1940s.» (Andrew y Peters 2026, 25); GCP 2022v27 cambia 90 años (1860-1949; −0,889 Mt); GCP 2023v28 cambia 90 años (1860-1949; −0,155 Mt); GCP 2024v17 cambia 90 años (1860-1949; +0,160 Mt); GCP 2025v15 cambia 82 años (1868-1949; +0,016 Mt); GCP 2026v11 cambia 90 años (1860-1949; +0,239 Mt).
 
+Hay 7 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
+
 #### Empalme en 1950
 
 - Empalme en 1950, petróleo: el GCP pasa de 0,693 Mt en 1949 a 0,730 Mt en 1950 (+5,3 %); nuestro consumo cambia un +11,5 % esos mismos años. Empalma sin salto. Por ediciones, el cambio de 1949 a 1950 es: de GCP 2021v34 a GCP 2025v15 +10,4 % y GCP 2026v11 +5,3 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.

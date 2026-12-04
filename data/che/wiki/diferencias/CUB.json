@@ -61,7 +61,7 @@
     "texto_en": "Oil, 1900-1929: CHE 28.1 Mt and GCP 0 Mt (CHE − GCP: +28.1 Mt). The GCP gives no figure although the country had production. What CHE does: it starts from its apparent consumption and adds imports from BGS, World Mineral Statistics. By parts: factors, production and territory +28.1 Mt. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 4,
   "empalme_1950": [
    {
     "combustible": "oil",

@@ -285,6 +285,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 - Coal, 1900-1949: CHE 4.75 Mt and GCP 0 Mt (CHE − GCP: +4.75 Mt). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption for those years. By parts: factors, production and territory +4.95 Mt.
 - Oil, 1930-1949: CHE 2.22 Mt and GCP 0 Mt (CHE − GCP: +2.22 Mt). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption for those years. By parts: factors, production and territory +2.33 Mt.
 
+There is one minor difference before 1950 (by fuel and period) not discussed here; it is in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, coal: the GCP goes from 0 Mt in 1949 to 0.136 Mt in 1950 (− %); our consumption changes by −30.6 % in the same years. It joins well because trade weighs little against use. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

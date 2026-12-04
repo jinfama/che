@@ -593,6 +593,8 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 - Petróleo, 1930-1949: CHE 137,6 Mt y GCP 18,1 Mt (CHE − GCP: +119,5 Mt, +662,1 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio +125,3 Mt. Ediciones: CDIAC NDP‑030, 1751-2010 cambia 40 años (1909-1949; −108,0 Mt); los ficheros del CDIAC no explican el cambio.
 
+Hay 5 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
+
 #### Empalme en 1950
 
 - Empalme en 1950, petróleo: el GCP pasa de 0,777 Mt en 1949 a 6,74 Mt en 1950 (+767,5 %); nuestro consumo cambia un −23,6 % esos mismos años. Salta sin causa clara en los datos de la base. Por ediciones, el cambio de 1949 a 1950 es: de CDIAC NDP‑030, 1751-2008 a CDIAC NDP‑030, 1751-2009 −18,0 %, CDIAC NDP‑030, 1751-2010 +822,2 %, de CDIAC NDP‑030, 1751-2011 a CDIAC‑FF 1751-2017 +825,5 %, de CDIAC‑FF 1750-2022 (primera versión) a CDIAC‑FF 1750-2022 +767,5 %, de GCP 2021v34 a GCP 2025v15 +825,5 % y GCP 2026v11 +767,5 %. CHE no salta: de 1949 hacia atrás hasta 1940 acerca su factor al que implica el GCP.

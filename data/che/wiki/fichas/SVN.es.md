@@ -451,7 +451,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1930-1949: CHE 21,0 Mt y GCP 18,2 Mt (CHE − GCP: +2,82 Mt, +15,5 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente; la producción sale de USBM, Minerals Yearbook. Por partes: factores, producción y territorio −1,42 Mt y años sin energía, empalme y reparto +4,23 Mt. Saltos del GCP en ese tramo: 1946 (+94,7 %, otro cambio brusco, sin causa identificada aquí) y 1947 (+35,5 %, otro cambio brusco, sin causa identificada aquí). Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no se distingue (el comercio pesa poco); GCP 2021v34 cambia 52 años (1885-1949; +29,0 Mt); GCP 2023v28 cambia 52 años (1885-1949; +0,805 Mt); GCP 2024v17 cambia 52 años (1885-1949; −0,018 Mt); GCP 2025v15 cambia 51 años (1890-1949; −0,008 Mt); GCP 2026v11 cambia 52 años (1885-1949; −0,143 Mt).
+- Carbón, 1930-1949: CHE 21,0 Mt y GCP 18,2 Mt (CHE − GCP: +2,82 Mt, +15,5 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente; la producción sale de USBM, Minerals Yearbook. Por partes: factores, producción y territorio −1,42 Mt y años sin energía, empalme y reparto +4,23 Mt. Saltos del GCP en ese tramo: 1946 (+94,7 %, sin causa clara en los datos) y 1947 (+35,5 %, sin causa clara en los datos). Ediciones: de CDIAC NDP‑030, 1751-2008 a CDIAC‑FF 1750-2022: no tienen el país o esos años; de GCP 2021v34 a GCP 2026v11: no se distingue (el comercio pesa poco); GCP 2021v34 cambia 52 años (1885-1949; +29,0 Mt); GCP 2023v28 cambia 52 años (1885-1949; +0,805 Mt); GCP 2024v17 cambia 52 años (1885-1949; −0,018 Mt); GCP 2025v15 cambia 51 años (1890-1949; −0,008 Mt); GCP 2026v11 cambia 52 años (1885-1949; −0,143 Mt).
+
+Hay 4 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

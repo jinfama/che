@@ -454,7 +454,7 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Petróleo, 1930-1949: CHE 0,594 Mt y GCP 10,6 Mt (CHE − GCP: −10,0 Mt, −94,4 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente y resta la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −9,83 Mt. Saltos del GCP en ese tramo: 1947 (+174,9 %, sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio), 1948 (−95,0 %, ese año Mitchell empieza o deja de dar comercio del país (coincidencia en el tiempo, no prueba)) y 1949 (+215,2 %, cambio de fuente del GCP en el paso a las estadísticas de la ONU). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+- Petróleo, 1930-1949: CHE 0,594 Mt y GCP 10,6 Mt (CHE − GCP: −10,0 Mt, −94,4 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente y resta la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −9,83 Mt. Saltos del GCP en ese tramo: 1947 (+174,9 %, sigue a la producción del país, que el GCP cuenta como consumo), 1948 (−95,0 %, ese año Mitchell empieza o deja de dar comercio del país, una coincidencia en el tiempo y no una prueba) y 1949 (+215,2 %, cambio de fuente del GCP al pasar a las estadísticas de la ONU). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
 
 #### Empalme en 1950
 

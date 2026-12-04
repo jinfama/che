@@ -490,7 +490,9 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 #### What matters before 1950
 
-- Coal, 1900-1949: CHE 294.5 Mt and GCP 349.6 Mt (CHE − GCP: −55.1 Mt, −15.8 %). Where the GCP comes from: production and trade (production plus imports minus exports). What CHE does: it starts from its apparent consumption, with imports from Mitchell, International Historical Statistics and exports from BGS, World Mineral Statistics. By parts: bunkers and stocks +46.2 Mt and factors, production and territory −99.3 Mt. Jumps in the GCP series in that span: 1921 (−38.3 %, follows the country's energy consumption in our dataset: a real change in use), 1940 (−32.5 %, follows the country's energy consumption in our dataset: a real change in use), 1945 (−67.3 %, follows the country's energy consumption in our dataset: a real change in use), 1946 (+217.7 %, follows the country's energy consumption in our dataset: a real change in use), and 1947 (+60.1 %, follows the country's energy consumption in our dataset: a real change in use) and 6 more. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+- Coal, 1900-1949: CHE 294.5 Mt and GCP 349.6 Mt (CHE − GCP: −55.1 Mt, −15.8 %). Where the GCP comes from: production and trade (production plus imports minus exports). What CHE does: it starts from its apparent consumption, with imports from Mitchell, International Historical Statistics and exports from BGS, World Mineral Statistics. By parts: bunkers and stocks +46.2 Mt and factors, production and territory −99.3 Mt. Jumps in the GCP series in that span: 1921 (−38.3 %, follows our energy consumption), 1940 (−32.5 %, follows our energy consumption), 1945 (−67.3 %, follows our energy consumption), 1946 (+217.7 %, follows our energy consumption), and 1947 (+60.1 %, follows our energy consumption) and 6 more. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+
+There are 4 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
 
 #### Join at 1950
 

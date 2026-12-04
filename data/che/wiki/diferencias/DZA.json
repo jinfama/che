@@ -79,7 +79,7 @@
     "texto_en": "Gas, 1930-1949: CHE 0 Mt and GCP 1.34 Mt (CHE − GCP: −1.34 Mt, −100.0 %). CHE has no energy for this country in those years; its CO₂ comes from splits or joins. What CHE does: it starts from its apparent consumption; production comes from Etemad and Luciani, World Energy Production. By parts: years without energy, join and splits −1.34 Mt. Editions: the figure before 1950 is the same in the 18 reviewed editions that have it."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 1,
   "empalme_1950": [
    {
     "combustible": "coal",

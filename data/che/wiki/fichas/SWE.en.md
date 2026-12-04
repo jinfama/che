@@ -459,7 +459,9 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 #### What matters before 1950
 
-- Coal, 1900-1929: CHE 291.2 Mt and GCP 345.4 Mt (CHE − GCP: −54.2 Mt, −15.7 %). Where the GCP comes from: production and trade (production plus imports minus exports). What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −67.2 Mt. Jumps in the GCP series in that span: 1917 (−56.7 %, follows the country's energy consumption in our dataset: a real change in use), 1920 (+36.7 %, follows the country's energy consumption in our dataset: a real change in use), 1921 (−43.3 %, follows the country's energy consumption in our dataset: a real change in use), 1922 (+68.8 %, follows the country's energy consumption in our dataset: a real change in use), and 1927 (+43.4 %, follows the country's energy consumption in our dataset: a real change in use). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+- Coal, 1900-1929: CHE 291.2 Mt and GCP 345.4 Mt (CHE − GCP: −54.2 Mt, −15.7 %). Where the GCP comes from: production and trade (production plus imports minus exports). What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: factors, production and territory −67.2 Mt. Jumps in the GCP series in that span: 1917 (−56.7 %, follows our energy consumption), 1920 (+36.7 %, follows our energy consumption), 1921 (−43.3 %, follows our energy consumption), 1922 (+68.8 %, follows our energy consumption), and 1927 (+43.4 %, follows our energy consumption). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+
+There are 6 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
 
 #### Join at 1950
 

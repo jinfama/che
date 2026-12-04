@@ -479,6 +479,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 - Oil, 1930-1949: CHE 4.01 Mt and GCP 0 Mt (CHE − GCP: +4.01 Mt). Where the GCP comes from: Etemad and Luciani production, without trade; it counts all the production as if it were burnt in the country. Mitchell, the CDIAC trade source, gives no oil trade for this country in those years. What it assumes: with no trade figure, the CDIAC formula (production plus imports minus exports, with bunkers and stocks at zero before 1950) gives consumption equal to production. What CHE does: it starts from its apparent consumption for those years. By parts: trade the GCP does not have +4.97 Mt.
 - Coal, 1930-1949: CHE 1.08 Mt and GCP 0 Mt (CHE − GCP: +1.08 Mt). The GCP gives no figure although the country had production. What CHE does: it starts from its apparent consumption; production comes from UN, World Energy Supplies 1929-1950. By parts: factors, production and territory +1.07 Mt.
 
+There are 2 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, coal: the GCP goes from 0 Mt in 1949 to 0.004 Mt in 1950 (− %). It joins without a jump. The step from 1949 to 1950 is in every edition that has those years. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

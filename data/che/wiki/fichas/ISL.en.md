@@ -326,6 +326,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 - Coal, 1930-1949: CHE 6.63 Mt and GCP 3.37 Mt (CHE − GCP: +3.26 Mt, +96.9 %). Where the GCP comes from: not CDIAC but «GCP», according to the GCP's own label. What CHE does: it starts from its apparent consumption and adds imports from BGS, World Mineral Statistics. By parts: factors, production and territory +3.35 Mt. Editions: GCP 2023v28 changes 10 years (1940-1949; +3.21 Mt); its change log records it: «Estimation from Iceland’s energy data 1940-1949» (Andrew and Peters 2026, 43); GCP 2026v11 changes 10 years (1940-1949; −0.017 Mt).
 
+There are 3 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, coal: the GCP goes from 0.275 Mt in 1949 to 0.230 Mt in 1950 (−16.6 %); our consumption changes by −29.7 % in the same years. It joins without a jump. By edition, the change from 1949 to 1950 is: from CDIAC NDP‑030, 1751-2008 to GCP 2022v27 +6,200.0 % and from GCP 2023v28 to GCP 2026v11 −16.6 %. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

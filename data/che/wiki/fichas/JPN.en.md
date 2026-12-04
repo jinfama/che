@@ -531,6 +531,8 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 - Coal, 1900-1929: CHE 1,439 Mt and GCP 1,645 Mt (CHE − GCP: −206.3 Mt, −12.5 %). Where the GCP comes from: Etemad and Luciani production, without trade; it counts all the production as if it were burnt in the country. The Mitchell capture CHE uses prints imports in 30 of 30 years, but the GCP does not add them. What it assumes: with no trade figure, the CDIAC formula (production plus imports minus exports, with bunkers and stocks at zero before 1950) gives consumption equal to production. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: trade the GCP does not have −108.2 Mt and bunkers and stocks −79.7 Mt. Editions: GCP 2021v34 changes 2 years (1870-1871; 0 Mt).
 
+There are 5 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
+
 #### Join at 1950
 
 - Join at 1950, coal: the GCP goes from 96.1 Mt in 1949 to 95.7 Mt in 1950 (−0.4 %); our consumption changes by +10.9 % in the same years. It joins well because trade weighs little against use. The step from 1949 to 1950 is in every edition that has those years. CHE does not jump: going back from 1949 to 1940 it moves its factor towards the one the GCP implies.

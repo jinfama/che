@@ -61,7 +61,7 @@
     "texto_en": "Oil, 1900-1929: CHE 21.6 Mt and GCP 0 Mt (CHE − GCP: +21.6 Mt). Where the GCP comes from: Etemad and Luciani production, without trade; it counts all the production as if it were burnt in the country. The Mitchell capture CHE uses prints imports in 28 of 30 years, but the GCP does not add them. What it assumes: with no trade figure, the CDIAC formula (production plus imports minus exports, with bunkers and stocks at zero before 1950) gives consumption equal to production. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from Imperial Institute, Statistical Summary (earlier reading). By parts: trade the GCP does not have +23.1 Mt. Editions: from CDIAC NDP‑030, 1751-2008 to CDIAC NDP‑030, 1751-2009: count consumption, with trade; from CDIAC NDP‑030, 1751-2010 to GCP 2026v11: do not have the country or those years; CDIAC NDP‑030, 1751-2010 changes 48 years (1902-1949; −99.8 Mt); the CDIAC files do not explain the change."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 5,
   "empalme_1950": [
    {
     "combustible": "oil",

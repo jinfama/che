@@ -61,7 +61,7 @@
     "texto_en": "Coal, 1900-1929: CHE 2.19 Mt and GCP 1.07 Mt (CHE − GCP: +1.11 Mt, +103.6 %). Where the GCP comes from: not CDIAC but «Yanez et al. 2013», according to the GCP's own label. What CHE does: it starts from its apparent consumption and adds imports from BGS, World Mineral Statistics. By parts: factors, production and territory +0.844 Mt. Editions: from CDIAC NDP‑030, 1751-2008 to GCP 2023v36: do not have the country or those years; from GCP 2023v43 to GCP 2026v11: match neither our production nor our consumption; GCP 2023v43 changes 61 years (1862-1949; +2.50 Mt); its change log records it: «New coal emissions for 20 Latin American countries estimated from data collated by Yáñez et al. (2013)» (Andrew and Peters 2026, 44)."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 3,
   "empalme_1950": [
    {
     "combustible": "coal",

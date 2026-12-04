@@ -617,7 +617,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1900-1929: CHE 11.169 Mt y GCP 13.046 Mt (CHE − GCP: −1.878 Mt, −14,4 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente, con la importación de Mitchell, International Historical Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −686,3 Mt y años sin energía, empalme y reparto −1.062 Mt. Saltos del GCP en ese tramo: 1919 (−23,0 %, doble cómputo del GCP en Europa central (Alta Silesia y tierras checas)), 1923 (−27,1 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso) y 1924 (+36,1 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso). Ediciones: CDIAC NDP‑030, 1751-2010 cambia un año (1945; −20,1 Mt); los ficheros del CDIAC no explican el cambio; GCP 2021v34 cambia 5 años (1945-1949; +1.483 Mt).
+- Carbón, 1900-1929: CHE 11.169 Mt y GCP 13.046 Mt (CHE − GCP: −1.878 Mt, −14,4 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente, con la importación de Mitchell, International Historical Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −686,3 Mt y años sin energía, empalme y reparto −1.062 Mt. Saltos del GCP en ese tramo: 1919 (−23,0 %, doble cómputo del GCP en Europa central), 1923 (−27,1 %, sigue a nuestro consumo de energía) y 1924 (+36,1 %, sigue a nuestro consumo de energía). Ediciones: CDIAC NDP‑030, 1751-2010 cambia un año (1945; −20,1 Mt); los ficheros del CDIAC no explican el cambio; GCP 2021v34 cambia 5 años (1945-1949; +1.483 Mt).
+
+Hay 8 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

@@ -554,7 +554,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1900-1949: CHE 1.221 Mt y GCP 1.394 Mt (CHE − GCP: −173,6 Mt, −12,4 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: búnkeres y existencias −118,5 Mt. Saltos del GCP en ese tramo: 1900 (−57,8 %, sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio), 1901 (+67,8 %, sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio), 1902 (+49,0 %, sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio) y 1903 (+33,6 %, sigue a la producción del país, que el GCP cuenta como consumo sin restar el comercio). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+- Carbón, 1900-1949: CHE 1.221 Mt y GCP 1.394 Mt (CHE − GCP: −173,6 Mt, −12,4 %). De dónde sale el GCP: del CDIAC; aquí el comercio pesa poco y no se distingue si lo lleva. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: búnkeres y existencias −118,5 Mt. Saltos del GCP en ese tramo: 1900 (−57,8 %, sigue a la producción del país, que el GCP cuenta como consumo), 1901 (+67,8 %, sigue a la producción del país, que el GCP cuenta como consumo), 1902 (+49,0 %, sigue a la producción del país, que el GCP cuenta como consumo) y 1903 (+33,6 %, sigue a la producción del país, que el GCP cuenta como consumo). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+
+Hay 4 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

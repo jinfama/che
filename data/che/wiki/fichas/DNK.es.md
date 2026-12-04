@@ -506,7 +506,9 @@ Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP,
 
 #### Lo que importa antes de 1950
 
-- Carbón, 1930-1949: CHE 250,1 Mt y GCP 318,5 Mt (CHE − GCP: −68,4 Mt, −21,5 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −101,0 Mt. Saltos del GCP en ese tramo: 1945 (−30,2 %, otro cambio brusco, sin causa identificada aquí) y 1948 (−21,1 %, sigue al consumo de energía del país en nuestra base: un cambio real del uso). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+- Carbón, 1930-1949: CHE 250,1 Mt y GCP 318,5 Mt (CHE − GCP: −68,4 Mt, −21,5 %). De dónde sale el GCP: del CDIAC, pero no casa ni con nuestra producción ni con nuestro consumo: lo más probable es otro territorio u otra cifra de producción. Qué hace CHE: parte de su consumo aparente, con la importación de BGS, World Mineral Statistics y la exportación de BGS, World Mineral Statistics. Por partes: factores, producción y territorio −101,0 Mt. Saltos del GCP en ese tramo: 1945 (−30,2 %, sin causa clara en los datos) y 1948 (−21,1 %, sigue a nuestro consumo de energía). Ediciones: la cifra antes de 1950 es la misma en las 18 ediciones revisadas que la tienen.
+
+Hay 6 diferencias menores antes de 1950 (por combustible y periodo) que no se comentan aquí; todas están en la tabla de líneas anuales del GCP.
 
 #### Empalme en 1950
 

@@ -61,7 +61,7 @@
     "texto_en": "Oil, 1930-1949: CHE 2.22 Mt and GCP 0 Mt (CHE − GCP: +2.22 Mt). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption for those years. By parts: factors, production and territory +2.33 Mt."
    }
   ],
-  "partidas_menores": 0,
+  "partidas_menores": 1,
   "empalme_1950": [
    {
     "combustible": "coal",

@@ -554,7 +554,9 @@ We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, 
 
 #### What matters before 1950
 
-- Coal, 1900-1949: CHE 1,221 Mt and GCP 1,394 Mt (CHE − GCP: −173.6 Mt, −12.4 %). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: bunkers and stocks −118.5 Mt. Jumps in the GCP series in that span: 1900 (−57.8 %, follows the country's production, which the GCP counts as consumption without subtracting trade), 1901 (+67.8 %, follows the country's production, which the GCP counts as consumption without subtracting trade), 1902 (+49.0 %, follows the country's production, which the GCP counts as consumption without subtracting trade), and 1903 (+33.6 %, follows the country's production, which the GCP counts as consumption without subtracting trade). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+- Coal, 1900-1949: CHE 1,221 Mt and GCP 1,394 Mt (CHE − GCP: −173.6 Mt, −12.4 %). Where the GCP comes from: CDIAC; here trade weighs little and one cannot tell whether it is included. What CHE does: it starts from its apparent consumption, with imports from BGS, World Mineral Statistics and exports from BGS, World Mineral Statistics. By parts: bunkers and stocks −118.5 Mt. Jumps in the GCP series in that span: 1900 (−57.8 %, follows the country's production, which the GCP counts as consumption), 1901 (+67.8 %, follows the country's production, which the GCP counts as consumption), 1902 (+49.0 %, follows the country's production, which the GCP counts as consumption), and 1903 (+33.6 %, follows the country's production, which the GCP counts as consumption). Editions: the figure before 1950 is the same in the 18 reviewed editions that have it.
+
+There are 4 minor differences before 1950 (by fuel and period) not discussed here; all are in the GCP annual lines table.
 
 #### Join at 1950
 
