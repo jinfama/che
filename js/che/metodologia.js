@@ -1084,7 +1084,7 @@ function difGcpHTML(D) {
   const mas = (resumen, cuerpo) => `<details class="cmp-mas"><summary>${resumen}</summary>${cuerpo}</details>`;
   let h = `<div class="cmp-dif"><p class="cmp-dif-t">${t('Diferencias relevantes', 'Relevant differences')}</p>
     ${(g.partidas || []).length ? parrafos(g.partidas) : `<p>${t('La base no señala diferencias relevantes por combustible y periodo en este país.', 'The dataset flags no relevant differences by fuel and period for this country.')}</p>`}
-    ${menores.length ? mas(t('Diferencias menores', 'Minor differences'), parrafos(menores)) : nMenores ? `<p class="nota">${t(`Además, ${nMenores} diferencias menores.`, `Also, ${nMenores} minor differences.`)}</p>` : ''}</div>`;
+    ${menores.length ? mas(t('Diferencias menores', 'Minor differences'), parrafos(menores)) : nMenores ? `<p class="nota">${nMenores === 1 ? t('Además hay 1 diferencia menor por combustible y periodo (de al menos 0,001 Mt) que no se comenta.', 'There is also 1 minor difference by fuel and period (of at least 0.001 Mt) that is not discussed.') : t(`Además hay ${nMenores} diferencias menores por combustible y periodo (de al menos 0,001 Mt) que no se comentan.`, `There are also ${nMenores} minor differences by fuel and period (of at least 0.001 Mt) that are not discussed.`)}</p>` : ''}</div>`;
   if (emp.length) h += `<div class="cmp-sub"><p class="cmp-sub-t">${t('El empalme de 1950', 'The join at 1950')}</p>${parrafos(emp)}</div>`;
   if (excep || d50.length) {
     h += `<div class="cmp-sub"><p class="cmp-sub-t">${t('Desde 1950', 'From 1950')}</p>${excep ? `<p>${esc(excep)}</p>` : ''}
