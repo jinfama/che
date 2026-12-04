@@ -87,15 +87,36 @@ function ultimo(fs, soloObs) { for (let i = fs.length - 1; i >= 0; i--) if (fs[i
 // en línea gris, donde se pueda») ─────────
 // Solo se copia lo que publica la base de emisiones (data/che/agregados/<variable>.json, fila «mundo|World»: media por
 // habitante de los países con cifra y total de esos países). Cuentas del visor, dichas en la nota de cada gráfica: la
-// cifra del país entre su población (población v0.2.0) y, en «parte del mundo», el cociente cifra del país ÷ total mundial
-// del mismo año. Donde no hay cifra mundial en la misma unidad (PIB por habitante, IDH, esperanza de vida, escolarización,
-// población) no se dibuja nada ni se calcula nada.
+// cifra del país entre su población (tabla de trabajo de la base de población) y, en «parte del mundo», el cociente cifra del país ÷ total mundial
+// del mismo año. El IDH, la densidad y el PIB por habitante tienen su propia línea del mundo (abajo); donde no hay cifra
+// mundial en la misma unidad (población total) no se dibuja nada ni se calcula nada.
 const MUNDO = 'mundo|World';
 const GRIS = '#8a8f98', GRIS_CLARO = '#c3c0b8';
 // media mundial de la base del IDH (IDH, AHDI, PNUD, esperanza de vida y escolaridad), copiada tal cual (mundo_idh.json)
 const MUNDO_IDH = await cargar('mundo_idh.json').catch(() => null);
 // densidad del mundo: población de los países con superficie ÷ su suma (mundo_pob.json, de la construcción)
 const MUNDO_POB = await cargar('mundo_pob.json').catch(() => null);
+// PIB por habitante del mundo: la fila del mundo de la base del PIB, copiada tal cual, con su cobertura (mundo_pib.json)
+const MUNDO_PIB = await cargar('mundo_pib.json').catch(() => null);
+// fe de erratas de la base de población (v0.2.0, 4-dic-2026): cifras que la base da por erróneas y arregla en su próxima
+// versión. El visor no las toca: lo dice en la ficha del país (en «PIB y población» y en las gráficas por habitante)
+function avisoPob(core, S) {
+  const tx = [];
+  for (const x of core.erratas_pob || []) {
+    if (x.e === 'india_1947_doble_recuento') {
+      const ej = Object.entries(x.ej || {}).map(([y, v]) => t(`${fmt(v, 1)} millones en ${y}`, `${fmt(v, 1)} million in ${y}`));
+      const lista = ej.length > 1 ? ej.slice(0, -1).join(', ') + t(' y ', ' and ') + ej.at(-1) : ej[0] || '';
+      tx.push(t(`hasta ${x.y1}, la serie cuenta de más parte de lo que hoy son Pakistán y Bangladés, que van además aparte con su propia serie: ${x.ymax ? `hasta ${x.ymax} es la India indivisa y de ${x.ymax + 1} a ${x.y1} baja en línea hasta el nivel de la India de hoy` : 'es la India indivisa'}${lista ? ` (lo contado de más: ${lista})` : ''}. La densidad de esos años sale alta (divide por la superficie de la India de hoy) y las cifras por habitante dividen por esa población.`,
+        `until ${x.y1}, the series counts in part of today's Pakistan and Bangladesh, which are also listed separately with their own series: ${x.ymax ? `until ${x.ymax} it is undivided India, and from ${x.ymax + 1} to ${x.y1} it falls in a straight line to the level of today's India` : 'it is undivided India'}${lista ? ` (counted twice: ${lista})` : ''}. Density in those years comes out high (it divides by the area of today's India) and per-person figures divide by that population.`));
+    } else if (x.e === 'arabia_saudi_costura_1950') {
+      const p = (y) => S.pob?.find((f) => f.y === y)?.v, a = p(x.y1), b = p(x.y1 + 1);
+      const cif = a && b ? t(` (${fmt(a / 1e6, 2)} millones en ${x.y1} y ${fmt(b / 1e6, 2)} en ${x.y1 + 1})`, ` (${fmt(a / 1e6, 2)} million in ${x.y1} and ${fmt(b / 1e6, 2)} in ${x.y1 + 1})`) : '';
+      tx.push(t(`hasta ${x.y1}, la serie es una conjetura de Gapminder muy por encima del nivel que da la ONU desde ${x.y1 + 1}${cif}, y la base pide no usar ese nivel. La densidad y las cifras por habitante de esos años dividen por ella y salen bajas.`,
+        `until ${x.y1}, the series is a Gapminder conjecture far above the level the UN gives from ${x.y1 + 1}${cif}, and the dataset asks not to use that level. Density and per-person figures in those years divide by it and come out low.`));
+    }
+  }
+  return tx.length ? `<b>${t('Fe de erratas de la población', 'Population erratum')}</b><br>${t('La base de población lo arregla en su próxima versión; aquí las cifras van como están: ', 'The population dataset fixes it in its next version; figures here are shown as they are: ')}${tx.join(' ')}` : '';
+}
 const refIdh = (k) => { const m = MUNDO_IDH?.[k]; return m ? [{ label: t('mundo (media de la base del IDH)', 'world (HDI dataset mean)'), filas: m.v.map((v, i) => ({ y: m.y0 + i, p: v })), color: GRIS, dash: '' }] : []; };
 const umbralCobertura = async () => (await cargar('agregados/meta.json').catch(() => null))?.umbral_cobertura ?? 80;   // % de la población mundial
 // serie de un país en un panel de la base (panel/<id>.json): [{y, v, fl}], con la bandera de la base
@@ -146,7 +167,9 @@ function graficasMundo(padre, ctx, { tituloHab, tituloParte, opciones, cuerpoPar
         `Grey line: the world, mean of the countries with a figure (their total divided by their population, as given by the emissions dataset). From ${R.desde}, when those countries add up to at least ${umbral} % of the world population${R.hayPocos ? '; not drawn before, because they are few and the mean would jump each time a country enters' : ''}.`)
       : t(`Sin línea del mundo: en ningún año los países con cifra suman el ${umbral} % de la población mundial.`, `No world line: in no year do the countries with a figure reach ${umbral} % of the world population.`))
       : (A && !unidadOk ? t('Sin línea del mundo: la unidad de la base de emisiones no coincide con la del país.', 'No world line: the unit in the emissions dataset does not match the country\'s.') : t('Sin línea del mundo: la base de emisiones no la da para esta cifra.', 'No world line: the emissions dataset does not give it for this figure.'));
-    subH.innerHTML = `${t(`${nombrePais}: su total entre su población (base de población).`, `${nombrePais}: its total divided by its population (population dataset).`)} ${mundoTxt}${op.nota ? ' ' + op.nota : ''}`;
+    const errP = (core.erratas_pob || [])[0];
+    const errTxt = errP ? ' ' + t(`Ojo: la población de este país hasta ${errP.y1} está en la fe de erratas de su base (en «PIB y población»).`, `Note: this country's population up to ${errP.y1} is in its dataset's erratum (see «GDP and population»).`) : '';
+    subH.innerHTML = `${t(`${nombrePais}: su total entre su población (base de población).`, `${nombrePais}: its total divided by its population (population dataset).`)}${errTxt} ${mundoTxt}${op.nota ? ' ' + op.nota : ''}`;
     lineas(cH, {
       series: [{ id: op.k, label: nombrePais, color: '#15181e', filas: filasHab }],
       referencia: R ? R.refs : [], unidad: uHabTxt, ficha: F, alto: 260,
@@ -367,18 +390,57 @@ async function pintarFicha(iso) {
     t('PIB por habitante del panel equilibrado sobre Maddison Project 2023 (dólares internacionales de 2011). Continuo: cifra de Maddison; discontinuo: hueco rellenado, con su método. Como en el visor de Maddison, lo observado y lo no observado se distinguen año a año.',
       'GDP per capita from the balanced panel built on the Maddison Project 2023 (2011 international dollars). Solid: Maddison figure; dashed: filled gap, with its method.'));
   s3.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'der', 'est']));
+  const avP = avisoPob(core, S);
+  if (avP) s3.insertAdjacentHTML('beforeend', `<div class="caja-aviso">${avP}</div>`);
   const par3 = document.createElement('div'); par3.className = 'par'; s3.append(par3);
-  if (S.pib_pc) lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011'), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], unidad: 'int$', ficha: F, alto: 240 });
+  if (S.pib_pc) {
+    // el mundo en gris: solo los años en que la fila del mundo suma todos los países (n_max); si suma menos, la media
+    // saltaría solo por cambiar de conjunto. Cobertura de cifras propias de Maddison en la lectura, tal como la da la base
+    const mp = MUNDO_PIB, pc = (x) => fmt(x * 100, 0);
+    const fP = mp ? mp.v.map((v, i) => ({ y: mp.y0 + i, p: v != null && mp.n?.[i] === mp.n_max ? v : null })) : [];
+    const conP = fP.filter((d) => d.p != null);
+    const extraP = (f) => {
+      const i = f.y - mp.y0, a = mp.obs?.[i], np = mp.paises?.[i], sp = mp.pob?.[i];
+      const tr = [];
+      if (a != null) tr.push(t(`${pc(a)} % del valor, de cifras propias de Maddison`, `${pc(a)} % of the value from Maddison's own figures`));
+      if (np != null && sp != null) tr.push(t(`${np} países con cifra propia (${pc(sp)} % de la población)`, `${np} countries with their own figure (${pc(sp)} % of the population)`));
+      return tr.length ? `<br><span style="font-size:.92em">${tr.join('; ')}</span>` : '';
+    };
+    const refPib = conP.length ? [{ label: t('mundo (fila del mundo de la base del PIB)', 'world (world row of the GDP dataset)'), filas: fP, color: GRIS, dash: '', extra: extraP }] : [];
+    let notaP = '';
+    if (conP.length) {
+      const lista = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(', ') + t(' y ', ' and ') + xs.at(-1) : xs[0] ?? '');
+      const ej = [1820, 1913, 1950].filter((y) => mp.obs?.[y - mp.y0] != null);
+      const ejes = lista(ej.map((y) => t(`${pc(mp.obs[y - mp.y0])} % en ${y}`, `${pc(mp.obs[y - mp.y0])} % in ${y}`)));
+      const fin = conP.at(-1).y, ult = mp.y0 + mp.v.length - 1;
+      const fuera = Object.entries(mp.fuera || {}).filter(([y]) => +y > fin);
+      const nomF = lista([...new Set(fuera.flatMap(([, l]) => l))].map((i) => (porIso.get(i) ? nombre(porIso.get(i)) : i)));
+      const anF = lista(fuera.map(([y]) => y));
+      const corte = fin < ult && fuera.length
+        ? t(` Llega hasta ${fin}: en ${anF} la fila del mundo no suma ${nomF}, sin cifra esos años, y la media saltaría solo por cambiar de conjunto.`,
+          ` It stops in ${fin}: in ${anF} the world row leaves out ${nomF}, which have no figure those years, and the mean would jump just because the set changes.`)
+        : '';
+      notaP = `<p class="nota">${t(`En gris, el mundo: la fila del mundo de la base del PIB, el PIB de sus ${mp.n_max} países entre su población, también el de los que llevan el hueco rellenado, así que casa con la línea de cada país. La parte que sale de cifras propias de Maddison cambia mucho (${ejes} del valor); al pasar el ratón, cada año, cuántos países tienen cifra propia y qué parte de la población reúnen. Antes de 1950 lleva la doble cuenta de la India de la fe de erratas de la población, en el PIB y en la población, y sale algo baja (hasta un 1,5 % en 1940, según la base del PIB); se arregla cuando el PIB use la población corregida.${corte}`,
+        `In grey, the world: the world row of the GDP dataset, the GDP of its ${mp.n_max} countries divided by their population, including those with a filled gap, so it matches each country's line. The share coming from Maddison's own figures varies a lot (${ejes} of the value); hover to see, each year, how many countries have their own figure and what share of the population they hold. Before 1950 it carries India's double count from the population erratum, in both GDP and population, and comes out somewhat low (up to 1.5 % in 1940, according to the GDP dataset); it will be fixed when GDP uses the corrected population.${corte}`)}</p>`;
+    }
+    lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011', notaP), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], referencia: refPib, unidad: 'int$', ficha: F, alto: 240 });
+  }
   // antes de 1800: estimación de la base de población con la forma de HYDE (firma de Juan poblacion-1750-1203 A)
   const nota1750 = S.pob && S.pob[0]?.y < 1800 ? ' ' + t('Antes de 1800 (discontinua), estimación de la base de población con HYDE 3.3: según el país, la forma de las cifras de HYDE del propio país, una recta desde su cifra de HYDE de 1750 o el crecimiento de su subregión en HYDE, siempre llevada a su primera cifra; el método de cada año sale en su nota.', 'Before 1800 (dashed), estimate by the population dataset with HYDE 3.3: depending on the country, the shape of the country\'s own HYDE figures, a straight line from its HYDE figure for 1750, or the growth of its subregion in HYDE, always brought to its first figure; each year\'s method is in its note.') : '';
-  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base de población: v0.2.0 sellada y, antes de 1808, su tabla de trabajo (sin sellar)', 'Population dataset: sealed v0.2.0 and, before 1808, its working table (unsealed)'), `<p class="nota">${S.dens ? t('Sin línea del mundo: la comparación con el mundo va en la densidad.', 'No world line: the comparison with the world is in the density chart.') : t('Sin densidad ni línea del mundo: este país no tiene todavía superficie de tierra en la base de población (FAOSTAT la da para otro territorio); la comparación con el mundo irá en la densidad cuando la tenga.', 'No density and no world line: this country has no land area in the population dataset yet (FAOSTAT gives it for a different territory); the comparison with the world will be by density once it has one.')}${nota1750}</p>`), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
+  if (S.pob) lineas(graf(par3, t('Población', 'Population'), t('Base de población: su tabla de trabajo, sin sellar (la v0.2.0 sellada con 1750-1807 añadidos y la India corregida hasta 1949)', 'Population dataset: its working table, unsealed (sealed v0.2.0 with 1750-1807 added and India corrected up to 1949)'), `<p class="nota">${S.dens ? t('Sin línea del mundo: la comparación con el mundo va en la densidad.', 'No world line: the comparison with the world is in the density chart.') : t('Sin densidad ni línea del mundo: este país no tiene todavía superficie de tierra en la base de población (FAOSTAT la da para otro territorio); la comparación con el mundo irá en la densidad cuando la tenga.', 'No density and no world line: this country has no land area in the population dataset yet (FAOSTAT gives it for a different territory); the comparison with the world will be by density once it has one.')}${nota1750}</p>`), { series: [{ id: 'pob', label: lab('pob'), color: '#2d6ab0', filas: S.pob.map((f) => ({ ...f, v: f.v != null ? f.v / 1e6 : null })) }], unidad: t('millones', 'million'), ficha: F, alto: 240 });
   if (S.dens) {
     const sd = core.series.dens || {}, md = MUNDO_POB?.dens;
-    const fD = md ? md.v.map((v, i) => ({ y: md.y0 + i, p: v != null && (md.cob?.[i] ?? 1) >= 0.99 ? v : null })) : [];
+    // el mundo: solo donde los países con cifra cubren el 99 % de la superficie y, si la base de población da en su fe de
+    // erratas lo que la India cuenta dos veces, desde el primer año en que lo da (antes no se puede restar)
+    const sdo = md?.sin_doble, okCob = (i) => (md.cob?.[i] ?? 1) >= 0.99;
+    const fD = md ? md.v.map((v, i) => ({ y: md.y0 + i, p: v != null && okCob(i) && !(sdo && md.y0 + i < sdo.y0) ? v : null })) : [];
     const desdeD = fD.find((d) => d.p != null)?.y;
+    const desdeCob = md ? md.y0 + md.v.findIndex((v, i) => v != null && okCob(i)) : null;
+    const txtDoble = sdo ? t(`; hasta ${sdo.y1}, sin lo que la India cuenta dos veces de lo que hoy son Pakistán y Bangladés, como pide la fe de erratas de la base de población${sdo.y0 > md.y0 ? `, y por eso solo desde ${sdo.y0}: antes la fe de erratas no da esa cifra` : ''}`,
+      `; until ${sdo.y1}, without what India counts twice of today's Pakistan and Bangladesh, as the population dataset's erratum asks${sdo.y0 > md.y0 ? `, and so only from ${sdo.y0}: the erratum does not give that figure before` : ''}`) : '';
     const refDens = desdeD ? [{ label: t('mundo (población de los países con cifra ÷ su superficie)', 'world (population of the countries with a figure ÷ their area)'), filas: fD, color: GRIS, dash: '' }] : [];
-    const notaD = t(`Población entre superficie de tierra de ${nombre(core)}, las dos de la base de población; la superficie es de FAO, FAOSTAT, Land Use (RL), consultado el 17-ago-2026, CC BY 4.0 (${fmt(sd.km2, 0)} km² en ${sd.km2_y}, sin aguas interiores): una cifra fija en fronteras de hoy, así que la línea sigue a la población.${md ? ` En gris, el mundo: cada año, la población de los países con cifra y superficie entre la suma de sus superficies (los ${md.n_sup} países con superficie suman ${fmt(md.km2, 0)} km²)${desdeD && desdeD > md.y0 ? `; solo desde ${desdeD}, cuando los países con cifra cubren al menos el 99 % de esa superficie: antes faltan muchos y la línea saltaría cada vez que entran unos nuevos` : ''}.` : ''} Es un cociente que declaramos aquí.`,
-      `Population divided by the land area of ${nombre(core)}, both from the population dataset; the area is from FAO, FAOSTAT, Land Use (RL), accessed 17 Aug 2026, CC BY 4.0 (${fmt(sd.km2, 0)} km² in ${sd.km2_y}, excluding inland water): a fixed figure within today's borders, so the line follows population.${md ? ` In grey, the world: each year, the population of the countries with a figure and an area divided by the sum of their areas (the ${md.n_sup} countries with an area add up to ${fmt(md.km2, 0)} km²)${desdeD && desdeD > md.y0 ? `; only from ${desdeD}, when the countries with a figure cover at least 99 % of that area: before, many are missing and the line would jump each time new ones enter` : ''}.` : ''} This is a ratio declared here.`);
+    const notaD = t(`Población entre superficie de tierra de ${nombre(core)}, las dos de la base de población; la superficie es de FAO, FAOSTAT, Land Use (RL), consultado el 17-ago-2026, CC BY 4.0 (${fmt(sd.km2, 0)} km² en ${sd.km2_y}, sin aguas interiores): una cifra fija en fronteras de hoy, así que la línea sigue a la población.${md ? ` En gris, el mundo: cada año, la población de los países con cifra y superficie entre la suma de sus superficies (los ${md.n_sup} países con superficie suman ${fmt(md.km2, 0)} km²)${txtDoble}${desdeCob > md.y0 ? `; solo desde ${desdeCob}, cuando los países con cifra cubren al menos el 99 % de esa superficie: antes faltan muchos y la línea saltaría cada vez que entran unos nuevos` : ''}.` : ''} Es un cociente que declaramos aquí.`,
+      `Population divided by the land area of ${nombre(core)}, both from the population dataset; the area is from FAO, FAOSTAT, Land Use (RL), accessed 17 Aug 2026, CC BY 4.0 (${fmt(sd.km2, 0)} km² in ${sd.km2_y}, excluding inland water): a fixed figure within today's borders, so the line follows population.${md ? ` In grey, the world: each year, the population of the countries with a figure and an area divided by the sum of their areas (the ${md.n_sup} countries with an area add up to ${fmt(md.km2, 0)} km²)${txtDoble}${desdeCob > md.y0 ? `; only from ${desdeCob}, when the countries with a figure cover at least 99 % of that area: before, many are missing and the line would jump each time new ones enter` : ''}.` : ''} This is a ratio declared here.`);
     lineas(graf(par3, t('Densidad de población', 'Population density'), t('Habitantes por km² de tierra', 'People per km² of land'), `<p class="nota">${notaD}${nota1750}</p>`), { series: [{ id: 'dens', label: lab('dens'), color: '#2d6ab0', filas: S.dens }], referencia: refDens, unidad: t('hab./km²', 'people/km²'), ficha: F, alto: 240 });
   }
 

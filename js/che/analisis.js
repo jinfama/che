@@ -2515,7 +2515,7 @@ function infoEscPob() {
     + `<p>${t('La palanca «Población» es una cuenta de la web: mueve esa senda un tanto por ciento al año (P<sub>t</sub> = P<sup>base</sup><sub>t</sub> × (1 + d)<sup>t − partida</sup>); en 0 queda la proyección de la ONU tal cual. Con «fija», la senda de la base es la población del año de partida y la palanca la hace crecer o caer a ese ritmo.', 'The «Population» lever is a web calculation: it shifts that path by a percentage each year (P<sub>t</sub> = P<sup>base</sup><sub>t</sub> × (1 + d)<sup>t − start</sup>); at 0 it is the UN projection as is. With «fixed», the base path is the starting-year population and the lever makes it grow or fall at that pace.')}</p>`
     + `<p>${t('Las variantes baja y alta de la ONU, que tenía el antiguo What if?, no están en la base: se verán cuando la base de población las dé.', 'The UN low and high variants, which the old What if? had, are not in the dataset: they will be shown when the population dataset provides them.')}</p>`);
 }
-// ventana «Diferencias y novedades respecto al artículo» (como en recesiones; redacción neutra hasta la ficha CHE-66): las categorías del IPCC y sus
+// ventana «Diferencias y novedades respecto al artículo» (como en recesiones; redacción neutra, firmada CHE-66 B el 4-dic-2026): las categorías del IPCC y sus
 // cifras frente a las de CHE calculadas aquí mismo
 async function novedadesEsc() {
   const tit = t('Diferencias y novedades respecto al artículo', 'Differences and updates since the paper');

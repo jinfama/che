@@ -151,7 +151,8 @@ function tramos(filas, acc = (f) => f.v) {
 
 /**
  * Gráfica de líneas con procedencia.
- * opts: { series:[{id,label,color,filas}], unidad, alto, x0, x1, ficha, referencia:[{label,color,filas,acc}], cero:true, log }
+ * opts: { series:[{id,label,color,filas}], unidad, alto, x0, x1, ficha, referencia:[{label,color,filas,acc,extra}], cero:true, log }
+ * (extra(f), si está, añade texto a la lectura de esa referencia en ese año)
  */
 export function lineas(cont, opts) {
   const dibujar = () => {
@@ -235,7 +236,7 @@ export function lineas(cont, opts) {
         ref.forEach((r) => {
           const acc = r.acc || ((f) => f.p);
           const f = r.filas.find((q) => q.y === yr);
-          if (f && acc(f) != null) h += `<div class="t-proc" style="opacity:.85">${r.label}: ${fmt(acc(f))}</div>`;
+          if (f && acc(f) != null) h += `<div class="t-proc" style="opacity:.85">${r.label}: ${fmt(acc(f))}${r.extra ? r.extra(f) || '' : ''}</div>`;
         });
         tip(h, ev);
       })
