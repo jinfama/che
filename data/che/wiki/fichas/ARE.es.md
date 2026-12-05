@@ -56,7 +56,7 @@ Emiratos Árabes Unidos: 12 series (combustible por flujo) entre 1959 y 2024; el
 
 **Petróleo · Consumo aparente**
 
-- De 1959 a 2024, el consumo aparente de petróleo de Emiratos Árabes Unidos es la cifra de United Arab Emirates, el territorio de ese tramo.
+- De 1959 a 2023, el consumo aparente de petróleo de Emiratos Árabes Unidos es la cifra de United Arab Emirates, el territorio de ese tramo (el de 2024 va sin cifra: error conocido de la base de energía, que lo corrige en su próxima versión).
 
 **Petróleo · Exportaciones**
 

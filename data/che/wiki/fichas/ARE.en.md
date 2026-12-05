@@ -56,7 +56,7 @@ United Arab Emirates: 12 series (fuel by flow) between 1959 and 2024; 51.9 % of 
 
 **Oil · Apparent consumption**
 
-- From 1959 to 2024, apparent oil consumption in United Arab Emirates is the figure of United Arab Emirates, the territory of that stretch.
+- From 1959 to 2023, apparent oil consumption in United Arab Emirates is the figure of United Arab Emirates, the territory of that stretch (2024 has no figure: a known error in the energy dataset, fixed in its next version).
 
 **Oil · Exports**
 

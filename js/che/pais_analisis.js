@@ -366,6 +366,8 @@ async function bloqueMundo(caja, ctx) {
       ags.push({ k: 'grupo_renta_de_cada_anio', tipo: 'grupo_renta_de_cada_anio', f: fRenta, nom: t('su grupo de renta de cada año', 'its income group of each year') });
     }
     const nomA = (a) => a.nom || nomAg(a.k);
+    // cortes por error conocido de la energía (agregados/<variable>.json > avisos): los de los agregados que se dibujan
+    const avAg = (A.avisos || []).filter((x) => claves.includes(x.agr) || (rk === 'anio' && x.agr.startsWith('grupo_renta_de_cada_anio|')));
     const series = [
       ...ags.map((a) => ({ nom: nomA(a), col: AG_COL[a.tipo], f: a.f, ancho: a.tipo === 'mundo' ? 2.2 : 1.7, nomY: a.tipo === 'grupo_renta_de_cada_anio' ? (d) => `${nomA(a)} (${(d.k ? nomBase(d.k) : '').toLowerCase()})` : null })),
       { nom: N, col: AG_COL.pais, f: fPais, ancho: 2.6 },
@@ -437,6 +439,7 @@ async function bloqueMundo(caja, ctx) {
       + `${grafica(t('Su puesto entre los países, año a año', 'Its rank among countries, year by year'), t('1 = el que más emite por habitante; a trazos grises, el número de países con cifra', '1 = highest per person; grey dashes, the number of countries with a figure'))}</div>`
       + `<div class="pa-leer">${l1 ? `<p>${l1}</p>` : ''}${l2 ? `<p>${l2}</p>` : ''}${l3 ? `<p>${l3}</p>` : ''}</div>`
       + `<p class="nota pa-nota">${t('Agregados de la base de emisiones, copiados tal cual: cada uno es la suma de los países que tienen cifra ese año, y su cifra por habitante, la de esos países entre su población. ', 'Aggregates from the emissions dataset, copied as they are: each is the sum of the countries that have a figure that year, and its per-person figure, that of those countries divided by their population. ')}${notaRenta}${t('Cuentas del visor: la cifra por habitante del país (÷ la población de la base del mismo año), el cociente país ÷ agregado del mismo año y el puesto, que ordena de mayor a menor la cifra por habitante de los países de la base con cifra y población ese año. ', 'Viewer computations: the country\'s per-person figure (÷ the dataset population of the same year), the country ÷ aggregate ratio for the same year, and the rank, which sorts from highest to lowest the per-person figures of the dataset\'s countries with a figure and population that year. ')}${notaCob}${notaCota}</p>`
+      + (avAg.length ? `<p class="nota pa-nota"><b>${t('Error conocido de la energía.', 'Known error in the energy data.')}</b> ${[...new Set(avAg.map((x) => t(x.es, x.en)))].join(' ')}</p>` : '')
       + `<p class="pa-pie">${botonV('mundo:como', t('¿De dónde sale cada agregado?', 'Where does each aggregate come from?'))}</p>`;
     const conts = [...zona.querySelectorAll('.lienzo')];
     dibujo = () => {

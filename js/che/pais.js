@@ -176,6 +176,8 @@ function graficasMundo(padre, ctx, { tituloHab, tituloParte, opciones, cuerpoPar
     });
     // parte del mundo: cifra del país ÷ total de los países con cifra (solo con el umbral de población)
     const j = A && unidadOk ? A.agr.indexOf(MUNDO) : -1;
+    // cortes por error conocido de la energía en los agregados (agregados/<variable>.json > avisos): ese año, sin mundo ni parte
+    const avA = (A?.avisos || []).filter((x) => x.agr === MUNDO).map((x) => t(x.es, x.en)).join(' ');
     const met = t('cociente: cifra del país ÷ total de los países con cifra que da la base de emisiones', 'ratio: country figure ÷ total of the countries with a figure given by the emissions dataset');
     const filasP = (tot || []).map((f) => {
       const i = f.y - (A ? A.y0 : 0), W = j >= 0 ? A.tot[j][i] : null, c = j >= 0 ? A.cob[j][i] : null;
@@ -185,6 +187,7 @@ function graficasMundo(padre, ctx, { tituloHab, tituloParte, opciones, cuerpoPar
     subP.innerHTML = j >= 0
       ? `${cuerpoParte(op)} ${t(`Es un cociente que declaramos aquí: el visor no estima el total mundial, lo copia. Solo se dibuja donde los países con cifra suman al menos el ${umbral} % de la población mundial${R?.desde ? ` (desde ${R.desde})` : ''}.`, `This is a ratio declared here: the viewer does not estimate the world total, it copies it. Drawn only where the countries with a figure add up to at least ${umbral} % of the world population${R?.desde ? ` (from ${R.desde})` : ''}.`)}`
       : t('Sin parte del mundo: la base de emisiones no da el total mundial en esta unidad.', 'No share of the world: the emissions dataset gives no world total in this unit.');
+    if (avA && j >= 0) subP.insertAdjacentHTML('beforeend', ` <b>${t('Error conocido de la energía.', 'Known error in the energy data.')}</b> ${avA}`);
     lineas(cP, { series: [{ id: `${op.k}_parte`, label: t('parte del mundo', 'share of the world'), color: '#2d6ab0', filas: filasP }], unidad: t('% del mundo', '% of the world'), ficha: F, alto: 260 });
   };
   cH.parentElement.querySelector('.pastillas')?.addEventListener('click', (ev) => {
