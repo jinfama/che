@@ -359,6 +359,9 @@ async function pintarFicha(iso) {
       'Production (extraction), imports, exports and apparent consumption of coal, oil and gas, in petajoules (PJ, net calorific value). Hovering shows the figure as printed by the source, in its original unit.'));
   s2.insertAdjacentHTML('beforeend', leyendaProcedencia(['obs', 'der', 'est']) +
     `<div class="leyenda">${COMBS.map(([c, es, en]) => `<span><i class="cuad" style="background:${COLOR[c]}"></i>${t(es, en)}</span>`).join('')}</div>`);
+  // cortes por error conocido de la base de energía (codigos.json > cortes; build_che.py, CORTES_ENE): el año va sin cifra y se dice aquí
+  const avE = (core.cortes_ene || []).map((x) => t(x.es, x.en)).join(' ');
+  if (avE) s2.insertAdjacentHTML('beforeend', `<div class="caja-aviso"><b>${t('Error conocido de la energía', 'Known error in the energy data')}</b><br>${avE}</div>`);
   const cuatro = document.createElement('div'); cuatro.className = 'cuatro'; s2.append(cuatro);
   let hayEne = false;
   FLUJOS.forEach(([f, es, en]) => {

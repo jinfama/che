@@ -1620,6 +1620,7 @@ async function parteEnergia(cont) {
   cont.innerHTML =`${cabParte(t('energía fósil', 'fossil energy'), resumen ? esc(t(resumen.resumen_es, resumen.resumen_en)) : '', secs)}
     ${selectorHTML(c, fl, disponibles)}
     <div class="serie-cab"><h3>${nomSerie}</h3><span class="nota">${b.anio_desde}-${b.anio_hasta} · ${fmt(b.n_anios_serie, 0)} ${t('años', 'years')}</span></div>
+    ${(C.en_revision || []).filter((r) => r.iso === iso && r.flujo && (ST.serie === `${r.comb}_${r.flujo}` || ST.serie === `total_${r.flujo}`)).map((r) => `<p class="aviso-rev"><b>${t('En revisión', 'Under review')}</b> ${t(r.es, r.en).replace(/^(En revisión|Under review): /, '')}</p>`).join('')}
     ${barra100(segEst, t('Años de la serie según la clase de cifra', 'Years of the series by kind of figure'))}
 
     ${secH('e1', 1, t('Las fuentes, una a una', 'The sources, one by one'))}
@@ -1633,7 +1634,7 @@ async function parteEnergia(cont) {
       <div class="cand-ctl"><div class="pastillas g-modo" id="cand-modo" role="group"><button type="button" data-vs="completas" aria-pressed="${ST.vs !== 'usadas'}">${t('series completas', 'full series')}</button><button type="button" data-vs="usadas" aria-pressed="${ST.vs === 'usadas'}">${t('solo los años en que se usan', 'only the years they are used')}</button></div>
         <div class="pastillas g-modo" id="cand-escala" role="group"><button type="button" data-esc="lineal" aria-pressed="true">${t('escala lineal', 'linear scale')}</button><button type="button" data-esc="log" aria-pressed="false">${t('logarítmica', 'logarithmic')}</button></div>
         <p class="nota g-modo-nota" id="cand-modo-nota" hidden></p></div>
-      ${(C.en_revision || []).filter((r) => r.iso === iso && (ST.serie.startsWith(`${r.comb}_`) || ST.serie.startsWith('total_'))).map((r) => `<p class="aviso-rev"><b>${t('En revisión', 'Under review')}</b> ${t(r.es, r.en).replace(/^(En revisión|Under review): /, '')}</p>`).join('')}
+      ${(C.en_revision || []).filter((r) => r.iso === iso && !r.flujo && (ST.serie.startsWith(`${r.comb}_`) || ST.serie.startsWith('total_'))).map((r) => `<p class="aviso-rev"><b>${t('En revisión', 'Under review')}</b> ${t(r.es, r.en).replace(/^(En revisión|Under review): /, '')}</p>`).join('')}
       <figure class="grafica"><div class="leyenda leyenda-fuentes" id="ley-cand"></div><div class="lienzo" id="g-cand"></div>
       <figcaption class="g-pie">${t(`${idsC.length} fuentes con cifra en estas fronteras; ${idsC.filter((id) => elegidas.includes(id)).length} aportan cifras a la serie. En gris, las que nunca se eligen.`, `${idsC.length} sources with figures within these borders; ${idsC.filter((id) => elegidas.includes(id)).length} contribute figures to the series. In grey, those never chosen.`)}${sinCand.length ? ` ${t(`Aportan cifras pero no tienen aquí una serie propia que comparar: ${esc(sinCand.join('; '))}. Véase la sección «Fronteras».`, `They contribute figures but have no candidates drawn here: ${esc(sinCand.join('; '))}. See the "Borders" section.`)}` : ''}${parcialTxt}${cuotaTxt}${repartoTxt}</figcaption>
       <p class="g-pie lectura">${lectura}</p></figure>
