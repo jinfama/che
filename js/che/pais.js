@@ -426,8 +426,14 @@ async function pintarFicha(iso) {
         ? t(` Llega hasta ${fin}: en ${anF} la fila del mundo no suma ${nomF}, sin cifra esos años, y la media saltaría solo por cambiar de conjunto.`,
           ` It stops in ${fin}: in ${anF} the world row leaves out ${nomF}, which have no figure those years, and the mean would jump just because the set changes.`)
         : '';
-      notaP = `<p class="nota">${t(`En gris, el mundo: la fila del mundo de la base del PIB, el PIB de sus ${mp.n_max} países entre su población, también el de los que llevan el hueco rellenado, así que casa con la línea de cada país. La parte que sale de cifras propias de Maddison cambia mucho (${ejes} del valor); al pasar el ratón, cada año, cuántos países tienen cifra propia y qué parte de la población reúnen. Antes de 1950 lleva la doble cuenta de la India de la fe de erratas de la población, en el PIB y en la población, y sale algo baja (hasta un 1,5 % en 1940, según la base del PIB); se arregla cuando el PIB use la población corregida.${corte}`,
-        `In grey, the world: the world row of the GDP dataset, the GDP of its ${mp.n_max} countries divided by their population, including those with a filled gap, so it matches each country's line. The share coming from Maddison's own figures varies a lot (${ejes} of the value); hover to see, each year, how many countries have their own figure and what share of the population they hold. Before 1950 it carries India's double count from the population erratum, in both GDP and population, and comes out somewhat low (up to 1.5 % in 1940, according to the GDP dataset); it will be fixed when GDP uses the corrected population.${corte}`)}</p>`;
+      // la v0.2 del PIB (6-dic-2026) no tiene mundo en 1750-1799: le faltan países (D-21, D-31; ficha abierta para la v0.3)
+      const ini = conP[0].y;
+      const empieza = ini > 1750
+        ? t(` Empieza en ${ini}: antes, la base del PIB no tiene fila del mundo, porque le faltan países (se explica en la metodología, parte PIB).`,
+          ` It starts in ${ini}: before that, the GDP dataset has no world row, because countries are missing (explained in the methodology, GDP part).`)
+        : '';
+      notaP = `<p class="nota">${t(`En gris, el mundo: la fila del mundo de la base del PIB, el PIB de sus ${mp.n_max} países entre su población, también el de los que llevan el hueco rellenado, así que casa con la línea de cada país. La parte que sale de cifras propias de Maddison cambia mucho (${ejes} del valor); al pasar el ratón, cada año, cuántos países tienen cifra propia y qué parte de la población reúnen.${empieza}${corte}`,
+        `In grey, the world: the world row of the GDP dataset, the GDP of its ${mp.n_max} countries divided by their population, including those with a filled gap, so it matches each country's line. The share coming from Maddison's own figures varies a lot (${ejes} of the value); hover to see, each year, how many countries have their own figure and what share of the population they hold.${empieza}${corte}`)}</p>`;
     }
     lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011', notaP), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], referencia: refPib, unidad: 'int$', ficha: F, alto: 240 });
   }
