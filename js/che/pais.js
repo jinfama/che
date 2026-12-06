@@ -408,7 +408,8 @@ async function pintarFicha(iso) {
     const extraP = (f) => {
       const i = f.y - mp.y0, a = mp.obs?.[i], np = mp.paises?.[i], sp = mp.pob?.[i];
       const tr = [];
-      if (a != null) tr.push(t(`${pc(a)} % del valor, de cifras propias de Maddison`, `${pc(a)} % of the value from Maddison's own figures`));
+      // rótulo de la base del PIB (6-dic-2026): no cuenta lo que Maddison marca como estimado ni lo que la base deriva de él
+      if (a != null) tr.push(t(`${pc(a)} % del valor sale de cifras que Maddison da como observadas`, `${pc(a)} % of the value comes from figures Maddison gives as observed`));
       if (np != null && sp != null) tr.push(t(`${np} países con cifra propia (${pc(sp)} % de la población)`, `${np} countries with their own figure (${pc(sp)} % of the population)`));
       return tr.length ? `<br><span style="font-size:.92em">${tr.join('; ')}</span>` : '';
     };
@@ -432,8 +433,8 @@ async function pintarFicha(iso) {
         ? t(` Empieza en ${ini}: antes, la base del PIB no tiene fila del mundo, porque le faltan países (se explica en la metodología, parte PIB).`,
           ` It starts in ${ini}: before that, the GDP dataset has no world row, because countries are missing (explained in the methodology, GDP part).`)
         : '';
-      notaP = `<p class="nota">${t(`En gris, el mundo: la fila del mundo de la base del PIB, el PIB de sus ${mp.n_max} países entre su población, también el de los que llevan el hueco rellenado, así que casa con la línea de cada país. La parte que sale de cifras propias de Maddison cambia mucho (${ejes} del valor); al pasar el ratón, cada año, cuántos países tienen cifra propia y qué parte de la población reúnen.${empieza}${corte}`,
-        `In grey, the world: the world row of the GDP dataset, the GDP of its ${mp.n_max} countries divided by their population, including those with a filled gap, so it matches each country's line. The share coming from Maddison's own figures varies a lot (${ejes} of the value); hover to see, each year, how many countries have their own figure and what share of the population they hold.${empieza}${corte}`)}</p>`;
+      notaP = `<p class="nota">${t(`En gris, el mundo: la fila del mundo de la base del PIB, el PIB de sus ${mp.n_max} países entre su población, también el de los que llevan el hueco rellenado, así que casa con la línea de cada país. La parte del valor que sale de cifras que Maddison da como observadas cambia mucho (${ejes}); al pasar el ratón, cada año, cuántos países tienen cifra propia y qué parte de la población reúnen.${empieza}${corte}`,
+        `In grey, the world: the world row of the GDP dataset, the GDP of its ${mp.n_max} countries divided by their population, including those with a filled gap, so it matches each country's line. The share of the value that comes from figures Maddison gives as observed varies a lot (${ejes}); hover to see, each year, how many countries have their own figure and what share of the population they hold.${empieza}${corte}`)}</p>`;
     }
     lineas(graf(par3, t('PIB por habitante', 'GDP per capita'), 'int$ PPA 2011', notaP), { series: [{ id: 'pib_pc', label: lab('pib_pc'), color: '#15181e', filas: S.pib_pc }], referencia: refPib, unidad: 'int$', ficha: F, alto: 240 });
   }
