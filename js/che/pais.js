@@ -98,6 +98,9 @@ const MUNDO_IDH = await cargar('mundo_idh.json').catch(() => null);
 const MUNDO_POB = await cargar('mundo_pob.json').catch(() => null);
 // PIB por habitante del mundo: la fila del mundo de la base del PIB, copiada tal cual, con su cobertura (mundo_pib.json)
 const MUNDO_PIB = await cargar('mundo_pib.json').catch(() => null);
+// nota del total mundial de la base de energía (contrato de la wiki, nota_total_mundial; CHE-08): el total mundial que copia
+// el visor de los agregados de emisiones es la suma de los países de hoy con cifra, sin las cifras históricas sin país de hoy
+const NOTA_TOTAL_MUNDO = (await cargar('wiki/notas.json').catch(() => null))?.total_mundial;
 // fe de erratas de la base de población (v0.2.0, 4-dic-2026): cifras que la base da por erróneas y arregla en su próxima
 // versión. El visor no las toca: lo dice en la ficha del país (en «PIB y población» y en las gráficas por habitante)
 function avisoPob(core, S) {
@@ -187,6 +190,7 @@ function graficasMundo(padre, ctx, { tituloHab, tituloParte, opciones, cuerpoPar
     subP.innerHTML = j >= 0
       ? `${cuerpoParte(op)} ${t(`Es un cociente que declaramos aquí: el visor no estima el total mundial, lo copia. Solo se dibuja donde los países con cifra suman al menos el ${umbral} % de la población mundial${R?.desde ? ` (desde ${R.desde})` : ''}.`, `This is a ratio declared here: the viewer does not estimate the world total, it copies it. Drawn only where the countries with a figure add up to at least ${umbral} % of the world population${R?.desde ? ` (from ${R.desde})` : ''}.`)}`
       : t('Sin parte del mundo: la base de emisiones no da el total mundial en esta unidad.', 'No share of the world: the emissions dataset gives no world total in this unit.');
+    if (op.notaParte && j >= 0) subP.insertAdjacentHTML('beforeend', ' ' + op.notaParte);
     if (avA && j >= 0) subP.insertAdjacentHTML('beforeend', ` <b>${t('Error conocido de la energía.', 'Known error in the energy data.')}</b> ${avA}`);
     lineas(cP, { series: [{ id: `${op.k}_parte`, label: t('parte del mundo', 'share of the world'), color: '#2d6ab0', filas: filasP }], unidad: t('% del mundo', '% of the world'), ficha: F, alto: 260 });
   };
@@ -386,6 +390,8 @@ async function pintarFicha(iso) {
         k: 'energia_fosil', corto: t('energía fósil', 'fossil energy'), uTot: 'PJ', uHab: 'GJ por habitante',
         filas: async () => (await panelPais('ene_total_cons', iso))?.map((d) => ({ y: d.y, v: d.fl === 1 ? null : d.v, e: d.fl === 0 ? 'der' : 'pub_est', n: -1 })) || [],
         nota: t('Consumo aparente (producción + importaciones − exportaciones). Sin los años en que a la base le falta algún combustible: ahí el total es solo una cota mínima.', 'Apparent consumption (production + imports − exports). Without the years in which the dataset lacks some fuel: there the total is only a lower bound.'),
+        notaParte: NOTA_TOTAL_MUNDO?.es ? t(`Ese total es la suma de los países de hoy con cifra. La base de energía avisa: «${NOTA_TOTAL_MUNDO.es}»`,
+          `That total is the sum of today's countries with a figure. The energy dataset notes: “${NOTA_TOTAL_MUNDO.en}”`) : '',
       }],
       cuerpoParte: () => t(`Cuánto pesa ${nombre(core)} en el consumo mundial de energía fósil: su cifra entre la suma de los países con cifra ese año (el total mundial incluye países con alguna cota mínima, así que la parte es una cota máxima).`, `How much ${nombre(core)} weighs in world fossil energy consumption: its figure divided by the sum of the countries with a figure that year (the world total includes countries with a lower bound, so the share is an upper bound).`),
     });
