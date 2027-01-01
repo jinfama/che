@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Series · CHE data</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/analisis.css">
+<link rel="stylesheet" href="css/balance_energia.css">
+<link rel="stylesheet" href="css/series.css">
+<meta name="description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<meta property="og:site_name" content="CHE · Comparative Historical Emissions">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<script defer src="js/che/lib/d3-7.9.0.min.js"></script>
+<script defer src="js/che/lib/topojson-client-3.1.0.min.js"></script>
+<link rel="modulepreload" href="js/che/series.js">
+<link rel="modulepreload" href="js/che/comun.js">
+<link rel="modulepreload" href="js/che/avisos.js">
+<link rel="modulepreload" href="js/che/graficas.js">
+<link rel="modulepreload" href="js/che/clases.js">
+<link rel="modulepreload" href="js/che/balance_energia.js">
+<link rel="modulepreload" href="js/che/descarga_imagen.js">
+<link rel="modulepreload" href="js/che/logo.js">
+<link rel="preload" as="fetch" crossorigin href="data/che/wiki/notas.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/codigos.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/indice.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/avisos.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/parciales.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/mundo.json">
+</head>
+<body>
+<main class="se">
+  <nav class="se-cat se-temas" id="catalogo" aria-label="Temas"></nav>
+  <section class="se-centro">
+    <div class="se-cab">
+      <div class="se-cab-txt"><p class="etiqueta" id="se-bloque"></p><h1 class="se-titulo" id="se-titulo"></h1><p class="se-sub" id="se-sub"></p></div>
+      <div class="se-vistas pastillas" id="vistas" role="group" aria-label="Vista"></div>
+    </div>
+    <div class="grafica se-graf"><div id="grafico" class="lienzo"></div></div>
+    <div class="se-bajo">
+      <div class="se-mandos" id="mandos">
+        <button class="boton" id="play" type="button" aria-label="Reproducir">▶</button>
+        <span class="se-anio" id="anio-txt" aria-live="off"></span>
+        <div class="se-regla" id="regla">
+          <div class="se-regla-in">
+            <div class="se-pista"></div><div class="se-tramo"></div><div class="se-hecho"></div>
+            <div class="se-asa se-asa-d" data-asa="desde" role="slider" tabindex="0" aria-label="Primer año"><span></span></div>
+            <div class="se-asa se-asa-h" data-asa="hasta" role="slider" tabindex="0" aria-label="Último año"><span></span></div>
+            <div class="se-bola" data-asa="a" role="slider" tabindex="0" aria-label="Año"></div>
+          </div>
+        </div>
+        <span class="se-rango" id="rango-txt"></span>
+      </div>
+    </div>
+  </section>
+  <aside class="se-opc" id="opciones" aria-label="Opciones"><div class="se-opc-pasos" id="pasos"></div><div class="se-opc-pie" id="opc-pie"></div></aside>
+</main>
+<script type="module" src="js/che/series.js"></script>
+</body>
+</html>

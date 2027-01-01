@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Análisis · CHE data</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/analisis.css">
+<meta name="description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<meta property="og:site_name" content="CHE · Comparative Historical Emissions">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<script defer src="js/che/lib/d3-7.9.0.min.js"></script>
+<script defer src="js/che/lib/topojson-client-3.1.0.min.js"></script>
+<link rel="modulepreload" href="js/che/analisis.js">
+<link rel="modulepreload" href="js/che/comun.js">
+<link rel="modulepreload" href="js/che/avisos.js">
+<link rel="modulepreload" href="js/che/resp_listado.js">
+<link rel="modulepreload" href="js/che/escenarios.js">
+<link rel="modulepreload" href="js/che/descarga_imagen.js">
+<link rel="modulepreload" href="js/che/logo.js">
+<link rel="preload" as="fetch" crossorigin href="data/che/wiki/notas.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/codigos.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/indice.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/avisos.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/parciales.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/franja_espacio.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/resp/metodos.json">
+</head>
+<body>
+<main class="an3">
+  <nav class="an-modos" id="modos" aria-label="Análisis" data-en-aria="Analyses"></nav>
+  <aside class="an-opc" id="opc" aria-label="Variables y países" data-en-aria="Variables and countries"></aside>
+  <section class="an-lienzo">
+    <h1 class="an-pregunta" id="pregunta"></h1>
+    <div class="grafica an-graf"><div id="grafico" class="lienzo"></div></div>
+    <div class="an-mandos" id="mandos"></div>
+    <div class="an-leer" id="leer"></div>
+    <div class="caja-aviso azul an-honradez" id="honradez"></div>
+    <div class="an-acciones"><button class="boton" id="csv" type="button" data-en="Download data (CSV)">Descargar datos (CSV)</button><button class="boton" id="enlace" type="button" data-en="Copy link">Copiar enlace</button></div>
+    <p class="nota an-pie-csv" id="nota-csv"></p>
+  </section>
+</main>
+<script type="module" src="js/che/analisis.js"></script>
+</body>
+</html>

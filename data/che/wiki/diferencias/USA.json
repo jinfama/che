@@ -1,0 +1,55 @@
+{
+ "schema": "fossil_fuels_historical/wiki_pais@1/diferencias",
+ "iso3": "USA",
+ "cabecera_es": "Tomamos como referencia la serie de CO₂ fósil del Global Carbon Project (GCP, edición 2026v11; Andrew y Peters 2026), que viene del CDIAC: parte de CDIAC‑FF (Gilfillan y Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew y Peters 2026, 5), cuya serie nacional anterior a 1950 es la de Andres et al. 1999; desde 1990 usa también los inventarios nacionales que presentan los países del Anexo I de la Convención del Clima (Andrew y Peters 2026, 6). Desde 1950 es una serie muy fiable y CHE toma su cifra: el CO₂ de carbón, petróleo, gas y cemento de CHE es el del GCP tal cual, y también el de las antorchas y el de «otros fósiles» donde el GCP los da. CHE solo pone por su cuenta tres cosas: las antorchas de los años en que el GCP no las da o imprime cero (2.913 cifras de 149 países, 1.184 Mt), el término «otros fósiles» desde 1970 donde el GCP no lo da, estimado con CEDS (202 países, 5.198 Mt), y una corrección a mano (gas de Argentina en 1950). Antes de 1950 las series históricas del GCP son limitadas: salen de la producción de Etemad y Luciani y del comercio de Mitchell, sin búnkeres ni variación de existencias («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) y sin comercio donde Mitchell no lo trae. Por eso CHE construye la suya con el mismo método, energía por factores de emisión, desde su propia base de energía; entre 1940 y 1949 su factor pasa poco a poco al que implica el GCP, para que la serie empalme en 1950. Solo 266 cifras anteriores a 1950 (18 países, 169,3 Mt), casi todas de gas, son las del GCP, casi siempre porque no hay una cifra propia válida de la que partir. Estados Unidos: antes de 1950 CHE suma 90.783 Mt de CO₂ de carbón, petróleo y gas y el GCP 89.016 Mt, así que CHE queda un 2,0 % por encima. Desde 1950 las dos series son la misma cifra.",
+ "cabecera_en": "We take as reference the fossil CO₂ series of the Global Carbon Project (GCP, edition 2026v11; Andrew and Peters 2026), which comes from CDIAC: it starts from CDIAC‑FF (Gilfillan and Marland 2021; «CDIAC‑FF's data extended by growth rates derived from EI energy data effectively forms the starting point of GCP's dataset.», Andrew and Peters 2026, 5), whose national series before 1950 is that of Andres et al. 1999; from 1990 on it also uses the national inventories submitted by the Annex I countries of the Climate Convention (Andrew and Peters 2026, 6). From 1950 on it is a very reliable series and CHE takes its figure: CHE's CO₂ from coal, oil, gas and cement is the GCP figure as it stands, and so are flaring and «other fossil» where the GCP gives them. CHE adds only three things of its own: flaring in the years when the GCP does not give it or prints zero (2,913 figures in 149 countries, 1,184 Mt), the «other fossil» term from 1970 on where the GCP does not give it, estimated with CEDS (202 countries, 5,198 Mt), and one manual correction (gas of Argentina in 1950). Before 1950 the GCP historical series are limited: they come from Etemad and Luciani production and Mitchell trade, without bunkers or stock changes («Note that for the pre-1950 time series the last two terms are set to zero since the original references contain no information on these transactions.», Andres et al. 1999, 760-761) and without trade where Mitchell does not give it. That is why CHE builds its own with the same method, energy times emission factors, from its own energy dataset; between 1940 and 1949 its factor gradually moves to the one the GCP implies, so that the series joins in 1950. Only 266 figures before 1950 (18 countries, 169.3 Mt), almost all of them gas, are the GCP's, nearly always because there is no valid figure of our own to start from. United States: before 1950 CHE adds up to 90,783 Mt of CO₂ from coal, oil and gas and the GCP to 89,016 Mt, so CHE is 2.0 % above. From 1950 on both series are the same figure.",
+ "cabecera_pais_es": "Estados Unidos: antes de 1950 CHE suma 90.783 Mt de CO₂ de carbón, petróleo y gas y el GCP 89.016 Mt, así que CHE queda un 2,0 % por encima. Desde 1950 las dos series son la misma cifra.",
+ "cabecera_pais_en": "United States: before 1950 CHE adds up to 90,783 Mt of CO₂ from coal, oil and gas and the GCP to 89,016 Mt, so CHE is 2.0 % above. From 1950 on both series are the same figure.",
+ "gcp": {
+  "tipo": "igual",
+  "tipo_es": "Por lo general, igual",
+  "tipo_en": "Generally the same",
+  "tipo_porque_es": "Antes de 1950, las diferencias por combustible y periodo, sumadas sin signo, son 4.551 Mt, un 5,1 % del GCP de esos años.",
+  "tipo_porque_en": "Before 1950, the differences by fuel and period, added without sign, are 4,551 Mt, 5.1 % of the GCP in those years.",
+  "antes_1950": {
+   "che_mt": 90783.29493791648,
+   "gcp_mt": 89016.092195,
+   "diferencias_sin_signo_mt": 4551.3021229736005,
+   "desviacion_pct": 5.112898140937763,
+   "partes_sin_signo_mt": {
+    "tr": 190.8031122014834,
+    "bs": 1362.5954210594475,
+    "ot": 4225.695118622229,
+    "resto": 937.4851524363139
+   }
+  },
+  "partidas": [],
+  "partidas_menores": 10,
+  "empalme_1950": [
+   {
+    "combustible": "coal",
+    "anio_0": 1948,
+    "anio_1": 1949,
+    "gcp_antes_mt": 1433.190294,
+    "gcp_despues_mt": 1063.102272,
+    "salta": false,
+    "exportacion_sobre_produccion": 0.08010446692189845,
+    "texto_es": "Empalme en 1950, carbón: el GCP pasa de 1.433 Mt en 1948 a 1.063 Mt en 1949 (−25,8 %); nuestro consumo cambia un −22,1 % esos mismos años. Empalma bien porque el comercio pesa poco frente al uso. El escalón de 1948 a 1949 está en todas las ediciones que tienen esos años. Para suavizar el cambio de serie, CHE lleva su factor, de 1940 a 1949, poco a poco hasta el que implica el GCP.",
+    "texto_en": "Join at 1950, coal: the GCP goes from 1,433 Mt in 1948 to 1,063 Mt in 1949 (−25.8 %); our consumption changes by −22.1 % in the same years. It joins well because trade weighs little against use. The step from 1948 to 1949 is in every edition that has those years. To smooth the change of series, CHE gradually moves its factor, from 1940 to 1949, to the one the GCP implies."
+   }
+  ],
+  "desde_1950": [],
+  "empalme_che_1950": [],
+  "excepciones_desde_1950": {}
+ },
+ "ehp": {
+  "serie": "visualizing_energy",
+  "titulo_es": "Diferencias relevantes con Visualizing Energy",
+  "titulo_en": "Relevant differences with Visualizing Energy",
+  "intro_es": "Razón entre nuestro consumo aparente y el de Visualizing Energy, por periodo. Fuente: O'Connor, P. A. y Cleveland, C. J. (2014). U.S. Energy Transitions 1780–2010. Energies 7(12), 7955-7993, https://doi.org/10.3390/en7127955 (serie revisada por Visualizing Energy).",
+  "intro_en": "Ratio between our apparent consumption and that of Visualizing Energy, by period. Source: O'Connor, P. A. and Cleveland, C. J. (2014). U.S. Energy Transitions 1780–2010. Energies 7(12), 7955-7993, https://doi.org/10.3390/en7127955 (series revised by Visualizing Energy).",
+  "partidas": [],
+  "nada_es": "Las dos series cuadran o difieren menos del 15 % en todos los periodos comparados.",
+  "nada_en": "Both series match or differ by less than 15 % in every period compared."
+ }
+}

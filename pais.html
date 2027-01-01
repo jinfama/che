@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Países · CHE data · Comparative Historical Emissions</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/pais.css">
+<link rel="stylesheet" href="css/pais_analisis.css">
+<meta name="description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<meta property="og:site_name" content="CHE · Comparative Historical Emissions">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<script defer src="js/che/lib/d3-7.9.0.min.js"></script>
+<script defer src="js/che/lib/topojson-client-3.1.0.min.js"></script>
+<link rel="modulepreload" href="js/che/pais.js">
+<link rel="modulepreload" href="js/che/comun.js">
+<link rel="modulepreload" href="js/che/globo.js">
+<link rel="modulepreload" href="js/che/graficas.js">
+<link rel="modulepreload" href="js/che/avisos.js">
+<link rel="modulepreload" href="js/che/clases.js">
+<link rel="modulepreload" href="js/che/pais_analisis.js">
+<link rel="modulepreload" href="js/che/descarga_imagen.js">
+<link rel="modulepreload" href="js/che/logo.js">
+<link rel="modulepreload" href="js/che/resp_listado.js">
+<link rel="preload" as="fetch" crossorigin href="data/che/wiki/notas.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/codigos.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/indice.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/avisos.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/parciales.json">
+<link rel="preload" as="fetch" crossorigin href="data/countries-110m.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/mundo_idh.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/mundo_pob.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/mundo_pib.json">
+<script>(() => { const i = new URLSearchParams(location.search).get('iso'); if (/^[A-Z]{3}$/.test(i || '') && !/^(KSV|KOS)$/.test(i)) [['paises/*.json', ''], ['paises/*.det.json', '']].forEach(([f, sin]) => sin.includes(i) || document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'fetch', crossOrigin: 'anonymous', href: 'data/che/' + f.replace('*', i) }))); })();</script>
+</head>
+<body>
+<main>
+  <section class="selector grano">
+    <div class="sel-globo"><canvas id="globo" aria-label="Globo: pulse un país" data-en-aria="Globe: click a country"></canvas>
+      <div class="sel-ley" id="sel-ley"></div></div>
+    <div class="sel-lado">
+      <p class="etiqueta" data-en="Country sheet">Ficha por país</p>
+      <h1 class="sel-titulo"><span data-en="pick a">elige un</span> <b data-en="country">país</b></h1>
+      <p class="sel-txt" data-en="Fossil energy by flow, emissions by gas and sector, GDP and HDI. Every year says whether the figure is observed (and in which source), adjusted or estimated (and how).">Energía fósil por flujo, emisiones por gas y sector, PIB e IDH. Cada año dice si la cifra es observada (y en qué fuente), ajustada o estimada (y cómo).</p>
+      <div class="buscador"><span class="lupa" data-en="SEARCH">BUSCAR</span><input id="buscar" type="search" autocomplete="off" placeholder="España, India, Chile…" aria-label="Buscar país" data-en-ph="Spain, India, Chile…" data-en-aria="Search for a country"></div>
+      <div class="sel-orden pastillas" id="orden">
+        <button type="button" data-o="co2" aria-pressed="true" data-en="by fossil CO2">por CO2 fósil</button>
+        <button type="button" data-o="che" aria-pressed="false" data-en="by share computed by CHE">por parte calculada por CHE</button>
+        <button type="button" data-o="az" aria-pressed="false">A–Z</button>
+      </div>
+      <div class="sel-lista" id="lista"></div>
+    </div>
+  </section>
+  <div id="ficha"></div>
+</main>
+<script type="module" src="js/che/pais.js"></script>
+</body>
+</html>

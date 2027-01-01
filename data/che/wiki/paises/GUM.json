@@ -1,0 +1,861 @@
+{
+ "schema": "fossil_fuels_historical/wiki_pais@1",
+ "iso3": "GUM",
+ "nombre_es": "Guam",
+ "nombre_en": "Guam",
+ "generado": "2026-12-31T12:39:11+01:00",
+ "entradas": {
+  "fossil_fuels_v2_0_fronteras_actuales_long.parquet": "7e244b0e8d6ca27872565a2d9e81174651ed53cbb573f4b07caf15d40b0536e8",
+  "fossil_fuels_v2_0_long.parquet": "d83f29d89132c84a43e70d5ce311bd17492a56b8bc509552aff96684a3fa4887",
+  "fossil_fuels_v2_0_fuentes_por_celda.parquet": "de35dddfa6043e2e7b6754b129b367da181ff9c5b9427f666c20d25dd74ca405",
+  "fossil_fuels_v2_0_capas_diccionario.csv": "b33310f0628f26f1056d25b936a9967380ab0a5f7ff533359b12316ae9b058d0",
+  "fossil_fuels_v2_0_fuentes_por_celda_diccionario.csv": "e1686acc221ad853a20c538f36e4cd7ba06c8cfd1ba8b2f3714efc413485f827",
+  "fossil_fuels_v2_0_original_long.parquet": "ee65d3463dabfb2db34e459055ce635c5f1a9dea96ebed7d9a96ae41d3ec5b5c"
+ },
+ "series": [
+  {
+   "bloque": "energia",
+   "combustible": "coal",
+   "flujo": "exports",
+   "nombre_es": "las exportaciones de carbón",
+   "nombre_en": "coal exports",
+   "unidad": "PJ",
+   "anios": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "valores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "estados": [
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado"
+   ],
+   "tramos": [
+    {
+     "desde": 2011,
+     "hasta": 2024,
+     "estado": "cero_publicado",
+     "fuente_id": "eia_energy",
+     "edicion": "v2",
+     "unidad_impresa": "quadrillion Btu",
+     "metodo_id": "F3:ORDEN-ANCLA",
+     "metodo_fronteras": "identidad"
+    }
+   ]
+  },
+  {
+   "bloque": "energia",
+   "combustible": "coal",
+   "flujo": "imports",
+   "nombre_es": "las importaciones de carbón",
+   "nombre_en": "coal imports",
+   "unidad": "PJ",
+   "anios": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "valores": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "estados": [
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado",
+    "cero_publicado"
+   ],
+   "tramos": [
+    {
+     "desde": 2000,
+     "hasta": 2024,
+     "estado": "cero_publicado",
+     "fuente_id": "eia_energy",
+     "edicion": "v2",
+     "unidad_impresa": "quadrillion Btu",
+     "metodo_id": "F3:ORDEN-ANCLA",
+     "metodo_fronteras": "identidad"
+    }
+   ]
+  }
+ ],
+ "fronteras": {
+  "resumen": {
+   "n_tramos": 2,
+   "pj_repartido": 0.0,
+   "pj_identidad_con_cambio_territorial": 0.0,
+   "n_tramos_identidad_con_cambio_territorial": 0,
+   "metodos": {
+    "identidad": {
+     "n_anios": 39,
+     "pj": 0.0
+    }
+   }
+  },
+  "tramos": [
+   {
+    "combustible": "coal",
+    "flujo": "exports",
+    "desde": 2011,
+    "hasta": 2024,
+    "metodo_fronteras": "identidad",
+    "territorios_origen": "Guam (US Territory)",
+    "cuota_min": null,
+    "cuota_max": null,
+    "anio_cuota": "",
+    "fuente_cuota_es": "",
+    "fuente_cuota_en": "",
+    "distancia_cuota_max": null,
+    "cuota_lejana": false,
+    "pj": 0.0,
+    "pj_repartido": 0.0,
+    "identidad_con_cambio_territorial": false,
+    "frase_es": "De 2011 a 2024, las exportaciones de carbón de Guam son la cifra de Guam (territorio de los Estados Unidos), el territorio de ese tramo.",
+    "frase_en": "From 2011 to 2024, coal exports in Guam are the figure of Guam (US Territory), the territory of that stretch.",
+    "nota_es": "",
+    "nota_en": ""
+   },
+   {
+    "combustible": "coal",
+    "flujo": "imports",
+    "desde": 2000,
+    "hasta": 2024,
+    "metodo_fronteras": "identidad",
+    "territorios_origen": "Guam (US Territory)",
+    "cuota_min": null,
+    "cuota_max": null,
+    "anio_cuota": "",
+    "fuente_cuota_es": "",
+    "fuente_cuota_en": "",
+    "distancia_cuota_max": null,
+    "cuota_lejana": false,
+    "pj": 0.0,
+    "pj_repartido": 0.0,
+    "identidad_con_cambio_territorial": false,
+    "frase_es": "De 2000 a 2024, las importaciones de carbón de Guam son la cifra de Guam (territorio de los Estados Unidos), el territorio de ese tramo.",
+    "frase_en": "From 2000 to 2024, coal imports in Guam are the figure of Guam (US Territory), the territory of that stretch.",
+    "nota_es": "",
+    "nota_en": ""
+   }
+  ]
+ },
+ "total_fosil": {
+  "unidad": "PJ",
+  "nota_es": "El total fósil suma carbón, petróleo y gas en PJ para cada país, flujo y año. Si falta un combustible el total se marca como cota mínima (falta algún combustible sin cifra, así que el total real es igual o mayor) y no se rellena con cero: una cota mínima no se compara con un total completo. El estado del total es el de sus partes: observado si todas lo son, calculado si todas lo son, y suma de cifras de distinto tipo en otro caso.",
+  "nota_en": "The fossil total adds coal, oil and gas in PJ for each country, flow and year. If a fuel is missing the total is marked as a lower bound (a fuel without a figure is missing, so the real total is equal to or greater than this) and is not filled with zero: a lower bound is not comparable with a complete total. The state of the total is that of its parts: observed if all are, calculated if all are, and a sum of figures of different kinds otherwise.",
+  "texto_parcial_es": "Cota mínima: falta {falta}, así que el total real es igual o mayor; no se ha rellenado con cero.",
+  "texto_parcial_en": "Lower bound: {falta} is missing, so the real total is equal to or greater than this; it has not been filled with zero.",
+  "flujos": [
+   {
+    "flujo": "exports",
+    "unidad": "PJ",
+    "anios": [
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "pj_total": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_parcial": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "faltan": [
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ]
+    ],
+    "partes": {
+     "coal": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oil": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "gas": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "estado_partes": {
+     "coal": [
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado"
+     ],
+     "oil": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "gas": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    "estado_total": [
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado"
+    ]
+   },
+   {
+    "flujo": "imports",
+    "unidad": "PJ",
+    "anios": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "pj_total": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "total_parcial": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "faltan": [
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ],
+     [
+      "oil",
+      "gas"
+     ]
+    ],
+    "partes": {
+     "coal": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "oil": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "gas": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "estado_partes": {
+     "coal": [
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado",
+      "cero_publicado"
+     ],
+     "oil": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "gas": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    "estado_total": [
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado",
+     "cero_publicado"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CHE data · Comparative Historical Emissions</title>
+<link rel="stylesheet" href="css/che.css">
+<link rel="stylesheet" href="css/portada.css">
+<meta name="description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<meta property="og:site_name" content="CHE · Comparative Historical Emissions">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Emisiones nacionales de CO2, CH4 y N2O, energía fósil, PIB y desarrollo humano desde 1750, con la fuente o el método de cada cifra. National CO2, CH4 and N2O emissions, fossil energy, GDP and human development since 1750, with the source or method behind every figure.">
+<script defer src="js/che/lib/d3-7.9.0.min.js"></script>
+<script defer src="js/che/lib/topojson-client-3.1.0.min.js"></script>
+<link rel="modulepreload" href="js/che/portada.js">
+<link rel="modulepreload" href="js/che/comun.js">
+<link rel="modulepreload" href="js/che/clases.js">
+<link rel="modulepreload" href="js/che/descarga_imagen.js">
+<link rel="modulepreload" href="js/che/logo.js">
+<link rel="preload" as="fetch" crossorigin href="data/che/wiki/notas.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/indice.json">
+<link rel="preload" as="fetch" crossorigin href="data/countries-110m.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/mundo.json">
+<link rel="preload" as="fetch" crossorigin href="data/che/agregados/co2_fosil.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/co2_fosil.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/co2_suelo.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/pob.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/idh.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/pib_pc.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/pib_total.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/ene_carbon_cons.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/ene_petroleo_cons.json">
+<link rel="preload" as="fetch" crossorigin fetchpriority="low" href="data/che/panel/ene_gas_cons.json">
+</head>
+<body class="portada">
+<main class="pantalla">
+  <section class="maqueta grano" id="maqueta">
+    <canvas id="lienzo" aria-label="Mapa del mundo con el CO2 fósil y el desarrollo humano de cada país" data-en-aria="World map with the fossil CO2 and human development of each country"></canvas>
+    <div class="cabeza">
+      <h1 class="titulo-cartel">comparative<br><b>historical</b><br>emissions</h1>
+      <p class="beta-cartel" title="Cifras de trabajo: las emisiones aún no están revisadas ni publicadas." data-en-title="Working figures: the emissions have not been reviewed or published yet."><b>Beta</b><span data-en="Test version: the figures may change">Versión en pruebas: las cifras pueden cambiar</span></p>
+      <p class="lema" id="lema"></p>
+    </div>
+    <div class="marcador"><div class="anio-cartel" id="anio">1870</div><div class="contador" id="contador"></div><button type="button" class="av-boton" id="av-boton" aria-haspopup="dialog" hidden></button></div>
+    <div class="che-sello">CHE <span>data</span></div>
+    <div class="ley ley-arriba" id="ley-arriba">
+      <div class="ley-txt" id="ley-arriba-txt"></div>
+      <div class="pastillas" id="color"><button type="button" data-k="idh" aria-pressed="true" data-en="HDI">IDH</button><button type="button" data-k="pib" aria-pressed="false" data-en="GDP">PIB</button></div>
+    </div>
+    <div class="ley ley-abajo" id="ley-abajo">
+      <div class="ley-txt" id="ley-abajo-txt"></div>
+      <div class="pastillas" id="altura" title="Línea de fondo: media mundial por habitante de los agregados de la base (cobertura de población ≥ 80 %)"><button type="button" data-k="pc" aria-pressed="true"><span class="b-largo" data-en="CO2 per person">CO2 por habitante</span><span class="b-corto" data-en="per person">por hab.</span></button><button type="button" data-k="total" aria-pressed="false"><span class="b-largo" data-en="total CO2">CO2 total</span><span class="b-corto" data-en="total">total</span></button></div>
+    </div>
+    <p class="sr" id="abajo-lector"></p>
+    <div class="mandos">
+      <button class="boton" id="play" type="button" aria-label="Reproducir" data-en-aria="Play">▶</button>
+      <input type="range" id="regla" min="1870" max="2023" value="1870" step="1" aria-label="Año" data-en-aria="Year">
+    </div>
+  </section>
+  <nav class="puertas-tira" aria-label="Secciones">
+    <a href="pais.html"><b>01</b><span data-en="countries">países</span><i data-en="globe, search and sheet">globo, buscador y ficha</i></a>
+    <a href="series.html"><b>02</b><span data-en="series">series</span><i data-en="emissions, energy and its flows, GDP, HDI">emisiones, energía y sus flujos, PIB, IDH</i></a>
+    <a href="analisis.html"><b>03</b><span data-en="analysis">análisis</span><i data-en="decoupling, drivers, responsibility">desacople, factores, responsabilidad</i></a>
+    <a href="metodologia.html"><b>04</b><span data-en="methods">metodología</span><i data-en="how every figure is made">cómo se hace cada cifra</i></a>
+    <a href="acerca.html"><b>05</b><span data-en="about">acerca de</span><i data-en="purpose, team and papers">objeto, equipo y publicaciones</i></a>
+  </nav>
+<dialog class="av-dialogo" id="av-dialogo"></dialog>
+</main>
+<script type="module" src="js/che/portada.js"></script>
+</body>
+</html>
