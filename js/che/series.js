@@ -1586,7 +1586,7 @@ function pie() {
   const q = new URLSearchParams();
   if (iso) q.set('pais', iso);
   q.set('parte', parteMetodo(E.v));
-  pieOpc.innerHTML = `<div class="se-pie-bt"><button class="boton" type="button" id="o-csv">↓ ${t('Descargar CSV', 'Download CSV')}</button><a class="boton" href="metodologia.html?${q}">${t('Metodología', 'Methodology')} →</a></div>
+  pieOpc.innerHTML = `<div class="se-pie-bt">${enRevision() ? `<button class="boton" type="button" disabled>${t('Descarga en revisión', 'Download under review')}</button>` : `<button class="boton" type="button" id="o-csv">↓ ${t('Descargar CSV', 'Download CSV')}</button>`}<a class="boton" href="metodologia.html?${q}">${t('Metodología', 'Methodology')} →</a></div>
     <p class="se-pie-nota">${avisoDescarga()}</p>`;
 }
 function altoGrafica() {
@@ -1751,8 +1751,9 @@ async function conFuente(filas) {
 }
 const dividida = (f, sid) => (f && sid && pc() && PC_OK(sid) ? { ...f, calc: true } : f);
 
+const enRevision = () => !(E.tema in SOC);
 async function descargarCSV() {
-  if (!CSV.length) return;
+  if (!CSV.length || enRevision()) return;
   const filas = descargable(await conFuente(CSV)), cols = [...new Set(filas.flatMap((r) => Object.keys(r)))];
   const ops = operaciones();
   const cabCSV = [

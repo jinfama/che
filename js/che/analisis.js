@@ -2923,10 +2923,13 @@ async function dibujar(rapido) {
   if (!rapido) G.innerHTML = `<p class="cargando">${t('Calculando…', 'Computing…')}</p>`;
   document.getElementById('leer').innerHTML = '';
   try { await FN[E.am](); } catch (err) { if (mio === turno) { console.error(err); vacio(t('No se pudo dibujar', 'Could not draw'), String(err.message || err)); } }
+  const b = document.getElementById('csv'), no = enRevision();
+  b.disabled = no; b.textContent = no ? t('Descarga en revisión', 'Download under review') : t('Descargar datos (CSV)', 'Download data (CSV)');
 }
+const enRevision = () => E.am !== 'relaciones' || !CSV.length || !CSV.every((r) => r[DE]?.every((d) => d.sids.every((s) => /^(pib|idh|idha|vida|escuela|pob|dens)(_|$)/.test(s))));
 document.getElementById('nota-csv').textContent = avisoDescarga();
 document.getElementById('csv').addEventListener('click', () => {
-  if (!CSV.length) return;
+  if (!CSV.length || enRevision()) return;
   const filas = descargable(CSV).map((r) => { const a = AV.csv?.(r); return a ? { ...r, aviso: a } : r; });
   const cols = [...new Set(filas.flatMap((r) => Object.keys(r)))];
   const txt = [`# CHE data · ${E.am} · ${new Date().toISOString().slice(0, 10)}`, ...lineasLegales(), ...(cols.includes('aviso') ? ['# aviso: error conocido que declara la base sobre esa cifra, o cifra por habitante poco fiable; la cifra va como la publica la base'] : []), ...(cols.includes('sin_cifra') ? [`# ${notaSinCifra()}`] : []), cols.join(','), ...filas.map((r) => cols.map((c) => (typeof r[c] === 'number' ? +r[c].toPrecision(6) : `"${String(r[c] ?? '').replace(/"/g, '""')}"`)).join(','))].join('\n');
